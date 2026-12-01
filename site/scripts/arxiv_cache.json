@@ -6053,6 +6053,14 @@
   "published": "2012",
   "source": "crossref"
  },
+ "doi:10.1007/bf01101453": {
+  "title": "The Republic of science",
+  "authors": [
+   "Michael Polanyi"
+  ],
+  "published": "1962",
+  "source": "crossref"
+ },
  "doi:10.1007/s00427-006-0101-8": {
   "authors": [
    "Casey W. Dunn",
@@ -6165,6 +6173,25 @@
   "source": "crossref",
   "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being."
  },
+ "doi:10.1038/nphys289": {
+  "title": "Optimal dynamical range of excitable networks at criticality",
+  "authors": [
+   "Osame Kinouchi",
+   "Mauro Copelli"
+  ],
+  "published": "2006",
+  "source": "crossref"
+ },
+ "doi:10.1038/nphys758": {
+  "title": "Dynamical synapses causing self-organized criticality in neural networks",
+  "authors": [
+   "A. Levina",
+   "J. M. Herrmann",
+   "T. Geisel"
+  ],
+  "published": "2007",
+  "source": "crossref"
+ },
  "doi:10.1038/nrn2787": {
   "title": "The free-energy principle: a unified brain theory?",
   "authors": [
@@ -6206,6 +6233,15 @@
   "published": "2004",
   "source": "crossref",
   "title": "Groups of diverse problem solvers can outperform groups of high-ability problem solvers"
+ },
+ "doi:10.1073/pnas.2018340118": {
+  "title": "Algorithmic monoculture and social welfare",
+  "authors": [
+   "Jon Kleinberg",
+   "Manish Raghavan"
+  ],
+  "published": "2021",
+  "source": "crossref"
  },
  "doi:10.1080/00207727008920220": {
   "title": "Every good regulator of a system must be a model of that system †",
@@ -6293,6 +6329,15 @@
   "source": "crossref",
   "title": "A model for types and levels of human interaction with automation"
  },
+ "doi:10.1109/4235.585893": {
+  "title": "No free lunch theorems for optimization",
+  "authors": [
+   "D.H. Wolpert",
+   "W.G. Macready"
+  ],
+  "published": "1997",
+  "source": "crossref"
+ },
  "doi:10.1109/proc.1975.9939": {
   "authors": [
    "J.H. Saltzer",
@@ -6325,6 +6370,14 @@
   "source": "crossref",
   "title": "An experimental evaluation of the assumption of independence in multiversion programming"
  },
+ "doi:10.1111/1758-5899.12718": {
+  "title": "The Vulnerable World Hypothesis",
+  "authors": [
+   "Nick Bostrom"
+  ],
+  "published": "2019",
+  "source": "crossref"
+ },
  "doi:10.1111/j.1467-6451.2008.00339.x": {
   "authors": [
    "JOSEPH E. HARRINGTON"
@@ -6354,6 +6407,28 @@
   "published": "2010",
   "source": "crossref",
   "title": "Evidence for a Collective Intelligence Factor in the Performance of Human Groups"
+ },
+ "doi:10.1126/science.1208473": {
+  "title": "Reciprocal Rewards Stabilize Cooperation in the Mycorrhizal Symbiosis",
+  "authors": [
+   "E. Toby Kiers",
+   "Marie Duhamel",
+   "Yugandhar Beesetty",
+   "Jerry A. Mensah",
+   "Oscar Franken",
+   "Erik Verbruggen",
+   "Carl R. Fellbaum",
+   "George A. Kowalchuk",
+   "Miranda M. Hart",
+   "Alberto Bago",
+   "Todd M. Palmer",
+   "Stuart A. West",
+   "Philippe Vandenkoornhuyse",
+   "Jan Jansa",
+   "Heike Bücking"
+  ],
+  "published": "2011",
+  "source": "crossref"
  },
  "doi:10.1126/science.162.3859.1243": {
   "authors": [
@@ -6826,6 +6901,15 @@
   "published": "2004",
   "source": "crossref",
   "title": "Trust in Automation: Designing for Appropriate Reliance"
+ },
+ "doi:10.1523/jneurosci.23-35-11167.2003": {
+  "title": "Neuronal Avalanches in Neocortical Circuits",
+  "authors": [
+   "John M. Beggs",
+   "Dietmar Plenz"
+  ],
+  "published": "2003",
+  "source": "crossref"
  },
  "doi:10.1561/0400000042": {
   "authors": [
