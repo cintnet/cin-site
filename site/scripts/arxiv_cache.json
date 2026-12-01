@@ -6338,6 +6338,15 @@
   "published": "1997",
   "source": "crossref"
  },
+ "doi:10.1109/c-m.1977.217672": {
+  "title": "Personal Dynamic Media",
+  "authors": [
+   "A. Kay",
+   "A. Goldberg"
+  ],
+  "published": "1977",
+  "source": "crossref"
+ },
  "doi:10.1109/proc.1975.9939": {
   "authors": [
    "J.H. Saltzer",
@@ -6571,6 +6580,17 @@
    "Mark McGranaghan"
   ],
   "published": "2019",
+  "source": "crossref"
+ },
+ "doi:10.1145/3426428.3426914": {
+  "title": "End-user software customization by direct manipulation of tabular data",
+  "authors": [
+   "Geoffrey Litt",
+   "Daniel Jackson",
+   "Tyler Millis",
+   "Jessica Quaye"
+  ],
+  "published": "2020",
   "source": "crossref"
  },
  "doi:10.1145/3442188.3445901": {
@@ -7067,6 +7087,14 @@
   "published": "2026",
   "source": "datacite"
  },
+ "doi:10.5281/zenodo.24571818": {
+  "title": "Local Malleable Software, Non-Executable Data Layers, and Network-Measured Trust: Demand Coordination, Reciprocal Transparency, and the Future Utility of Money in the Collective Intelligence Network",
+  "authors": [
+   "Baker, Dima"
+  ],
+  "published": "2026",
+  "source": "datacite"
+ },
  "doi:10.5281/zenodo.24710287": {
   "title": "Auditing Agent Work Through Sampled Deterministic Replay: Proof-Carrying Receipts, Stake Deterrence, and Bisection Dispute Bounds",
   "authors": [
@@ -7077,6 +7105,14 @@
  },
  "doi:10.5281/zenodo.24718495": {
   "title": "Jagged Substrates, Polycentric Coordination, and the Criticality of Intelligence: Why Open Bounded Networks Outsurvive Monolithic Models",
+  "authors": [
+   "Baker, Dima"
+  ],
+  "published": "2026",
+  "source": "datacite"
+ },
+ "doi:10.5281/zenodo.24725856": {
+  "title": "Local Malleable Software, Non-Executable Data Layers, and Network-Measured Trust: Demand Coordination, Reciprocal Transparency, and the Future Utility of Money in the Collective Intelligence Network",
   "authors": [
    "Baker, Dima"
   ],
@@ -7151,6 +7187,15 @@
   "published": "2016",
   "source": "crossref",
   "title": "Allocation of Physician Time in Ambulatory Practice: A Time and Motion Study in 4 Specialties"
+ },
+ "doi:10.7551/mitpress/6352.001.0001": {
+  "title": "Sorting Things Out",
+  "authors": [
+   "Geoffrey C. Bowker",
+   "Susan Leigh Star"
+  ],
+  "published": "1999",
+  "source": "crossref"
  },
  "doi:10.7551/mitpress/8179.001.0001": {
   "title": "Engineering a Safer World",
