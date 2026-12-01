@@ -6975,6 +6975,14 @@
   "published": "2022",
   "source": "crossref"
  },
+ "doi:10.5281/zenodo.24710287": {
+  "title": "Auditing Agent Work Through Sampled Deterministic Replay: Proof-Carrying Receipts, Stake Deterrence, and Bisection Dispute Bounds",
+  "authors": [
+   "Baker, Dima"
+  ],
+  "published": "2026",
+  "source": "datacite"
+ },
  "doi:10.6028/nist.ai.100-1": {
   "authors": [
    "Elham Tabassi"
