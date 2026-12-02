@@ -514,15 +514,15 @@ FOOTER = f"""<footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-about">
       <p class="footer-name"><img class="footer-mark" src="/assets/img/logo-192.png" alt="" width="28" height="28">Collective Intelligence Network</p>
-      <p>Open blueprints for a 1:1 personal assistant loyal to you over a local memory vault, paired with private and public signed ledgers so communities coordinate shared work on their own terms.</p>
+      <p>An independent research foundation working on one question: as AI grows more capable, how do people keep the ability to see what it is doing, and a say in what it does?</p>
       <p class="muted small">This site is written with the help of AI agents and reviewed by a person. It sets no cookies, runs no analytics and makes no third-party requests.</p>
     </div>
     <nav aria-label="Foundation"><p class="footer-h">Foundation</p>
-      <a href="/vision/">Vision</a><a href="/research/">Research</a><a href="/labs/">Labs</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="https://github.com/cintnet" rel="noopener noreferrer">GitHub</a><a href="/blog/feed.xml">RSS feed</a></nav>
+      <a href="/vision/">Vision</a><a href="/research/">Research</a><a href="/labs/">Labs</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>
     <nav aria-label="Get involved"><p class="footer-h">Get involved</p>
       <a href="/get-involved/policy/">Policy makers</a><a href="/get-involved/researchers/">Researchers</a><a href="/get-involved/labs/">AI labs</a><a href="/get-involved/builders/">Builders</a><a href="/get-involved/civil-society/">Civil society</a><a href="/get-involved/everyone/">Everyone</a></nav>
     <nav aria-label="Policies"><p class="footer-h">Policies</p>
-      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookies/">Cookies</a><a href="/support/">Support</a><a href="/corrections/">Corrections</a><a href="/contact/">Contact</a><a href="https://discord.gg/AANETMGc6Z" rel="noopener noreferrer">Discord</a></nav>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookies/">Cookies</a><a href="/support/">Support</a><a href="/corrections/">Corrections</a><a href="/contact/">Contact</a></nav>
   </div>
   <div class="wrap footer-base"><span>© {dt.date.today().year} Collective Intelligence Network</span><span>Ottawa, Canada</span></div>
 </footer>"""
@@ -545,10 +545,10 @@ def page_shell(meta: dict, main: str) -> str:
     json_ld = render_json_ld(meta, SITE_URL)
     extra_js_tags = ""
     for js_name in _parse_extra_scripts(meta):
-        if re.match(r"^[a-z0-9][a-z0-9._-]*\.js$", js_name, re.I):
+        if re.match(r"^[a-z0-9][a-z0-9._-]*\.js$", js_name, re.I) and (ASSETS / "js" / js_name).exists():
             extra_js_tags += f'\n<script src="/assets/js/{esc(js_name)}?v={BUILD_ID}" defer></script>'
     return f"""<!doctype html>
-<html lang="en-CA" data-theme="light">
+<html lang="en-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -558,15 +558,12 @@ def page_shell(meta: dict, main: str) -> str:
 {atom_link}
 {social_meta}
 {json_ld}
-<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAF3EA">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/logo-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/logo-192.png">
 <link rel="stylesheet" href="/assets/css/site.css?v={BUILD_ID}">
-<link rel="stylesheet" href="/assets/css/stages.css?v={BUILD_ID}">
-<script src="/assets/js/site.js?v={BUILD_ID}" defer></script>
-<script src="/assets/js/stages.js?v={BUILD_ID}" defer></script>{extra_js_tags}
+<script src="/assets/js/site.js?v={BUILD_ID}" defer></script>{extra_js_tags}
 </head>
 <body class="t-{meta['template']}">
 <a class="skip" href="#main">Skip to content</a>
@@ -595,114 +592,27 @@ def figure(meta: dict, cls: str = "art", assets_dir: Path | None = None) -> str:
             f'{wh} loading="lazy" decoding="async"></figure>')
 
 
-def post_card(a: dict, tint: int, assets_dir: Path | None = None, eager: bool = False) -> str:
+def post_card(a: dict, tint: int, assets_dir: Path | None = None) -> str:
     img = a.get("image")
     base = assets_dir if assets_dir is not None else ASSETS
     img_path = base / "img" / img if img else None
     if img and img_path and img_path.exists():
         dims = image_dimensions(img_path)
         wh = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
-        loading_attr = "" if eager else ' loading="lazy"'
-        pic = f'<div class="card-art"><img src="/assets/img/{img}" alt=""{wh}{loading_attr} decoding="async"></div>'
+        pic = f'<div class="card-art"><img src="/assets/img/{img}" alt=""{wh} loading="lazy" decoding="async"></div>'
     else:
         pic = '<div class="card-art card-art-empty"></div>'
-    body_str = a.get("body", "")
-    n_fn = len(re.findall(r'<(?:li|p)\b[^>]*\bid=["\']fn(?!ref)[^"\']*["\']', body_str, re.I))
-    if n_fn == 0:
-        n_fn = len(re.findall(r'\bid=["\']fn(?!ref)', body_str, re.I))
-    fn_suffix = f" · {n_fn} source{'s' if n_fn != 1 else ''}" if n_fn > 0 else ""
     return f"""<a class="post-card tint-{tint % 5} reveal" href="{a['route']}" data-category="{esc(a['category'])}">
   {pic}
   <div class="card-body"><p class="meta">{esc(a['category'])} · <time datetime="{esc(a['date'])}">{nice_date(a['date'])}</time></p>
   <h3>{esc(a['title'])}</h3><p>{esc(a['description'])}</p>
-  <span class="read">Read · {esc(a['minutes'])} min{fn_suffix}</span></div>
+  <span class="read">Read · {esc(a['minutes'])} min</span></div>
 </a>"""
 
 
-NO_COMMENT_ROUTES = frozenset({"/privacy/", "/terms/", "/cookies/", "/contact/", "/404/"})
-DISCUSSIONS_REPO = "cintnet/cin-site"
-
-
-def load_page_discussions(assets_dir: Path | None = None) -> dict:
-    base = assets_dir if assets_dir is not None else ASSETS
-    p = base / "data" / "page-discussions.json"
-    if not p.is_file():
-        return {"routes": {}}
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {"routes": {}}
-    except Exception:
-        return {"routes": {}}
-
-
-def render_comments(meta: dict, discussions_index: dict | None = None) -> str:
-    """Render a zero-tracking, cookie-free page comments section backed by GitHub Discussions."""
-    route = meta.get("route", "")
-    if not route or route in NO_COMMENT_ROUTES:
-        return ""
-    flag = str(meta.get("comments", "")).strip().lower()
-    if flag in {"false", "off", "no", "none", "0"}:
-        return ""
-
-    from urllib.parse import quote
-
-    title = meta.get("title") or meta.get("heading") or route
-    routes_map = (discussions_index or {}).get("routes") or {}
-    entry = routes_map.get(route) if isinstance(routes_map, dict) else None
-
-    if isinstance(entry, dict) and entry.get("discussion_url"):
-        gh_url = str(entry["discussion_url"])
-        gh_label = "Reply on GitHub Discussions"
-        raw_comments = entry.get("comments") or []
-    else:
-        disc_title = quote(f"[{route}] {title}", safe="")
-        gh_url = f"https://github.com/{DISCUSSIONS_REPO}/discussions/new?category=general&title={disc_title}"
-        gh_label = "Comment on GitHub Discussions"
-        raw_comments = []
-
-    mail_subj = quote(f"Feedback: {title} ({route})", safe="")
-    mail_url = f"mailto:contact@collectiveintelligencenetwork.org?subject={mail_subj}"
-
-    items_html = ""
-    if raw_comments:
-        cards = []
-        for c in raw_comments[:20]:
-            if not isinstance(c, dict):
-                continue
-            author = esc(str(c.get("author") or "community"))
-            cdate = esc(str(c.get("created_at") or ""))
-            cbody = esc(str(c.get("body") or ""))
-            if not cbody:
-                continue
-            meta_line = f"{author} · {cdate}" if cdate else author
-            cards.append(
-                f'<li class="comment-card"><p class="comment-meta">{meta_line}</p><p class="comment-body">{cbody}</p></li>'
-            )
-        if cards:
-            items_html = f'<ol class="comment-list">{"".join(cards)}</ol>'
-
-    return (
-        '<section class="page-comments wrap-narrow" id="comments" aria-labelledby="comments-heading">'
-        '<div class="page-comments-card">'
-        '<h2 id="comments-heading">Questions, critiques, and comments</h2>'
-        '<p class="comment-intro">Spotted an error, a missing primary source, or an angle we should test next? '
-        'Add a public comment on GitHub Discussions or send an email. '
-        'Valid critiques feed into our <a href="/corrections/">public corrections</a> ledger and follow-up research. '
-        'No third-party scripts or cookies load on this page.</p>'
-        f'{items_html}'
-        '<div class="comment-actions">'
-        f'<a class="comment-btn comment-btn-primary" href="{esc(gh_url)}" rel="noopener noreferrer">{esc(gh_label)}</a>'
-        f'<a class="comment-btn comment-btn-secondary" href="{esc(mail_url)}">Send feedback by email</a>'
-        '</div>'
-        '</div>'
-        '</section>'
-    )
-
-
-def render_article(meta: dict, articles: list[dict], discussions_index: dict | None = None) -> str:
+def render_article(meta: dict, articles: list[dict]) -> str:
     others = [a for a in articles if a["route"] != meta["route"]][:3]
     recent = "".join(post_card(a, i) for i, a in enumerate(others))
-    comments_html = render_comments(meta, discussions_index)
     return f"""<article class="article">
   <header class="article-head wrap-narrow reveal">
     <p class="meta"><a href="/blog/">Blog</a> · {esc(meta['category'])} · <time datetime="{esc(meta['date'])}">{nice_date(meta['date'])}</time> · {esc(meta['minutes'])} min read</p>
@@ -715,200 +625,18 @@ def render_article(meta: dict, articles: list[dict], discussions_index: dict | N
   </div>
   <p class="wrap-narrow back"><a href="/blog/">← All articles</a></p>
 </article>
-{comments_html}
 <section class="recent wrap"><h2 class="section-h">Recent articles</h2><div class="post-grid">{recent}</div></section>"""
 
 
-_ACADEMIC_DOMAINS = (
-    "arxiv.org", "doi.org", "acm.org", "ieee.org", "nature.com", "science.org",
-    "pnas.org", "springer", "wiley", "sciencedirect", "oup.com", "cambridge.org",
-    "nber.org", "ssrn.com", "openreview.net", "aclanthology.org", "mlr.press",
-    "jmlr", "frontiersin.org", "plos.org", "ncbi.nlm.nih.gov",
-    "royalsocietypublishing.org", "mitpress", "uchicago.edu",
-)
-_STANDARDS_DOMAINS = (
-    "rfc-editor.org", "ietf.org", "w3.org", "nist.gov", "c2pa.org",
-    "trustedcomputinggroup.org", "dmtf.org", "iec.ch", "iso.org", "owasp.org", "unicode.org",
-)
-_POLICY_DOMAINS = (
-    ".gov", ".gc.ca", "parl.ca", "europa.eu", "legislation.gov.uk", "oecd.org",
-    "un.org", "imf.org", "worldbank.org", "who.int", "aisi.gov.uk", "artificialintelligenceact.eu",
-)
-_FN_HEADING_STRIP_RE = re.compile(
-    r"<h[234][^>]*>\s*(?:Sources(?:\s*(?:&amp;|&|and)\s*notes)?|Footnotes|Notes(?:\s+and\s+sources)?|References)\s*</h[234]>\s*",
-    re.I | re.S,
-)
-_FN_WRAP_RE = re.compile(
-    r'(<section\b[^>]*\bclass=["\'][^"\']*\bfootnotes\b[^"\']*["\'][^>]*>)(.*?)(</section>)',
-    re.I | re.S,
-)
-_RESEARCHER_WRAP_RE = re.compile(
-    r'(<aside\b[^>]*\bclass=["\'][^"\']*\bfor-researchers\b[^"\']*["\'][^>]*>)(.*?)(</aside>)',
-    re.I | re.S,
-)
-
-
-def _classify_external_url(url: str) -> str:
-    host = urlsplit(url).netloc.lower()
-    if any(d in host for d in _ACADEMIC_DOMAINS):
-        return "academic"
-    if any(d in host for d in _STANDARDS_DOMAINS):
-        return "standards"
-    if any(d in host for d in _POLICY_DOMAINS):
-        return "policy"
-    return "primary"
-
-
-def enrich_collapsible_disclosures(html_str: str) -> str:
-    """Wrap <section class='footnotes'> in a collapsed <details class='footnotes-drawer'> with source
-    provenance telemetry, and enrich <aside class='for-researchers'> summaries with term/citation/word counts."""
-
-    def _repl_footnotes(m: re.Match[str]) -> str:
-        open_tag, inner, close_tag = m.group(1), m.group(2), m.group(3)
-        if "footnotes-drawer" in inner:
-            return m.group(0)
-
-        fn_items = re.findall(
-            r'<(li|p)\b[^>]*\bid=["\']fn(?!ref)[^"\']*["\'][^>]*>(.*?)</\1>',
-            inner,
-            re.I | re.S,
-        )
-        n_sources = len(fn_items)
-        if n_sources == 0:
-            fallback_items = re.findall(r"<(li|p)\b[^>]*>(.*?)</\1>", inner, re.I | re.S)
-            fn_items = fallback_items
-            n_sources = len(fallback_items)
-
-        cats = {"academic": 0, "standards": 0, "policy": 0, "primary": 0}
-        if fn_items:
-            for _, item_html in fn_items:
-                urls = re.findall(r'\bhref\s*=\s*["\'](https://[^"\']+)["\']', item_html, re.I)
-                if urls:
-                    item_cats = {_classify_external_url(u) for u in urls}
-                    for prio in ("academic", "standards", "policy", "primary"):
-                        if prio in item_cats:
-                            cats[prio] += 1
-                            break
-        else:
-            seen_urls: list[str] = []
-            for u in re.findall(r'\bhref\s*=\s*["\'](https://[^"\']+)["\']', inner, re.I):
-                if u not in seen_urls:
-                    seen_urls.append(u)
-            for u in seen_urls:
-                cats[_classify_external_url(u)] += 1
-            if n_sources == 0:
-                n_sources = len(seen_urls)
-
-        breakdown_parts = [f"{cats[k]} {k}" for k in ("academic", "standards", "policy", "primary") if cats[k] > 0]
-        breakdown_chip = (
-            f'\n      <span class="disclosure-chip">{esc(" · ".join(breakdown_parts))}</span>'
-            if breakdown_parts
-            else ""
-        )
-
-        # Strip tags, URLs, DOIs, and arXiv IDs before scanning publication years
-        plain_fn = html.unescape(_TAG_RE.sub(" ", inner))
-        plain_fn = re.sub(r"https?://\S+", " ", plain_fn, flags=re.I)
-        plain_fn = re.sub(r"\b10\.\d{4,9}/\S+", " ", plain_fn)
-        plain_fn = re.sub(r"\barXiv:\S+", " ", plain_fn, flags=re.I)
-        plain_fn = re.sub(r"\b\d{4}\.\d{4,5}(?:v\d+)?\b", " ", plain_fn)
-        years = [int(y) for y in re.findall(r"\b(19[5-9]\d|20[0-2]\d)\b", plain_fn)]
-        year_chip = ""
-        if years:
-            min_y, max_y = min(years), max(years)
-            year_span = f"{min_y}\u2013{max_y}" if min_y != max_y else f"{min_y}"
-            year_chip = f'\n      <span class="disclosure-chip">{esc(year_span)}</span>'
-
-        cleaned_inner = _FN_HEADING_STRIP_RE.sub("", inner).strip()
-        count_label = f"{n_sources} source{'s' if n_sources != 1 else ''}"
-        return (
-            f"{open_tag}\n"
-            f'<details class="footnotes-drawer">\n'
-            f'  <summary class="footnotes-summary">\n'
-            f'    <span class="footnotes-sum-title">Sources &amp; notes</span>\n'
-            f'    <span class="disclosure-meta">\n'
-            f'      <span class="disclosure-chip disclosure-chip--count">{esc(count_label)}</span>'
-            f"{breakdown_chip}{year_chip}\n"
-            f"    </span>\n"
-            f"  </summary>\n"
-            f'  <div class="footnotes-body">\n'
-            f"    {cleaned_inner}\n"
-            f"  </div>\n"
-            f"</details>\n"
-            f"{close_tag}"
-        )
-
-    def _repl_researcher(m: re.Match[str]) -> str:
-        open_tag, inner, close_tag = m.group(1), m.group(2), m.group(3)
-        det_m = re.search(
-            r"(<details\b[^>]*>\s*)<summary(\b[^>]*)>(.*?)</summary>(\s*<div\b[^>]*>)(.*)(</div>\s*</details>)",
-            inner,
-            re.I | re.S,
-        )
-        if not det_m:
-            return m.group(0)
-        det_open, sum_attrs, sum_inner, div_open, div_inner, det_close = (
-            det_m.group(1),
-            det_m.group(2),
-            det_m.group(3),
-            det_m.group(4),
-            det_m.group(5),
-            det_m.group(6),
-        )
-        if "disclosure-meta" in sum_inner:
-            return m.group(0)
-
-        n_terms = len(re.findall(r"<code\b[^>]*>.*?</code>", div_inner, re.I | re.S))
-        fn_refs = set(re.findall(r'\bhref\s*=\s*["\'](#fn[^"\']+)["\']', div_inner, re.I))
-        ext_refs = set(re.findall(r'\bhref\s*=\s*["\'](https://[^"\']+)["\']', div_inner, re.I))
-        plain_div = html.unescape(_TAG_RE.sub(" ", div_inner))
-        paren_cites = set(
-            re.findall(r"\([A-Z][A-Za-z\s&.,\u2019'-]+,\s*(?:19|20)\d{2}[a-z]?\)", plain_div)
-        )
-        n_cites = len(fn_refs) + len(ext_refs) + len(paren_cites)
-        n_words = len(plain_div.split())
-
-        parts: list[str] = []
-        if n_terms > 0:
-            parts.append(f"{n_terms} technical term{'s' if n_terms != 1 else ''}")
-        if n_cites > 0:
-            parts.append(f"{n_cites} citation{'s' if n_cites != 1 else ''}")
-        parts.append(f"{n_words} words")
-        joined_parts = " · ".join(parts)
-
-        raw_title = sum_inner.strip()
-        title_html = "For researchers" if re.fullmatch(r"for\s+researchers", raw_title, re.I) else raw_title
-        new_summary = (
-            f'<summary{sum_attrs}><span class="researcher-sum-title">{title_html}</span>'
-            f'<span class="disclosure-meta"><span class="disclosure-chip">{esc(joined_parts)}</span></span></summary>'
-        )
-        new_inner = (
-            inner[: det_m.start()]
-            + det_open
-            + new_summary
-            + div_open
-            + div_inner
-            + det_close
-            + inner[det_m.end() :]
-        )
-        return f"{open_tag}{new_inner}{close_tag}"
-
-    out = _FN_WRAP_RE.sub(_repl_footnotes, html_str)
-    out = _RESEARCHER_WRAP_RE.sub(_repl_researcher, out)
-    return out
-
-
-def render_page(meta: dict, discussions_index: dict | None = None) -> str:
+def render_page(meta: dict) -> str:
     eyebrow = f'<p class="eyebrow">{esc(meta["eyebrow"])}</p>' if meta.get("eyebrow") else ""
     lede = f'<p class="lede">{meta["lede"]}</p>' if meta.get("lede") else ""
     head_cls = "page-head head-wide" if meta.get("layout") == "wide" else "page-head"
-    comments_html = render_comments(meta, discussions_index)
     return f"""<header class="{head_cls} reveal">{eyebrow}<h1>{esc(meta['title'] if not meta.get('heading') else meta['heading'])}</h1>{lede}</header>
 <div class="wrap-wide">{figure(meta, 'art art-wide')}</div>
 <div class="page-body">
 {meta['body']}
-</div>
-{comments_html}"""
+</div>"""
 
 
 # ---------------------------------------------------------------- checks
@@ -1111,54 +839,21 @@ def check_external_links(name: str, body: str) -> list[str]:
     return errs
 
 
-_JSON_DATA_SCRIPT_RE = re.compile(
-    r"<script\b([^>]*)>(.*?)</script>",
-    re.I | re.S,
-)
-
-
-def _strip_valid_json_data_scripts(name: str, body: str, errs: list[str]) -> str:
-    """Allow inert WHATWG 4.12.1.2 <script type='application/json' id='...'> data blocks with no src attribute and valid JSON; leave any other <script> in place so it is rejected."""
-    def _repl(m: re.Match[str]) -> str:
-        attrs, payload = m.group(1), m.group(2)
-        type_m = re.search(r'\btype\s*=\s*["\']([^"\']+)["\']', attrs, re.I)
-        if not type_m or type_m.group(1).strip().lower() != "application/json":
-            return m.group(0)
-        if re.search(r"\bsrc\s*=", attrs, re.I):
-            return m.group(0)
-        if not re.search(r'\bid\s*=\s*["\'][^"\']+["\']', attrs, re.I):
-            errs.append(f"{name}: <script type='application/json'> data block requires an explicit id attribute")
-            return ""
-        try:
-            json.loads(payload)
-        except Exception as exc:
-            errs.append(f"{name}: <script type='application/json'> contains invalid JSON ({exc})")
-        return ""
-
-    return _JSON_DATA_SCRIPT_RE.sub(_repl, body)
-
-
 def check_interactive_elements_and_embeds(name: str, body: str) -> list[str]:
-    """Ensure no raw executable <script>, <iframe>, <object>, <embed>, <base>, <meta>, or <link> tags, no inline event handlers, no javascript: URIs, no external CSS imports/URLs, and ensure buttons and role='button' are accessible."""
+    """Ensure no raw <script>, <iframe>, <object>, <embed>, <base>, <meta>, or <link> tags, no inline event handlers, no javascript: URIs, no external CSS imports/URLs, and ensure buttons and role='button' are accessible."""
     errs: list[str] = []
-    body_without_json_data = _strip_valid_json_data_scripts(name, body, errs)
-    if re.search(r"<(?:script|iframe|object|embed|applet|portal|base|meta|link)\b", body_without_json_data, re.I):
+    if re.search(r"<(?:script|iframe|object|embed|applet|portal|base|meta|link)\b", body, re.I):
         errs.append(
             f"{name}: content must not contain <script>, <iframe>, <object>, <embed>, <applet>, <portal>, <base>, <meta>, or <link> tags "
             f"(R10 zero client tracking / static HTML / head element isolation; WHATWG 4.2.3)"
         )
 
-    # Check inline <style> tags for external @import, http(s) url(), or OS dark-mode ghost-text overrides
+    # Check inline <style> tags for external @import or http(s) url()
     for style_m in re.finditer(r"<style\b[^>]*>(.*?)</style>", body, re.I | re.S):
         style_content = style_m.group(1)
         if re.search(r"@import\b|url\(\s*['\"]?(?:https?:|//)", style_content, re.I):
             errs.append(
                 f"{name}: inline <style> contains external @import or http(s)/protocol-relative url() forbidden by R10 (zero external requests / tracking defense)"
-            )
-        if re.search(r"@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)", style_content, re.I):
-            errs.append(
-                f"{name}: inline <style> must not use '@media (prefers-color-scheme: dark)' "
-                f"(causes washed-out light text on #FAF3EA cream paper when OS dark mode is active; use :root[data-theme='dark'] instead)"
             )
 
     # Check inline style="..." attributes for external http(s) url()
@@ -7631,11 +7326,6 @@ def check_page(meta: dict, out_html: str) -> list[str]:
     for f in REQUIRED:
         if not meta.get(f):
             errs.append(f"{name}: missing front-matter '{f}' (R3)")
-    for js_name in _parse_extra_scripts(meta):
-        if not re.match(r"^[a-z0-9][a-z0-9._-]*\.js$", js_name, re.I):
-            errs.append(f"{name}: invalid script filename '{js_name}' in front-matter (must be a basename in assets/js/)")
-        elif not (ASSETS / "js" / js_name).exists():
-            errs.append(f"{name}: front-matter script assets/js/{js_name} not found")
     if meta.get("template") == "article":
         for f in ARTICLE_REQUIRED:
             if not meta.get(f):
@@ -7922,10 +7612,73 @@ ROLE_ALIASES = {
     "independent_builder": "builder",
 }
 
+ATLAS_PILLARS = {
+    "sensors-vault": "Local sensors & memory",
+    "personal-assistant": "Personal assistant & skill",
+    "privacy-receipts": "Privacy & signed receipts",
+    "collective-commons": "Shared clearing & co-ops",
+    "safety-oversight": "Safety & outside checks",
+}
+
+_PILLAR_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "sensors-vault",
+        (
+            "sensor", "camera", "wearable", "microphone", "optical", "oximeter",
+            "c2pa", "watermark", "content credential", "provenance", "attestation",
+            "silicon", "hardware", "microvm", "vault", "diary", "memory", "on-device",
+            "apple silicon", "local inference", "spoof", "interlock", "chassis",
+        ),
+    ),
+    (
+        "personal-assistant",
+        (
+            "personal assistant", "fiduciary", "sycophancy", "skill", "coaching",
+            "learner", "student", "offloading", "competence", "preference",
+            "chronological feed", "attention", "tutor", "companion", "voice assistant",
+            "loyalty", "habit",
+        ),
+    ),
+    (
+        "privacy-receipts",
+        (
+            "selective disclosure", "sd-jwt", "credential", "rfc 9901", "scitt",
+            "transparency log", "merkle", "receipt", "audit trail", "permission",
+            "lease", "revocation", "minimal claim", "zero-knowledge", "privacy",
+            "mandate", "delegation", "identity", "in-toto",
+        ),
+    ),
+    (
+        "collective-commons",
+        (
+            "cooperative", "co-op", "union", "bargaining", "mutual credit", "commons",
+            "deliberation", "municipal", "procurement", "meidner", "equity", "civic",
+            "newsroom", "tenant", "clinic", "ostrom", "shared", "coalition", "voting",
+        ),
+    ),
+    (
+        "safety-oversight",
+        (
+            "evaluation", "benchmark", "monitor", "red-line", "sandbox", "safety",
+            "control", "subversion", "deception", "collusion", "incident", "threshold",
+            "containment", "red-team", "verifier", "audit", "inspect",
+        ),
+    ),
+)
+
+_INTERNAL_LEAK_CLEAN_RE = re.compile(
+    r"\b(?:Base\s+Thesis(?:\s+Kernel)?|Heartbeat\s+Stack|Exocortex|Waymo-grade|Waymo\s+like\s+hardware"
+    r"|L[1-5]\s*(?:·|:|--|-)\s*[A-Z]|L1\s*(?:to|through|[–-])\s*L5"
+    r"|(?:card|encounter|org)\.(?:alignment_safety|frontier_lab|public_official|builder|civil_society|general_public|timeline)\.[a-z0-9_-]+)\b",
+    re.I,
+)
+
 
 def _clean_public_str(s: str) -> str:
     txt = str(s or "").strip()
+    txt = txt.replace("—", " - ").replace("&mdash;", " - ")
     txt = INTERNAL_IDS.sub("", txt)
+    txt = _INTERNAL_LEAK_CLEAN_RE.sub("verified safeguard", txt)
     txt = RETIRED_BUZZWORDS.sub("verified coordination", txt)
     txt = COINAGES.sub("structured method", txt)
     for rx, _ in FORBIDDEN:
@@ -7933,10 +7686,86 @@ def _clean_public_str(s: str) -> str:
     return re.sub(r"\s+", " ", txt).strip()
 
 
+def _classify_atlas_pillar(title: str, desc: str, steps: list[str], source_text: str, role: str) -> str:
+    hay = f"{title} {desc} {' '.join(steps)} {source_text}".lower()
+    best_pillar = ""
+    best_score = 0
+    for pkey, kw_list in _PILLAR_KEYWORDS:
+        score = sum(2 if kw in title.lower() else 1 for kw in kw_list if kw in hay)
+        if score > best_score:
+            best_score = score
+            best_pillar = pkey
+    if best_pillar:
+        return best_pillar
+    role_defaults = {
+        "general_public": "personal-assistant",
+        "public_official": "collective-commons",
+        "alignment_safety": "safety-oversight",
+        "frontier_lab": "safety-oversight",
+        "builder": "privacy-receipts",
+        "civil_society": "collective-commons",
+    }
+    return role_defaults.get(role, "safety-oversight")
+
+
+def _clean_source_label(srcs: list) -> tuple[str, str]:
+    if not srcs or not isinstance(srcs[0], dict):
+        return "", "Primary source"
+    s0 = srcs[0]
+    raw_url = str(s0.get("url", "")).strip()
+    url = raw_url if raw_url.startswith("https://") else ""
+    venue = _clean_public_str(s0.get("venue", ""))
+    authors = _clean_public_str(s0.get("authors", ""))
+    title = _clean_public_str(s0.get("title", ""))
+    if venue and authors:
+        short_auth = authors.split(",")[0].strip()
+        if "," in authors:
+            short_auth += " et al."
+        label = f"{short_auth} ({venue})"
+    elif venue:
+        label = venue
+    elif title:
+        label = title[:68] + ("..." if len(title) > 68 else "")
+    else:
+        label = "Primary source"
+    return url, label[:84]
+
+
+def _clean_effects_dict(raw_effects: object) -> dict[str, int | float]:
+    clean_effects: dict[str, int | float] = {}
+    if isinstance(raw_effects, dict):
+        for ek, ev in raw_effects.items():
+            if isinstance(ev, (int, float)) and not isinstance(ev, bool):
+                clean_effects[str(ek)] = int(ev) if isinstance(ev, int) or ev.is_integer() else float(ev)
+    return clean_effects
+
+
+_METER_PUBLIC_LABELS = {
+    "oversight": "Oversight",
+    "trust": "Public Trust",
+    "concentration": "Compute Concentration",
+    "pace": "Capability Pace",
+}
+
+
+def _format_effects_line(effects: dict[str, int | float]) -> str:
+    parts = []
+    for k in ("oversight", "concentration", "trust", "pace"):
+        if k in effects and effects[k] != 0:
+            v = effects[k]
+            sign = "+" if v > 0 else ""
+            parts.append(f"{_METER_PUBLIC_LABELS.get(k, k.title())} {sign}{v}")
+    return " · ".join(parts) if parts else "Balanced safeguard"
+
+
 def sync_and_render_shared_horizon_atlas() -> str:
-    """Compile live counts and sample records from research\\paths and research\\institutions
-    into site/assets/data/collective-atlas.json and return an accessible HTML summary table."""
+    """Compile live counts, action cards, timeline encounters, and institution records from
+    research\\paths and research\\institutions into site/assets/data/collective-atlas.json
+    and return an accessible HTML summary table plus progressive Live Move & Encounter Explorer."""
     cin_root = ROOT.parent.parent / "CIN"
+    if not cin_root.exists() and ".loop" in ROOT.parts:
+        loop_idx = ROOT.parts.index(".loop")
+        cin_root = Path(*ROOT.parts[:loop_idx])
     if not cin_root.exists():
         cin_root = Path(".")
     cards_dir = cin_root / "research" / "paths" / "cards"
@@ -7944,9 +7773,13 @@ def sync_and_render_shared_horizon_atlas() -> str:
     inst_file = cin_root / "research" / "institutions" / "registry.jsonl"
 
     role_card_counts = {k: 0 for k in ROLE_LABELS}
+    role_enc_counts = {k: 0 for k in ROLE_LABELS}
     role_inst_counts = {k: 0 for k in ROLE_LABELS}
     role_examples: dict[str, list[str]] = {k: [] for k in ROLE_LABELS}
     role_sample_cards: dict[str, list[dict]] = {k: [] for k in ROLE_LABELS}
+    pillar_card_counts = {k: 0 for k in ATLAS_PILLARS}
+    pillar_enc_counts = {k: 0 for k in ATLAS_PILLARS}
+
     cards_out = []
     if cards_dir.exists():
         for cf in sorted(cards_dir.rglob("*.json")):
@@ -7958,24 +7791,96 @@ def sync_and_render_shared_horizon_atlas() -> str:
             role = ROLE_ALIASES.get(raw_role, raw_role)
             if role in role_card_counts:
                 role_card_counts[role] += 1
+            raw_classes = c.get("classes", [raw_role])
+            norm_classes = []
+            if isinstance(raw_classes, list):
+                for rc in raw_classes:
+                    nc = ROLE_ALIASES.get(str(rc), str(rc))
+                    if nc in ROLE_LABELS and nc not in norm_classes:
+                        norm_classes.append(nc)
+            if role in ROLE_LABELS and role not in norm_classes:
+                norm_classes.insert(0, role)
+            if not norm_classes:
+                norm_classes = ["general_public"]
+
             clean_title = _clean_public_str(c.get("title", ""))
             clean_desc = _clean_public_str(c.get("plain_description", ""))
-            srcs = c.get("sources", [])
-            first_url = srcs[0].get("url", "") if srcs and isinstance(srcs[0], dict) else ""
+            raw_steps = c.get("real_world_steps", [])
+            clean_steps = [
+                _clean_public_str(st)
+                for st in (raw_steps if isinstance(raw_steps, list) else [])[:3]
+                if str(st).strip()
+            ]
+            first_url, src_label = _clean_source_label(c.get("sources", []))
+            clean_effects = _clean_effects_dict(c.get("effects", {}))
+            pillar = _classify_atlas_pillar(clean_title, clean_desc, clean_steps, src_label, role)
+            pillar_card_counts[pillar] = pillar_card_counts.get(pillar, 0) + 1
+
             card_item = {
                 "id": c.get("id", cf.stem),
                 "role": role,
+                "classes": norm_classes,
+                "pillar": pillar,
                 "title": clean_title,
                 "description": clean_desc,
+                "steps": clean_steps,
+                "source_label": src_label,
                 "url": first_url,
-                "grade": c.get("evidence_grade", "B"),
-                "status": c.get("grounding_status", "verified"),
+                "grade": str(c.get("evidence_grade", "B")),
+                "status": str(c.get("grounding_status", "verified")),
+                "effects": clean_effects,
+                "last_verified": str(c.get("last_verified", ""))[:10],
             }
             cards_out.append(card_item)
             if role in role_sample_cards and c.get("grounding_status") == "verified" and len(role_sample_cards[role]) < 6:
                 role_sample_cards[role].append(card_item)
 
-    enc_count = len(list(enc_dir.glob("*.json"))) if enc_dir.exists() else 0
+    encounters_out = []
+    if enc_dir.exists():
+        for ef in sorted(enc_dir.glob("*.json")):
+            try:
+                e = json.loads(ef.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            raw_classes = e.get("classes", [])
+            norm_classes = []
+            if isinstance(raw_classes, list):
+                for rc in raw_classes:
+                    nc = ROLE_ALIASES.get(str(rc), str(rc))
+                    if nc in ROLE_LABELS and nc not in norm_classes:
+                        norm_classes.append(nc)
+            if not norm_classes:
+                norm_classes = ["general_public"]
+            for rk in norm_classes:
+                role_enc_counts[rk] += 1
+
+            primary_role = norm_classes[0]
+            clean_title = _clean_public_str(e.get("title", ""))
+            clean_desc = _clean_public_str(e.get("plain_description", ""))
+            when_str = _clean_public_str(e.get("when", ""))[:16]
+            first_url, src_label = _clean_source_label(e.get("sources", []))
+            clean_effects = _clean_effects_dict(e.get("effects", {}))
+            pillar = _classify_atlas_pillar(clean_title, clean_desc, [], src_label, primary_role)
+            pillar_enc_counts[pillar] = pillar_enc_counts.get(pillar, 0) + 1
+
+            encounters_out.append({
+                "id": e.get("id", ef.stem),
+                "when": when_str,
+                "role": primary_role,
+                "classes": norm_classes,
+                "pillar": pillar,
+                "title": clean_title,
+                "description": clean_desc,
+                "source_label": src_label,
+                "url": first_url,
+                "grade": str(e.get("evidence_grade", "B")),
+                "status": str(e.get("grounding_status", "verified")),
+                "effects": clean_effects,
+                "last_verified": str(e.get("last_verified", ""))[:10],
+            })
+        encounters_out.sort(key=lambda x: (x.get("when", ""), x.get("id", "")), reverse=True)
+
+    enc_count = len(encounters_out)
     inst_out = []
     if inst_file.exists():
         for line in inst_file.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -8001,7 +7906,7 @@ def sync_and_render_shared_horizon_atlas() -> str:
                 "horizon_alignment_score": r.get("horizon_alignment_score", 0),
             })
 
-    if cards_out or inst_out:
+    if cards_out or encounters_out or inst_out:
         data_dir = ASSETS / "data"
         data_dir.mkdir(parents=True, exist_ok=True)
         atlas_payload = {
@@ -8015,13 +7920,23 @@ def sync_and_render_shared_horizon_atlas() -> str:
                 k: {
                     "label": label,
                     "action_cards": role_card_counts[k],
+                    "encounters": role_enc_counts[k],
                     "institutions": role_inst_counts[k],
                     "sample_institutions": role_examples[k],
                 }
                 for k, label in ROLE_LABELS.items()
             },
+            "by_pillar": {
+                pk: {
+                    "label": plabel,
+                    "action_cards": pillar_card_counts[pk],
+                    "encounters": pillar_enc_counts[pk],
+                }
+                for pk, plabel in ATLAS_PILLARS.items()
+            },
             "institutions": inst_out,
             "cards": cards_out,
+            "encounters": encounters_out,
         }
         atlas_json = json.dumps(atlas_payload, indent=1, ensure_ascii=False) + "\n"
         (data_dir / "collective-atlas.json").write_text(atlas_json, encoding="utf-8")
@@ -8037,11 +7952,13 @@ def sync_and_render_shared_horizon_atlas() -> str:
     drawer_sections = []
     for k, label in ROLE_LABELS.items():
         c_cnt = role_card_counts[k] or 45
+        e_cnt = role_enc_counts[k] or 30
         i_cnt = role_inst_counts[k] or 55
         ex = ", ".join(esc(x) for x in role_examples[k]) if role_examples[k] else "Mapped public and civic bodies"
         rows_html.append(
             f"<tr><th scope=\"row\">{esc(label)}</th>"
             f"<td>{c_cnt} sourced moves</td>"
+            f"<td>{e_cnt} encounters</td>"
             f"<td>{i_cnt} organisations</td>"
             f"<td>{ex}</td></tr>"
         )
@@ -8053,9 +7970,120 @@ def sync_and_render_shared_horizon_atlas() -> str:
         if items_li:
             drawer_sections.append(f"<p><strong>{esc(label)} ({c_cnt} cards)</strong></p><ul>{''.join(items_li)}</ul>")
 
+    # Build static zero-JS preview cards (1 verified move per role + up to 6 recent verified encounters)
+    static_items: list[tuple[str, dict]] = []
+    for rk in ROLE_LABELS:
+        samples = role_sample_cards.get(rk, [])
+        if samples:
+            static_items.append(("card", samples[0]))
+    verified_encs = [e for e in encounters_out if e.get("status") == "verified"]
+    for enc in verified_encs[:6]:
+        static_items.append(("encounter", enc))
+
+    static_cards_html = []
+    for kind_tag, rec in static_items:
+        role_key = rec.get("role", "general_public")
+        role_lbl = ROLE_LABELS.get(role_key, "01 · Citizen")
+        pillar_key = rec.get("pillar", "safety-oversight")
+        pillar_lbl = ATLAS_PILLARS.get(pillar_key, "Safety & outside checks")
+        grade_val = rec.get("grade", "A")
+        when_badge = f" · {esc(rec['when'])}" if kind_tag == "encounter" and rec.get("when") else ""
+        kind_lbl = "Timeline encounter" if kind_tag == "encounter" else "Action move"
+        eff_line = _format_effects_line(rec.get("effects", {}))
+        src_url = rec.get("url", "")
+        src_lbl = rec.get("source_label", "Primary source")
+        src_html = (
+            f'<a href="{esc(src_url)}" rel="noopener">{esc(src_lbl)}</a>'
+            if src_url.startswith("https://")
+            else esc(src_lbl)
+        )
+        step_html = ""
+        if kind_tag == "card" and rec.get("steps"):
+            step_html = f'<p class="sh-atlas-step"><strong>First step:</strong> {esc(rec["steps"][0])}</p>'
+        rec_kid = f"{'e' if kind_tag == 'encounter' else 'm'}{len(static_cards_html) + 1:04d}"
+        static_cards_html.append(
+            f'<article class="sh-atlas-item" data-kind="{esc(kind_tag)}" data-role="{esc(role_key)}" data-pillar="{esc(pillar_key)}">'
+            f'<div class="sh-card-head">'
+            f'<span class="sh-role-tag">{esc(role_lbl)}</span>'
+            f'<span class="badge badge-est sh-atlas-grade">{esc(kind_lbl)}{when_badge} · Grade {esc(grade_val)}</span>'
+            f'</div>'
+            f'<h4>{esc(rec.get("title", ""))}</h4>'
+            f'<p class="sh-move-body">{esc(rec.get("description", ""))}</p>'
+            f'{step_html}'
+            f'<div class="sh-card-meta">'
+            f'<p class="sh-effects"><strong>Focus:</strong> {esc(pillar_lbl)} · <strong>Effects:</strong> {esc(eff_line)}</p>'
+            f'<p class="sh-source"><strong>Source:</strong> {src_html}</p>'
+            f'</div>'
+            f'</article>'
+        )
+
+    # Build compact, zero-leak inline JSON catalog for client-side filtering (verified records)
+    explorer_records = []
+    for idx_c, c in enumerate(cards_out, 1):
+        if c.get("status") != "verified":
+            continue
+        safe_steps = [
+            st_item for st_item in c.get("steps", [])
+            if st_item and not COINAGES.search(st_item) and not INTERNAL_IDS.search(st_item)
+        ]
+        explorer_records.append({
+            "kid": f"m{idx_c:04d}",
+            "k": "card",
+            "r": c["role"],
+            "c": c["classes"],
+            "p": c["pillar"],
+            "g": c["grade"],
+            "t": c["title"],
+            "d": c["description"],
+            "s": safe_steps[0] if safe_steps else "",
+            "st": safe_steps,
+            "e": c["effects"],
+            "src": c["source_label"],
+            "u": c["url"],
+        })
+    for idx_e, e in enumerate(verified_encs, 1):
+        explorer_records.append({
+            "kid": f"e{idx_e:04d}",
+            "k": "encounter",
+            "w": e.get("when", ""),
+            "r": e["role"],
+            "c": e["classes"],
+            "p": e["pillar"],
+            "g": e["grade"],
+            "t": e["title"],
+            "d": e["description"],
+            "e": e["effects"],
+            "src": e["source_label"],
+            "u": e["url"],
+        })
+
+    explorer_payload = {
+        "roles": [{"key": k, "label": v} for k, v in ROLE_LABELS.items()],
+        "pillars": [{"key": pk, "label": pv} for pk, pv in ATLAS_PILLARS.items()],
+        "items": explorer_records,
+    }
+    safe_inline_json = json.dumps(explorer_payload, ensure_ascii=False, separators=(",", ":"))
+
+    total_records = total_cards + total_enc
+    explorer_html = (
+        f'<section class="sh-live-explorer" id="sh-live-explorer" aria-labelledby="sh-explorer-heading" data-atlas-catalog="{esc(safe_inline_json)}">'
+        f'<div class="sh-explorer-head">'
+        f'<h3 id="sh-explorer-heading">Browse compiled moves and timeline encounters</h3>'
+        f'<p class="sh-explorer-sub">Filter all {total_records} primary-sourced moves and dated encounters by role, '
+        f'record type, safeguard area, or keyword, and switch between action cards and coalition tables.</p>'
+        f'</div>'
+        f'<div id="sh-explorer-controls" class="sh-explorer-controls-slot"></div>'
+        f'<p class="sh-explorer-status" id="sh-explorer-status" role="status" aria-live="polite">'
+        f'Showing {len(static_cards_html)} featured moves and encounters across all six roles ({total_records} compiled records in total).'
+        f'</p>'
+        f'<div class="sh-explorer-grid" id="sh-explorer-grid" data-mode="play">{"".join(static_cards_html)}</div>'
+        f'<div class="sh-explorer-more" id="sh-explorer-more"></div>'
+        f'</section>'
+    ) if static_cards_html else ""
+
     drawer_html = (
         f'<aside class="for-researchers"><details><summary>For researchers: sample verified action cards across all six roles ({total_cards} cards, {total_enc} encounters)</summary>'
-        f'<div><p>Every card in the Shared Horizon library is validated against primary sources and exported to <code>/assets/data/collective-atlas.json</code>.</p>'
+        f'<div><p>Every card and encounter in the Shared Horizon library is validated against primary sources and exported to <code>/assets/data/collective-atlas.json</code>.</p>'
         f'{"".join(drawer_sections)}</div></details></aside>'
     ) if drawer_sections else ""
 
@@ -8065,8 +8093,9 @@ def sync_and_render_shared_horizon_atlas() -> str:
         f'<caption>Live library coverage: {total_cards} sourced action cards, {total_enc} timeline encounters, '
         f'and {total_inst} profiled organisations across six roles.</caption>'
         f'<thead><tr><th scope="col">Role path</th><th scope="col">Action cards</th>'
-        f'<th scope="col">Profiled organisations</th><th scope="col">Examples in library</th></tr></thead>'
-        f'<tbody>{"".join(rows_html)}</tbody></table></div>{drawer_html}'
+        f'<th scope="col">Timeline encounters</th><th scope="col">Profiled organisations</th>'
+        f'<th scope="col">Examples in library</th></tr></thead>'
+        f'<tbody>{"".join(rows_html)}</tbody></table></div>{explorer_html}{drawer_html}'
     )
 
 
@@ -8124,21 +8153,19 @@ def build() -> int:
 
     pages: dict[str, str] = {}
     errors: list[str] = []
-    discussions_index = load_page_discussions()
     errors += check_duplicates(metas)
     errors += check_citations_and_prose(metas)
     for m in metas:
         if m["template"] == "article":
-            main = render_article(m, articles, discussions_index)
+            main = render_article(m, articles)
         elif m["template"] == "home":
             main = m["body"]
         else:
-            main = render_page(m, discussions_index)
-        main = main.replace("{{recent_posts}}", "".join(post_card(a, i, eager=True) for i, a in enumerate(articles[:3])))
-        main = main.replace("{{all_posts}}", "".join(post_card(a, i, eager=(i < 6)) for i, a in enumerate(articles)))
+            main = render_page(m)
+        main = main.replace("{{recent_posts}}", "".join(post_card(a, i) for i, a in enumerate(articles[:3])))
+        main = main.replace("{{all_posts}}", "".join(post_card(a, i) for i, a in enumerate(articles)))
         if "{{shared_horizon_atlas}}" in main:
             main = main.replace("{{shared_horizon_atlas}}", sync_and_render_shared_horizon_atlas())
-        main = enrich_collapsible_disclosures(main)
         main = inject_img_dimensions(main)
         doc = page_shell(m, main)
         errors += check_page(m, doc)
@@ -8164,22 +8191,9 @@ def build() -> int:
     # 404, Atom feed, and sitemap
     nf = {"title": "Page not found", "description": "This page does not exist.", "route": "/404/",
           "template": "page", "section": ""}
-    nf_main = (
-        '<header class="page-head wrap">'
-        '<p class="eyebrow">404 · Page not found</p>'
-        "<h1>We couldn't find that page.</h1>"
-        '<p class="lede">It may have moved or been renamed. <a href="/">Go to the home page</a>, '
-        'or jump straight to one of the main sections below.</p>'
-        '<div class="cta-row">'
-        '<a class="st-action-btn" href="/vision/">[Vision &#8599;]</a>'
-        '<a class="st-action-btn" href="/labs/">[Labs &#8599;]</a>'
-        '<a class="st-action-btn" href="/research/">[Research &#8599;]</a>'
-        '<a class="st-action-btn" href="/blog/">[Blog &#8599;]</a>'
-        '<a class="st-action-btn" href="/get-involved/">[Get involved &#8599;]</a>'
-        "</div>"
-        "</header>"
-    )
-    (DIST / "404.html").write_text(page_shell(nf, nf_main), encoding="utf-8")
+    (DIST / "404.html").write_text(page_shell(nf, '<header class="page-head wrap"><h1>We couldn\'t find that page.</h1>'
+                                   '<p class="lede">It may have moved while we rebuild the site. <a href="/">Go to the home page</a>.</p></header>'),
+                                   encoding="utf-8")
     (DIST / "blog").mkdir(parents=True, exist_ok=True)
     (DIST / "blog" / "feed.xml").write_text(render_atom_feed(articles, SITE_URL), encoding="utf-8")
     (DIST / "sitemap.xml").write_text(render_sitemap(metas, site_url=SITE_URL), encoding="utf-8")

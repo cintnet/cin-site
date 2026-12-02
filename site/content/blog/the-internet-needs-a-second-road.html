@@ -4,7 +4,7 @@ description: Bots now make up more of the web's traffic than people do. We think
 reader: Curious readers and policy staff who have noticed the web filling up with bots and wonder what can be done.
 takeaway: Separating agent traffic from human spaces, with receipts on every agent action, could protect both.
 template: article
-date: 2026-08-25
+date: 2026-11-06
 order: 2
 category: Seeing
 minutes: 9
@@ -12,7 +12,7 @@ image: post-second-road.jpg
 image_alt: A canal lock with boats carrying sealed parcels below, a lock-keeper's cottage, and people walking across a stone bridge above.
 lede: Cities learned long ago to keep freight trains off the footpaths. Both need to move. Neither should get in the other's way. The internet is about to learn the same lesson.
 ---
-<p>Separating agent traffic from human spaces, with receipts on every agent action, could protect both. Here is a fact that would have sounded like science fiction a decade ago. In 2024, for the first time in ten years, automated traffic made up more of the web than human traffic did, an estimated 51 percent.<sup><a href="#fn1">1</a></sup> Some of those bots are helpful, like the crawlers that let search engines index a library catalogue. Many aren't.</p>
+<p>Separating agent traffic from human spaces, with receipts on every agent action, could protect both. In 2024, for the first time in ten years, automated traffic made up more of the web than human traffic did, an estimated 51 percent.<sup><a href="#fn1">1</a></sup> Some of those bots are helpful, like the crawlers that index a library catalogue, while many are not.</p>
 
 <p>Now add AI agents to that crowded street. Unlike older bots that followed rigid scripts, modern agents can read a page, click buttons, fill in forms, and reply in warm, plausible sentences just like you would. Sometimes they say they're software. Often they don't.</p>
 
@@ -28,26 +28,24 @@ lede: Cities learned long ago to keep freight trains off the footpaths. Both nee
 
 <p>Now imagine routing forty-ton freight trucks, automated forklifts, and high-speed delivery vans straight down that same narrow cobblestone lane. Many of those trucks are carrying real timber, grain, and medicine that the town genuinely needs. Yet because heavy freight and pedestrians are squeezed into the same passage, the market becomes unlivable. Walkers are pressed flat against shopfronts, and conversations are drowned out by diesel engines.</p>
 
-<p>The usual fix on today's web is to bolt stricter turnstiles onto every shop door. Websites add aggressive filters and endless CAPTCHAs, asking you to click blurry bicycles and traffic lights to prove you're human. That helps for a moment. Mostly, it makes the footpath exhausting for real people, especially anyone using a screen reader or a shared library connection. Meanwhile, commercial bots keep getting better at passing the test in milliseconds.</p>
+<p>The usual fix on today's web is to bolt stricter turnstiles onto every shop door. Websites add aggressive filters and endless CAPTCHAs, asking you to click blurry bicycles and traffic lights to prove you're human.</p>
+
+<p>That helps for a moment, yet it makes the footpath exhausting for real people, especially anyone using a screen reader or a shared library connection. Meanwhile, commercial bots keep passing the test in milliseconds.</p>
 
 <h2>A second road: the freight canal and the lock-keeper</h2>
 
-<figure class="explainer" id="ex-two-roads" data-stage="switchyard">
+<figure class="explainer" id="ex-two-roads">
 <style>
 #ex-two-roads {
   --ex-paper: #FAF3EA;
-  --ex-slip: #F3EADF;
+  --ex-slip: #F3E8D8;
   --ex-ink: #131014;
   --ex-muted: #5E564B;
-  --ex-rule: #DFD1BE;
-  --ex-signal: #1F6B4E;
-  --ex-accent: #0B3F30;
-  --ex-warn: #9E4726;
-  --ex-brass: #805113;
-  --ex-brass-hi: #8A5A10;
-  --ex-key-top: #FDF9F2;
-  --ex-key-side: #D4C3AC;
-  margin: 2rem 0;
+  --ex-rule: #D8C8B2;
+  --ex-signal: #0B3F30;
+  --ex-accent: #1F6B4E;
+  --ex-warn: #B85C38;
+  margin: 1.8em 0;
   padding: 1.35rem 0 1.15rem;
   background: transparent;
   border: 0;
@@ -57,110 +55,177 @@ lede: Cities learned long ago to keep freight trains off the footpaths. Both nee
   box-shadow: none;
   color: var(--ex-ink);
 }
-:root[data-theme="dark"] #ex-two-roads {
-  --ex-paper: #1C1A24;
-  --ex-slip: #262331;
+:root[data-theme="light"] #ex-two-roads,
+[data-theme="light"] #ex-two-roads {
+  --ex-paper: #FAF3EA;
+  --ex-slip: #F3E8D8;
+  --ex-ink: #131014;
+  --ex-muted: #5E564B;
+  --ex-rule: #D8C8B2;
+  --ex-signal: #0B3F30;
+  --ex-accent: #1F6B4E;
+  --ex-warn: #B85C38;
+}
+:root[data-theme="light"] #ex-two-roads svg,
+[data-theme="light"] #ex-two-roads svg {
+  background: transparent;
+  border-radius: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #ex-two-roads {
+    --ex-paper: #18161E;
+    --ex-slip: #221F2A;
+    --ex-ink: #EDE6DC;
+    --ex-muted: #C2B8AC;
+    --ex-rule: #322E3D;
+    --ex-signal: #8FD4B6;
+    --ex-accent: #8FD4B6;
+    --ex-warn: #F09D82;
+    background: transparent;
+    border-color: #322E3D;
+  }
+  :root:not([data-theme="light"]) #ex-two-roads rect[fill="#FAF3EA"],
+  :root:not([data-theme="light"]) #ex-two-roads rect[fill="#F3E8D8"] {
+    fill: #18161E;
+    stroke: #322E3D;
+  }
+  :root:not([data-theme="light"]) #ex-two-roads text[fill="#131014"],
+  :root:not([data-theme="light"]) #ex-two-roads text[fill="#5E564B"] {
+    fill: #EDE6DC;
+  }
+  :root:not([data-theme="light"]) #ex-two-roads text[fill="#0B3F30"],
+  :root:not([data-theme="light"]) #ex-two-roads text[fill="#1F6B4E"],
+  :root:not([data-theme="light"]) #ex-two-roads polygon[fill="#0B3F30"],
+  :root:not([data-theme="light"]) #ex-two-roads polygon[fill="#1F6B4E"] {
+    fill: #8FD4B6;
+  }
+  :root:not([data-theme="light"]) #ex-two-roads line[stroke="#0B3F30"],
+  :root:not([data-theme="light"]) #ex-two-roads line[stroke="#1F6B4E"] {
+    stroke: #8FD4B6;
+  }
+  :root:not([data-theme="light"]) #ex-two-roads text[fill="#8C3B24"],
+  :root:not([data-theme="light"]) #ex-two-roads text[fill="#B85C38"],
+  :root:not([data-theme="light"]) #ex-two-roads polygon[fill="#B85C38"] {
+    fill: #F09D82;
+  }
+  :root:not([data-theme="light"]) #ex-two-roads line[stroke="#B85C38"] {
+    stroke: #F09D82;
+  }
+  :root:not([data-theme="light"]) #ex-two-roads figcaption {
+    color: #C2B8AC;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads {
+    --ex-paper: #FAF3EA;
+    --ex-slip: #F3E8D8;
+    --ex-ink: #131014;
+    --ex-muted: #4D463D;
+    --ex-rule: #D8C8B2;
+    --ex-signal: #0B3F30;
+    --ex-accent: #1F6B4E;
+    --ex-warn: #8C3B24;
+    color: #131014;
+    border-top-color: #D8C8B2;
+    border-bottom-color: #D8C8B2;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads rect[fill="#FAF3EA"] {
+    fill: #FAF3EA;
+    stroke: #E1D3C0;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads rect[fill="#F3E8D8"] {
+    fill: #F3E8D8;
+    stroke: #E1D3C0;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads text[fill="#131014"] {
+    fill: #131014;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads text[fill="#5E564B"] {
+    fill: #4D463D;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads text[fill="#0B3F30"],
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads polygon[fill="#0B3F30"] {
+    fill: #0B3F30;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads text[fill="#1F6B4E"],
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads polygon[fill="#1F6B4E"] {
+    fill: #1F6B4E;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads line[stroke="#0B3F30"] {
+    stroke: #0B3F30;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads line[stroke="#1F6B4E"] {
+    stroke: #1F6B4E;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads text[fill="#8C3B24"],
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads text[fill="#B85C38"],
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads polygon[fill="#B85C38"] {
+    fill: #8C3B24;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads line[stroke="#B85C38"] {
+    stroke: #B85C38;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-two-roads figcaption {
+    color: #4D463D;
+    border-top-color: #D8C8B2;
+  }
+}
+:root[data-theme="dark"] figure#ex-two-roads { color-scheme: dark; }
+:root[data-theme="dark"] #ex-two-roads,
+[data-theme="dark"] #ex-two-roads {
+  --ex-paper: #18161E;
+  --ex-slip: #221F2A;
   --ex-ink: #EDE6DC;
   --ex-muted: #C2B8AC;
-  --ex-rule: #3A3548;
+  --ex-rule: #322E3D;
   --ex-signal: #8FD4B6;
   --ex-accent: #8FD4B6;
   --ex-warn: #F09D82;
-  --ex-brass: #E0A64B;
-  --ex-brass-hi: #E0A64B;
-  --ex-key-top: #262331;
-  --ex-key-side: #3A3548;
+  background: transparent;
+  border-color: #322E3D;
 }
-#ex-two-roads .ex-sr-radio {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+:root[data-theme="dark"] #ex-two-roads rect[fill="#FAF3EA"],
+[data-theme="dark"] #ex-two-roads rect[fill="#FAF3EA"],
+:root[data-theme="dark"] #ex-two-roads rect[fill="#F3E8D8"],
+[data-theme="dark"] #ex-two-roads rect[fill="#F3E8D8"] {
+  fill: #18161E;
+  stroke: #322E3D;
 }
-#ex-two-roads .ex-bench-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-bottom: 0.95rem;
-  border-bottom: 1px solid var(--ex-rule);
+:root[data-theme="dark"] #ex-two-roads text[fill="#131014"],
+[data-theme="dark"] #ex-two-roads text[fill="#131014"],
+:root[data-theme="dark"] #ex-two-roads text[fill="#5E564B"],
+[data-theme="dark"] #ex-two-roads text[fill="#5E564B"] {
+  fill: #EDE6DC;
 }
-#ex-two-roads .ex-bench-prompt {
-  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--ex-muted);
+:root[data-theme="dark"] #ex-two-roads text[fill="#0B3F30"],
+[data-theme="dark"] #ex-two-roads text[fill="#0B3F30"],
+:root[data-theme="dark"] #ex-two-roads text[fill="#1F6B4E"],
+[data-theme="dark"] #ex-two-roads text[fill="#1F6B4E"],
+:root[data-theme="dark"] #ex-two-roads polygon[fill="#0B3F30"],
+[data-theme="dark"] #ex-two-roads polygon[fill="#0B3F30"],
+:root[data-theme="dark"] #ex-two-roads polygon[fill="#1F6B4E"],
+[data-theme="dark"] #ex-two-roads polygon[fill="#1F6B4E"] {
+  fill: #8FD4B6;
 }
-#ex-two-roads .ex-lever-group {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+:root[data-theme="dark"] #ex-two-roads line[stroke="#0B3F30"],
+[data-theme="dark"] #ex-two-roads line[stroke="#0B3F30"],
+:root[data-theme="dark"] #ex-two-roads line[stroke="#1F6B4E"],
+[data-theme="dark"] #ex-two-roads line[stroke="#1F6B4E"] {
+  stroke: #8FD4B6;
 }
-#ex-two-roads .ex-lever-key {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.46rem 0.78rem;
-  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.73rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ex-ink);
-  background: var(--ex-key-top);
-  border: 1px solid var(--ex-ink);
-  border-radius: 2px;
-  box-shadow: 0 3px 0 var(--ex-key-side), 0 4px 0 var(--ex-ink);
-  cursor: pointer;
-  user-select: none;
-  transform: translateY(0);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+:root[data-theme="dark"] #ex-two-roads text[fill="#8C3B24"],
+[data-theme="dark"] #ex-two-roads text[fill="#8C3B24"],
+:root[data-theme="dark"] #ex-two-roads text[fill="#B85C38"],
+[data-theme="dark"] #ex-two-roads text[fill="#B85C38"],
+:root[data-theme="dark"] #ex-two-roads polygon[fill="#B85C38"],
+[data-theme="dark"] #ex-two-roads polygon[fill="#B85C38"] {
+  fill: #F09D82;
 }
-#ex-two-roads .ex-lever-pip {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  background: var(--ex-brass);
-  border: 1px solid var(--ex-ink);
+:root[data-theme="dark"] #ex-two-roads line[stroke="#B85C38"],
+[data-theme="dark"] #ex-two-roads line[stroke="#B85C38"] {
+  stroke: #F09D82;
 }
-#ex-two-roads #sw-road-crowded:focus-visible ~ .ex-bench-bar label[for="sw-road-crowded"],
-#ex-two-roads #sw-road-rail:focus-visible ~ .ex-bench-bar label[for="sw-road-rail"] {
-  outline: 2px solid var(--ex-signal);
-  outline-offset: 3px;
-}
-#ex-two-roads #sw-road-crowded:checked ~ .ex-bench-bar label[for="sw-road-crowded"] {
-  transform: translateY(3px);
-  box-shadow: 0 0 0 var(--ex-key-side), 0 1px 0 var(--ex-ink);
-  background: var(--ex-slip);
-  border-color: var(--ex-warn);
-}
-#ex-two-roads #sw-road-crowded:checked ~ .ex-bench-bar label[for="sw-road-crowded"] .ex-lever-pip {
-  background: var(--ex-warn);
-}
-#ex-two-roads #sw-road-rail:checked ~ .ex-bench-bar label[for="sw-road-rail"] {
-  transform: translateY(3px);
-  box-shadow: 0 0 0 var(--ex-key-side), 0 1px 0 var(--ex-ink);
-  background: var(--ex-slip);
-  border-color: var(--ex-signal);
-}
-#ex-two-roads #sw-road-rail:checked ~ .ex-bench-bar label[for="sw-road-rail"] .ex-lever-pip {
-  background: var(--ex-signal);
-}
-#ex-two-roads .ex-switchyard-canvas {
-  padding: 0.9rem 0 0.65rem;
-}
-#ex-two-roads svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+:root[data-theme="dark"] #ex-two-roads figcaption,
+[data-theme="dark"] #ex-two-roads figcaption {
+  color: #C2B8AC;
 }
 #ex-two-roads .diagram-desktop {
   display: block;
@@ -172,84 +237,42 @@ lede: Cities learned long ago to keep freight trains off the footpaths. Both nee
   width: 100%;
   height: auto;
 }
+#ex-two-roads svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
 #ex-two-roads .ex-mono {
   font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
   font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+#ex-two-roads .ex-serif {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
 }
 #ex-two-roads .ex-sans {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 12px;
 }
-#ex-two-roads .st-rail { display: none; }
-#ex-two-roads #sw-road-rail:checked ~ .ex-switchyard-canvas .st-crowded { display: none; }
-#ex-two-roads #sw-road-rail:checked ~ .ex-switchyard-canvas .st-rail { display: inline; }
-#ex-two-roads .ex-telemetry {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--ex-rule);
+#ex-two-roads .ex-sub {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 11px;
 }
-#ex-two-roads .ex-tel-cell {
-  padding: 0.75rem 0.85rem 0.65rem 0;
-  border-right: 1px solid var(--ex-rule);
-}
-#ex-two-roads .ex-tel-cell:nth-child(2) {
-  padding-left: 0.85rem;
-}
-#ex-two-roads .ex-tel-cell:last-child {
-  padding-left: 0.85rem;
-  padding-right: 0;
-  border-right: 0;
-}
-#ex-two-roads .ex-tel-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ex-muted);
-  margin-bottom: 0.28rem;
-}
-#ex-two-roads .ex-pip-sq {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--ex-muted);
-}
-#ex-two-roads .ex-tel-val {
-  font-size: 0.88rem;
-  line-height: 1.42;
-  color: var(--ex-ink);
-}
-#ex-two-roads .tel-rail { display: none; }
-#ex-two-roads #sw-road-rail:checked ~ .ex-telemetry .tel-crowded { display: none; }
-#ex-two-roads #sw-road-rail:checked ~ .ex-telemetry .tel-rail { display: block; }
-#ex-two-roads #sw-road-crowded:checked ~ .ex-telemetry .pip-dynamic { background: var(--ex-warn); }
-#ex-two-roads #sw-road-rail:checked ~ .ex-telemetry .pip-dynamic { background: var(--ex-signal); }
 #ex-two-roads figcaption {
-  margin-top: 0.75rem;
-  padding-top: 0.7rem;
+  margin-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid var(--ex-rule);
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--ex-muted);
+  text-align: left;
 }
 @media (max-width: 640px) {
-  #ex-two-roads .ex-telemetry {
-    grid-template-columns: 1fr;
-  }
-  #ex-two-roads .ex-tel-cell,
-  #ex-two-roads .ex-tel-cell:nth-child(2),
-  #ex-two-roads .ex-tel-cell:last-child {
-    padding: 0.65rem 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--ex-rule);
-  }
-  #ex-two-roads .ex-tel-cell:last-child {
-    border-bottom: 0;
+  #ex-two-roads {
+    padding: 14px 0 12px;
   }
   #ex-two-roads .diagram-desktop { display: none; }
   #ex-two-roads .diagram-mobile { display: block; }
@@ -258,152 +281,193 @@ lede: Cities learned long ago to keep freight trains off the footpaths. Both nee
   #ex-two-roads .diagram-desktop { display: none; }
   #ex-two-roads .diagram-mobile { display: block; }
 }
+@media (min-width: 641px) {
+  #ex-two-roads .diagram-desktop { display: block; }
+  #ex-two-roads .diagram-mobile { display: none; }
+}
 </style>
+<svg class="diagram-desktop" viewBox="0 0 680 360" width="100%" role="img" aria-labelledby="ex-two-roads-title ex-two-roads-desc">
+  <title id="ex-two-roads-title">Two roads for the internet: the human footpath, the inspection lock, and the agent freight canal</title>
+  <desc id="ex-two-roads-desc">Side-by-side diagram comparing the Human Road (a calm footpath for conversation, reading, and people-only spaces) and the Agent Road (a structured freight canal with registered owners, signed envelopes, rate limits, and checkable receipts), connected only through a central Inspection Lock run by the person's own assistant.</desc>
 
-<input type="radio" name="sw-two-roads" id="sw-road-crowded" class="ex-sr-radio" checked />
-<input type="radio" name="sw-two-roads" id="sw-road-rail" class="ex-sr-radio" />
+  <!-- Outer background -->
+  <rect x="0" y="0" width="680" height="360" rx="14" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1.5"/>
 
-<div class="ex-bench-bar">
-  <span class="ex-bench-prompt">Brass switchyard lever &#183; select track state</span>
-  <div class="ex-lever-group">
-    <label for="sw-road-crowded" class="ex-lever-key"><span class="ex-lever-pip"></span>1 &#183; Shared footpath: crowded</label>
-    <label for="sw-road-rail" class="ex-lever-key"><span class="ex-lever-pip"></span>2 &#183; Parallel agent rail: verified</label>
-  </div>
-</div>
+  <!-- Top banner -->
+  <text x="340" y="29" text-anchor="middle" class="ex-mono" font-size="11" fill="#5E564B">Two separate roads · connected only through an inspection lock</text>
 
-<div class="ex-switchyard-canvas">
-  <svg class="diagram-desktop" viewBox="0 0 720 248" width="100%" role="img" aria-labelledby="ex-two-roads-title ex-two-roads-desc">
-    <title id="ex-two-roads-title">Two roads for the internet: the human footpath, the inspection lock, and the agent freight canal</title>
-    <desc id="ex-two-roads-desc">Horizontal split-track switchyard comparing a crowded shared footpath where automated bot freight cars trip roadblocks against a parallel lower agent rail where freight stamps verified logbook ticks at gantries before reaching your assistant lock.</desc>
+  <!-- ==================== LEFT: THE HUMAN ROAD (FOOTPATH) ==================== -->
+  <rect x="16" y="44" width="212" height="300" rx="12" fill="#FAF3EA" stroke="#1F6B4E" stroke-width="1.5"/>
+  <rect x="16" y="44" width="212" height="54" rx="12" fill="#1F6B4E"/>
+  <rect x="16" y="84" width="212" height="14" fill="#1F6B4E"/>
+  <text x="30" y="65" class="ex-mono" font-size="11" fill="#F3E8D8">Footpath · For people</text>
+  <text x="30" y="87" class="ex-serif" font-size="16" fill="#FAF3EA">The Human Road</text>
 
-    <!-- Baseline architectural hairlines -->
-    <line x1="0" y1="74" x2="710" y2="74" stroke="var(--ex-ink)" stroke-width="1.25"/>
-    <line x1="0" y1="80" x2="710" y2="80" stroke="var(--ex-rule)" stroke-width="1"/>
-    <line x1="210" y1="194" x2="626" y2="194" stroke="var(--ex-ink)" stroke-width="1.25"/>
-    <line x1="210" y1="200" x2="626" y2="200" stroke="var(--ex-rule)" stroke-width="1"/>
+  <!-- Footpath visual strip -->
+  <rect x="28" y="110" width="188" height="46" rx="8" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+  <circle cx="52" cy="127" r="6" fill="#1F6B4E"/>
+  <path d="M42 145 C42 137 62 137 62 145" fill="#1F6B4E"/>
+  <circle cx="88" cy="127" r="6" fill="#1F6B4E"/>
+  <path d="M78 145 C78 137 98 137 98 145" fill="#1F6B4E"/>
+  <path d="M62 124 L78 124" stroke="#1F6B4E" stroke-width="1.5" stroke-dasharray="2 2"/>
+  <rect x="114" y="121" width="90" height="24" rx="12" fill="#FAF3EA" stroke="#1F6B4E" stroke-width="1"/>
+  <text x="159" y="137" text-anchor="middle" class="ex-mono" font-size="11" fill="#1F6B4E">Human pace</text>
 
-    <!-- Track coordinate labels -->
-    <rect x="4" y="20" width="6" height="6" fill="var(--ex-signal)"/>
-    <text x="16" y="27" class="ex-mono" font-size="11" fill="var(--ex-ink)" font-weight="700">01 &#183; Upper human footpath</text>
-    <rect x="210" y="218" width="6" height="6" fill="var(--ex-brass)"/>
-    <text x="222" y="225" class="ex-mono" font-size="11" fill="var(--ex-muted)" font-weight="600">02 &#183; Dedicated agent freight rail</text>
+  <!-- Human road items -->
+  <rect x="28" y="168" width="188" height="34" rx="7" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+  <circle cx="42" cy="185" r="4" fill="#1F6B4E"/>
+  <text x="54" y="189" class="ex-sans" font-size="12" font-weight="600" fill="#131014">Conversation pace</text>
 
-    <!-- Switchyard pivot post at x=136 -->
-    <line x1="136" y1="42" x2="136" y2="112" stroke="var(--ex-rule)" stroke-width="1" stroke-dasharray="3 3"/>
-    <rect x="131" y="69" width="10" height="10" fill="var(--ex-brass)" stroke="var(--ex-ink)" stroke-width="1"/>
-    <text x="136" y="34" text-anchor="middle" class="ex-mono" font-size="11" fill="var(--ex-brass)" font-weight="700">SWITCH</text>
+  <rect x="28" y="210" width="188" height="34" rx="7" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+  <circle cx="42" cy="227" r="4" fill="#1F6B4E"/>
+  <text x="54" y="231" class="ex-sans" font-size="12" font-weight="600" fill="#131014">Reading &amp; reflection</text>
 
-    <!-- Walkers on entry footpath -->
-    <circle cx="38" cy="56" r="4.5" fill="var(--ex-signal)"/>
-    <line x1="38" y1="61" x2="38" y2="73" stroke="var(--ex-signal)" stroke-width="1.6"/>
-    <circle cx="72" cy="56" r="4.5" fill="var(--ex-signal)"/>
-    <line x1="72" y1="61" x2="72" y2="73" stroke="var(--ex-signal)" stroke-width="1.6"/>
+  <rect x="28" y="252" width="188" height="34" rx="7" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+  <circle cx="42" cy="269" r="4" fill="#1F6B4E"/>
+  <text x="54" y="273" class="ex-sans" font-size="12" font-weight="600" fill="#131014">People-only spaces</text>
 
-    <!-- ==================== STATE 1: CROWDED SHARED FOOTPATH ==================== -->
-    <g class="st-crowded">
-      <!-- Brass switch blade locked straight onto human footpath -->
-      <line x1="136" y1="74" x2="220" y2="74" stroke="var(--ex-warn)" stroke-width="3"/>
-      <line x1="136" y1="74" x2="210" y2="194" stroke="var(--ex-rule)" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="28" y="294" width="188" height="38" rx="7" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2"/>
+  <circle cx="42" cy="313" r="4" fill="#1F6B4E"/>
+  <text x="54" y="317" class="ex-sans" font-size="12" font-weight="600" fill="#131014">No bots shouting here</text>
 
-      <!-- Bot freight cars crowding upper footpath -->
-      <rect x="226" y="48" width="102" height="22" fill="var(--ex-slip)" stroke="var(--ex-warn)" stroke-width="1.2"/>
-      <text x="277" y="63" text-anchor="middle" class="ex-mono" font-size="11" fill="var(--ex-warn)" font-weight="700">SCRAPER BOT</text>
+  <!-- ==================== CENTER: INSPECTION LOCK / ASSISTANT GATE ==================== -->
+  <rect x="244" y="44" width="192" height="300" rx="12" fill="#FAF3EA" stroke="#B85C38" stroke-width="2"/>
+  <rect x="244" y="44" width="192" height="54" rx="12" fill="#B85C38"/>
+  <rect x="244" y="84" width="192" height="14" fill="#B85C38"/>
+  <text x="340" y="65" text-anchor="middle" class="ex-mono" font-size="11" fill="#FAF3EA">Inspection Lock</text>
+  <text x="340" y="87" text-anchor="middle" class="ex-serif" font-size="16" fill="#FAF3EA">Your Assistant Gate</text>
 
-      <rect x="336" y="48" width="96" height="22" fill="var(--ex-slip)" stroke="var(--ex-warn)" stroke-width="1.2"/>
-      <text x="384" y="63" text-anchor="middle" class="ex-mono" font-size="11" fill="var(--ex-warn)" font-weight="700">AD SWARM</text>
+  <!-- Lock barrier strip -->
+  <rect x="251" y="110" width="178" height="46" rx="8" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="340" y="129" text-anchor="middle" class="ex-mono" font-size="11" fill="#131014">No direct bot access</text>
+  <text x="340" y="145" text-anchor="middle" class="ex-sub" font-size="11" fill="#5E564B">Canal walls keep traffic apart</text>
 
-      <!-- CAPTCHA turnstile roadblock -->
-      <line x1="448" y1="34" x2="448" y2="96" stroke="var(--ex-warn)" stroke-width="2" stroke-dasharray="3 2"/>
-      <rect x="458" y="44" width="146" height="24" fill="var(--ex-paper)" stroke="var(--ex-warn)" stroke-width="1"/>
-      <text x="531" y="60" text-anchor="middle" class="ex-mono" font-size="11" fill="var(--ex-warn)" font-weight="700">CAPTCHA ROADBLOCK</text>
+  <!-- Step 1: Agent checks in -->
+  <rect x="251" y="168" width="178" height="46" rx="7" fill="#F3E8D8" stroke="#B85C38" stroke-width="1.2"/>
+  <text x="340" y="187" text-anchor="middle" class="ex-sans" font-size="12" font-weight="600" fill="#131014">1. Outside agent checks in</text>
+  <text x="340" y="203" text-anchor="middle" class="ex-sub" font-size="11" fill="#5E564B">Presents signed envelope</text>
 
-      <text x="616" y="63" class="ex-mono" font-size="11" fill="var(--ex-warn)" font-weight="700">&#9632; JAMMED</text>
-      <text x="328" y="182" class="ex-mono" font-size="11" fill="var(--ex-muted)">Lower agent canal unbuilt &#183; freight crowds walkers</text>
-    </g>
+  <!-- Down arrow 1 -> 2 -->
+  <line x1="340" y1="214" x2="340" y2="224" stroke="#B85C38" stroke-width="1.8"/>
+  <polygon points="336,222 340,228 344,222" fill="#B85C38"/>
 
-    <!-- ==================== STATE 2: PARALLEL AGENT RAIL VERIFIED ==================== -->
-    <g class="st-rail">
-      <!-- Brass switch blade thrown downward onto parallel agent rail -->
-      <line x1="136" y1="74" x2="210" y2="194" stroke="var(--ex-brass)" stroke-width="2.75"/>
-      <line x1="136" y1="74" x2="220" y2="74" stroke="var(--ex-signal)" stroke-width="1.75"/>
+  <!-- Step 2: Receipt verified -->
+  <rect x="251" y="228" width="178" height="46" rx="7" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.2"/>
+  <text x="340" y="247" text-anchor="middle" class="ex-sans" font-size="12" font-weight="600" fill="#0B3F30">2. Receipt verified</text>
+  <text x="340" y="263" text-anchor="middle" class="ex-sub" font-size="11" fill="#5E564B">Owner, scope &amp; permission</text>
 
-      <!-- Calm upper human footpath -->
-      <circle cx="290" cy="56" r="4.5" fill="var(--ex-signal)"/>
-      <line x1="290" y1="61" x2="290" y2="73" stroke="var(--ex-signal)" stroke-width="1.6"/>
-      <circle cx="316" cy="56" r="4.5" fill="var(--ex-signal)"/>
-      <line x1="316" y1="61" x2="316" y2="73" stroke="var(--ex-signal)" stroke-width="1.6"/>
-      <text x="342" y="63" class="ex-sans" font-size="12" fill="var(--ex-signal)" font-weight="600">Calm walking &amp; reading pace</text>
+  <!-- Down arrow 2 -> 3 -->
+  <line x1="340" y1="274" x2="340" y2="284" stroke="#1F6B4E" stroke-width="1.8"/>
+  <polygon points="336,282 340,288 344,282" fill="#1F6B4E"/>
 
-      <!-- Gantry 1: Owner Licence -->
-      <line x1="308" y1="146" x2="308" y2="204" stroke="var(--ex-ink)" stroke-width="1"/>
-      <rect x="234" y="166" width="68" height="22" fill="var(--ex-slip)" stroke="var(--ex-signal)" stroke-width="1"/>
-      <text x="268" y="181" text-anchor="middle" class="ex-mono" font-size="11" fill="var(--ex-ink)">PARCEL</text>
-      <text x="314" y="158" class="ex-mono" font-size="11" fill="var(--ex-signal)" font-weight="700">&#9632; LOGGED: OWNER ID</text>
+  <!-- Step 3: Filtered for person -->
+  <rect x="251" y="288" width="178" height="44" rx="7" fill="#FAF3EA" stroke="#1F6B4E" stroke-width="1.5"/>
+  <text x="340" y="306" text-anchor="middle" class="ex-sans" font-size="12" font-weight="600" fill="#1F6B4E">3. Your assistant filters</text>
+  <text x="340" y="322" text-anchor="middle" class="ex-sub" font-size="11" fill="#5E564B">Only what matters reaches you</text>
 
-      <!-- Gantry 2: Rate & Scope Receipt -->
-      <line x1="478" y1="146" x2="478" y2="204" stroke="var(--ex-ink)" stroke-width="1"/>
-      <text x="484" y="158" class="ex-mono" font-size="11" fill="var(--ex-signal)" font-weight="700">&#9632; LOGGED: RECEIPT</text>
+  <!-- ==================== RIGHT: THE AGENT ROAD (FREIGHT CANAL) ==================== -->
+  <rect x="452" y="44" width="212" height="300" rx="12" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.5"/>
+  <rect x="452" y="44" width="212" height="54" rx="12" fill="#0B3F30"/>
+  <rect x="452" y="84" width="212" height="14" fill="#0B3F30"/>
+  <text x="466" y="65" class="ex-mono" font-size="11" fill="#F3E8D8">Freight canal · For agents</text>
+  <text x="466" y="87" class="ex-serif" font-size="16" fill="#FAF3EA">The Agent Road</text>
 
-      <!-- Vertical Inspection Lock rising to human footpath at x=626 -->
-      <line x1="626" y1="74" x2="626" y2="194" stroke="var(--ex-signal)" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <rect x="576" y="116" width="100" height="22" fill="var(--ex-paper)" stroke="var(--ex-signal)" stroke-width="1"/>
-      <text x="626" y="131" text-anchor="middle" class="ex-mono" font-size="11" fill="var(--ex-signal)" font-weight="700">LOCK FILTER</text>
-      <text x="634" y="63" class="ex-mono" font-size="11" fill="var(--ex-signal)" font-weight="700">&#9632; 1 NOTE</text>
-    </g>
-  </svg>
-  <svg class="diagram-mobile" viewBox="0 0 300 260" width="100%" role="img" aria-labelledby="ex-two-roads-m-title ex-two-roads-m-desc">
-    <title id="ex-two-roads-m-title">Two roads for the internet: the human footpath, the inspection lock, and the agent freight canal (Mobile)</title>
-    <desc id="ex-two-roads-m-desc">Stacked mobile diagram comparing a crowded shared footpath against a dedicated lower agent freight rail with a personal inspection lock.</desc>
-    <g class="st-crowded">
-      <rect x="10" y="12" width="280" height="104" fill="var(--ex-slip)" stroke="var(--ex-warn)" stroke-width="1.2"/>
-      <text class="ex-mono" x="20" y="32" font-size="11" font-weight="700" fill="var(--ex-warn)">01 &#183; SHARED FOOTPATH: CROWDED</text>
-      <text x="20" y="54" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Scrapers and ad swarms share lane</text>
-      <text x="20" y="74" font-size="11" fill="var(--ex-muted)">CAPTCHA turnstiles block walkers</text>
-      <text x="20" y="96" font-size="11" font-weight="700" fill="var(--ex-warn)">Status: Footpath jammed by bots</text>
-      <line x1="150" y1="116" x2="150" y2="128" stroke="var(--ex-warn)" stroke-width="1.5" stroke-dasharray="3 2"/>
-      <polygon points="146,126 154,126 150,132" fill="var(--ex-warn)"/>
-      <rect x="10" y="132" width="280" height="96" fill="var(--ex-paper)" stroke="var(--ex-warn)" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <text class="ex-mono" x="20" y="152" font-size="11" font-weight="700" fill="var(--ex-warn)">02 &#183; NO INSPECTION LOCK</text>
-      <text x="20" y="174" font-size="11" fill="var(--ex-ink)">34 unverified pings hit inbox</text>
-      <text x="20" y="194" font-size="11" fill="var(--ex-muted)">No owner ID or signed receipt</text>
-    </g>
-    <g class="st-rail">
-      <rect x="10" y="12" width="280" height="92" fill="var(--ex-paper)" stroke="var(--ex-signal)" stroke-width="1.3"/>
-      <text class="ex-mono" x="20" y="32" font-size="11" font-weight="700" fill="var(--ex-signal)">01 &#183; UPPER HUMAN FOOTPATH</text>
-      <text x="20" y="54" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Calm walking and reading pace</text>
-      <text x="20" y="74" font-size="11" fill="var(--ex-signal)">1 verified note delivered at lock</text>
-      <line x1="150" y1="104" x2="150" y2="128" stroke="var(--ex-signal)" stroke-width="1.5" stroke-dasharray="3 2"/>
-      <polygon points="146,126 154,126 150,132" fill="var(--ex-signal)"/>
-      <line x1="250" y1="132" x2="250" y2="108" stroke="var(--ex-signal)" stroke-width="1.5"/>
-      <polygon points="246,110 254,110 250,104" fill="var(--ex-signal)"/>
-      <rect x="10" y="132" width="280" height="104" fill="var(--ex-slip)" stroke="var(--ex-signal)" stroke-width="1.3"/>
-      <text class="ex-mono" x="20" y="152" font-size="11" font-weight="700" fill="var(--ex-signal)">02 &#183; DEDICATED AGENT RAIL</text>
-      <text x="20" y="174" font-size="11" fill="var(--ex-ink)">Logged: Owner ID and task scope</text>
-      <text x="20" y="194" font-size="11" fill="var(--ex-ink)">Logged: Signed receipt at lock</text>
-      <text x="20" y="214" font-size="11" font-weight="700" fill="var(--ex-signal)">32 uninvited spam barges dropped</text>
-    </g>
-  </svg>
-</div>
+  <!-- Freight canal visual strip -->
+  <rect x="464" y="110" width="188" height="46" rx="8" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1"/>
+  <rect x="470" y="121" width="88" height="24" rx="5" fill="#0B3F30"/>
+  <text x="514" y="137" text-anchor="middle" class="ex-mono" font-size="11" fill="#FAF3EA">Signed ID</text>
+  <line x1="560" y1="133" x2="570" y2="133" stroke="#0B3F30" stroke-width="1.5"/>
+  <rect x="572" y="121" width="72" height="24" rx="5" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.2"/>
+  <text x="608" y="137" text-anchor="middle" class="ex-mono" font-size="11" fill="#131014">Receipt</text>
 
-<div class="ex-telemetry">
-  <div class="ex-tel-cell">
-    <div class="ex-tel-kicker"><span class="ex-pip-sq pip-dynamic"></span>Upper footpath</div>
-    <div class="ex-tel-val tel-crowded">Scrapers, pricing bots, and promotional swarms share the pedestrian lane and trip endless CAPTCHA gates.</div>
-    <div class="ex-tel-val tel-rail">Reserved for people reading and talking at walking pace, with zero automated swarms shouting for attention.</div>
-  </div>
-  <div class="ex-tel-cell">
-    <div class="ex-tel-kicker"><span class="ex-pip-sq pip-dynamic"></span>Inspection lock</div>
-    <div class="ex-tel-val tel-crowded">No lock wall: thirty-four unverified automated pings land straight in your morning inbox before coffee.</div>
-    <div class="ex-tel-val tel-rail">Your personal lock-keeper drops uninvited spam barges and hands you one verified note when schedules change.</div>
-  </div>
-  <div class="ex-tel-cell">
-    <div class="ex-tel-kicker"><span class="ex-pip-sq pip-dynamic"></span>Agent freight rail</div>
-    <div class="ex-tel-val tel-crowded">Unmarked automated scripts impersonate human browsers because no dedicated machine lane exists.</div>
-    <div class="ex-tel-val tel-rail">Every automated parcel carries a registered owner, a scoped permission manifest, rate limits, and a signed receipt.</div>
-  </div>
-</div>
+  <!-- Agent road items -->
+  <rect x="464" y="168" width="188" height="34" rx="7" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+  <rect x="472" y="181" width="8" height="8" rx="2" fill="#0B3F30"/>
+  <text x="486" y="189" class="ex-sans" font-size="12" font-weight="600" fill="#131014">Registered owner (licence)</text>
 
-<figcaption>Goods and automated requests travel at machine speed along the agent canal below, carrying a registered owner and a checkable receipt. Outside agents never step onto the human footpath directly; they check in at the lock, where your own assistant verifies the receipt and passes along only what deserves your attention.</figcaption>
+  <rect x="464" y="210" width="188" height="34" rx="7" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+  <rect x="472" y="223" width="8" height="8" rx="2" fill="#0B3F30"/>
+  <text x="486" y="231" class="ex-sans" font-size="12" font-weight="600" fill="#131014">Signed envelopes &amp; scope</text>
+
+  <rect x="464" y="252" width="188" height="34" rx="7" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+  <rect x="472" y="265" width="8" height="8" rx="2" fill="#0B3F30"/>
+  <text x="486" y="273" class="ex-sans" font-size="12" font-weight="600" fill="#131014">Built-in rate limits</text>
+
+  <rect x="464" y="294" width="188" height="38" rx="7" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.2"/>
+  <rect x="472" y="309" width="8" height="8" rx="2" fill="#B85C38"/>
+  <text x="486" y="310" class="ex-sans" font-size="12" font-weight="600" fill="#131014">Checkable receipts</text>
+  <text x="486" y="324" class="ex-sub" font-size="11" fill="#5E564B">on every action</text>
+
+  <!-- ==================== LOCK BRIDGE ARROWS ==================== -->
+  <!-- Right-to-center: Agent Road -> Lock Step 1 -->
+  <line x1="464" y1="191" x2="436" y2="191" stroke="#B85C38" stroke-width="2.2"/>
+  <polygon points="438,186 430,191 438,196" fill="#B85C38"/>
+
+  <!-- Center-to-left: Lock Step 3 -> Human Road -->
+  <line x1="251" y1="310" x2="223" y2="310" stroke="#1F6B4E" stroke-width="2.2"/>
+  <polygon points="225,305 217,310 225,315" fill="#1F6B4E"/>
+</svg>
+<svg class="diagram-mobile" viewBox="0 0 330 630" width="100%" role="img" aria-labelledby="ex-two-roads-m-title ex-two-roads-m-desc">
+  <title id="ex-two-roads-m-title">Two roads for the internet mobile diagram</title>
+  <desc id="ex-two-roads-m-desc">Stacked diagram comparing the Human Road, the Inspection Lock, and the Agent Road with verification gates.</desc>
+  <rect x="4" y="0" width="306" height="630" rx="14" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1.5"/>
+  <text x="157" y="24" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5E564B" letter-spacing="0.05em">Two roads · joined at the lock</text>
+  <rect x="10" y="36" width="294" height="132" rx="10" fill="#FAF3EA" stroke="#1F6B4E" stroke-width="1.5"/>
+  <rect x="10" y="36" width="294" height="36" rx="10" fill="#1F6B4E"/>
+  <rect x="10" y="62" width="294" height="10" fill="#1F6B4E"/>
+  <text x="20" y="51" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#F3E8D8" letter-spacing="0.04em">Footpath · for people</text>
+  <text x="20" y="67" font-family="serif" font-size="14" font-weight="700" fill="#FAF3EA">1. The Human Road</text>
+  <circle cx="20" cy="86" r="3.5" fill="#1F6B4E"/>
+  <text x="30" y="90" font-family="sans-serif" font-size="11" font-weight="600" fill="#131014">Conversation pace &amp; quiet reading</text>
+  <circle cx="20" cy="106" r="3.5" fill="#1F6B4E"/>
+  <text x="30" y="110" font-family="sans-serif" font-size="11" font-weight="600" fill="#131014">People-only spaces · no bot noise</text>
+  <rect x="18" y="124" width="278" height="34" rx="6" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+  <text x="157" y="139" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1F6B4E">Calm human pace</text>
+  <text x="157" y="151" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5E564B">No automated crawlers shouting for attention</text>
+  <line x1="157" y1="168" x2="157" y2="184" stroke="#1F6B4E" stroke-width="1.8"/>
+  <polygon points="153,175 157,169 161,175" fill="#1F6B4E"/>
+  <rect x="10" y="190" width="294" height="196" rx="10" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.8"/>
+  <rect x="10" y="190" width="294" height="36" rx="10" fill="#B85C38"/>
+  <rect x="10" y="216" width="294" height="10" fill="#B85C38"/>
+  <text x="157" y="205" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FAF3EA" letter-spacing="0.04em">Inspection lock · assistant gate</text>
+  <text x="157" y="221" text-anchor="middle" font-family="serif" font-size="14" font-weight="700" fill="#FAF3EA">2. Your Assistant Gatekeeper</text>
+  <rect x="18" y="232" width="278" height="40" rx="6" fill="#F3E8D8" stroke="#B85C38" stroke-width="1"/>
+  <text x="157" y="248" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#131014">1. Outside agent checks in</text>
+  <text x="157" y="263" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5E564B">Presents signed envelope &amp; task scope</text>
+  <line x1="157" y1="272" x2="157" y2="281" stroke="#B85C38" stroke-width="1.5"/>
+  <polygon points="153,278 157,283 161,278" fill="#B85C38"/>
+  <rect x="18" y="284" width="278" height="40" rx="6" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1"/>
+  <text x="157" y="300" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0B3F30">2. Receipt verified</text>
+  <text x="157" y="315" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5E564B">Owner license, quota &amp; rate limits</text>
+  <line x1="157" y1="324" x2="157" y2="333" stroke="#1F6B4E" stroke-width="1.5"/>
+  <polygon points="153,330 157,335 161,330" fill="#1F6B4E"/>
+  <rect x="18" y="336" width="278" height="42" rx="6" fill="#FAF3EA" stroke="#1F6B4E" stroke-width="1.2"/>
+  <text x="157" y="352" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1F6B4E">3. Filtered for the person</text>
+  <text x="157" y="367" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5E564B">Only verified items reach your screen</text>
+  <line x1="157" y1="388" x2="157" y2="404" stroke="#B85C38" stroke-width="1.8"/>
+  <polygon points="153,394 157,388 161,394" fill="#B85C38"/>
+  <rect x="10" y="408" width="294" height="212" rx="10" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.5"/>
+  <rect x="10" y="408" width="294" height="36" rx="10" fill="#0B3F30"/>
+  <rect x="10" y="434" width="294" height="10" fill="#0B3F30"/>
+  <text x="20" y="423" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#F3E8D8" letter-spacing="0.04em">Freight canal · for agents</text>
+  <text x="20" y="439" font-family="serif" font-size="14" font-weight="700" fill="#FAF3EA">3. The Agent Road</text>
+  <rect x="18" y="450" width="278" height="28" rx="5" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+  <rect x="24" y="458" width="7" height="7" rx="1.5" fill="#0B3F30"/>
+  <text x="34" y="468" font-family="sans-serif" font-size="11" font-weight="600" fill="#131014">Registered owner &amp; machine license</text>
+  <rect x="18" y="482" width="278" height="28" rx="5" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+  <rect x="24" y="490" width="7" height="7" rx="1.5" fill="#0B3F30"/>
+  <text x="34" y="500" font-family="sans-serif" font-size="11" font-weight="600" fill="#131014">Signed envelopes &amp; explicit scope</text>
+  <rect x="18" y="514" width="278" height="28" rx="5" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+  <rect x="24" y="522" width="7" height="7" rx="1.5" fill="#0B3F30"/>
+  <text x="34" y="532" font-family="sans-serif" font-size="11" font-weight="600" fill="#131014">Built-in rate limits &amp; quotas</text>
+  <rect x="18" y="546" width="278" height="42" rx="5" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.2"/>
+  <rect x="24" y="555" width="7" height="7" rx="1.5" fill="#B85C38"/>
+  <text x="34" y="563" font-family="sans-serif" font-size="11" font-weight="600" fill="#131014">Checkable receipts on every action</text>
+  <text x="34" y="578" font-family="sans-serif" font-size="11" fill="#5E564B">Cryptographic proof for audit</text>
+  <rect x="18" y="594" width="278" height="20" rx="5" fill="#0B3F30"/>
+  <text x="157" y="608" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FAF3EA" letter-spacing="0.04em">Machine speed · encrypted &amp; audited</text>
+</svg>
+<figcaption>Goods and automated requests travel at machine speed along the agent canal on the right, carrying a registered owner and a checkable receipt. Outside agents never step onto the human footpath directly; they check in at the lock, where your own assistant verifies the receipt and passes along only what deserves your attention.</figcaption>
 </figure>
 
 <p>We think there's a better approach than turning the whole web into a checkpoint: give software agents a network of their own.</p>
@@ -425,13 +489,15 @@ lede: Cities learned long ago to keep freight trains off the footpaths. Both nee
 
 <p>To see how this feels in practice, walk through an ordinary morning when your personal assistant acts as the lock-keeper between the freight canal and your footpath.</p>
 
-<p>At eight in the morning, while you are making coffee, four different pieces of software try to reach you on the canal. First, your dental clinic's scheduling agent sends a notice that a hygienist is out sick and offers three new times next week. Second, a rail line's dispatch agent reports that your Friday train connection has shifted by forty minutes. Third, thirty-two promotional bots from various retailers try to pitch you seasonal discounts.</p>
+<p>At eight in the morning, while you are making coffee, four pieces of software try to reach you on the canal. First, your dental clinic's scheduling agent reports that a hygienist is out sick and offers three new times next week.</p>
+
+<p>Second, a rail line's dispatch agent notes that your Friday train connection shifted by forty minutes. Third, thirty-two promotional bots from various retailers try to pitch seasonal discounts.</p>
 
 <p>On today's single-road internet, all thirty-four of those messages would pile directly into your inbox or buzz your phone before breakfast. You would have to act as your own customs inspector before taking a sip of coffee.</p>
 
 <p>With a second road, none of those outside agents step onto your footpath. At the outer lock gate, your assistant immediately turns away the thirty-two promotional barges because they carry no invitation from you. Next, it checks the clinic and rail manifests, verifies their signatures, and compares their proposed times against your private calendar without exposing your diary.</p>
 
-<p>When you sit down at 8:20, you don't face thirty-four pop-ups. Your lock-keeper hands you one calm note over coffee: Friday's train seat is updated, and Thursday at ten is held for the dentist if you tap to confirm. Fewer bots pretend to be people, automated errands leave a clear customs receipt, and the footpath respects your attention.</p>
+<p>When you sit down at 8:20, you don't face thirty-four pop-ups. Your lock-keeper hands you one calm note over coffee: Friday's train seat is updated, and Thursday at ten is held for the dentist if you tap to confirm. Fewer bots pretend to be people, automated errands leave a customs receipt on a public ledger, and your private ledger stays sealed inside your local memory vault.</p>
 
 <h2>What happens when the freight moves off the path</h2>
 
@@ -455,7 +521,7 @@ lede: Cities learned long ago to keep freight trains off the footpaths. Both nee
 
 <h2>Wouldn't this just be more control?</h2>
 
-<p>It's a fair worry. Any system that tracks actions could be misused if it were pointed at citizens when it should apply only to software.</p>
+<p>It's a fair worry. Any system that tracks actions could be misused if authorities pointed it at human citizens alongside software.</p>
 
 <p>That is why the boundary between the footpath and the canal matters so much. Hull numbers, customs manifests, and receipts attach strictly to software agents acting on someone's behalf, never to people simply reading or talking online. We require commercial delivery trucks to display a licence plate and carry a manifest precisely so ordinary pedestrians can walk down the pavement without carrying identity papers.</p>
 
@@ -465,7 +531,9 @@ lede: Cities learned long ago to keep freight trains off the footpaths. Both nee
 
 <h2>Where this stands</h2>
 
-<p>Pieces of this canal already exist. Agents are starting to use common standards to exchange structured requests, and technical groups are designing identity checks and message signatures for software.<sup><a href="#fn2">2</a>, <a href="#fn3">3</a></sup> We explore how individual action receipts work in <a href="/blog/who-is-actually-acting/">Who is actually acting?</a>, and how personal assistants stay loyal to you in <a href="/blog/an-assistant-that-works-only-for-you/">An assistant that works only for you</a>.</p>
+<p>Pieces of this canal already exist. Agents are starting to use common standards to exchange structured requests, and technical groups are designing identity checks and message signatures for software.<sup><a href="#fn2">2</a>, <a href="#fn3">3</a></sup></p>
+
+<p>We explore individual action receipts in <a href="/blog/who-is-actually-acting/">Who is actually acting?</a> and personal loyalty in <a href="/blog/an-assistant-that-works-only-for-you/">An assistant that works only for you</a>. You can also test signed envelopes in our <a href="/labs/protocol-inspector/">Protocol Inspector</a> and explore practical playbooks in our <a href="/labs/shared-horizon/">Shared Horizon lab</a>.</p>
 
 <p>What doesn't exist yet is the shared road itself: an accountable network built specifically for agents, paired with a personal lock-keeper on your side of the wall. We're writing that proposal up in the format the internet's standards bodies use, and we'll publish it for critique first. We expect it to change a lot. It should.</p>
 
@@ -475,8 +543,10 @@ lede: Cities learned long ago to keep freight trains off the footpaths. Both nee
   <details>
     <summary>For researchers</summary>
     <div>
-      <p>Architecturally, separating the Human Road from the Agent Road pairs local Object-Capability sandboxes and expiring capability lease checks (Jack B. Dennis and Earl C. Van Horn; Dennis &amp; Van Horn, 1966) across the personal Markov blanket (Karl Friston; Friston, 2010; Friston, 2013) with dedicated agent-to-agent transport over IETF QUIC streams and datagrams (RFC 9000; RFC 9221) across ICE peer-to-peer channels (RFC 8445). Within CIN's five-primitive architecture, wearable and ambient sensors form an egocentric and ambient perceptual sensorium synchronized in hardware Device Time with self-assessed observation confidence and PUF, TCG DICE, DMTF SPDM, and IETF RATS (RFC 9334) attestation. An optical data diode and IEC 61508 dead-man relays isolate physical actuators under analog transduction realism, because Signed Is Not True across the analog hole (Kevin Fu and Wenyuan Xu, 2018; <a href="/labs/sensor-boundary/">/labs/sensor-boundary/</a>). Personal history remains encrypted inside a local append-only C2PA v2.1 and Merkle episodic memory vault (Endel Tulving, 1972) served by a monogamous 1:1 personal cognitive model and cybernetic exocortex (Joscha Bach, 2009; Extended Mind, Andy Clark and David Chalmers; Clark &amp; Chalmers, 1998; Good Regulator theorem, Conant &amp; Ashby, 1970; interventional causal inference <code>do(x)</code>, Pearl, 2009; compiler-trust verification, Thompson, 1984) bound as a statutory information fiduciary (Jack Balkin; Balkin, 2016) that preserves unassisted competence.<sup><a href="#fn4">4</a></sup></p>
-      <p>At the boundary between the Private Autobiographical Ledger and the Public Attestation and Escrow Ledger (Public Attestation &amp; Escrow Ledger), cross-domain agent requests traverse the user's inspection lock as capability-bounded envelopes with selective zero-knowledge (ZK) proofs. Envelopes are signed via HTTP Message Signatures (RFC 9421), WIMSE workload identity tokens, and verifiable IETF SCITT (RFC 9943) receipts (<a href="/labs/protocol-inspector/">/labs/protocol-inspector/</a>), with high-stakes physical claims corroborated across independent sensor classes by Byzantine quorum (<code>k &gt;= 3f + 1</code>). Cooperative freight, merit-bonded, and commons tasks settle across the Wide Network Ledger to sustain Universal Basic Services, plural value accounting (Jacob Meluso et al., 2025), reciprocal mutual credit clearing (James Stodder, 2009), Meidner share-issuance funds (Rudolf Meidner, 1978), frontier-lab overlays (Bracale Syrnikov et al., 2026), and polycentric Ostrom commons governance (Elinor Ostrom; Ostrom, 1990; <a href="/labs/shared-horizon/">/labs/shared-horizon/</a>).<sup><a href="#fn5">5</a></sup></p>
+      <p>Within CIN's five-primitive functional deliverable, separating the Human Road from the Agent Road enforces a personal Markov blanket (Karl Friston; Friston, 2010; Friston, 2013) and multiscale cognitive light cone (Michael Levin, 2019) around the Private Autobiographical Ledger and its local append-only <code>C2PA</code>/Merkle episodic memory vault (Endel Tulving; Tulving, 1972) encrypted for the biological person under transduction realism (<em>Signed Is Not True</em> across the analog hole; Kevin Fu and Wenyuan Xu; Fu &amp; Xu, 2018; compiler-trust verification, Thompson, 1984).</p>
+      <p>A multimodal egocentric and ambient perceptual sensorium anchors capture in monotonic hardware <code>Device Time</code> with self-assessed observation confidence via silicon peripheral attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, <code>IETF RATS</code> hardware attestation RFC 9334), an optical data diode and optical data diodes, and <code>IEC 61508</code> dead-man interlocks. The boundary is governed by a monogamous <code>1:1</code> personal cognitive model and cybernetic exocortex (Joscha Bach; Bach, 2009; Extended Mind, Andy Clark &amp; David Chalmers; Clark &amp; Chalmers, 1998; Good Regulator theorem, Conant &amp; Ashby, 1970; interventional causal inference <code>do(x)</code>, Pearl, 2009) acting as a statutory information fiduciary (Jack Balkin; Balkin, 2016) protecting unassisted competence. Outbound helpers run inside Object-Capability sandboxes with expiring capability lease bounds (Jack B. Dennis and Earl C. Van Horn; Dennis &amp; Van Horn, 1966) and selective online airlock containment (Forough, Zhan &amp; Zhang, 2026, <code>arXiv:2611.06727</code>).</p>
+      <p>Cross-domain agent requests traverse the inspection lock over IETF QUIC streams and datagrams (RFC 9000; RFC 9221) across ICE peer-to-peer channels (RFC 8445), signed via HTTP Message Signatures (RFC 9421), selective zero-knowledge (<code>ZK</code>) proofs, and WIMSE workload identity tokens.</p>
+      <p>Approved envelopes record <code>IETF SCITT</code> transparency receipts (<code>RFC 9943</code>) and independent-class <code>k &gt;= 3f + 1</code> Byzantine corroboration on the Public Attestation &amp; Escrow Ledger (Public Attestation and Escrow Ledger). Settlements clear across the Wide Network Ledger under polycentric rules (Elinor Ostrom; Ostrom, 1990; Ostrom, 2010) supporting Universal Basic Services, merit-bonded commons tasks, Jacob Meluso invisible-labor upkeep estimation (Meluso et al., 2025), counter-cyclical reciprocal mutual credit (James Stodder; Stodder, 2009), frontier-lab overlays (Bracale Syrnikov et al., 2026), and statutory Rudolf Meidner cooperative equity (Meidner, 1978). Inspect interactive walkthroughs in <a href="/labs/protocol-inspector/">/labs/protocol-inspector/</a>, <a href="/labs/sensor-boundary/">/labs/sensor-boundary/</a>, and <a href="/labs/shared-horizon/">/labs/shared-horizon/</a>.</p>
     </div>
   </details>
 </aside>
@@ -484,7 +554,5 @@ lede: Cities learned long ago to keep freight trains off the footpaths. Both nee
 <section class="footnotes">
   <p id="fn1">1. Imperva (Thales), <em>2025 Bad Bot Report</em> (April 2025), analyzing 2024 global web traffic. The report also estimates that bad bots alone made up 37 percent of traffic. <a href="https://www.imperva.com/resources/resource-library/reports/2025-bad-bot-report/">imperva.com/resources/resource-library/reports/2025-bad-bot-report</a>; announcement at <a href="https://www.imperva.com/blog/2025-imperva-bad-bot-report-how-ai-is-supercharging-the-bot-threat/">imperva.com/blog/2025-imperva-bad-bot-report-how-ai-is-supercharging-the-bot-threat</a>.</p>
   <p id="fn2">2. See the Model Context Protocol specification (<a href="https://modelcontextprotocol.io/specification">modelcontextprotocol.io/specification</a>) and the IETF Workload Identity in Multi System Environments (WIMSE) working group charter (<a href="https://datatracker.ietf.org/wg/wimse/about/">datatracker.ietf.org/wg/wimse/about</a>).</p>
-  <p id="fn3">3. For transport and cryptographic message-signing building blocks on the agent canal, see IETF <a href="https://www.rfc-editor.org/rfc/rfc9000">RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport</a> (May 2021) and <a href="https://www.rfc-editor.org/rfc/rfc9421">RFC 9421: HTTP Message Signatures</a> (February 2024).</p>
-  <p id="fn4">4. Kevin Fu and Wenyuan Xu (2018), <a href="https://doi.org/10.1145/3176402">"Risks of Trusting the Physics of Sensors,"</a> <em>Communications of the ACM</em>, 61(2), 20–23; Henk Birkholz et al. (2023), <a href="https://www.rfc-editor.org/rfc/rfc9334">IETF RFC 9334: Remote ATtestation procedureS (RATS) Architecture</a>; Coalition for Content Provenance and Authenticity (2024), <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">C2PA Technical Specification v2.1</a>; Jack M. Balkin (2016), <a href="https://lawreview.law.ucdavis.edu/issues/49/4/lecture/information-fiduciaries-and-first-amendment">"Information Fiduciaries and the First Amendment,"</a> <em>UC Davis Law Review</em>, 49(4), 1183–1234.</p>
-  <p id="fn5">5. Karl Friston (2013), <a href="https://doi.org/10.1098/rsif.2013.0475">"Life as We Know It,"</a> <em>Journal of the Royal Society Interface</em>, 10(86), 20130475; Jack B. Dennis and Earl C. Van Horn (1966), <a href="https://doi.org/10.1145/365230.365252">"Programming Semantics for Multiprogrammed Computations,"</a> <em>Communications of the ACM</em>, 9(3), 143–155; Henk Birkholz et al. (2026), <a href="https://www.rfc-editor.org/rfc/rfc9943">IETF RFC 9943: An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)</a>; Rudolf Meidner (1978), <a href="https://archive.org/details/employeeinvestme0000meid"><em>Employee Investment Funds: An Approach to Collective Capital Formation</em></a>; Elinor Ostrom (1990), <a href="https://doi.org/10.1017/CBO9780511807763"><em>Governing the Commons</em></a>.</p>
+  <p id="fn3">3. For transport, capability sandboxing, sensor realism, fiduciary boundary governance, and cryptographic receipt standards on the agent canal, see IETF <a href="https://www.rfc-editor.org/rfc/rfc9000">RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport</a> (May 2021); <a href="https://www.rfc-editor.org/rfc/rfc9421">RFC 9421: HTTP Message Signatures</a> (February 2024); Kevin Fu and Wenyuan Xu, "Risks of Trusting the Physics of Sensors," <em>Communications of the ACM</em> 61, no. 2 (2018): 20–23, <a href="https://doi.org/10.1145/3176402">doi:10.1145/3176402</a>; <a href="https://www.rfc-editor.org/rfc/rfc9334">RFC 9334: Remote ATtestation procedureS (RATS) Architecture</a> (January 2023); <a href="https://www.rfc-editor.org/rfc/rfc9943">RFC 9943: Supply Chain Integrity, Transparency, and Trust (SCITT) Architecture</a> (2026); Coalition for Content Provenance and Authenticity, <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">C2PA Specification v2.1</a>; Jack B. Dennis and Earl C. Van Horn, "Programming Semantics for Multiprogrammed Computations," <em>Communications of the ACM</em> 9, no. 3 (1966): 143–155, <a href="https://doi.org/10.1145/365230.365252">doi:10.1145/365230.365252</a>; Karl Friston, "Life as We Know It," <em>Journal of the Royal Society Interface</em> 10, no. 86 (2013): 20130475, <a href="https://doi.org/10.1098/rsif.2013.0475">doi:10.1098/rsif.2013.0475</a>; Jack M. Balkin, "Information Fiduciaries and the First Amendment," <em>UC Davis Law Review</em> 49, no. 4 (2016): 1183–1234, <a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">lawreview.law.ucdavis.edu</a> (<a href="https://ssrn.com/abstract=2709580">ssrn.com/abstract=2709580</a>); Rudolf Meidner, <em>Employee Investment Funds: An Approach to Collective Capital Formation</em> (1978), <a href="https://archive.org/details/employeeinvestme0000meid">archive.org/details/employeeinvestme0000meid</a>; and Elinor Ostrom, <em>Governing the Commons</em> (1990), <a href="https://doi.org/10.1017/CBO9780511807763">doi:10.1017/CBO9780511807763</a>.</p>
 </section>

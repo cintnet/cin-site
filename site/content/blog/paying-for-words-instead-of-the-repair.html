@@ -4,7 +4,7 @@ description: Why measuring AI by tokens generated rewards endless chatter and si
 reader: Technology leaders, engineering managers, and public procurement teams buying AI assistants.
 takeaway: Paying for token volume creates an incentive to talk in circles; real accountability means paying for verified work that passes deterministic checks.
 template: article
-date: 2026-11-02
+date: 2026-11-08
 order: 56
 category: Seeing
 minutes: 6
@@ -13,11 +13,11 @@ image_alt: A warm watercolor illustration of a watchmaker's wooden workbench wit
 lede: Most AI is sold by the token, so buyers pay for text generated whether or not the job gets done. We propose paying AI agents for finished work that passes independent checks, with staged milestones so genuine partial progress still counts.
 ---
 
-<p>A plumber who billed by the wrench turn while the drain stayed blocked would not get paid. Buyers of AI agents accept that deal routinely: every wandering response and failed retry is billed.</p>
+<p>Paying for token volume creates an incentive to talk in circles; real accountability means paying for verified work that passes deterministic checks. A plumber who billed by the wrench turn while the drain stayed blocked would not get paid. Buyers of AI agents accept that deal routinely: every wandering response and failed retry is billed.</p>
 
 <p>Yet across the software industry, organisations buying artificial intelligence accept the exact opposite deal every single day. Vendors bill by the chunk of generated text, known in the trade as a token. Every wandering response, circular planning step, and hallucinated function call runs up the bill.<sup><a href="#fn1">1</a></sup></p>
 
-<p>When you measure work by words spoken rather than jobs finished, you get more words. Anthropologist Marilyn Strathern famously summarized Goodhart's Law: when a measure becomes a target, it ceases to be a good measure.<sup><a href="#fn2">2</a></sup> With AI agents, paying by the token turns every hesitation into revenue for the vendor and confusion for the buyer.</p>
+<p>When you measure work by words spoken while ignoring whether the job is finished, you get more words. Anthropologist Marilyn Strathern famously summarized Goodhart's Law: when a measure becomes a target, it ceases to be a good measure.<sup><a href="#fn2">2</a></sup> With AI agents, paying by the token turns every hesitation into revenue for the vendor and confusion for the buyer.</p>
 
 <figure class="explainer" id="ex-verifiable-work">
   <style>
@@ -30,7 +30,7 @@ lede: Most AI is sold by the token, so buyers pay for text generated whether or 
       --ex-signal: #0B3F30;
       --ex-accent: #1F6B4E;
       --ex-warn: #9E4726;
-      --ex-amber: #805113;
+      --ex-amber: #9E6820;
       margin: 2.1rem 0;
       padding: 1.35rem 0 1.15rem;
       background: transparent;
@@ -40,6 +40,72 @@ lede: Most AI is sold by the token, so buyers pay for text generated whether or 
       border-radius: 0;
       box-shadow: none;
       color: var(--ex-ink);
+    }
+    :root[data-theme="light"] #ex-verifiable-work,
+    [data-theme="light"] #ex-verifiable-work {
+      --ex-paper: #FAF3EA;
+      --ex-slip: #F3E8D8;
+      --ex-ink: #131014;
+      --ex-muted: #5E564B;
+      --ex-rule: #D8C8B2;
+      --ex-signal: #0B3F30;
+      --ex-accent: #1F6B4E;
+      --ex-warn: #9E4726;
+      --ex-amber: #9E6820;
+    }
+    :root[data-theme="light"] #ex-verifiable-work svg,
+    [data-theme="light"] #ex-verifiable-work svg {
+      background: transparent;
+      border-radius: 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #ex-verifiable-work {
+        --ex-paper: #18161E;
+        --ex-slip: #221F2A;
+        --ex-ink: #EDE6DC;
+        --ex-muted: #C2B8AC;
+        --ex-rule: #322E3D;
+        --ex-signal: #8FD4B6;
+        --ex-accent: #8FD4B6;
+        --ex-warn: #F09D82;
+        --ex-amber: #F0B87A;
+        border-color: #322E3D;
+      }
+      :root:not([data-theme="light"]) #ex-verifiable-work figcaption {
+        color: #C2B8AC;
+      }
+      :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-verifiable-work {
+        --ex-paper: #FAF3EA;
+        --ex-slip: #F3E8D8;
+        --ex-ink: #131014;
+        --ex-muted: #4D463D;
+        --ex-rule: #D8C8B2;
+        --ex-signal: #0B3F30;
+        --ex-accent: #1F6B4E;
+        --ex-warn: #8C3B24;
+        --ex-amber: #805113;
+        color: #131014;
+        border-top-color: #D8C8B2;
+        border-bottom-color: #D8C8B2;
+      }
+      :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-verifiable-work figcaption {
+        color: #4D463D;
+        border-top-color: #D8C8B2;
+      }
+    }
+    :root[data-theme="dark"] figure#ex-verifiable-work { color-scheme: dark; }
+    [data-theme="dark"] #ex-verifiable-work {
+      --ex-paper: #18161E;
+      --ex-slip: #221F2A;
+      --ex-ink: #EDE6DC;
+      --ex-muted: #C2B8AC;
+      --ex-rule: #322E3D;
+      --ex-signal: #8FD4B6;
+      --ex-accent: #8FD4B6;
+      --ex-warn: #F09D82;
+      --ex-amber: #F0B87A;
+      border-color: #322E3D;
+      color-scheme: dark;
     }
     #ex-verifiable-work svg {
       display: block;
@@ -51,51 +117,19 @@ lede: Most AI is sold by the token, so buyers pay for text generated whether or 
       font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
       letter-spacing: 0.05em;
     }
-    #ex-verifiable-work .ex-spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1.4rem;
-      margin-top: 0.95rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-    #ex-verifiable-work .ex-spec-col {
-      padding-left: 0.75rem;
-      border-left: 2px solid var(--ex-rule);
-    }
-    #ex-verifiable-work .ex-spec-col.is-signal {
-      border-left-color: var(--ex-signal);
-    }
-    #ex-verifiable-work .ex-spec-col.is-warn {
-      border-left-color: var(--ex-warn);
-    }
-    #ex-verifiable-work .ex-spec-col.is-amber {
-      border-left-color: var(--ex-amber);
-    }
-    #ex-verifiable-work .ex-spec-kicker {
+    #ex-verifiable-work .diagram-desktop {
       display: block;
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ex-muted);
-      margin-bottom: 0.22rem;
+      width: 100%;
+      height: auto;
     }
-    #ex-verifiable-work .ex-spec-body {
-      color: var(--ex-ink);
-    }
-    @media (max-width: 680px) {
-      #ex-verifiable-work .ex-spec-grid {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
+    #ex-verifiable-work .diagram-mobile {
+      display: none;
+      width: 100%;
+      height: auto;
     }
     #ex-verifiable-work figcaption {
-      margin-top: 0.9rem;
-      padding-top: 0.7rem;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
       border-top: 1px solid var(--ex-rule);
       font-size: 0.9rem;
       line-height: 1.55;
@@ -103,74 +137,98 @@ lede: Most AI is sold by the token, so buyers pay for text generated whether or 
       text-align: left;
     }
     @media (max-width: 640px) {
-      #ex-verifiable-work .ex-canvas {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      #ex-verifiable-work .ex-canvas svg {
-        min-width: 540px;
-      }
+      #ex-verifiable-work .diagram-desktop { display: none; }
+      #ex-verifiable-work .diagram-mobile { display: block; }
+    }
+    @media (max-width: 600px) {
+      #ex-verifiable-work .diagram-desktop { display: none; }
+      #ex-verifiable-work .diagram-mobile { display: block; }
     }
   </style>
-  <div class="ex-canvas">
-    <svg viewBox="0 0 700 320" role="group" aria-labelledby="ex-work-title ex-work-desc">
-      <title id="ex-work-title">Comparing token billing with outcome-verified contracts</title>
-      <desc id="ex-work-desc">Diagram showing how token-based billing rewards wandering loops and failed steps, whereas verifiable execution only credits work that passes deterministic checks.</desc>
-      <line x1="350" y1="14" x2="350" y2="308" stroke="var(--ex-rule)" stroke-width="1"/>
-      <g>
-        <rect x="14" y="18" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="27" y="24" font-size="11" font-weight="700" fill="var(--ex-warn)">PAYING FOR WORDS (TOKENS)</text>
-        <text x="14" y="41" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Incentive: generate volume (illustrative)</text>
-        <line x1="14" y1="50" x2="338" y2="50" stroke="var(--ex-warn)" stroke-width="1.25"/>
-        <line x1="22" y1="64" x2="22" y2="214" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
-        <rect x="19" y="62" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="69" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Verbose Planning</text>
-        <text x="34" y="85" font-size="11" fill="var(--ex-muted)">+1,200 t unverified prose</text>
-        <line x1="34" y1="125" x2="338" y2="125" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="19" y="135" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="142" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Circular Retries</text>
-        <text x="34" y="158" font-size="11" fill="var(--ex-muted)">+4,800 t tool loop churn</text>
-        <line x1="34" y1="198" x2="338" y2="198" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="19" y="208" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="215" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Unchecked Summary</text>
-        <text x="34" y="231" font-size="11" fill="var(--ex-muted)">+1,500 t polished excuse</text>
-        <line x1="14" y1="283" x2="338" y2="283" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="14" y="291" width="5" height="5" fill="var(--ex-warn)"/>
-        <text x="25" y="296" font-size="11" font-weight="700" fill="var(--ex-warn)">Bill: 7,500 tokens (Repair unfinished)</text>
-      </g>
-      <g>
-        <rect x="364" y="18" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="377" y="24" font-size="11" font-weight="700" fill="var(--ex-signal)">PAYING FOR OUTCOMES</text>
-        <text x="364" y="41" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Incentive: solve cleanly &amp; pass checks</text>
-        <line x1="364" y1="50" x2="686" y2="50" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <line x1="372" y1="64" x2="372" y2="214" stroke="var(--ex-signal)" stroke-width="1"/>
-        <rect x="369" y="62" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="384" y="69" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Minimal Diff Plan</text>
-        <text x="384" y="85" font-size="11" fill="var(--ex-muted)">Queued against exact spec</text>
-        <line x1="384" y1="125" x2="686" y2="125" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="369" y="135" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="384" y="142" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Deterministic Tests</text>
-        <text x="384" y="158" font-size="11" fill="var(--ex-muted)">Verified in clean sandbox</text>
-        <line x1="384" y1="198" x2="686" y2="198" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="369" y="208" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="384" y="215" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Signed Receipt</text>
-        <text x="384" y="231" font-size="11" fill="var(--ex-muted)">Cryptographic proof sealed</text>
-        <line x1="364" y1="283" x2="686" y2="283" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="364" y="291" width="5" height="5" fill="var(--ex-signal)"/>
-        <text x="375" y="296" font-size="11" font-weight="700" fill="var(--ex-signal)">Outcome delivered (Verified pass)</text>
-      </g>
-    </svg>
-  </div>
-  <div class="ex-spec-grid">
-    <div class="ex-spec-col is-warn">
-      <span class="ex-spec-kicker">Metered word billing</span>
-      <div class="ex-spec-body">Rewards verbose planning loops and repeated retries even when the underlying repair remains broken.</div>
-    </div>
-    <div class="ex-spec-col is-signal">
-      <span class="ex-spec-kicker">Outcome-verified settlement</span>
-      <div class="ex-spec-body">Settles tasks against deterministic test suites and signed execution receipts rather than raw word volume.</div>
-    </div>
-  </div>
+  <svg class="diagram-desktop" viewBox="0 0 700 350" role="img" aria-labelledby="ex-work-title ex-work-desc">
+    <title id="ex-work-title">Comparing token billing with outcome-verified contracts</title>
+    <desc id="ex-work-desc">Left panel shows token billing rewarding wandering retries and unverified output. Right panel shows outcome-verified execution crediting staged milestones and deterministic test checks.</desc>
+    <line x1="350" y1="14" x2="350" y2="336" stroke="var(--ex-rule)" stroke-width="1"/>
+    <g>
+      <rect x="16" y="18" width="6" height="6" fill="var(--ex-warn)"/>
+      <text class="ex-mono" x="30" y="24" font-size="11" font-weight="700" fill="var(--ex-warn)">Misaligned: paying for words (tokens)</text>
+      <text x="16" y="42" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Goodhart trap: every failed retry runs up the bill</text>
+      <line x1="16" y1="52" x2="338" y2="52" stroke="var(--ex-warn)" stroke-width="1.25"/>
+      <line x1="25" y1="68" x2="25" y2="234" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
+      <rect x="22" y="67" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="38" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Prompt Interpretation &amp; Chatter</text>
+      <text x="38" y="91" font-size="11" fill="var(--ex-muted)">Verbose planning billed (+1,200 illustrative tokens)</text>
+      <line x1="38" y1="136" x2="338" y2="136" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="22" y="147" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="38" y="154" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Circular Retries &amp; Broken Calls</text>
+      <text x="38" y="171" font-size="11" fill="var(--ex-muted)">Repeated loops billed (+4,800 illustrative tokens)</text>
+      <line x1="38" y1="216" x2="338" y2="216" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="22" y="227" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="38" y="234" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Unverified Closing Summary</text>
+      <text x="38" y="251" font-size="11" fill="var(--ex-muted)">Polite summary billed (+1,500 illustrative tokens)</text>
+      <line x1="16" y1="308" x2="338" y2="308" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="16" y="317" width="5" height="5" fill="var(--ex-warn)"/>
+      <text x="28" y="322" font-size="11" font-weight="700" fill="var(--ex-warn)">Result: 7,500 tokens billed, repair unfinished</text>
+    </g>
+    <g>
+      <rect x="366" y="18" width="6" height="6" fill="var(--ex-signal)"/>
+      <text class="ex-mono" x="380" y="24" font-size="11" font-weight="700" fill="var(--ex-signal)">Verified: paying for outcomes</text>
+      <text x="366" y="42" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Staged milestones checked outside the model</text>
+      <line x1="366" y1="52" x2="684" y2="52" stroke="var(--ex-signal)" stroke-width="1.25"/>
+      <line x1="375" y1="68" x2="375" y2="234" stroke="var(--ex-signal)" stroke-width="1"/>
+      <rect x="372" y="67" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="388" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Targeted Plan &amp; Staged Checkpoints</text>
+      <text x="388" y="91" font-size="11" fill="var(--ex-muted)">Dense progress ladder (0.653 vs 0.221 binary)</text>
+      <line x1="388" y1="136" x2="684" y2="136" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="372" y="147" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="388" y="154" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Independent Deterministic Oracle</text>
+      <text x="388" y="171" font-size="11" fill="var(--ex-muted)">Test suite and state checks run outside context</text>
+      <line x1="388" y1="216" x2="684" y2="216" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="372" y="227" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="388" y="234" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Signed Completion Receipt</text>
+      <text x="388" y="251" font-size="11" fill="var(--ex-muted)">Credits verified repair and partial milestones</text>
+      <line x1="366" y1="308" x2="684" y2="308" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="366" y="317" width="5" height="5" fill="var(--ex-signal)"/>
+      <text x="378" y="322" font-size="11" font-weight="700" fill="var(--ex-signal)">Outcome: Payment tied to verified repair</text>
+    </g>
+  </svg>
+  <svg class="diagram-mobile" viewBox="0 0 330 430" role="img" aria-labelledby="ex-work-mobile-title ex-work-mobile-desc">
+    <title id="ex-work-mobile-title">Mobile comparison of token billing versus outcome-verified contracts</title>
+    <desc id="ex-work-mobile-desc">Top panel shows token billing where circular retries run up the bill without finishing the repair. Bottom panel shows outcome verification using staged checkpoints and independent deterministic tests.</desc>
+    <g>
+      <rect x="12" y="16" width="6" height="6" fill="var(--ex-warn)"/>
+      <text class="ex-mono" x="24" y="22" font-size="11" font-weight="700" fill="var(--ex-warn)">Misaligned: paying for words</text>
+      <line x1="12" y1="32" x2="308" y2="32" stroke="var(--ex-warn)" stroke-width="1.25"/>
+      <text x="12" y="54" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Prompt Chatter (+1,200 t)</text>
+      <text x="12" y="70" font-size="11" fill="var(--ex-muted)">Verbose planning billed immediately</text>
+      <line x1="15" y1="74" x2="15" y2="82" stroke="var(--ex-warn)" stroke-width="1.5"/>
+      <polygon points="12,82 15,87 18,82" fill="var(--ex-warn)"/>
+      <text x="12" y="98" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Circular Retries (+4,800 t)</text>
+      <text x="12" y="114" font-size="11" fill="var(--ex-muted)">Failed tool loops increase vendor revenue</text>
+      <line x1="15" y1="118" x2="15" y2="126" stroke="var(--ex-warn)" stroke-width="1.5"/>
+      <polygon points="12,126 15,131 18,126" fill="var(--ex-warn)"/>
+      <text x="12" y="142" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Unverified Summary (+1,500 t)</text>
+      <text x="12" y="158" font-size="11" fill="var(--ex-muted)">Eloquent explanation, job still broken</text>
+      <text x="12" y="186" font-size="11" font-weight="700" fill="var(--ex-warn)">Result: 7,500 tokens billed, goal unfinished</text>
+    </g>
+    <line x1="12" y1="212" x2="308" y2="212" stroke="var(--ex-rule)" stroke-width="1"/>
+    <g>
+      <rect x="12" y="232" width="6" height="6" fill="var(--ex-signal)"/>
+      <text class="ex-mono" x="24" y="238" font-size="11" font-weight="700" fill="var(--ex-signal)">Verified: paying for outcomes</text>
+      <line x1="12" y1="248" x2="308" y2="248" stroke="var(--ex-signal)" stroke-width="1.25"/>
+      <text x="12" y="272" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Staged Progress Checkpoints</text>
+      <text x="12" y="288" font-size="11" fill="var(--ex-muted)">Dense milestones (0.653 vs 0.221 binary)</text>
+      <line x1="15" y1="292" x2="15" y2="300" stroke="var(--ex-signal)" stroke-width="1.5"/>
+      <polygon points="12,300 15,305 18,300" fill="var(--ex-signal)"/>
+      <text x="12" y="316" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Independent Test Suite Run</text>
+      <text x="12" y="332" font-size="11" fill="var(--ex-muted)">Deterministic check outside model context</text>
+      <line x1="15" y1="336" x2="15" y2="344" stroke="var(--ex-signal)" stroke-width="1.5"/>
+      <polygon points="12,344 15,349 18,344" fill="var(--ex-signal)"/>
+      <text x="12" y="360" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Signed Completion Receipt</text>
+      <text x="12" y="376" font-size="11" fill="var(--ex-muted)">Credits verified work and partial progress</text>
+      <text x="12" y="404" font-size="11" font-weight="700" fill="var(--ex-signal)">Outcome: Payment tied to verified repair</text>
+    </g>
+  </svg>
   <figcaption>Token billing rewards wandering loops and failed steps, while outcome verification rewards finishing the task cleanly. Token counts shown are illustrative examples, not benchmark data.</figcaption>
 </figure>
 
@@ -178,7 +236,7 @@ lede: Most AI is sold by the token, so buyers pay for text generated whether or 
 
 <p>Researchers evaluating long tasks have documented this challenge clearly. In complex terminal benchmarks across real-world tools, agents frequently burn large token budgets looping across failed retries without finishing the job.<sup><a href="#fn4">4</a></sup> Generating words is easy. Reaching resolution is hard.</p>
 
-<p>Paying strictly for passed checks also has real limits. In long-horizon benchmarks, all-or-nothing binary checks scored an average of only 0.221 on reconstruction tasks, while dense progress ladders that credited incremental milestones averaged 0.653.<sup><a href="#fn4">4</a></sup> Pure outcome checks discard genuine partial work. Real-world contracts need staged milestones, rewarding steady progress rather than demanding a single leap.</p>
+<p>Paying strictly for passed checks also has real limits. In long-horizon benchmarks, all-or-nothing binary checks scored an average of only 0.221 on reconstruction tasks, while dense progress ladders that credited incremental milestones averaged 0.653.<sup><a href="#fn4">4</a></sup> Pure outcome checks discard genuine partial work. Real-world contracts need staged milestones that reward steady progress step by step.</p>
 
 <p>This is why accountability requires separating the conversation from the proof. When an agent acts on your behalf, you need an independent check that runs outside its own context window.<sup><a href="#fn5">5</a></sup> Did the code compile? Did the database migration balance? Did the external message match the allowed policy?</p>
 
@@ -186,16 +244,17 @@ lede: Most AI is sold by the token, so buyers pay for text generated whether or 
 
 <p>Verifiers themselves are not immune to failure. In benchmark evaluations of executable verifiers across nineteen language models, balanced accuracy ranged from 10.6 to 62.1 percent, frequently rejecting valid solutions or passing broken ones.<sup><a href="#fn5">5</a></sup> Independent checks must themselves be thoroughly tested and deterministic. Demanding signed receipts gives human teams a clearer view of what ran, but human judgment remains necessary.</p>
 
-<p>You can explore tested execution checks and dense verification cards in our <a href="/labs/shared-horizon/">Shared Horizon library</a>.</p>
+<p>You can explore tested execution checks and dense checkpoint verification cards in our <a href="/labs/shared-horizon/">Shared Horizon coalition workbench</a>.<sup><a href="#fn6">6</a></sup></p>
 
 <p class="muted"><strong>Related essays:</strong> <a href="/blog/when-the-middleman-pads-the-meter/">When the middleman pads the meter</a> · <a href="/blog/why-an-ai-agent-will-not-audit-itself/">Why an AI agent will not audit itself</a> · <a href="/blog/transparency-you-can-actually-use/">Transparency you can actually use</a> · <a href="/blog/who-gets-credit-for-upkeep/">Who gets credit for upkeep?</a>. Further reading: <a href="/blog/why-watermarking-breaks-the-words/">Why watermarking breaks the words</a> · <a href="/blog/who-is-actually-acting/">Who is actually acting?</a>.</p>
 
-<aside class="for-researchers"><details><summary>For researchers</summary><div><p>In technical terms, moving beyond token-denominated pricing reflects the shift from unconstrained generative inference to verified task completion. Benchmarks such as SWE-bench (Jimenez et al., 2024), Long-Horizon-Terminal-Bench 2.0 (Li et al., 2026), and METR long-task evaluations (2025) demonstrate how agents frequently exhaust substantial token budgets on unproductive retry loops in long-horizon environments. In LHTB 2.0 evaluations, binary verifiers averaged 0.221 on environment reconstruction while dense progress ladders averaged 0.653, demonstrating that binary pass/fail gates throw away legitimate intermediate milestones. When evaluation shifts to outcome verification, systems require independent executable verifiers (VerifierBench; arXiv:2610.28679) and deterministic test harness oracles rather than model self-attestation. However, VerifierBench evaluations show that generated verifiers exhibit balanced accuracy between 10.6% and 62.1% across 19 frontier and open models, establishing that verifiers themselves require empirical validation. In decentralized agent networks, coupling deterministic verification oracles with tamper-evident capability logs enforces non-compensatory safety boundaries, so failed execution trajectories cannot claim legitimate completion.</p></div></details></aside>
+<aside class="for-researchers"><details><summary>For researchers</summary><div><p>In technical terms, moving beyond token-denominated pricing reflects the shift from unconstrained generative inference to verified task completion. Benchmarks such as SWE-bench (Jimenez et al., 2024), Long-Horizon-Terminal-Bench 2.0 (Li et al., 2026), and METR long-task evaluations (2025) demonstrate how agents frequently exhaust substantial token budgets on unproductive retry loops in long-horizon environments. Invisible software maintenance labor likewise remains uncounted under volume metrics (Meluso et al., 2024). In LHTB 2.0 evaluations, binary verifiers averaged 0.221 on environment reconstruction while dense progress ladders averaged 0.653, demonstrating that binary pass/fail gates throw away legitimate intermediate milestones. When evaluation shifts to outcome verification, systems require independent executable verifiers (VerifierBench; Yin et al., arXiv:2610.28679) and deterministic test harness oracles rather than model self-attestation. However, VerifierBench evaluations show that generated verifiers exhibit balanced accuracy between 10.6% and 62.1% across 19 frontier and open models, establishing that verifiers themselves require empirical validation. In our five-primitive functional architecture, wearable and ambient sensors fused locally in hardware Device Time with silicon attestation (PUF, TCG DICE, DMTF SPDM, IETF RATS RFC 9334; obeying transduction realism where Signed Is Not True across the analog hole, Fu &amp; Xu, 2018) feed a local C2PA/Merkle episodic vault while optical data diodes and IEC 61508 dead-man relays isolate physical actuators. Across the personal Markov blanket (Friston, 2013), a monogamous 1:1 personal model (Bach, 2009; Clark &amp; Chalmers, 1998) acting as an information fiduciary (Balkin, 2016) partitions the Private Autobiographical Ledger from the Public Attestation and Escrow Ledger (Public Attestation &amp; Escrow Ledger). Outward task completion on the Wide Network Ledger requires expiring Object-Capability leases (capability lease; Dennis and Van Horn, 1966), selective ZK proofs, and independent-class <code>k &gt;= 3f + 1</code> Byzantine corroboration. Deterministic IETF SCITT (RFC 9943) receipts are governed under polycentric commons rules (Ostrom, 1990), Universal Basic Services, countercyclical mutual credit clearing (Stodder, 2009), and cooperative equity formation (Meidner, 1978). Inspect live verification traces in <a href="/labs/protocol-inspector/">Protocol Inspector</a>, <a href="/labs/sensor-boundary/">Sensor Boundary</a>, and <a href="/labs/shared-horizon/">Shared Horizon</a>. Hardware Device Time sensors report self-assessed observation confidence with silicon attestation (PUF, TCG DICE, DMTF SPDM, IETF RATS RFC 9334) across an optical data diode and optical data diodes with IEC 61508 dead-man relays. Readings seal into a C2PA and Merkle episodic memory vault (Endel Tulving) obeying transduction realism where Signed Is Not True across the analog hole (Kevin Fu &amp; Wenyuan Xu; Fu &amp; Xu, 2018). A 1:1 cybernetic exocortex (Joscha Bach; Andy Clark &amp; David Chalmers, Clark &amp; Chalmers, 1998; Michael Levin) is a statutory information fiduciary (Jack Balkin) that protects unassisted competence. A Karl Friston Markov blanket separates the Private Autobiographical Ledger from the Public Attestation and Escrow Ledger (Public Attestation &amp; Escrow Ledger) using ZK proofs, IETF SCITT RFC 9943 receipts, Object-Capability capability lease gates (Dennis &amp; Van Horn, 1966), and k &gt;= 3f + 1 Byzantine corroboration. Sovereign dyads coordinate on the Wide Network Ledger for Universal Basic Services, maintainer care (Jacob Meluso), reciprocal mutual credit (James Stodder), Rudolf Meidner cooperative equity, and Elinor Ostrom polycentric self-rule (explore <a href="/labs/protocol-inspector/">Protocol Inspector</a>, <a href="/labs/sensor-boundary/">Sensor Boundary</a>, and <a href="/labs/shared-horizon/">Shared Horizon</a>).</p></div></details></aside>
 
 <section class="footnotes">
-  <p id="fn1">1. MIT Technology Review, &ldquo;Stop counting tokens, start counting what ships,&rdquo; November 2, 2026, <a href="https://www.technologyreview.com/2026/11/02/1147702/stop-counting-tokens-start-counting-what-ships/">technologyreview.com/2026/11/02/1147702/stop-counting-tokens-start-counting-what-ships</a>.</p>
-  <p id="fn2">2. Marilyn Strathern, &ldquo;Improving ratings: audit in the British University system,&rdquo; <em>European Review</em> 5, no. 3 (1997): 305&ndash;321; see also C. A. E. Goodhart, &ldquo;Problems of Monetary Management: The U.K. Experience,&rdquo; in <em>Monetary Theory and Practice</em> (London: Macmillan, 1984), 91&ndash;99, <a href="https://doi.org/10.1007/978-1-349-17295-5_4">doi:10.1007/978-1-349-17295-5_4</a>.</p>
-  <p id="fn3">3. Carlos E. Jimenez et al., &ldquo;SWE-bench: Can Language Models Resolve Real-World GitHub Issues?&rdquo; <em>ICLR 2024</em>, <a href="https://doi.org/10.48550/arXiv.2310.06770">doi:10.48550/arXiv.2310.06770</a>.</p>
-  <p id="fn4">4. METR, <em>Measuring AI Ability to Complete Long Tasks</em> (March 19, 2025), <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks</a>; and Zongxia Li et al., &ldquo;Long-Horizon-Terminal-Bench 2.0: Automating Diverse Task Construction and Measuring Sustained Agent Progress,&rdquo; arXiv:2610.14146 (2026), <a href="https://arxiv.org/abs/2610.14146">arxiv.org/abs/2610.14146</a>.</p>
-  <p id="fn5">5. &ldquo;VerifierBench: Benchmarking the Generation of Executable Verifiers for LLM Agents,&rdquo; arXiv:2610.28679 (2026), <a href="https://arxiv.org/abs/2610.28679">arxiv.org/abs/2610.28679</a>; and Stephen Casper et al., &ldquo;The 2026 Singapore Consensus on Global AI Safety Research Priorities,&rdquo; arXiv:2608.14611 (2026), <a href="https://arxiv.org/abs/2608.14611">arxiv.org/abs/2608.14611</a>.</p>
+  <p id="fn1">1. MIT Technology Review, "Stop counting tokens, start counting what ships," November 2, 2026, <a href="https://www.technologyreview.com/2026/11/02/1147702/stop-counting-tokens-start-counting-what-ships/">technologyreview.com/2026/11/02/1147702/stop-counting-tokens-start-counting-what-ships</a>.</p>
+  <p id="fn2">2. Marilyn Strathern, "Improving ratings: audit in the British University system," <em>European Review</em> 5, no. 3 (1997): 305-321; see also C. A. E. Goodhart, "Problems of Monetary Management: The U.K. Experience," in <em>Monetary Theory and Practice</em> (London: Macmillan, 1984), 91-99, <a href="https://doi.org/10.1007/978-1-349-17295-5_4">doi:10.1007/978-1-349-17295-5_4</a>.</p>
+  <p id="fn3">3. Carlos E. Jimenez et al., "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?" <em>ICLR 2024</em>, <a href="https://doi.org/10.48550/arXiv.2310.06770">doi:10.48550/arXiv.2310.06770</a>.</p>
+  <p id="fn4">4. METR, <em>Measuring AI Ability to Complete Long Tasks</em> (March 19, 2025), <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks</a>; and Zongxia Li et al., "Long-Horizon-Terminal-Bench 2.0: Automating Diverse Task Construction and Measuring Sustained Agent Progress," arXiv:2610.14146 (2026), <a href="https://arxiv.org/abs/2610.14146">arxiv.org/abs/2610.14146</a>.</p>
+  <p id="fn5">5. Jianing Yin, Ziyi Chen, Hao Wang, Yiyou Sun, Zijian Jin, Dawn Song, and Daoan Zhang, "VerifierBench: Benchmarking the Generation of Executable Verifiers for LLM Agents," arXiv:2610.28679 (2026), <a href="https://arxiv.org/abs/2610.28679">arxiv.org/abs/2610.28679</a>; and Stephen Casper et al., "The 2026 Singapore Consensus on Global AI Safety Research Priorities," arXiv:2608.14611 (2026), <a href="https://arxiv.org/abs/2608.14611">arxiv.org/abs/2608.14611</a>.</p>
+  <p id="fn6">6. Jack M. Balkin, "Information Fiduciaries and the First Amendment," <em>UC Davis Law Review</em> 49, no. 4 (2016): 1183–1234; Karl Friston, "Life as We Know It," <em>Journal of the Royal Society Interface</em> 10, no. 86 (2013): 20130475, <a href="https://doi.org/10.1098/rsif.2013.0475">https://doi.org/10.1098/rsif.2013.0475</a>; Jack B. Dennis and Earl C. Van Horn, "Programming Semantics for Multiprogrammed Computations," <em>Communications of the ACM</em> 9, no. 3 (1966): 143–155, <a href="https://doi.org/10.1145/365230.365252">https://doi.org/10.1145/365230.365252</a>; Coalition for Content Provenance and Authenticity, <em>C2PA Technical Specification v2.1</em> (2024), <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html</a>; Henk Birkholz et al., "An Architecture for Trustworthy and Transparent Digital Supply Chains," IETF SCITT Architecture, <em>draft-ietf-scitt-architecture</em> (2025), <a href="https://datatracker.ietf.org/doc/html/draft-ietf-scitt-architecture">https://datatracker.ietf.org/doc/html/draft-ietf-scitt-architecture</a>; and Elinor Ostrom, <em>Governing the Commons: The Evolution of Institutions for Collective Action</em> (Cambridge University Press, 1990), <a href="https://doi.org/10.1017/CBO9780511807763">https://doi.org/10.1017/CBO9780511807763</a>; Kevin Fu and Wenyuan Xu, "Risks of Trusting the Physics of Sensors," <em>Communications of the ACM</em> 61, no. 2 (2018): 20–23, <a href="https://doi.org/10.1145/3176402">doi:10.1145/3176402</a>; Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan, "Remote ATtestation procedureS (RATS) Architecture," IETF RFC 9334 (2023), <a href="https://www.rfc-editor.org/rfc/rfc9334">rfc-editor.org/rfc/rfc9334</a>; Jack M. Balkin, "Information Fiduciaries and the First Amendment," <em>UC Davis Law Review</em> 49, no. 4 (2016): 1183–1234, <a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">lawreview.law.ucdavis.edu</a>; Henk Birkholz, Antoine Delignat-Lavaud, Cedric Fournet, Yogesh Deshpande, and Steve Lasker, "An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)," IETF RFC 9943 (2026), <a href="https://www.rfc-editor.org/rfc/rfc9943">rfc-editor.org/rfc/rfc9943</a>; Rudolf Meidner, <em>Employee Investment Funds: An Approach to Collective Capital Formation</em> (George Allen &amp; Unwin, 1978), <a href="https://archive.org/details/employeeinvestme0000meid">archive.org/details/employeeinvestme0000meid</a>.</p>
 </section>

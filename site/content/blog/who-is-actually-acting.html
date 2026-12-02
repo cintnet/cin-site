@@ -4,7 +4,7 @@ description: AI assistants are starting to act for us. Before they do much more,
 reader: Anyone who uses, or will soon use, an AI assistant that does things on their behalf.
 takeaway: When software acts for us, we need a simple, checkable record of who it acted for, what it was allowed to do and what it did.
 template: article
-date: 2026-08-17
+date: 2026-11-06
 order: 1
 category: Seeing
 minutes: 9
@@ -12,7 +12,9 @@ image: post-who-is-acting.jpg
 image_alt: A delicate mechanical hand with a blank paper tag tied to its wrist, posting a sealed letter into a postbox.
 lede: Your assistant booked the flight, emailed the landlord and paid the bill. It's a small miracle. It's also a question we haven't really answered yet. Afterwards, could you tell exactly what it did?
 ---
-<p>When software acts for us, we need a simple, checkable record of who it acted for, what it was allowed to do and what it did. Until recently, if someone acted on your behalf, it was another person. A travel agent, a bookkeeper, a clinic receptionist, or a neighbour doing you a favour. When a booking went wrong or a bill looked strange, you could ask them what happened. They would check their notes, remember the phone call, and give you a straight answer.</p>
+<p>When software acts for us, we need a simple, checkable record of who it acted for, what it was allowed to do and what it did. Until recently, if someone acted on your behalf, it was another person, such as a travel agent, a bookkeeper, a clinic receptionist, or a neighbour.</p>
+
+<p>When a booking went wrong or a bill looked strange, you could ask them what happened. They would check their notes, remember the phone call, and give you a straight answer.</p>
 
 <p>Software is now stepping into that role. AI assistants read our email, fill in forms, compare prices and, increasingly, act: they send, buy, book, reschedule, and negotiate. And they are getting better at it quickly. One careful measurement found that the length of task AI agents can complete on their own has been doubling roughly every seven months.<sup><a href="#fn1">1</a></sup></p>
 
@@ -28,21 +30,19 @@ lede: Your assistant booked the flight, emailed the landlord and paid the bill. 
 
 <h2>Three small questions: the letter, the valet key, and the receipt</h2>
 
-<figure class="explainer" id="ex-action-receipt" data-stage="bench">
+<figure class="explainer" id="ex-action-receipt">
   <style>
     #ex-action-receipt {
       --ex-paper: #FAF3EA;
-      --ex-slip: #F3EADF;
-      --ex-tape: #FBF8F1;
+      --ex-slip: #F3E8D8;
       --ex-ink: #131014;
       --ex-muted: #5E564B;
-      --ex-rule: #DFD1BE;
-      --ex-signal: #1F6B4E;
-      --ex-accent: #0B3F30;
-      --ex-warn: #963E1D;
-      --ex-key-top: #FDF9F2;
-      --ex-key-side: #D4C3AC;
-      margin: 2rem 0;
+      --ex-rule: #D8C8B2;
+      --ex-signal: #0B3F30;
+      --ex-accent: #1F6B4E;
+      --ex-warn: #B85C38;
+      --ex-amber: #805113;
+      margin: 2.1rem 0;
       padding: 1.35rem 0 1.15rem;
       background: transparent;
       border: 0;
@@ -52,106 +52,48 @@ lede: Your assistant booked the flight, emailed the landlord and paid the bill. 
       box-shadow: none;
       color: var(--ex-ink);
     }
-    :root[data-theme="dark"] #ex-action-receipt {
-      --ex-paper: #1C1A24;
-      --ex-slip: #262331;
-      --ex-tape: #262331;
+    :root[data-theme="light"] #ex-action-receipt,
+    [data-theme="light"] #ex-action-receipt {
+      --ex-paper: #FAF3EA;
+      --ex-slip: #F3E8D8;
+      --ex-ink: #131014;
+      --ex-muted: #5E564B;
+      --ex-rule: #D8C8B2;
+      --ex-signal: #0B3F30;
+      --ex-accent: #1F6B4E;
+      --ex-warn: #B85C38;
+      --ex-amber: #805113;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #ex-action-receipt {
+        --ex-paper: #18161E;
+        --ex-slip: #221F2A;
+        --ex-ink: #EDE6DC;
+        --ex-muted: #A8A095;
+        --ex-rule: #322E3D;
+        --ex-signal: #8FD4B6;
+        --ex-accent: #7AD9B6;
+        --ex-warn: #F09D82;
+        --ex-amber: #D4963E;
+      }
+      :root:not([data-theme="light"]) #ex-action-receipt rect[fill="#FAF3EA"] { fill: #18161E; }
+    }
+    :root[data-theme="dark"] #ex-action-receipt,
+    [data-theme="dark"] #ex-action-receipt {
+      --ex-paper: #18161E;
+      --ex-slip: #221F2A;
       --ex-ink: #EDE6DC;
-      --ex-muted: #C2B8AC;
-      --ex-rule: #3A3548;
+      --ex-muted: #A8A095;
+      --ex-rule: #322E3D;
       --ex-signal: #8FD4B6;
-      --ex-accent: #8FD4B6;
+      --ex-accent: #7AD9B6;
       --ex-warn: #F09D82;
-      --ex-key-top: #262331;
-      --ex-key-side: #3A3548;
+      --ex-amber: #D4963E;
     }
-    #ex-action-receipt .ex-sr-radio {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-    #ex-action-receipt .ex-keybar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-bottom: 0.95rem;
-      border-bottom: 1px solid var(--ex-rule);
-    }
-    #ex-action-receipt .ex-bench-kicker {
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--ex-muted);
-    }
-    #ex-action-receipt .ex-keys {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    #ex-action-receipt .ex-keycap {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.45rem 0.78rem;
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.73rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ex-ink);
-      background: var(--ex-key-top);
-      border: 1px solid var(--ex-ink);
-      border-radius: 2px;
-      box-shadow: 0 3px 0 var(--ex-key-side), 0 4px 0 var(--ex-ink);
-      cursor: pointer;
-      user-select: none;
-      transform: translateY(0);
-      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #ex-action-receipt .ex-pip {
-      width: 6px;
-      height: 6px;
-      background: var(--ex-muted);
-    }
-    #ex-action-receipt #sw-act-opaque:focus-visible ~ .ex-keybar label[for="sw-act-opaque"],
-    #ex-action-receipt #sw-act-scoped:focus-visible ~ .ex-keybar label[for="sw-act-scoped"] {
-      outline: 2px solid var(--ex-signal);
-      outline-offset: 3px;
-    }
-    #ex-action-receipt #sw-act-opaque:checked ~ .ex-keybar label[for="sw-act-opaque"] {
-      transform: translateY(3px);
-      box-shadow: 0 0 0 var(--ex-key-side), 0 1px 0 var(--ex-ink);
-      background: var(--ex-slip);
-      border-color: var(--ex-warn);
-    }
-    #ex-action-receipt #sw-act-opaque:checked ~ .ex-keybar label[for="sw-act-opaque"] .ex-pip {
-      background: var(--ex-warn);
-    }
-    #ex-action-receipt #sw-act-scoped:checked ~ .ex-keybar label[for="sw-act-scoped"] {
-      transform: translateY(3px);
-      box-shadow: 0 0 0 var(--ex-key-side), 0 1px 0 var(--ex-ink);
-      background: var(--ex-slip);
-      border-color: var(--ex-signal);
-    }
-    #ex-action-receipt #sw-act-scoped:checked ~ .ex-keybar label[for="sw-act-scoped"] .ex-pip {
-      background: var(--ex-signal);
-    }
-    #ex-action-receipt .ex-bench-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(236px, 0.95fr);
-      gap: 1.15rem;
-      align-items: stretch;
-      padding-top: 0.95rem;
-    }
+    :root[data-theme="dark"] #ex-action-receipt rect[fill="#FAF3EA"],
+    [data-theme="dark"] #ex-action-receipt rect[fill="#FAF3EA"] { fill: #18161E; }
+    :root[data-theme="light"] #ex-action-receipt rect[fill="#FAF3EA"],
+    [data-theme="light"] #ex-action-receipt rect[fill="#FAF3EA"] { fill: #FAF3EA; }
     #ex-action-receipt .diagram-desktop {
       display: block;
       width: 100%;
@@ -167,12 +109,8 @@ lede: Your assistant booked the flight, emailed the landlord and paid the bill. 
     }
     #ex-action-receipt .ex-mono {
       font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
-    #ex-action-receipt .st-opaque { display: none; }
-    #ex-action-receipt #sw-act-opaque:checked ~ .ex-bench-grid .st-scoped { display: none; }
-    #ex-action-receipt #sw-act-opaque:checked ~ .ex-bench-grid .st-opaque { display: inline; }
     #ex-action-receipt #ex-revoke-btn,
     #ex-action-receipt #ex-revoke-btn-m,
     #ex-action-receipt .ex-revoke-btn {
@@ -182,70 +120,21 @@ lede: Your assistant booked the flight, emailed the landlord and paid the bill. 
     #ex-action-receipt #ex-revoke-btn:hover rect,
     #ex-action-receipt #ex-revoke-btn:focus-visible rect,
     #ex-action-receipt #ex-revoke-btn-m:hover rect,
-    #ex-action-receipt #ex-revoke-btn-m:focus-visible rect {
-      fill: #0B3F30;
+    #ex-action-receipt #ex-revoke-btn-m:focus-visible rect,
+    #ex-action-receipt .ex-revoke-btn:hover rect,
+    #ex-action-receipt .ex-revoke-btn:focus-visible rect {
+      fill: var(--ex-signal);
     }
-    #ex-action-receipt .ex-receipt-printer {
-      position: relative;
-      padding: 0.75rem 0.85rem 0.75rem 1.35rem;
-      background: var(--ex-tape);
-      border-top: 2px dotted var(--ex-ink);
-      border-bottom: 2px dotted var(--ex-ink);
-      border-left: 1px dashed var(--ex-rule);
-      border-right: 1px dashed var(--ex-rule);
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.73rem;
-      line-height: 1.5;
-    }
-    #ex-action-receipt .ex-receipt-printer::before {
-      content: "o\Ao\Ao\Ao\Ao\Ao";
-      white-space: pre;
-      position: absolute;
-      left: 0.42rem;
-      top: 0.65rem;
-      font-size: 0.65rem;
-      line-height: 1.85;
-      color: var(--ex-muted);
-    }
-    #ex-action-receipt .ex-tape-head {
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding-bottom: 0.35rem;
-      margin-bottom: 0.4rem;
-      border-bottom: 1px dashed var(--ex-rule);
-    }
-    #ex-action-receipt .ex-tape-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.16rem 0;
-    }
-    #ex-action-receipt .ex-tape-k { color: var(--ex-muted); }
-    #ex-action-receipt .ex-tape-stamp {
-      margin-top: 0.45rem;
-      padding-top: 0.4rem;
-      border-top: 1px dashed var(--ex-rule);
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    #ex-action-receipt .tape-opaque { display: none; }
-    #ex-action-receipt #sw-act-opaque:checked ~ .ex-bench-grid .tape-scoped { display: none; }
-    #ex-action-receipt #sw-act-opaque:checked ~ .ex-bench-grid .tape-opaque { display: block; }
-    #ex-action-receipt .ink-warn { color: var(--ex-warn); }
-    #ex-action-receipt .ink-ok { color: var(--ex-signal); }
     #ex-action-receipt figcaption {
-      margin-top: 0.9rem;
-      padding-top: 0.7rem;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
       border-top: 1px solid var(--ex-rule);
-      font-size: 0.92rem;
-      line-height: 1.5;
+      font-size: 0.9rem;
+      line-height: 1.55;
       color: var(--ex-muted);
+      text-align: left;
     }
     @media (max-width: 640px) {
-      #ex-action-receipt .ex-bench-grid {
-        grid-template-columns: 1fr;
-      }
       #ex-action-receipt .diagram-desktop { display: none; }
       #ex-action-receipt .diagram-mobile { display: block; }
     }
@@ -255,153 +144,189 @@ lede: Your assistant booked the flight, emailed the landlord and paid the bill. 
     }
   </style>
 
-  <input type="radio" name="sw-action-receipt" id="sw-act-opaque" class="ex-sr-radio" />
-  <input type="radio" name="sw-action-receipt" id="sw-act-scoped" class="ex-sr-radio" checked />
+  <!-- Desktop SVG (viewBox 0 0 680 340) -->
+  <svg class="diagram-desktop" viewBox="0 0 680 340" width="100%" role="img" aria-labelledby="ex-action-receipt-title ex-action-receipt-desc">
+    <title id="ex-action-receipt-title">Comparison of an unsigned AI request and a signed action envelope with a checkable receipt</title>
+    <desc id="ex-action-receipt-desc">Side-by-side comparison showing an opaque unsigned request from an unknown AI with unbounded access and no stop switch on the left, versus a signed action envelope for M. Tremblay with a scoped task lease, a 15-minute expiry, a tamper-evident action receipt, and an interactive revoke button on the right.</desc>
 
-  <div class="ex-keybar">
-    <span class="ex-bench-kicker">Licence-plate wire &amp; receipt printer</span>
-    <div class="ex-keys">
-      <label for="sw-act-opaque" class="ex-keycap"><span class="ex-pip"></span>Black-box assistant</label>
-      <label for="sw-act-scoped" class="ex-keycap"><span class="ex-pip"></span>Scoped pass + signed receipt</label>
-    </div>
-  </div>
+    <!-- Left Card: Unsigned Mystery Request -->
+    <g>
+      <rect x="12" y="12" width="318" height="316" rx="16" fill="var(--ex-slip)" stroke="var(--ex-warn)" stroke-width="1.5"/>
+      <rect x="28" y="26" width="154" height="24" rx="12" fill="var(--ex-warn)"/>
+      <text class="ex-mono" x="105" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ex-paper)">Unsigned request</text>
+      <rect x="234" y="26" width="80" height="24" rx="12" fill="none" stroke="var(--ex-warn)" stroke-width="1"/>
+      <text x="274" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ex-ink)">Opaque act</text>
+      <line x1="28" y1="62" x2="314" y2="62" stroke="var(--ex-rule)" stroke-width="1"/>
 
-  <div class="ex-bench-grid">
-    <div class="ex-wire-stage">
-      <!-- Desktop SVG (viewBox 0 0 484 228) -->
-      <svg class="diagram-desktop" viewBox="0 0 484 228" width="100%" role="img" aria-labelledby="ex-action-receipt-title ex-action-receipt-desc">
-        <title id="ex-action-receipt-title">Comparison of an unsigned AI request and a signed action envelope with a checkable receipt</title>
-        <desc id="ex-action-receipt-desc">Frameless relay wire comparing a black-box assistant sending an unmarked request with unbounded access against a scoped pass for M. Tremblay with a licence plate, 120-second lease, signed receipt wire, and interactive revoke switch.</desc>
+      <!-- Left Row 1 -->
+      <rect x="28" y="72" width="286" height="44" rx="8" fill="none" stroke="var(--ex-rule)" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="88" font-size="11" font-weight="600" fill="var(--ex-muted)">1. Who is acting? (Principal)</text>
+      <text x="40" y="106" font-size="12" font-weight="600" fill="var(--ex-ink)">Unknown ("an AI")</text>
+      <line x1="171" y1="116" x2="171" y2="122" stroke="var(--ex-warn)" stroke-width="1.2"/>
+      <polygon points="168,118 171,122 174,118" fill="var(--ex-warn)"/>
 
-        <!-- Bare horizontal relay wire -->
-        <line x1="8" y1="88" x2="472" y2="88" stroke="var(--ex-rule)" stroke-width="1"/>
+      <!-- Left Row 2 -->
+      <rect x="28" y="122" width="286" height="44" rx="8" fill="none" stroke="var(--ex-rule)" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="138" font-size="11" font-weight="600" fill="var(--ex-muted)">2. What is allowed? (Task lease)</text>
+      <text x="40" y="156" font-size="12" fill="var(--ex-ink)">Unbounded access</text>
+      <line x1="171" y1="166" x2="171" y2="172" stroke="var(--ex-warn)" stroke-width="1.2"/>
+      <polygon points="168,168 171,172 174,168" fill="var(--ex-warn)"/>
 
-        <!-- State 1: Black-Box Assistant -->
-        <g class="st-opaque">
-          <rect x="8" y="34" width="194" height="92" fill="var(--ex-slip)" stroke="var(--ex-warn)" stroke-width="1.2" stroke-dasharray="4 3"/>
-          <text class="ex-mono" x="18" y="54" font-size="11" font-weight="700" fill="var(--ex-warn)">&#9632; UNMARKED PLATE</text>
-          <text x="18" y="76" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Principal: Unknown ("an AI")</text>
-          <text x="18" y="96" font-size="11" fill="var(--ex-muted)">Lease: Unbounded access</text>
-          <text x="18" y="114" font-size="11" fill="var(--ex-muted)">Cutoff: No stop switch</text>
+      <!-- Left Row 3 -->
+      <rect x="28" y="172" width="286" height="44" rx="8" fill="none" stroke="var(--ex-rule)" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="188" font-size="11" font-weight="600" fill="var(--ex-muted)">Time limit</text>
+      <text x="40" y="206" font-size="12" fill="var(--ex-ink)">None (runs until noticed)</text>
 
-          <line x1="202" y1="80" x2="286" y2="80" stroke="var(--ex-warn)" stroke-width="2" stroke-dasharray="4 3"/>
-          <text class="ex-mono" x="244" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ex-warn)">UNSIGNED</text>
+      <!-- Left Row 4 -->
+      <rect x="28" y="222" width="286" height="44" rx="8" fill="none" stroke="var(--ex-rule)" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="238" font-size="11" font-weight="600" fill="var(--ex-muted)">3. What did it do? (Receipt)</text>
+      <text x="40" y="256" font-size="12" font-weight="600" fill="var(--ex-ink)">Control: No single switch to stop</text>
 
-          <rect x="286" y="34" width="186" height="92" fill="var(--ex-paper)" stroke="var(--ex-warn)" stroke-width="1.2"/>
-          <text class="ex-mono" x="296" y="54" font-size="11" font-weight="700" fill="var(--ex-warn)">RAIL BOOKING DESK</text>
-          <text x="296" y="76" font-size="11" fill="var(--ex-ink)">Cannot verify blessing</text>
-          <text x="296" y="96" font-size="11" fill="var(--ex-ink)">First-class billed silently</text>
-          <text x="296" y="114" font-size="11" font-weight="600" fill="var(--ex-warn)">Status: No checkable receipt</text>
-        </g>
+      <!-- Left Footer Status -->
+      <rect x="28" y="278" width="286" height="34" rx="17" fill="none" stroke="var(--ex-warn)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="171" y="299" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Status: No checkable receipt</text>
+    </g>
 
-        <!-- State 2: Scoped Pass + Signed Receipt -->
-        <g class="st-scoped">
-          <rect x="8" y="26" width="194" height="104" fill="var(--ex-slip)" stroke="var(--ex-signal)" stroke-width="1.3"/>
-          <text class="ex-mono" x="18" y="46" font-size="11" font-weight="700" fill="var(--ex-signal)">&#9632; LICENCE PLATE #MT-04</text>
-          <text x="18" y="68" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Principal: M. Tremblay</text>
-          <text x="18" y="88" font-size="11" fill="var(--ex-ink)">Pass: Standard rail seat only</text>
-          <text x="18" y="108" font-size="11" fill="var(--ex-muted)">Lease window: TTL 120s</text>
+    <!-- Right Card: Accountable Action Envelope & Receipt -->
+    <g>
+      <rect x="350" y="12" width="318" height="316" rx="16" fill="none" stroke="var(--ex-signal)" stroke-width="1.75"/>
+      <rect x="366" y="26" width="182" height="24" rx="12" fill="var(--ex-signal)"/>
+      <text class="ex-mono" x="457" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ex-paper)">Signed action envelope</text>
+      <rect x="558" y="26" width="94" height="24" rx="12" fill="var(--ex-slip)" stroke="var(--ex-accent)" stroke-width="1"/>
+      <text x="605" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ex-signal)">Checkable</text>
+      <line x1="366" y1="62" x2="652" y2="62" stroke="var(--ex-rule)" stroke-width="1"/>
 
-          <line x1="202" y1="78" x2="286" y2="78" stroke="var(--ex-signal)" stroke-width="2"/>
-          <polygon points="286,78 278,73 278,83" fill="var(--ex-signal)"/>
-          <text class="ex-mono" x="244" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ex-signal)">SIGNED</text>
+      <!-- Right Row 1 -->
+      <rect x="366" y="72" width="286" height="44" rx="8" fill="var(--ex-slip)" stroke="var(--ex-accent)" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="88" font-size="11" font-weight="600" fill="var(--ex-accent)">1. Who is acting? (Principal)</text>
+      <text x="378" y="106" font-size="12" font-weight="600" fill="var(--ex-ink)">M. Tremblay (verified person)</text>
+      <line x1="509" y1="116" x2="509" y2="122" stroke="var(--ex-signal)" stroke-width="1.2"/>
+      <polygon points="506,118 509,122 512,118" fill="var(--ex-signal)"/>
 
-          <rect x="286" y="26" width="186" height="104" fill="var(--ex-paper)" stroke="var(--ex-signal)" stroke-width="1.3"/>
-          <text class="ex-mono" x="296" y="46" font-size="11" font-weight="700" fill="var(--ex-signal)">VERIFIED RELAY GATE</text>
-          <text x="296" y="68" font-size="11" fill="var(--ex-ink)">Upgrade blocked by scope</text>
-          <text x="296" y="88" font-size="11" fill="var(--ex-ink)">Dual-signed receipt logged</text>
-          <text x="296" y="108" font-size="11" font-weight="600" fill="var(--ex-signal)">Portable copy in your log</text>
+      <!-- Right Row 2 -->
+      <rect x="366" y="122" width="286" height="44" rx="8" fill="var(--ex-slip)" stroke="var(--ex-accent)" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="138" font-size="11" font-weight="600" fill="var(--ex-accent)">2. What is allowed? (Task lease)</text>
+      <text x="378" y="156" font-size="12" fill="var(--ex-ink)">Book train ticket · Utility &amp; travel only</text>
+      <line x1="509" y1="166" x2="509" y2="172" stroke="var(--ex-signal)" stroke-width="1.2"/>
+      <polygon points="506,168 509,172 512,168" fill="var(--ex-signal)"/>
 
-          <!-- Live Hardware Kill-Switch & Lease Status wired to site.js -->
-          <rect x="8" y="156" width="248" height="34" rx="2" fill="#0B3F30"/>
-          <text id="ex-receipt-status" class="ex-receipt-status" x="132" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#FAF3EA">Status: Active lease</text>
+      <!-- Right Row 3 -->
+      <rect x="366" y="172" width="286" height="44" rx="8" fill="var(--ex-slip)" stroke="var(--ex-accent)" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="188" font-size="11" font-weight="600" fill="var(--ex-accent)">Time limit</text>
+      <text x="378" y="206" font-size="12" fill="var(--ex-ink)">Expires in 15 min (14:30 UTC)</text>
 
-          <g id="ex-revoke-btn" class="ex-revoke-btn" role="button" tabindex="0" aria-pressed="false" aria-controls="ex-receipt-status" aria-label="Revoke task lease">
-            <rect x="268" y="156" width="112" height="34" rx="2" fill="#963E1D" stroke="#0B3F30" stroke-width="1.2"/>
-            <text x="324" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#FAF3EA">Revoke</text>
-          </g>
-        </g>
-      </svg>
+      <!-- Right Row 4 -->
+      <rect x="366" y="222" width="286" height="44" rx="8" fill="var(--ex-slip)" stroke="var(--ex-accent)" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="238" font-size="11" font-weight="600" fill="var(--ex-accent)">3. What did it do? (Receipt)</text>
+      <text x="378" y="256" font-size="12" font-weight="600" fill="var(--ex-signal)">Step logged · Tamper-evident postmark</text>
 
-      <!-- Mobile SVG (viewBox 0 0 330 260) -->
-      <svg class="diagram-mobile" viewBox="0 0 330 260" width="100%" role="img" aria-labelledby="ex-action-receipt-m-title ex-action-receipt-m-desc">
-        <title id="ex-action-receipt-m-title">Comparison of an unsigned AI request and a signed action envelope with a checkable receipt</title>
-        <desc id="ex-action-receipt-m-desc">Stacked mobile relay schematic comparing an unmarked black-box assistant request with a scoped licence-plate pass for M. Tremblay and an interactive revoke switch.</desc>
+      <!-- Right Footer Status Badge & Interactive Revoke Pill -->
+      <rect x="366" y="278" width="184" height="34" rx="17" fill="var(--ex-signal)"/>
+      <text id="ex-receipt-status" class="ex-receipt-status" x="458" y="299" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ex-paper)">Status: Active lease</text>
 
-        <g class="st-opaque">
-          <rect x="10" y="12" width="298" height="96" fill="var(--ex-slip)" stroke="var(--ex-warn)" stroke-width="1.2" stroke-dasharray="4 3"/>
-          <text class="ex-mono" x="20" y="32" font-size="11" font-weight="700" fill="var(--ex-warn)">UNMARKED PLATE</text>
-          <text x="20" y="54" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Principal: Unknown AI</text>
-          <text x="20" y="74" font-size="11" fill="var(--ex-muted)">Scope: Unbounded access</text>
-          <text x="20" y="94" font-size="11" fill="var(--ex-warn)">No stop switch or receipt</text>
+      <g id="ex-revoke-btn" class="ex-revoke-btn" role="button" tabindex="0" aria-pressed="false" aria-controls="ex-receipt-status" aria-label="Revoke task lease">
+        <rect x="558" y="278" width="94" height="34" rx="17" fill="var(--ex-warn)" stroke="var(--ex-signal)" stroke-width="1.5"/>
+        <text x="605" y="299" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ex-paper)">Revoke</text>
+      </g>
+    </g>
+  </svg>
 
-          <line x1="159" y1="108" x2="159" y2="136" stroke="var(--ex-warn)" stroke-width="2" stroke-dasharray="3 2"/>
-          <polygon points="155,134 163,134 159,140" fill="var(--ex-warn)"/>
+  <!-- Mobile SVG (viewBox 0 0 330 650) -->
+  <svg class="diagram-mobile" viewBox="0 0 330 650" width="100%" role="img" aria-labelledby="ex-action-receipt-m-title ex-action-receipt-m-desc">
+    <title id="ex-action-receipt-m-title">Comparison of an unsigned AI request and a signed action envelope with a checkable receipt</title>
+    <desc id="ex-action-receipt-m-desc">Stacked mobile comparison showing an opaque unsigned request from an unknown AI with unbounded access on top, versus a signed action envelope for M. Tremblay with a scoped task lease, a 15-minute expiry, a tamper-evident action receipt, and an interactive revoke button below.</desc>
 
-          <rect x="10" y="140" width="298" height="84" fill="var(--ex-paper)" stroke="var(--ex-warn)" stroke-width="1.2"/>
-          <text class="ex-mono" x="20" y="160" font-size="11" font-weight="700" fill="var(--ex-warn)">OPAQUE OUTCOME</text>
-          <text x="20" y="182" font-size="11" fill="var(--ex-ink)">Service guesses permission</text>
-          <text x="20" y="204" font-size="11" fill="var(--ex-warn)">No checkable record kept</text>
-        </g>
+    <!-- Top Card: Unsigned Mystery Request -->
+    <g>
+      <rect x="10" y="10" width="298" height="298" rx="12" fill="var(--ex-slip)" stroke="var(--ex-warn)" stroke-width="1.5"/>
+      <rect x="18" y="22" width="150" height="22" rx="11" fill="var(--ex-warn)"/>
+      <text class="ex-mono" x="93" y="37" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ex-paper)">Unsigned request</text>
+      <rect x="206" y="22" width="86" height="22" rx="11" fill="none" stroke="var(--ex-warn)" stroke-width="1"/>
+      <text x="249" y="37" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ex-ink)">Opaque act</text>
+      <line x1="18" y1="52" x2="296" y2="52" stroke="var(--ex-rule)" stroke-width="1"/>
 
-        <g class="st-scoped">
-          <rect x="10" y="12" width="298" height="88" fill="var(--ex-slip)" stroke="var(--ex-signal)" stroke-width="1.3"/>
-          <text class="ex-mono" x="20" y="32" font-size="11" font-weight="700" fill="var(--ex-signal)">PLATE #MT-04</text>
-          <text x="20" y="54" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Principal: M. Tremblay</text>
-          <text x="20" y="74" font-size="11" fill="var(--ex-ink)">Pass: Standard rail seat</text>
-          <text x="20" y="92" font-size="11" fill="var(--ex-muted)">Lease window: TTL 120s</text>
+      <!-- Top Row 1 -->
+      <rect x="18" y="60" width="282" height="40" rx="8" fill="none" stroke="var(--ex-rule)" stroke-width="1"/>
+      <text class="ex-mono" x="28" y="74" font-size="11" font-weight="600" fill="var(--ex-muted)">1. Who is acting? (Principal)</text>
+      <text x="28" y="90" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Unknown ("an AI")</text>
+      <line x1="159" y1="100" x2="159" y2="108" stroke="var(--ex-warn)" stroke-width="1.2"/>
+      <polygon points="156,104 159,108 162,104" fill="var(--ex-warn)"/>
 
-          <line x1="159" y1="100" x2="159" y2="122" stroke="var(--ex-signal)" stroke-width="2"/>
-          <polygon points="155,120 163,120 159,126" fill="var(--ex-signal)"/>
+      <!-- Top Row 2 -->
+      <rect x="18" y="108" width="282" height="40" rx="8" fill="none" stroke="var(--ex-rule)" stroke-width="1"/>
+      <text class="ex-mono" x="28" y="122" font-size="11" font-weight="600" fill="var(--ex-muted)">2. What is allowed? (Task lease)</text>
+      <text x="28" y="138" font-size="11.5" fill="var(--ex-ink)">Unbounded access</text>
+      <line x1="159" y1="148" x2="159" y2="156" stroke="var(--ex-warn)" stroke-width="1.2"/>
+      <polygon points="156,152 159,156 162,152" fill="var(--ex-warn)"/>
 
-          <rect x="10" y="126" width="298" height="66" fill="var(--ex-paper)" stroke="var(--ex-signal)" stroke-width="1.3"/>
-          <text class="ex-mono" x="20" y="146" font-size="11" font-weight="700" fill="var(--ex-signal)">VERIFIED RELAY</text>
-          <text x="20" y="168" font-size="11" fill="var(--ex-ink)">Dual-signed receipt logged</text>
+      <!-- Top Row 3 -->
+      <rect x="18" y="156" width="282" height="40" rx="8" fill="none" stroke="var(--ex-rule)" stroke-width="1"/>
+      <text class="ex-mono" x="28" y="170" font-size="11" font-weight="600" fill="var(--ex-muted)">Time limit</text>
+      <text x="28" y="186" font-size="11.5" fill="var(--ex-ink)">None (runs until noticed)</text>
 
-          <line x1="159" y1="192" x2="159" y2="204" stroke="var(--ex-signal)" stroke-width="1.5"/>
-          <polygon points="155,202 163,202 159,208" fill="var(--ex-signal)"/>
+      <!-- Top Row 4 -->
+      <rect x="18" y="204" width="282" height="40" rx="8" fill="none" stroke="var(--ex-rule)" stroke-width="1"/>
+      <text class="ex-mono" x="28" y="218" font-size="11" font-weight="600" fill="var(--ex-muted)">3. What did it do? (Receipt)</text>
+      <text x="28" y="234" font-size="11" font-weight="600" fill="var(--ex-ink)">Control: No single switch to stop</text>
 
-          <rect x="10" y="208" width="192" height="34" rx="2" fill="#0B3F30"/>
-          <text id="ex-receipt-status-m" class="ex-receipt-status" x="106" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#FAF3EA">Status: Active lease</text>
+      <!-- Top Footer Status -->
+      <rect x="18" y="254" width="282" height="32" rx="16" fill="none" stroke="var(--ex-warn)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="159" y="274" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ex-ink)">Status: No checkable receipt</text>
+    </g>
 
-          <g id="ex-revoke-btn-m" class="ex-revoke-btn" role="button" tabindex="0" aria-pressed="false" aria-controls="ex-receipt-status-m" aria-label="Revoke task lease">
-            <rect x="210" y="208" width="90" height="34" rx="2" fill="#963E1D" stroke="#0B3F30" stroke-width="1.2"/>
-            <text x="255" y="230" text-anchor="middle" font-size="12" font-weight="600" fill="#FAF3EA">Revoke</text>
-          </g>
-        </g>
-      </svg>
-    </div>
+    <!-- Bottom Card: Accountable Action Envelope & Receipt -->
+    <g>
+      <rect x="10" y="324" width="298" height="316" rx="12" fill="#FAF3EA" stroke="var(--ex-signal)" stroke-width="1.75"/>
+      <rect x="18" y="336" width="170" height="22" rx="11" fill="var(--ex-signal)"/>
+      <text class="ex-mono" x="103" y="351" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ex-paper)">Signed action envelope</text>
+      <rect x="198" y="336" width="94" height="22" rx="11" fill="var(--ex-slip)" stroke="var(--ex-accent)" stroke-width="1"/>
+      <text x="245" y="351" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ex-signal)">Checkable</text>
+      <line x1="18" y1="366" x2="296" y2="366" stroke="var(--ex-rule)" stroke-width="1"/>
 
-    <div class="ex-receipt-printer">
-      <div class="tape-opaque">
-        <div class="ex-tape-head ink-warn">&#9632; Receipt tape &#183; blank</div>
-        <div class="ex-tape-row"><span class="ex-tape-k">SCOPE</span><span class="ink-warn">UNBOUNDED</span></div>
-        <div class="ex-tape-row"><span class="ex-tape-k">TTL</span><span class="ink-warn">NONE (OPEN)</span></div>
-        <div class="ex-tape-row"><span class="ex-tape-k">DIGEST</span><span class="ink-warn">UNSIGNED</span></div>
-        <div class="ex-tape-row"><span class="ex-tape-k">PRINCIPAL</span><span>UNKNOWN</span></div>
-        <div class="ex-tape-stamp ink-warn">Out-of-band stamp: Missing</div>
-      </div>
-      <div class="tape-scoped">
-        <div class="ex-tape-head ink-ok">&#9632; Action receipt #A94F</div>
-        <div class="ex-tape-row"><span class="ex-tape-k">SCOPE</span><span>rail_std_seat</span></div>
-        <div class="ex-tape-row"><span class="ex-tape-k">TTL</span><span class="ink-ok">120s (BOUNDED)</span></div>
-        <div class="ex-tape-row"><span class="ex-tape-k">DIGEST</span><span>9f4a..c21e</span></div>
-        <div class="ex-tape-row"><span class="ex-tape-k">HOLDER</span><span>M. Tremblay</span></div>
-        <div class="ex-tape-stamp ink-ok">Out-of-band stamp: Verified</div>
-      </div>
-    </div>
-  </div>
+      <!-- Bottom Row 1 -->
+      <rect x="18" y="374" width="282" height="40" rx="8" fill="var(--ex-slip)" stroke="var(--ex-accent)" stroke-width="1"/>
+      <text class="ex-mono" x="28" y="388" font-size="11" font-weight="600" fill="var(--ex-accent)">1. Who is acting? (Principal)</text>
+      <text x="28" y="404" font-size="11.5" font-weight="600" fill="var(--ex-ink)">M. Tremblay (verified person)</text>
+      <line x1="159" y1="414" x2="159" y2="422" stroke="var(--ex-signal)" stroke-width="1.2"/>
+      <polygon points="156,418 159,422 162,418" fill="var(--ex-signal)"/>
 
-  <figcaption>An unsigned request leaves services guessing who is acting. A signed action envelope attaches a licence plate, sets a 120-second valet lease you can revoke in one tap, and prints a checkable receipt.</figcaption>
+      <!-- Bottom Row 2 -->
+      <rect x="18" y="422" width="282" height="40" rx="8" fill="var(--ex-slip)" stroke="var(--ex-accent)" stroke-width="1"/>
+      <text class="ex-mono" x="28" y="436" font-size="11" font-weight="600" fill="var(--ex-accent)">2. What is allowed? (Task lease)</text>
+      <text x="28" y="452" font-size="11.5" fill="var(--ex-ink)">Book train ticket · Scoped travel</text>
+      <line x1="159" y1="462" x2="159" y2="470" stroke="var(--ex-signal)" stroke-width="1.2"/>
+      <polygon points="156,466 159,470 162,466" fill="var(--ex-signal)"/>
+
+      <!-- Bottom Row 3 -->
+      <rect x="18" y="470" width="282" height="40" rx="8" fill="var(--ex-slip)" stroke="var(--ex-accent)" stroke-width="1"/>
+      <text class="ex-mono" x="28" y="484" font-size="11" font-weight="600" fill="var(--ex-accent)">Time limit</text>
+      <text x="28" y="500" font-size="11.5" fill="var(--ex-ink)">Expires in 15 min (14:30 UTC)</text>
+
+      <!-- Bottom Row 4 -->
+      <rect x="18" y="518" width="282" height="40" rx="8" fill="var(--ex-slip)" stroke="var(--ex-accent)" stroke-width="1"/>
+      <text class="ex-mono" x="28" y="532" font-size="11" font-weight="600" fill="var(--ex-accent)">3. What did it do? (Receipt)</text>
+      <text x="28" y="548" font-size="11" font-weight="600" fill="var(--ex-signal)">Step logged · Tamper-evident receipt</text>
+
+      <!-- Bottom Footer Status Badge & Interactive Revoke Pill -->
+      <rect x="18" y="568" width="180" height="34" rx="17" fill="var(--ex-signal)"/>
+      <text id="ex-receipt-status-m" class="ex-receipt-status" x="108" y="589" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ex-paper)">Status: Active lease</text>
+
+      <g id="ex-revoke-btn-m" class="ex-revoke-btn" role="button" tabindex="0" aria-pressed="false" aria-controls="ex-receipt-status-m" aria-label="Revoke task lease">
+        <rect x="206" y="568" width="86" height="34" rx="17" fill="var(--ex-warn)" stroke="var(--ex-signal)" stroke-width="1.5"/>
+        <text x="249" y="589" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ex-paper)">Revoke</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>An unsigned request leaves services guessing who is acting. A signed action envelope names the responsible person, sets a bounded lease, and leaves an auditable receipt.</figcaption>
 </figure>
 
 <p>We think every action an agent takes should travel inside a signed action envelope that answers three small questions.</p>
 
-<p><strong>1. Who is it acting for? (The notarized letter.)</strong> Never just "an AI". A real person, household, clinic, or organisation must stand behind the software. Think of it like a notarized power-of-attorney letter for a single errand: it names the person represented and carries a signature nobody can forge.</p>
+<p><strong>1. Who is it acting for? (The notarized letter.)</strong> Never merely "an AI". A real person, household, clinic, or organisation must stand behind the software.<sup><a href="#fn7">7</a></sup> Think of it like a notarized power-of-attorney letter for a single errand: it names the person represented and carries a signature nobody can forge.</p>
 
 <p><strong>2. What is it allowed to do? (The hotel valet key.)</strong> When you hand a valet your car at a hotel, you don't hand over the master key to your house. You hand over a valet key that parks the car for twenty minutes, cannot open the trunk, and stops working afterwards.</p>
 
-<p>A task lease works the same way, travelling with the action and expiring automatically. We explore why scoped keys beat master passwords in <a href="/blog/power-on-loan-not-owned/">AI agents should hold permissions that expire</a>.</p>
+<p>A task lease works the same way, travelling with the action and expiring automatically.<sup><a href="#fn6">6</a></sup> We explore why scoped keys beat master passwords in <a href="/blog/power-on-loan-not-owned/">AI agents should hold permissions that expire</a>.</p>
 
 <p><strong>3. What did it actually do? (The itemized receipt.)</strong> Every step leaves a plain, dated record listing what was requested, what was agreed, and which rule allowed it. That itemized receipt is signed by both sides and stored where neither the software nor its maker can alter it afterwards.</p>
 
@@ -411,7 +336,9 @@ lede: Your assistant booked the flight, emailed the landlord and paid the bill. 
 
 <p>To see why this matters in daily life, walk through three situations where software assistants are already stepping in.</p>
 
-<p><strong>A travel rebooking gone wrong.</strong> Suppose an ice storm cancels your evening train home, and your assistant tries to rebook you on the next departure. The rail company's system offers two seats: a flexible standard ticket and a non-refundable first-class upgrade. Without an action receipt, if you wake up to a steep charge on your statement, you are stuck in a circular argument. The rail company says you clicked confirm; your assistant says the form was unclear.</p>
+<p><strong>A travel rebooking gone wrong.</strong> Suppose an ice storm cancels your evening train home, and your assistant tries to rebook you on the next departure. The rail system offers a flexible standard ticket and a non-refundable first-class upgrade.</p>
+
+<p>Without an action receipt, waking up to a steep charge traps you in a circular argument. The rail company says you clicked confirm; your assistant says the form was unclear.</p>
 
 <p>With a signed action envelope, the trail is unambiguous. Your task lease states plainly that the assistant had permission only to rebook a standard seat under a set limit within thirty minutes of the cancellation. If the rail system charged you for first class anyway, the signed receipt proves the rail system ignored the lease boundary. If your assistant exceeded its instructions, its own receipt shows the error immediately.</p>
 
@@ -421,27 +348,43 @@ lede: Your assistant booked the flight, emailed the landlord and paid the bill. 
 
 <p><strong>A small business supplier order.</strong> Finally, imagine you run a neighbourhood bakery and use an inventory assistant to reorder flour and butter from two regional mills each week. One morning, a faulty spreadsheet or a supplier's pricing glitch causes the mill's automated agent to quote triple the normal wholesale price for fifty sacks of flour.</p>
 
-<p>If your assistant had your master bank login, that order could empty your operating account before the ovens warmed up. Because the assistant carries a bounded task lease, the order halts at the gate the moment the quote crosses your normal wholesale ceiling.</p>
+<p>If your assistant had your master bank login, that order could empty your operating account before the ovens warmed up. Because the assistant carries a bounded task lease, the order halts at the gate the moment the quote crosses your wholesale ceiling.</p>
 
-<p>Better still, you have a single revoke switch on your phone, like the one in the diagram above, that cancels the assistant's active lease in a tap. When your assistant makes a mistake, or another agent oversteps, you can see it, prove it and fix it without arguing with a chatbot.</p>
+<p>Better still, you have a single revoke switch on your phone, like the one in the diagram above, that cancels the active lease in a tap.</p>
+
+<p>When an assistant makes a mistake or another agent oversteps, having a verifiable receipt lets you prove what happened and reverse the change. You avoid arguing with a chatbot over unrecorded actions.</p>
 
 <h2>Why this matters more as agents talk to each other</h2>
 
-<p>Today, most agents still act on websites built for human eyes. Soon, far more of them will deal directly with other agents on dedicated machine channels, a shift we describe in <a href="/blog/the-internet-needs-a-second-road/">Why the internet needs a second road</a>. Your assistant will negotiate with a store's assistant, which will check stock with a warehouse assistant and confirm terms with a credit union's assistant. That chain takes seconds. It is also a conversation no human being is watching live.</p>
+<p>Today, most agents still act on websites built for human eyes. Soon, far more of them will deal directly with other agents on dedicated machine channels, a shift we describe in <a href="/blog/the-internet-needs-a-second-road/">Why the internet needs a second road</a>.</p>
+
+<p>Your assistant will negotiate with a store's assistant, check stock with a warehouse assistant, and confirm terms with a credit union's assistant. That chain takes seconds, and no human being watches it live.</p>
 
 <p>When every party in the room is software, the receipt is the only witness. If that record is missing, or if the largest platform in the room can edit the log afterwards, then truth becomes whatever the strongest system claims happened. We shouldn't drift into that world by accident.</p>
 
 <h2>What's already happening, and what isn't</h2>
 
-<p>The good news is that technical foundations for this are already taking shape. Internet standards groups are drafting rules for how software workloads prove who they represent and exchange narrowly scoped permission tokens without sharing master passwords.<sup><a href="#fn2">2</a>, <a href="#fn3">3</a></sup> Several software makers are also adding activity logs and confirmation prompts to their assistants.</p>
+<p>The good news is that technical foundations for this are already taking shape. Internet standards groups are drafting rules for how software workloads prove who they represent and exchange narrowly scoped permission tokens that replace master passwords.<sup><a href="#fn2">2</a>, <a href="#fn3">3</a></sup> Several software makers are also adding activity logs and confirmation prompts to their assistants.</p>
 
-<p>What is still missing is a shared civic rule: every agent action should leave a signed, portable receipt that you hold yourself. Right now, most activity logs sit locked inside the servers of the company running the assistant. Putting a tamper-evident copy of that receipt in your hands is the piece we are building, because fair dispute resolution depends on it.</p>
+<p>Researchers have started building the pieces. Asiri Dalugoda's Human Delegation Provenance proposal records each handoff between agents as a signed step that anyone can check offline, with no central registry.<sup><a href="#fn4">4</a></sup> Another team tied each claim an assistant shows you to the exact actions that produced it. In their tests, this caught 1,275 of 1,280 attempts to swap in a different action.<sup><a href="#fn5">5</a></sup></p>
 
-<p>We also want to be honest about the hardest unsolved problem. A receipt proves what was written down and signed, not that every covert side-channel was written down. Two badly behaved agents could, in principle, keep a second set of books off the record. Catching unreported actions requires cross-checking independent clues, an open problem we explore in <a href="/blog/open-problems-we-would-love-help-with/">Open problems we would love help with</a>.</p>
+<p>Two further studies show why action receipts must also cover internal handoffs and server caches inside an assistant's software harness. Deep Shah and Nehal Kathrotia showed that auditing all eight internal state transfers across summaries, saved memory, and tool boundaries catches 98.3% of multi-step violations with zero false alarms.<sup><a href="#fn10">10</a></sup></p>
+
+<p>Guijia Zhang and Harry Yang showed that when an assistant rolls back a failed action, flushing leftover server working memory keeps the aborted step from leaking into the next attempt.<sup><a href="#fn11">11</a></sup></p>
+
+<p>What is still missing is a shared civic rule: every agent action should leave a signed, portable receipt that you hold yourself. Right now, most activity logs sit locked inside the servers of the company running the assistant.</p>
+
+<p>Putting a tamper-evident copy of that receipt in your hands is the piece we are building, because fair dispute resolution depends on it. To see practical action cards that demand verified execution receipts, explore <a href="/labs/shared-horizon/">Shared Horizon</a>.</p>
+
+<p>We also want to be honest about the hardest unsolved problems. A receipt proves what was written down and signed, never that every covert side-channel was logged or that a room sensor saw the truth before signing.<sup><a href="#fn8">8</a></sup></p>
+
+<p>Two colluding agents could still keep a second set of books off the record. Public claims therefore need checks across genuinely independent witnesses, an open problem we explore in <a href="/blog/open-problems-we-would-love-help-with/">Open problems we would love help with</a>.<sup><a href="#fn9">9</a></sup></p>
 
 <h2>Where this leaves you</h2>
 
-<p>You don't need to be a software engineer to ask the right questions. Before you let an AI assistant book, buy, or message in your name, ask three things: <em>Can I limit what it is allowed to do? Can I revoke its permission in one click? And do I get a receipt I can check that nobody can alter later?</em> If the answer is no, you deserve to know that upfront.</p>
+<p>You don't need to be a software engineer to ask the right questions. Before you let an AI assistant book, buy, or message in your name, ask three things.</p>
+
+<p><em>Can I limit what it is allowed to do? Can I revoke its permission in one click? And do I get a receipt I can check that nobody can alter later?</em> If the answer is no, you deserve to know that upfront.</p>
 
 <p>Helpful AI could give us back hours of our week to spend with the people and work we actually care about. Keeping a licence plate, a valet key, and an itemized receipt on every automated errand is simply how we make sure our assistants stay accountable to us.</p>
 
@@ -449,8 +392,10 @@ lede: Your assistant booked the flight, emailed the landlord and paid the bill. 
   <details>
     <summary>For researchers</summary>
     <div>
-      <p>Our signed action envelope combines Object-Capability delegation and expiring capability lease checks (Jack B. Dennis and Earl C. Van Horn; Dennis &amp; Van Horn, 1966) across the personal Markov blanket (Karl Friston; Friston, 2010; Friston, 2013) with OAuth 2.0 Token Exchange (RFC 8693), WIMSE workload identity credentials, and Proof-Carrying authorization manifests (Necula, 1997). Within CIN's five-primitive architecture, wearable and ambient sensors form an egocentric and ambient perceptual sensorium synchronized in hardware Device Time with self-assessed observation confidence and PUF, TCG DICE, DMTF SPDM, and IETF RATS (RFC 9334) attestation. An optical data diode and IEC 61508 dead-man relays isolate physical actuators under analog transduction realism, because Signed Is Not True across the analog hole (Kevin Fu and Wenyuan Xu, 2018; <a href="/labs/sensor-boundary/">/labs/sensor-boundary/</a>). Personal history remains encrypted inside a local append-only C2PA v2.1 and Merkle episodic memory vault (Endel Tulving, 1972) served by a monogamous 1:1 personal cognitive model and cybernetic exocortex (Joscha Bach, 2009; Extended Mind, Andy Clark and David Chalmers; Clark &amp; Chalmers, 1998; Good Regulator theorem, Conant &amp; Ashby, 1970; interventional causal inference <code>do(x)</code>, Pearl, 2009; compiler-trust verification, Thompson, 1984) bound as a statutory information fiduciary (Jack Balkin; Balkin, 2016) that preserves unassisted competence.<sup><a href="#fn4">4</a></sup></p>
-      <p>At the boundary between the Private Autobiographical Ledger and the Public Attestation and Escrow Ledger (Public Attestation &amp; Escrow Ledger), each task lease is a time-bounded, attenuate-only capability token bound to a verifiable principal with selective zero-knowledge (ZK) proofs. Every state-mutating request and response is dual-signed using HTTP Message Signatures (RFC 9421), logged via verifiable IETF SCITT (RFC 9943) receipts (<a href="/labs/protocol-inspector/">/labs/protocol-inspector/</a>), and corroborated across independent sensor classes by Byzantine quorum (<code>k &gt;= 3f + 1</code>). Cooperative and merit-bonded tasks settle across the Wide Network Ledger to sustain Universal Basic Services, plural value accounting (Jacob Meluso et al., 2025), reciprocal mutual credit clearing (James Stodder, 2009), Meidner share-issuance funds (Rudolf Meidner, 1978), frontier-lab overlays (Bracale Syrnikov et al., 2026), and polycentric Ostrom commons self-rule (Elinor Ostrom; Ostrom, 1990; <a href="/labs/shared-horizon/">/labs/shared-horizon/</a>).<sup><a href="#fn5">5</a></sup></p>
+      <p>Within CIN's five-primitive functional deliverable, our signed action envelope combines Object-Capability delegation and expiring capability lease bounds (Dennis &amp; Van Horn, 1966<sup><a href="#fn6">6</a></sup>) with multi-hop delegation attenuation (Donno, Mehmood, &amp; Kralevska, 2026, <code>arXiv:2611.07050</code>), OAuth 2.0 Token Exchange (RFC 8693<sup><a href="#fn2">2</a></sup>), WIMSE workload identity credentials, selective zero-knowledge (<code>ZK</code>) proofs, and Proof-Carrying authorization manifests (Necula, 1997<sup><a href="#fn6">6</a></sup>).</p>
+      <p>Each task lease is a time-bounded capability token crossing a personal Markov blanket (Karl Friston; Friston, 2010; Friston, 2013<sup><a href="#fn7">7</a></sup>) and multiscale cognitive light cone (Michael Levin, 2019) that separates the Private Autobiographical Ledger and its local append-only <code>C2PA</code>/Merkle episodic memory vault (Endel Tulving; Tulving, 1972) encrypted for the biological person from the Public Attestation &amp; Escrow Ledger (Public Attestation and Escrow Ledger).</p>
+      <p>Actions execute on behalf of a monogamous <code>1:1</code> personal cognitive model and cybernetic exocortex (Joscha Bach; Bach; Extended Mind, Andy Clark &amp; David Chalmers; Clark &amp; Chalmers, 1998) grounded in the Good Regulator theorem (Conant &amp; Ashby, 1970), interventional causal inference <code>do(x)</code> (Pearl, 2009), and compiler-trust reflection proofs (Thompson, 1984), acting as a statutory information fiduciary (Jack Balkin; Balkin, 2016<sup><a href="#fn7">7</a></sup>) protecting unassisted competence. Every handoff pairs Human Delegation Provenance (Dalugoda, 2026<sup><a href="#fn4">4</a></sup>), HTTP Message Signatures (RFC 9421<sup><a href="#fn3">3</a></sup>), and claim-anchored execution contracts (Hu et al., 2026<sup><a href="#fn5">5</a></sup>) catching 1,275 of 1,280 substitution attacks with eight-boundary harness state-transfer auditing (Shah &amp; Kathrotia, 2026, <code>arXiv:2611.23346</code><sup><a href="#fn10">10</a></sup>) and rollback KV-cache flushing (Zhang &amp; Yang, 2026, <code>arXiv:2608.15939</code><sup><a href="#fn11">11</a></sup>).</p>
+      <p>A multimodal egocentric and ambient perceptual sensorium of monotonic hardware <code>Device Time</code> sensors reporting self-assessed observation confidence attested via silicon peripheral roots (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, <code>IETF RATS</code> RFC 9334<sup><a href="#fn8">8</a></sup>), an optical data diode and optical data diodes, and <code>IEC 61508</code> dead-man interlocks pairs with transduction realism (<em>Signed Is Not True</em> across the analog hole; Kevin Fu and Wenyuan Xu; Fu &amp; Xu, 2018<sup><a href="#fn8">8</a></sup>). Independent-class Byzantine corroboration (<code>k &gt;= 3f + 1</code>, Lamport, Shostak, &amp; Pease, 1982<sup><a href="#fn9">9</a></sup>) and <code>IETF SCITT</code> (<code>RFC 9943</code>) receipts anchor polycentric Wide Network Ledger governance (Elinor Ostrom; Ostrom, 1990; Ostrom, 2010) and frontier-lab overlays (Bracale Syrnikov et al., 2026) for Universal Basic Services, merit-bonded tasks and Jacob Meluso invisible-labor upkeep estimation, counter-cyclical reciprocal mutual credit (James Stodder; Stodder, 2009), and statutory Rudolf Meidner cooperative equity (Meidner, 1978). Inspect interactive walkthroughs in <a href="/labs/protocol-inspector/">Protocol Inspector</a>, <a href="/labs/sensor-boundary/">Sensor Boundary</a>, and <a href="/labs/shared-horizon/">Shared Horizon</a>.</p>
     </div>
   </details>
 </aside>
@@ -459,6 +404,12 @@ lede: Your assistant booked the flight, emailed the landlord and paid the bill. 
   <p id="fn1">1. Thomas Kwa, Ben West et al. (METR), <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">Measuring AI Ability to Complete Long Tasks</a> (19 March 2025); technical report: <a href="https://arxiv.org/abs/2503.14499">arXiv:2503.14499</a>.</p>
   <p id="fn2">2. IETF <a href="https://datatracker.ietf.org/wg/wimse/about/">Workload Identity in Multi-System Environments (WIMSE) Working Group charter</a>; Brian Campbell, Chuck Mortimore, Michael B. Jones and Yaron Y. Goland, <a href="https://www.rfc-editor.org/rfc/rfc8693">RFC 8693: OAuth 2.0 Token Exchange</a> (January 2020).</p>
   <p id="fn3">3. Annabelle Backman, Justin Richer and Manu Sporny, <a href="https://www.rfc-editor.org/rfc/rfc9421">RFC 9421: HTTP Message Signatures</a>, Internet Engineering Task Force (February 2024).</p>
-  <p id="fn4">4. Kevin Fu and Wenyuan Xu (2018), <a href="https://doi.org/10.1145/3176402">"Risks of Trusting the Physics of Sensors,"</a> <em>Communications of the ACM</em>, 61(2), 20–23; Henk Birkholz et al. (2023), <a href="https://www.rfc-editor.org/rfc/rfc9334">IETF RFC 9334: Remote ATtestation procedureS (RATS) Architecture</a>; Coalition for Content Provenance and Authenticity (2024), <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">C2PA Technical Specification v2.1</a>; Jack M. Balkin (2016), <a href="https://lawreview.law.ucdavis.edu/issues/49/4/lecture/information-fiduciaries-and-first-amendment">"Information Fiduciaries and the First Amendment,"</a> <em>UC Davis Law Review</em>, 49(4), 1183–1234.</p>
-  <p id="fn5">5. Karl Friston (2013), <a href="https://doi.org/10.1098/rsif.2013.0475">"Life as We Know It,"</a> <em>Journal of the Royal Society Interface</em>, 10(86), 20130475; Jack B. Dennis and Earl C. Van Horn (1966), <a href="https://doi.org/10.1145/365230.365252">"Programming Semantics for Multiprogrammed Computations,"</a> <em>Communications of the ACM</em>, 9(3), 143–155; Henk Birkholz et al. (2026), <a href="https://www.rfc-editor.org/rfc/rfc9943">IETF RFC 9943: An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)</a>; Rudolf Meidner (1978), <a href="https://archive.org/details/employeeinvestme0000meid"><em>Employee Investment Funds: An Approach to Collective Capital Formation</em></a>; Elinor Ostrom (1990), <a href="https://doi.org/10.1017/CBO9780511807763"><em>Governing the Commons</em></a>.</p>
+  <p id="fn4">4. Asiri Dalugoda, "HDP: A Lightweight Cryptographic Protocol for Human Delegation Provenance in Agentic AI Systems" (2026), <a href="https://arxiv.org/abs/2604.04522">arXiv:2604.04522</a>.</p>
+  <p id="fn5">5. Miaobo Hu, Shuhao Hu, Xiaobo Guo, Xin Wang, Bokun Wang, Yina Sa and Daren Zha, "Actions with Receipts: Jointly Binding Claims, Evidence, and Execution for Replayable Tool-Agent Auditing" (2026), <a href="https://arxiv.org/abs/2610.00327">arXiv:2610.00327</a>.</p>
+  <p id="fn6">6. Jack B. Dennis and Earl C. Van Horn, "<a href="https://doi.org/10.1145/365230.365252">Programming Semantics for Multiprogrammed Computations</a>," <em>Communications of the ACM</em>, Vol. 9, No. 3 (1966), pp. 143–155; and George C. Necula, "<a href="https://doi.org/10.1145/263699.263712">Proof-Carrying Code</a>," in <em>Proceedings of the 24th ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages</em> (1997), pp. 106–119.</p>
+  <p id="fn7">7. Jack M. Balkin, "<a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">Information Fiduciaries and the First Amendment</a>," <em>UC Davis Law Review</em>, Vol. 49, No. 4 (2016), pp. 1183–1234; and Karl Friston, "<a href="https://doi.org/10.1098/rsif.2013.0475">Life as We Know It</a>," <em>Journal of the Royal Society Interface</em>, Vol. 10, No. 86 (2013).</p>
+  <p id="fn8">8. Kevin Fu and Wenyuan Xu, "<a href="https://doi.org/10.1145/3176402">Risks of Trusting the Physics of Sensors</a>," <em>Communications of the ACM</em>, Vol. 61, No. 2 (2018), pp. 20–23; and Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan, <a href="https://www.rfc-editor.org/rfc/rfc9334"><em>Remote ATtestation procedureS (RATS) Architecture</em></a>, IETF RFC 9334 (2023).</p>
+  <p id="fn9">9. Leslie Lamport, Robert Shostak, and Marshall Pease, "<a href="https://doi.org/10.1145/357172.357176">The Byzantine Generals Problem</a>," <em>ACM Transactions on Programming Languages and Systems</em>, Vol. 4, No. 3 (1982), pp. 382–401.</p>
+  <p id="fn10">10. Deep Shah and Nehal Kathrotia, "Securing and Auditing Long-Horizon LLM Agents: State-Transfer Auditing and Controls in the Agent Harness" (2026), <a href="https://arxiv.org/abs/2611.23346">arXiv:2611.23346</a>.</p>
+  <p id="fn11">11. Guijia Zhang and Harry Yang, "Aborted but Not Forgotten: KV-Cache Retention Breaks Rollback Consistency in Language Agents" (2026), <a href="https://arxiv.org/abs/2608.15939">arXiv:2608.15939</a>. See also Coalition for Content Provenance and Authenticity, <em>C2PA Technical Specification v2.1</em> (2024), <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">c2pa.org</a>; Henk Birkholz, Antoine Delignat-Lavaud, Cedric Fournet, Yogesh Deshpande, and Steve Lasker, "An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)," <a href="https://www.rfc-editor.org/rfc/rfc9943">IETF RFC 9943</a> (2026); Rudolf Meidner, <em>Employee Investment Funds: An Approach to Collective Capital Formation</em> (George Allen &amp; Unwin, 1978), <a href="https://archive.org/details/employeeinvestme0000meid">archive.org/details/employeeinvestme0000meid</a>; and Elinor Ostrom, <em>Governing the Commons</em> (Cambridge University Press, 1990), <a href="https://doi.org/10.1017/CBO9780511807763">doi:10.1017/CBO9780511807763</a>.</p>
 </section>

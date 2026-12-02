@@ -4,7 +4,7 @@ description: When software is built only for visual screens, blind users and aut
 reader: Designers, software engineers, and public stewards building interfaces meant to be used by assistive tools, screen readers, and everyday people.
 takeaway: Visual appearance is not enough. Giving digital tools reliable, structured accessibility cues keeps public software open, safe, and navigable for everyone.
 template: article
-date: 2026-09-19
+date: 2026-11-08
 order: 23
 category: Inclusion
 minutes: 7
@@ -35,7 +35,7 @@ lede: Software should carry structured accessibility information, such as labell
       --ex-signal: #0B3F30;
       --ex-accent: #1F6B4E;
       --ex-warn: #9E4726;
-      --ex-amber: #805113;
+      --ex-amber: #9E6820;
       margin: 2.1rem 0;
       padding: 1.35rem 0 1.15rem;
       background: transparent;
@@ -45,6 +45,30 @@ lede: Software should carry structured accessibility information, such as labell
       border-radius: 0;
       box-shadow: none;
       color: var(--ex-ink);
+    }
+    @media (prefers-color-scheme: dark) {
+      #ex-tactile-paving {
+        --ex-paper: #18161E;
+        --ex-slip: #221F2A;
+        --ex-ink: #EDE6DC;
+        --ex-muted: #A8A095;
+        --ex-rule: #322E3D;
+        --ex-signal: #8FD4B6;
+        --ex-accent: #8FD4B6;
+        --ex-warn: #F09D82;
+        --ex-amber: #D4963E;
+      }
+    }
+    [data-theme="dark"] #ex-tactile-paving {
+      --ex-paper: #18161E;
+      --ex-slip: #221F2A;
+      --ex-ink: #EDE6DC;
+      --ex-muted: #A8A095;
+      --ex-rule: #322E3D;
+      --ex-signal: #8FD4B6;
+      --ex-accent: #8FD4B6;
+      --ex-warn: #F09D82;
+      --ex-amber: #D4963E;
     }
     #ex-tactile-paving svg {
       display: block;
@@ -79,8 +103,12 @@ lede: Software should carry structured accessibility information, such as labell
       #ex-tactile-paving .diagram-desktop { display: none; }
       #ex-tactile-paving .diagram-mobile { display: block; }
     }
+    @media (max-width: 600px) {
+      #ex-tactile-paving .diagram-desktop { display: none; }
+      #ex-tactile-paving .diagram-mobile { display: block; }
+    }
   </style>
-  <svg class="diagram-desktop" viewBox="0 0 760 310" role="img" aria-labelledby="ex-tactile-paving-title ex-tactile-paving-desc">
+  <svg class="diagram-desktop" viewBox="0 0 760 310" width="100%" height="auto" role="img" aria-labelledby="ex-tactile-paving-title ex-tactile-paving-desc">
     <title id="ex-tactile-paving-title">Interface Navigation: Unstructured Pixel Guessing versus Standardized Accessibility Tree</title>
     <desc id="ex-tactile-paving-desc">A side-by-side comparison illustrating how interfaces lacking structural cues cause screen reader failures and agent hallucination, whereas standardized accessibility trees provide clear semantic waypoints for universal navigation.</desc>
     <line x1="380" y1="14" x2="380" y2="296" stroke="var(--ex-rule)" stroke-width="1"/>
@@ -91,15 +119,15 @@ lede: Software should carry structured accessibility information, such as labell
       <line x1="16" y1="52" x2="368" y2="52" stroke="var(--ex-warn)" stroke-width="1.25"/>
       <line x1="25" y1="68" x2="25" y2="208" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
       <rect x="22" y="67" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="38" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Missing Semantic Labels</text>
+      <text x="38" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Missing semantic labels</text>
       <text x="38" y="91" font-size="11" fill="var(--ex-muted)">Buttons read aloud as unlabeled "icon 12"</text>
       <line x1="38" y1="123" x2="368" y2="123" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="22" y="134" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="38" y="141" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Broken Keyboard Focus</text>
+      <text x="38" y="141" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Broken keyboard focus</text>
       <text x="38" y="158" font-size="11" fill="var(--ex-muted)">Tab navigation traps users in hidden loops</text>
       <line x1="38" y1="190" x2="368" y2="190" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="22" y="201" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="38" y="208" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Silent Form Failures</text>
+      <text x="38" y="208" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Silent form failures</text>
       <text x="38" y="225" font-size="11" fill="var(--ex-muted)">Validation errors appear visually, never spoken</text>
       <line x1="16" y1="268" x2="368" y2="268" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="16" y="277" width="5" height="5" fill="var(--ex-warn)"/>
@@ -112,22 +140,22 @@ lede: Software should carry structured accessibility information, such as labell
       <line x1="396" y1="52" x2="744" y2="52" stroke="var(--ex-signal)" stroke-width="1.25"/>
       <line x1="405" y1="68" x2="405" y2="208" stroke="var(--ex-signal)" stroke-width="1"/>
       <rect x="402" y="67" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="418" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Clear Action Names</text>
+      <text x="418" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Clear action names</text>
       <text x="418" y="91" font-size="11" fill="var(--ex-muted)">Controls announce "Submit order for check"</text>
       <line x1="418" y1="123" x2="744" y2="123" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="402" y="134" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="418" y="141" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Predictable Focus Order</text>
+      <text x="418" y="141" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Predictable focus order</text>
       <text x="418" y="158" font-size="11" fill="var(--ex-muted)">Structured landmarks guide keyboard travel</text>
       <line x1="418" y1="190" x2="744" y2="190" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="402" y="201" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="418" y="208" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Live Status Alerts</text>
+      <text x="418" y="208" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Live status alerts</text>
       <text x="418" y="225" font-size="11" fill="var(--ex-muted)">Dynamic state changes spoken immediately</text>
       <line x1="396" y1="268" x2="744" y2="268" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="396" y="277" width="5" height="5" fill="var(--ex-signal)"/>
       <text x="408" y="282" font-size="11" font-weight="700" fill="var(--ex-signal)">Result: Universal dependable navigation</text>
     </g>
   </svg>
-  <svg class="diagram-mobile" viewBox="0 0 330 590" role="img" aria-labelledby="ex-tactile-paving-m-title ex-tactile-paving-m-desc">
+  <svg class="diagram-mobile" viewBox="0 0 330 590" width="100%" height="auto" role="img" aria-labelledby="ex-tactile-paving-m-title ex-tactile-paving-m-desc">
     <title id="ex-tactile-paving-m-title">Interface Navigation on Mobile: Unstructured Pixel Guessing versus Standardized Accessibility Tree</title>
     <desc id="ex-tactile-paving-m-desc">Stacked mobile overview contrasting fragile visual-only pixel guessing with standardized accessibility trees that support screen readers and assistive agents.</desc>
     <g>
@@ -137,15 +165,15 @@ lede: Software should carry structured accessibility information, such as labell
       <line x1="8" y1="47" x2="318" y2="47" stroke="var(--ex-warn)" stroke-width="1.25"/>
       <line x1="12" y1="62" x2="12" y2="198" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
       <rect x="9" y="60" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="24" y="67" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Missing Labels</text>
+      <text x="24" y="67" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Missing labels</text>
       <text x="24" y="84" font-size="11" fill="var(--ex-muted)">Button reads aloud as "icon 12"</text>
       <line x1="24" y1="117" x2="318" y2="117" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="9" y="126" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="24" y="133" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Broken Focus Ring</text>
+      <text x="24" y="133" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Broken focus ring</text>
       <text x="24" y="150" font-size="11" fill="var(--ex-muted)">Trapped inside hidden focus loop</text>
       <line x1="24" y1="183" x2="318" y2="183" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="9" y="192" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="24" y="199" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Silent Updates</text>
+      <text x="24" y="199" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Silent updates</text>
       <text x="24" y="216" font-size="11" fill="var(--ex-muted)">Form errors are never spoken</text>
       <line x1="8" y1="261" x2="318" y2="261" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="8" y="270" width="5" height="5" fill="var(--ex-warn)"/>
@@ -159,22 +187,24 @@ lede: Software should carry structured accessibility information, such as labell
       <line x1="8" y1="342" x2="318" y2="342" stroke="var(--ex-signal)" stroke-width="1.25"/>
       <line x1="12" y1="357" x2="12" y2="495" stroke="var(--ex-signal)" stroke-width="1"/>
       <rect x="9" y="355" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="24" y="362" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Clear Action Names</text>
+      <text x="24" y="362" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Clear action names</text>
       <text x="24" y="379" font-size="11" fill="var(--ex-muted)">Announces "Submit verification"</text>
       <line x1="24" y1="413" x2="318" y2="413" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="9" y="422" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="24" y="429" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Structured Flow</text>
+      <text x="24" y="429" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Structured flow</text>
       <text x="24" y="446" font-size="11" fill="var(--ex-muted)">Predictable keyboard landmark order</text>
       <line x1="24" y1="480" x2="318" y2="480" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="9" y="489" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="24" y="496" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Live Spoken Alerts</text>
+      <text x="24" y="496" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Live spoken alerts</text>
       <text x="24" y="513" font-size="11" fill="var(--ex-muted)">Status updates announced clearly</text>
       <line x1="8" y1="558" x2="318" y2="558" stroke="var(--ex-rule)" stroke-width="1"/>
       <rect x="8" y="567" width="5" height="5" fill="var(--ex-signal)"/>
       <text x="19" y="572" font-size="11" font-weight="700" fill="var(--ex-signal)">Result: Universal dependable navigation</text>
     </g>
   </svg>
-  <figcaption>When software omits underlying semantic structure, visually impaired people and assistive software encounter dead ends. Standardizing accessibility trees provides universal tactile paving across digital public services.</figcaption>
+  <figcaption>
+    When software omits underlying semantic structure, visually impaired people and assistive software encounter dead ends. Standardizing accessibility trees provides universal tactile paving across digital public services.
+  </figcaption>
 </figure>
 
 <h2>The shared digital sidewalk</h2>
@@ -185,20 +215,20 @@ lede: Software should carry structured accessibility information, such as labell
 
 <p>In software and on the web, standardized accessibility structures offer the same shared benefit.<sup><a href="#fn2">2</a></sup> When an application exposes a clean semantic hierarchy, everyone wins. Screen readers speak clearly. Assistive switches navigate with single keystrokes. And local AI assistants can help users complete tedious tasks without guessing wrong or corrupting entries.</p>
 
-<p>By connecting software through open protocols that share structural meaning rather than just visual pixels, we build tools that work together.<sup><a href="#fn3">3</a></sup> A person can use their own trusted assistive agent to navigate any service, confident that the controls mean what they say.</p>
+<p>By connecting software through open protocols that share structural meaning instead of raw visual pixels, we build tools that work together.<sup><a href="#fn3">3</a></sup> A person can use their own trusted assistive agent to navigate any service, confident that the controls mean what they say.</p>
 
 <h2>Building for everyone</h2>
 
 <p>A sidewalk is not truly public if half the neighbourhood cannot safely cross it. The same principle holds for the software that runs our civic life, our healthcare, and our schools.</p>
 
-<p>We do not need more visual clutter or heavier tracking. We need durable, well-tended digital paving stones that tell both humans and assistants where they stand, what they can do, and how to get home safely.</p>
+<p>We do not need more visual clutter or heavier tracking. We need durable, well-tended digital paving stones that tell both humans and assistants where they stand, what they can do, and how to get home safely. Read how <a href="/blog/how-to-tell-if-an-ai-assistant-works-for-you/">an assistant bound to your side</a> and <a href="/blog/power-on-loan-not-owned/">expiring permissions</a> protect people using assistive tools, or explore accessibility moves in <a href="/labs/shared-horizon/">Shared Horizon</a>.</p>
 
 <aside class="for-researchers">
   <details>
     <summary>For researchers and interface engineers</summary>
     <div>
-      <p>This essay examines interface accessibility through the lens of multimodal interaction and structural semantics. Primary research by Nan Chen et al. (arXiv:2601.18092, 2026: <em>From Struggle to Success: Context-Aware Guidance for Screen Reader Users in Computer Use</em>) documents widespread task failure when web applications rely on purely visual affordances without corresponding structural cues.</p>
-      <p>Standardizing accessibility trees through open agent protocols (Ramineni et al., arXiv:2608.24898) and model-driven interface transformations (Jerry et al., arXiv:2601.06616) eliminates platform fragmentation by exposing ARIA-aligned roles, states, and properties directly to assistive screen-reader engines and local user agents. For auditable civic governance patterns, explore our builder guidance on standardizing accessibility trees for assistive agents in <a href="/labs/shared-horizon/">Shared Horizon</a>, as well as harmonized European accessibility requirements under EN 301 549 and W3C Web Content Accessibility Guidelines (WCAG 2.2).</p>
+      <p>This essay examines interface accessibility through multimodal interaction and structural semantics. Primary research by Nan Chen et al. (arXiv:2601.18092, 2026: <em>From Struggle to Success: Context-Aware Guidance for Screen Reader Users in Computer Use</em>) documents widespread task failure when web applications rely on purely visual affordances without corresponding structural cues.</p>
+      <p>Within our five-primitive sociotechnical architecture, wearable and ambient perceptual sensors fuse locally in hardware <code>Device Time</code> with silicon peripheral attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, and <code>IETF RATS</code> RFC 9334). Hardware pathways use optical data diodes, <code>IEC 61508</code> dead-man relays, and <code>C2PA</code> capture provenance to obey transduction realism across the analog hole (Fu &amp; Xu, 2018) inside a local episodic vault. That vault feeds a monogamous <code>1:1</code> principal-bound personal cognitive model acting as a statutory information fiduciary (Balkin, 2016). Across the personal Markov blanket boundary (Friston, 2013), the architecture partitions the Private Autobiographical Ledger from the Public Attestation &amp; Escrow Ledger. Standardizing accessibility trees through open agent protocols (Ramineni et al., arXiv:2608.24898) and model-driven interface transformations (Jerry et al., arXiv:2601.06616) lets the personal agent navigate external services via expiring Object-Capability leases and signed <code>IETF SCITT</code> receipts without brittle pixel guessing. Those signed receipts also couple sovereign dyads to the Wide Network Ledger for Universal Basic Services, Ostrom polycentric self-rule, and statutory Meidner cooperative equity. For auditable civic governance patterns, explore our builder guidance in <a href="/labs/shared-horizon/">Shared Horizon</a>, the <a href="/labs/protocol-inspector/">Protocol Inspector</a>, and the <a href="/labs/sensor-boundary/">Sensor &amp; Ledger Red-Team Sandbox</a>. These protocols also align with European accessibility requirements under EN 301 549 and W3C Web Content Accessibility Guidelines (WCAG 2.2).</p>
     </div>
   </details>
 </aside>

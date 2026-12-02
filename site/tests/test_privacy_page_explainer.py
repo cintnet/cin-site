@@ -30,10 +30,7 @@ class TestPrivacyPageExplainer(unittest.TestCase):
         self.assertEqual(root.tag.split("}")[-1], "svg")
 
     def test_explainer_accessibility_and_viewbox(self):
-        self.assertIn('data-stage="switchyard"', self.content)
-        self.assertIn('data-rail-option="edge"', self.content)
-        self.assertIn('data-rail-option="tracked"', self.content)
-        self.assertIn('viewBox="0 0 680 220"', self.content)
+        self.assertIn('viewBox="0 0 680 340"', self.content)
         self.assertIn('role="img"', self.content)
         self.assertIn('aria-labelledby="ex-privacy-boundary-title ex-privacy-boundary-desc"', self.content)
         self.assertIn('<title id="ex-privacy-boundary-title">', self.content)
@@ -41,14 +38,14 @@ class TestPrivacyPageExplainer(unittest.TestCase):
         self.assertIn('<figcaption>', self.content)
 
     def test_spec05_warm_literary_palette(self):
-        # Warm cream in stages.css, terracotta warnings, deep forest green safe gating
+        # Warm cream, terracotta warnings, deep forest green safe gating
+        self.assertIn("#FAF3EA", self.content)
         self.assertIn("#0B3F30", self.content)
         self.assertIn("#B85C38", self.content)
         self.assertIn("#131014", self.content)
         self.assertIn("#5E564B", self.content)
         self.assertIn("#E1D3C0", self.content)
-        stages_css = (SITE_ROOT / "assets" / "css" / "stages.css").read_text(encoding="utf-8")
-        self.assertIn("#FAF3EA", stages_css)
+        self.assertIn("#F3E8D8", self.content)
 
     def test_voice_rhythm_and_sentence_length(self):
         text = self.content

@@ -1,13 +1,259 @@
 ---
 title: Blog
-heading: Blog
+heading: Plain-language essays on loyal personal assistants and signed shared ledgers.
 eyebrow: Essays and notes
-description: Plain-language essays from the Collective Intelligence Network on seeing what AI does, keeping it accountable, and protecting human choice.
-reader: Anyone who wants to think clearly about AI without the hype.
-takeaway: A place to start reading about how people can stay in charge as AI grows more capable.
+description: Plain-language essays on wearable sensors and local memory vaults, 1:1 personal assistants, private and public signed ledgers, and cooperative self-rule.
+reader: Anyone who wants plain-language essays on how local memory vaults, 1:1 personal assistants, and signed ledgers keep people in charge.
+takeaway: Where to start reading across CIN's four building blocks: honest sensors and local memory vaults, a 1:1 personal assistant, private and public signed ledgers, and collective self-rule.
 template: page
 layout: wide
 section: blog
-lede: How do you stay in charge when software starts acting on its own? These short essays explore that question in plain language. Each piece is written for a real reader, checked against its sources, and honest about what we still don't know.
+lede: Software now books travel, checks bills, and negotiates prices on your behalf. These plain-language essays examine how wearable sensors in a sealed local memory vault, a 1:1 personal assistant loyal to you, and private and public signed ledgers keep people in charge. Every piece is checked against primary sources and stays honest about sensor spoofing and where software still falls short.
 ---
+<section class="band wrap">
+  <div class="band-head">
+    <h2 class="section-h">Where to start reading</h2>
+    <p>Where to start reading across CIN's four building blocks: honest sensors and local memory vaults, a 1:1 personal assistant, private and public signed ledgers, and collective self-rule. Follow the four-part reading map below to see how our <a href="/vision/">overall vision</a>, <a href="/research/">working papers</a>, and <a href="/labs/">interactive labs</a> connect to everyday life.</p>
+  </div>
+
+  <figure class="explainer" id="ex-blog-reading-map">
+    <style>
+      #ex-blog-reading-map {
+        --ex-paper: #FAF3EA;
+        --ex-slip: #F3E8D8;
+        --ex-ink: #131014;
+        --ex-muted: #5E564B;
+        --ex-rule: #D8C8B2;
+        --ex-signal: #0B3F30;
+        --ex-warn: #B85C38;
+        margin: 1.5rem 0 2.1rem;
+        padding: 1.25rem 0 1.05rem;
+        background: transparent;
+        border: 0;
+        border-top: 1px solid var(--ex-rule);
+        border-bottom: 1px solid var(--ex-rule);
+        border-radius: 0;
+        color: var(--ex-ink);
+      }
+      :root[data-theme="light"] #ex-blog-reading-map,
+      [data-theme="light"] #ex-blog-reading-map {
+        --ex-paper: #FAF3EA;
+        --ex-slip: #F3E8D8;
+        --ex-ink: #131014;
+        --ex-muted: #5E564B;
+        --ex-rule: #D8C8B2;
+        --ex-signal: #0B3F30;
+        --ex-warn: #B85C38;
+      }
+      :root[data-theme="dark"] #ex-blog-reading-map,
+      [data-theme="dark"] #ex-blog-reading-map {
+        --ex-paper: #18161E;
+        --ex-slip: #221F2A;
+        --ex-ink: #EDE6DC;
+        --ex-muted: #A8A095;
+        --ex-rule: #322E3D;
+        --ex-signal: #8FD4B6;
+        --ex-warn: #F09D82;
+      }
+      [data-theme="dark"] #ex-blog-reading-map rect[fill="#FAF3EA"] { fill: #18161E; }
+      [data-theme="dark"] #ex-blog-reading-map rect[fill="#F3E8D8"] { fill: #221F2A; }
+      [data-theme="dark"] #ex-blog-reading-map rect[stroke="#0B3F30"],
+      [data-theme="dark"] #ex-blog-reading-map line[stroke="#0B3F30"] { stroke: #8FD4B6; }
+      [data-theme="dark"] #ex-blog-reading-map rect[stroke="#B85C38"],
+      [data-theme="dark"] #ex-blog-reading-map line[stroke="#B85C38"] { stroke: #F09D82; }
+      [data-theme="dark"] #ex-blog-reading-map polygon[fill="#0B3F30"],
+      [data-theme="dark"] #ex-blog-reading-map text[fill="#0B3F30"],
+      [data-theme="dark"] #ex-blog-reading-map text[fill="#1F6B4E"] { fill: #8FD4B6; }
+      [data-theme="dark"] #ex-blog-reading-map polygon[fill="#B85C38"],
+      [data-theme="dark"] #ex-blog-reading-map text[fill="#B85C38"] { fill: #F09D82; }
+      [data-theme="dark"] #ex-blog-reading-map text[fill="#131014"] { fill: #EDE6DC; }
+      [data-theme="dark"] #ex-blog-reading-map text[fill="#5E564B"] { fill: #A8A095; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) #ex-blog-reading-map {
+          --ex-paper: #18161E;
+          --ex-slip: #221F2A;
+          --ex-ink: #EDE6DC;
+          --ex-muted: #A8A095;
+          --ex-rule: #322E3D;
+          --ex-signal: #8FD4B6;
+          --ex-warn: #F09D82;
+        }
+        :root:not([data-theme="light"]) #ex-blog-reading-map rect[fill="#FAF3EA"] { fill: #18161E; }
+        :root:not([data-theme="light"]) #ex-blog-reading-map rect[fill="#F3E8D8"] { fill: #221F2A; }
+        :root:not([data-theme="light"]) #ex-blog-reading-map rect[stroke="#0B3F30"],
+        :root:not([data-theme="light"]) #ex-blog-reading-map line[stroke="#0B3F30"] { stroke: #8FD4B6; }
+        :root:not([data-theme="light"]) #ex-blog-reading-map rect[stroke="#B85C38"],
+        :root:not([data-theme="light"]) #ex-blog-reading-map line[stroke="#B85C38"] { stroke: #F09D82; }
+        :root:not([data-theme="light"]) #ex-blog-reading-map polygon[fill="#0B3F30"],
+        :root:not([data-theme="light"]) #ex-blog-reading-map text[fill="#0B3F30"],
+        :root:not([data-theme="light"]) #ex-blog-reading-map text[fill="#1F6B4E"] { fill: #8FD4B6; }
+        :root:not([data-theme="light"]) #ex-blog-reading-map polygon[fill="#B85C38"],
+        :root:not([data-theme="light"]) #ex-blog-reading-map text[fill="#B85C38"] { fill: #F09D82; }
+        :root:not([data-theme="light"]) #ex-blog-reading-map text[fill="#131014"] { fill: #EDE6DC; }
+        :root:not([data-theme="light"]) #ex-blog-reading-map text[fill="#5E564B"] { fill: #A8A095; }
+      }
+      #ex-blog-reading-map svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      #ex-blog-reading-map .diagram-desktop { display: block; }
+      #ex-blog-reading-map .diagram-mobile { display: none; }
+      #ex-blog-reading-map .ex-mono {
+        font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      #ex-blog-reading-map figcaption {
+        margin-top: 0.85rem;
+        padding-top: 0.65rem;
+        border-top: 1px solid var(--ex-rule);
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: var(--ex-muted);
+        text-align: left;
+      }
+      @media (max-width: 640px) {
+        #ex-blog-reading-map { padding: 1rem 0 0.85rem; }
+        #ex-blog-reading-map .diagram-desktop { display: none; }
+        #ex-blog-reading-map .diagram-mobile { display: block; }
+      }
+    </style>
+
+    <svg class="diagram-desktop" viewBox="0 0 680 156" width="100%" role="img" aria-labelledby="ex-blog-map-title ex-blog-map-desc">
+      <title id="ex-blog-map-title">Four-track reading map from local memory vault to collective self-rule</title>
+      <desc id="ex-blog-map-desc">Four connected reading tracks: 01 Local Memory Vault and Sensors, 02 1:1 Personal Assistant, 03 Private and Public Ledgers, and 04 Collective Clearing and Lab Overlays.</desc>
+      <rect x="0" y="0" width="680" height="156" fill="#FAF3EA" rx="4"/>
+      <line x1="164" y1="78" x2="176" y2="78" stroke="#0B3F30" stroke-width="2"/>
+      <polygon points="178,78 172,74 172,82" fill="#0B3F30"/>
+      <line x1="334" y1="78" x2="346" y2="78" stroke="#0B3F30" stroke-width="2"/>
+      <polygon points="348,78 342,74 342,82" fill="#0B3F30"/>
+      <line x1="504" y1="78" x2="516" y2="78" stroke="#0B3F30" stroke-width="2"/>
+      <polygon points="518,78 512,74 512,82" fill="#0B3F30"/>
+
+      <g transform="translate(8, 14)">
+        <rect width="156" height="128" rx="8" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.25"/>
+        <text class="ex-mono" x="12" y="24" font-size="11" font-weight="700" fill="#0B3F30">01 · HOME CUSTODY</text>
+        <text x="12" y="48" font-size="12" font-weight="700" fill="#131014">Local memory vault</text>
+        <text x="12" y="68" font-size="11" fill="#5E564B">Wearable sensors &amp;</text>
+        <text x="12" y="84" font-size="11" fill="#5E564B">spoofing cross-checks</text>
+        <text class="ex-mono" x="12" y="112" font-size="11" font-weight="600" fill="#1F6B4E">Device boundary</text>
+      </g>
+
+      <g transform="translate(178, 14)">
+        <rect width="156" height="128" rx="8" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.25"/>
+        <text class="ex-mono" x="12" y="24" font-size="11" font-weight="700" fill="#0B3F30">02 · LOYALTY</text>
+        <text x="12" y="48" font-size="12" font-weight="700" fill="#131014">1:1 personal model</text>
+        <text x="12" y="68" font-size="11" fill="#5E564B">Undivided loyalty &amp;</text>
+        <text x="12" y="84" font-size="11" fill="#5E564B">honest uncertainty</text>
+        <text class="ex-mono" x="12" y="112" font-size="11" font-weight="600" fill="#1F6B4E">Human judgment</text>
+      </g>
+
+      <g transform="translate(348, 14)">
+        <rect width="156" height="128" rx="8" fill="#F3E8D8" stroke="#B85C38" stroke-width="1.25"/>
+        <text class="ex-mono" x="12" y="24" font-size="11" font-weight="700" fill="#B85C38">03 · BOUNDARY</text>
+        <text x="12" y="48" font-size="12" font-weight="700" fill="#131014">Dual signed ledgers</text>
+        <text x="12" y="68" font-size="11" fill="#5E564B">Selective proofs &amp;</text>
+        <text x="12" y="84" font-size="11" fill="#5E564B">short-lived leases</text>
+        <text class="ex-mono" x="12" y="112" font-size="11" font-weight="600" fill="#B85C38">Checkable receipts</text>
+      </g>
+
+      <g transform="translate(518, 14)">
+        <rect width="154" height="128" rx="8" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.25"/>
+        <text class="ex-mono" x="12" y="24" font-size="11" font-weight="700" fill="#0B3F30">04 · COMMONS</text>
+        <text x="12" y="48" font-size="12" font-weight="700" fill="#131014">Shared clearing</text>
+        <text x="12" y="68" font-size="11" fill="#5E564B">Mutual credit &amp;</text>
+        <text x="12" y="84" font-size="11" fill="#5E564B">local co-op rules</text>
+        <text class="ex-mono" x="12" y="112" font-size="11" font-weight="600" fill="#1F6B4E">Shared self-rule</text>
+      </g>
+    </svg>
+
+    <svg class="diagram-mobile" viewBox="0 0 310 344" width="100%" role="img" aria-labelledby="ex-blog-map-m-title ex-blog-map-m-desc">
+      <title id="ex-blog-map-m-title">Four-track mobile reading map from local memory vault to collective self-rule</title>
+      <desc id="ex-blog-map-m-desc">Stacked mobile diagram showing the four reading tracks: 01 Local Memory Vault, 02 1:1 Personal Model, 03 Dual Signed Ledgers, and 04 Shared Clearing.</desc>
+      <rect x="0" y="0" width="310" height="344" fill="#FAF3EA" rx="4"/>
+      <g>
+        <rect x="10" y="10" width="290" height="68" rx="8" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.25"/>
+        <text class="ex-mono" x="20" y="30" font-size="11" font-weight="700" fill="#0B3F30">01 · HOME CUSTODY</text>
+        <text x="20" y="48" font-size="11.5" font-weight="700" fill="#131014">Local memory vault &amp; honest sensors</text>
+        <text x="20" y="64" font-size="11" fill="#5E564B">Wearables cross-checked on device</text>
+      </g>
+      <line x1="155" y1="78" x2="155" y2="90" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="155,94 151,88 159,88" fill="#0B3F30"/>
+      <g>
+        <rect x="10" y="94" width="290" height="68" rx="8" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.25"/>
+        <text class="ex-mono" x="20" y="114" font-size="11" font-weight="700" fill="#0B3F30">02 · UNDIVIDED LOYALTY</text>
+        <text x="20" y="132" font-size="11.5" font-weight="700" fill="#131014">1:1 personal assistant on your side</text>
+        <text x="20" y="148" font-size="11" fill="#5E564B">Honest uncertainty protects judgment</text>
+      </g>
+      <line x1="155" y1="162" x2="155" y2="174" stroke="#B85C38" stroke-width="1.5"/>
+      <polygon points="155,178 151,172 159,172" fill="#B85C38"/>
+      <g>
+        <rect x="10" y="178" width="290" height="68" rx="8" fill="#F3E8D8" stroke="#B85C38" stroke-width="1.25"/>
+        <text class="ex-mono" x="20" y="198" font-size="11" font-weight="700" fill="#B85C38">03 · PRIVACY BOUNDARY</text>
+        <text x="20" y="216" font-size="11.5" font-weight="700" fill="#131014">Private and public signed ledgers</text>
+        <text x="20" y="232" font-size="11" fill="#5E564B">Selective proofs, leases &amp; receipts</text>
+      </g>
+      <line x1="155" y1="246" x2="155" y2="258" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="155,262 151,256 159,256" fill="#0B3F30"/>
+      <g>
+        <rect x="10" y="262" width="290" height="68" rx="8" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.25"/>
+        <text class="ex-mono" x="20" y="282" font-size="11" font-weight="700" fill="#0B3F30">04 · SHARED SELF-RULE</text>
+        <text x="20" y="300" font-size="11.5" font-weight="700" fill="#131014">Collective clearing &amp; local rules</text>
+        <text x="20" y="316" font-size="11" fill="#5E564B">Mutual credit &amp; neighbour co-ops</text>
+      </g>
+    </svg>
+    <figcaption>How our essays fit together: local sensors and vaults feed a 1:1 personal assistant, while dual signed ledgers connect household privacy to collective clearing.</figcaption>
+  </figure>
+
+  <div class="st-hairline-index" role="list">
+    <div class="st-hairline-row" role="listitem">
+      <span class="st-coord">01.</span>
+      <div class="st-row-head"><span class="st-row-kicker">Home custody.</span><h3>Local memory vault and honest sensors.</h3></div>
+      <p class="st-row-desc">Trusted wearable and home sensors record daily context into an encrypted local memory vault on your own device. Because a single physical sensor can be spoofed, hardware seals pair with independent checks. Start with <a href="/blog/postmarks-for-the-real-world/">Postmarks for the real world</a>, <a href="/blog/why-a-signed-sensor-can-still-be-fooled/">Why a signed sensor can still be fooled</a>, and <a href="/blog/why-your-assistant-should-test-its-advice-in-a-local-notebook/">Why your assistant should test its advice in a local notebook</a>.</p>
+      <a class="st-action-btn" href="/labs/sensor-boundary/">[Test sensor boundary &#8599;]</a>
+    </div>
+    <div class="st-hairline-row" role="listitem">
+      <span class="st-coord">02.</span>
+      <div class="st-row-head"><span class="st-row-kicker">Undivided loyalty.</span><h3>A 1:1 personal assistant on your side.</h3></div>
+      <p class="st-row-desc">One personal model works for one person alone under a strict duty of loyalty to your wishes, skill, and wellbeing. It states calibrated uncertainty and steps back for unassisted practice. Read <a href="/blog/an-assistant-that-works-only-for-you/">An assistant that works only for you</a> and <a href="/blog/why-practicing-without-an-assistant-protects-your-judgment/">Why practicing without an assistant protects your judgment</a>.</p>
+      <a class="st-action-btn" href="/about/principles/">[Read principles &#8599;]</a>
+    </div>
+    <div class="st-hairline-row" role="listitem">
+      <span class="st-coord">03.</span>
+      <div class="st-row-head"><span class="st-row-kicker">Privacy boundary.</span><h3>Private and public signed ledgers.</h3></div>
+      <p class="st-row-desc">Your private ledger stays at home for health and household notes. Across a separate network for agents, a public ledger uses selective proofs, short-lived permission leases, and checkable receipts. Read <a href="/blog/power-on-loan-not-owned/">Power on loan, not owned</a> and <a href="/blog/proving-one-fact-without-handing-over-the-rest/">Proving one fact without handing over the rest</a>.</p>
+      <a class="st-action-btn" href="/labs/protocol-inspector/">[Inspect wire receipts &#8599;]</a>
+    </div>
+    <div class="st-hairline-row" role="listitem">
+      <span class="st-coord">04.</span>
+      <div class="st-row-head"><span class="st-row-kicker">Shared self-rule.</span><h3>Collective clearing and lab overlays.</h3></div>
+      <p class="st-row-desc">Neighbours and co-ops coordinate public tasks, mutual credit clearing, and local rules across a shared commons ledger. Start with <a href="/blog/why-trust-multiplies/">Why trust multiplies</a> and <a href="/blog/pooling-orders-without-showing-your-books/">Pooling orders without showing your books</a>.</p>
+      <a class="st-action-btn" href="/labs/shared-horizon/">[Open Shared Horizon &#8599;]</a>
+    </div>
+  </div>
+</section>
 <section class="wrap"><div class="post-grid">{{all_posts}}</div></section>
+<section class="band wrap">
+  <div class="prose wrap-narrow">
+    <aside class="for-researchers">
+      <details>
+        <summary>For researchers</summary>
+        <div>
+          <p><strong>Five-primitive architectural provenance summary:</strong> Wearable and ambient heterogeneous sensors form a multimodal egocentric and ambient perceptual sensorium fused locally in hardware <code>Device Time</code> with self-assessed observation confidence and silicon peripheral attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, and <code>IETF RATS</code> under <code>RFC 9334</code><sup><a href="#fn2">2</a></sup>). Physical actuators remain isolated by an optical data diode (<code>optical data diodes</code>) and <code>IEC 61508</code> dead-man relays because under transduction realism, <em>Signed Is Not True</em> across the <code>analog hole</code> (Kevin Fu and Wenyuan Xu; Fu &amp; Xu, 2018<sup><a href="#fn1">1</a></sup>; <a href="/labs/sensor-boundary/">/labs/sensor-boundary/</a>). Across the personal <code>Markov blanket</code> (Karl Friston; Friston, 2010; Friston, 2013<sup><a href="#fn5">5</a></sup>) and multiscale cognitive light cone (Michael Levin; Levin, 2019), a local append-only <code>C2PA</code><sup><a href="#fn3">3</a></sup> and <code>Merkle</code> episodic memory vault (Endel Tulving; Tulving, 1972) encrypted strictly for the biological person on the <code>Private Autobiographical Ledger</code> serves a monogamous <code>1:1</code> personal cognitive model and cybernetic exocortex (Joscha Bach, 2009; Extended Mind, Andy Clark &amp; David Chalmers, Andy Clark and David Chalmers; Clark &amp; Chalmers, 1998). Grounded in the Good Regulator theorem (Conant &amp; Ashby, 1970), interventional causal inference <code>do(x)</code> (Pearl, 2009), and compiler-trust reflection proofs (Thompson, 1984), the personal model acts as a statutory <code>information fiduciary</code> (Jack Balkin; Balkin, 2016<sup><a href="#fn4">4</a></sup>) that protects unassisted competence. An Object-Capability reference monitor and expiring <code>capability lease</code> (Jack B. Dennis and Earl C. Van Horn; Dennis &amp; Van Horn, 1966<sup><a href="#fn6">6</a></sup>) gate outward actions onto the <code>Public Attestation &amp; Escrow Ledger</code> (Public Attestation and Escrow Ledger) using selective zero-knowledge (<code>ZK</code>) proofs, verifiable <code>IETF SCITT</code> (<code>RFC 9943</code><sup><a href="#fn7">7</a></sup>) transparency receipts (<a href="/labs/protocol-inspector/">/labs/protocol-inspector/</a>), and independent-class <code>k &gt;= 3f + 1</code> Byzantine corroboration. Sovereign dyads coordinate on the <code>Wide Network Ledger</code> through polycentric <code>Ostrom</code> commons governance (Elinor Ostrom; Ostrom, 1990<sup><a href="#fn8">8</a></sup>) and frontier-lab overlays (Bracale Syrnikov et al., 2026) for <code>Universal Basic Services</code>, merit-bonded tasks and plural upkeep recognition (Jacob Meluso; Meluso et al., 2024), statutory Rudolf Meidner (1978<sup><a href="#fn8">8</a></sup>) cooperative equity, and counter-cyclical reciprocal mutual credit clearing (James Stodder; Stodder, 2009; <a href="/labs/shared-horizon/">/labs/shared-horizon/</a>).</p>
+        </div>
+      </details>
+    </aside>
+    <section class="footnotes">
+      <p id="fn1">1. Kevin Fu and Wenyuan Xu, "Risks of Trusting the Physics of Sensors," <em>Communications of the ACM</em> 61, no. 2 (2018): 20–23, <a href="https://doi.org/10.1145/3176402">doi.org/10.1145/3176402</a>.</p>
+      <p id="fn2">2. Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan, "Remote ATtestation procedureS (RATS) Architecture," IETF RFC 9334 (2023), <a href="https://www.rfc-editor.org/rfc/rfc9334">rfc-editor.org/rfc/rfc9334</a>.</p>
+      <p id="fn3">3. Coalition for Content Provenance and Authenticity, <em>C2PA Technical Specification v2.1</em> (2024), <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">c2pa.org</a>.</p>
+      <p id="fn4">4. Jack M. Balkin, "Information Fiduciaries and the First Amendment," <em>UC Davis Law Review</em> 49, no. 4 (2016): 1183–1234, <a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">lawreview.law.ucdavis.edu</a>.</p>
+      <p id="fn5">5. Karl Friston, "Life as We Know It," <em>Journal of the Royal Society Interface</em> 10, no. 86 (2013): 20130475, <a href="https://doi.org/10.1098/rsif.2013.0475">doi.org/10.1098/rsif.2013.0475</a>.</p>
+      <p id="fn6">6. Jack B. Dennis and Earl C. Van Horn, "Programming Semantics for Multiprogrammed Computations," <em>Communications of the ACM</em> 9, no. 3 (1966): 143–155, <a href="https://doi.org/10.1145/365230.365252">doi.org/10.1145/365230.365252</a>.</p>
+      <p id="fn7">7. Henk Birkholz, Antoine Delignat-Lavaud, Cedric Fournet, Yogesh Deshpande, and Steve Lasker, "An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)," IETF RFC 9943 (2026), <a href="https://www.rfc-editor.org/rfc/rfc9943">rfc-editor.org/rfc/rfc9943</a>.</p>
+      <p id="fn8">8. Rudolf Meidner, <em>Employee Investment Funds: An Approach to Collective Capital Formation</em> (George Allen &amp; Unwin, 1978), <a href="https://archive.org/details/employeeinvestme0000meid">archive.org/details/employeeinvestme0000meid</a>; and Elinor Ostrom, <em>Governing the Commons</em> (Cambridge University Press, 1990), <a href="https://doi.org/10.1017/CBO9780511807763">doi.org/10.1017/CBO9780511807763</a>.</p>
+    </section>
+  </div>
+</section>

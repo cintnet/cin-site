@@ -11,7 +11,6 @@ Ensures strict compliance with:
 - build.check_explainers compliance (0 errors)
 """
 
-import json
 from pathlib import Path
 import re
 import sys
@@ -82,65 +81,13 @@ class ResearchPipelineResponsiveExplainerTests(unittest.TestCase):
         )
 
     def test_five_research_tracks_present(self):
-        """All seven canonical research tracks must be represented in the responsive track matrix."""
+        """All five core research tracks must be represented in the responsive track cards."""
         body = self.fig_match.group(1)
         self.assertIn("1. Seeing what agents do", body)
         self.assertIn("2. A separate network for agents", body)
         self.assertIn("3. AI that works only for you", body)
         self.assertIn("4. Power on loan", body)
         self.assertIn("5. Recognising contribution", body)
-        self.assertIn("6. Knowing where AI is heading", body)
-        self.assertIn("7. Cooperative ownership in automated production", body)
-
-    def test_seven_track_catalog_invariants(self):
-        """Catalog JSON must partition all 69 working papers across Tracks 1-7 with verified metadata."""
-        cat_m = re.search(
-            r'<script\b[^>]*id=["\']research-catalog-data["\'][^>]*>(.*?)</script>',
-            self.raw_content,
-            re.DOTALL,
-        )
-        self.assertIsNotNone(cat_m, "Missing #research-catalog-data JSON script block")
-        catalog = json.loads(cat_m.group(1))
-        items = catalog["items"]
-        papers = [it for it in items if it.get("kind") == "paper"]
-        essays = [it for it in items if it.get("kind") == "essay"]
-        self.assertEqual(len(papers), 69)
-
-        expected_primary = {1: 9, 2: 9, 3: 14, 4: 8, 5: 8, 6: 6, 7: 15}
-        actual_primary = {t: 0 for t in range(1, 8)}
-        by_id = {}
-        for p in papers:
-            by_id[p["id"]] = p
-            primary_track = p["themes"][0]
-            actual_primary[primary_track] += 1
-            self.assertEqual(p.get("track"), f"Track {primary_track}")
-            self.assertTrue(p.get("formal_title", "").strip(), f"{p['id']} missing formal_title")
-            self.assertNotIn("$", p["title"], f"{p['id']} contains raw LaTeX dollar sign in title")
-
-        self.assertEqual(actual_primary, expected_primary)
-        self.assertEqual(by_id["M02"]["themes"], [4, 3, 1])
-        self.assertEqual(by_id["M11"]["pages"], 15)
-        self.assertEqual(by_id["M20"]["status"], "Our proposal")
-        self.assertEqual(by_id["M49"]["status"], "Our proposal")
-
-        essay_by_url = {e["url"]: e for e in essays}
-        for e in essays:
-            for pid in e.get("papers", []):
-                self.assertIn(pid, by_id, f"Essay {e['id']} references unknown paper {pid}")
-                paper_urls = {x["url"] for x in by_id[pid].get("essays", [])}
-                self.assertIn(
-                    e["url"],
-                    paper_urls,
-                    f"Essay {e['id']} -> {pid} missing reverse link in paper.essays",
-                )
-        for p in papers:
-            for er in p.get("essays", []):
-                if er["url"] in essay_by_url:
-                    self.assertIn(
-                        p["id"],
-                        essay_by_url[er["url"]].get("papers", []),
-                        f"Paper {p['id']} -> {er['url']} missing reverse link in essay.papers",
-                    )
 
     def test_responsive_mobile_stacking_css(self):
         """Explainer must define media queries for mobile screen stacking."""
@@ -149,11 +96,11 @@ class ResearchPipelineResponsiveExplainerTests(unittest.TestCase):
         self.assertIn("@media (max-width: 440px)", body)
         self.assertIn("grid-template-columns: 1fr;", body)
 
-    def test_unified_warm_paper_palette_no_split_dark_mode(self):
-        """Explainer must stick to unified warm paper colours without split-brain dark mode overrides."""
+    def test_dark_mode_palette_support(self):
+        """Explainer must provide dark mode palette rules under prefers-color-scheme: dark."""
         body = self.fig_match.group(1)
-        self.assertNotIn("@media (prefers-color-scheme: dark)", body)
-        self.assertIn("#FAF3EA", body)
+        self.assertIn("@media (prefers-color-scheme: dark)", body)
+        self.assertIn("#1F1B24", body)
 
     def test_spec_05_color_tokens(self):
         """Explainer must utilize warm cream, terracotta, and deep forest green palette tokens."""

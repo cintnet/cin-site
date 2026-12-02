@@ -2,14 +2,13 @@
 title: Protocol Inspector
 heading: Checking the pass, the receipt, and the deadbolt.
 eyebrow: Labs · Protocol Sandbox
-description: Interactive protocol sandbox testing expiring capability leases, tamper-evident receipts, physical dead-man relays, and cooperative credit clearing against live faults.
-reader: Anyone curious about how software assistants, warehouse hardware, and cooperative ledgers block unsafe or tampered actions before harm occurs.
-takeaway: Four checkable safeguards limit tool authority, seal append-only audit trails, cut physical power on stall, and clear mutual credit without exposing household identities.
+description: Interactive protocol sandbox testing expiring capability leases, tamper-evident receipts, physical dead-man relays, cooperative credit clearing, cross-checked sensor diaries, and signed checkout mandates against live faults.
+reader: Anyone curious about how software assistants, warehouse hardware, room sensors, cooperative ledgers, and travel checkouts block unsafe or tampered actions before harm occurs.
+takeaway: Six checkable safeguards limit tool authority, seal audit trails, cut physical power on stall, clear mutual credit privately, cross-check room sensors, and confirm checkout safety notices.
 template: page
 layout: wide
 section: labs
-script: protocol-inspector.js
-lede: A polite promise in chat cannot stop a forged order or a stalled warehouse lifter. Toggle real fault cases below to watch each safeguard verify or block the envelope in real time.
+lede: A polite promise in chat cannot stop a forged order or a stalled warehouse lifter. Toggle simulated faults below to watch each safeguard verify or block the envelope in real time.
 ---
 <section class="wrap">
 <style>
@@ -134,7 +133,7 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
   }
   .pi-fault-btn.is-active {
     background: #F9EFEA;
-    box-shadow: inset 3px 0 0 #963E1D;
+    box-shadow: inset 3px 0 0 #B85C38;
   }
   .pi-fault-top {
     display: flex;
@@ -161,8 +160,8 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
     flex-shrink: 0;
   }
   .pi-fault-btn.is-active .pi-fault-pill {
-    background: #963E1D;
-    border-color: #963E1D;
+    background: #9E4726;
+    border-color: #9E4726;
     color: #FAF3EA;
   }
   .pi-fault-hint {
@@ -246,7 +245,7 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
     color: #FAF3EA;
   }
   .pi-badge.is-blocked {
-    background: #963E1D;
+    background: #9E4726;
     color: #FAF3EA;
   }
   .pi-scorecard {
@@ -275,7 +274,7 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
   }
   .pi-check-card.is-blocked {
     background: #F9EFEA;
-    box-shadow: inset 3px 0 0 #963E1D;
+    box-shadow: inset 3px 0 0 #9E4726;
   }
   .pi-check-head {
     display: flex;
@@ -320,7 +319,7 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
   .pi-readout.is-blocked {
     background: #F9EFEA;
     border-color: #DFD1BE;
-    border-left-color: #963E1D;
+    border-left-color: #9E4726;
   }
   .pi-failed-line {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -330,55 +329,19 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
     margin: 0 0 4px;
   }
   .pi-readout.is-blocked .pi-failed-line {
-    color: #963E1D;
+    color: #9E4726;
   }
   .pi-readout p:last-child {
     margin: 0;
   }
-  .pi-json-drawer {
-    padding: 0;
-  }
-  .pi-json-summary {
-    cursor: pointer;
-    list-style: none;
-    padding: 14px 16px;
-    margin-bottom: 0;
-    user-select: none;
-  }
-  .pi-json-summary::-webkit-details-marker {
-    display: none;
-  }
-  .pi-json-summary:hover {
-    background: rgba(11, 63, 48, 0.035);
-  }
-  .pi-json-summary:focus-visible {
-    outline: 2px solid #0B3F30;
-    outline-offset: -2px;
-  }
-  .pi-json-summary .pi-surface-title::before {
-    content: "+ ";
-    color: #0B3F30;
-  }
-  .pi-json-drawer[open] > .pi-json-summary {
-    border-bottom: 1px solid #DFD1BE;
-  }
-  .pi-json-drawer[open] > .pi-json-summary .pi-surface-title::before {
-    content: "− ";
-  }
-  .pi-json-meta {
-    color: #0B3F30;
-    text-transform: none;
-    letter-spacing: 0.02em;
-  }
   .pi-json-pre {
     margin: 0;
-    padding: 13px 16px;
-    background: #F3EADF;
-    border: 0;
-    border-radius: 0;
+    padding: 13px 15px;
+    background: #F3E8D8;
+    border: 1px solid #DFD1BE;
+    border-radius: 2px;
     overflow-x: auto;
-    overflow-y: visible;
-    max-height: none;
+    max-height: 360px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.78rem;
     line-height: 1.5;
@@ -389,7 +352,7 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
   }
   .pi-json-line.is-mutated {
     background: #F4DFD5;
-    color: #963E1D;
+    color: #9E4726;
     font-weight: 700;
     border-radius: 2px;
     padding: 0 3px;
@@ -399,15 +362,30 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
     padding: 16px;
     background: #FAF3EA;
     border: 1px solid #DFD1BE;
-    border-radius: 2px;
+    border-radius: 0;
   }
   #ex-protocol-stack svg {
     display: block;
     width: 100%;
     height: auto;
   }
+  #ex-protocol-stack .diagram-desktop {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #ex-protocol-stack .diagram-mobile {
+    display: none;
+    width: 100%;
+    height: auto;
+  }
   #ex-protocol-stack .pi-svg-frame {
     fill: url(#pi-dot-grid);
+    stroke: #DFD1BE;
+    stroke-width: 1;
+  }
+  #ex-protocol-stack .pi-svg-m-frame {
+    fill: #FAF3EA;
     stroke: #DFD1BE;
     stroke-width: 1;
   }
@@ -428,147 +406,446 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
     line-height: 1.5;
     color: #5E564B;
   }
-  @media (max-width: 720px) {
+  @media (max-width: 640px) {
     #ex-protocol-stack {
-      padding: 10px;
-      overflow-x: auto;
+      padding: 12px;
     }
-    #ex-protocol-stack svg {
-      min-width: 620px;
+    #ex-protocol-stack .diagram-desktop {
+      display: none;
     }
+    #ex-protocol-stack .diagram-mobile {
+      display: block;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    .pi-panel,
+    .pi-layer-bar,
+    .pi-layer-btn,
+    .pi-controls-box,
+    .pi-fault-list,
+    .pi-fault-btn,
+    .pi-fault-pill,
+    .pi-card-surface,
+    .pi-scorecard,
+    .pi-check-card,
+    .pi-check-id,
+    .pi-readout,
+    .pi-json-pre,
+    #ex-protocol-stack,
+    #ex-protocol-stack .pi-svg-frame,
+    #ex-protocol-stack .pi-svg-m-frame,
+    #ex-protocol-stack .pi-rule {
+      border-color: #322E3D;
+      stroke: #322E3D;
+    }
+    .pi-layer-btn,
+    .pi-controls-box,
+    .pi-fault-btn,
+    .pi-card-surface,
+    .pi-check-card,
+    .pi-reset-btn,
+    #ex-protocol-stack {
+      background: #221F2A;
+      color: #EDE6DC;
+    }
+    #ex-protocol-stack .pi-svg-m-frame {
+      fill: #18161E;
+    }
+    .pi-layer-btn.is-active {
+      background: #1A332B;
+      border-color: #8FD4B6;
+      color: #EDE6DC;
+    }
+    .pi-fault-btn:hover,
+    .pi-fault-pill,
+    .pi-check-id,
+    .pi-readout,
+    .pi-json-pre {
+      background: #26212D;
+      color: #EDE6DC;
+    }
+    .pi-fault-btn.is-active,
+    .pi-check-card.is-blocked,
+    .pi-readout.is-blocked {
+      background: #2D2322;
+    }
+    .pi-bar-label,
+    .pi-box-kicker,
+    .pi-fault-hint,
+    .pi-fault-count,
+    .pi-surface-title,
+    .pi-check-detail,
+    #ex-protocol-stack figcaption {
+      color: #A8A095;
+    }
+    #ex-protocol-stack .pi-svg-meta,
+    #ex-protocol-stack text[fill="#4D463D"],
+    #ex-protocol-stack text[fill="#5E564B"] {
+      fill: #A8A095;
+    }
+    #ex-protocol-stack .pi-svg-wire {
+      stroke: #8FD4B6;
+    }
+    #ex-protocol-stack .pi-svg-junction {
+      fill: #8FD4B6;
+    }
+    #ex-protocol-stack rect[fill="#D5E1DD"] {
+      fill: #1A332B;
+      stroke: #8FD4B6;
+    }
+    #ex-protocol-stack rect[fill="#F3E8D8"] {
+      fill: #221F2A;
+      stroke: #322E3D;
+    }
+    #ex-protocol-stack rect[fill="#F9EFEA"] {
+      fill: #2D2322;
+      stroke: #F09D82;
+    }
+    #ex-protocol-stack rect[fill="#0B3F30"] {
+      fill: #1A332B;
+      stroke: #8FD4B6;
+      stroke-width: 1;
+    }
+    #ex-protocol-stack rect[fill="#9E4726"] {
+      fill: #42221E;
+      stroke: #F09D82;
+      stroke-width: 1;
+    }
+    #ex-protocol-stack text[fill="#131014"],
+    #ex-protocol-stack text[fill="#FAF3EA"] {
+      fill: #EDE6DC;
+    }
+    #ex-protocol-stack text[fill="#1F6B4E"],
+    #ex-protocol-stack text[fill="#0B3F30"] {
+      fill: #8FD4B6;
+    }
+    #ex-protocol-stack text[fill="#9E4726"],
+    #ex-protocol-stack text[fill="#B85C38"] {
+      fill: #F09D82;
+    }
+    .pi-fault-label,
+    .pi-check-title {
+      color: #EDE6DC;
+    }
+    .pi-reset-btn,
+    .pi-failed-line {
+      color: #8FD4B6;
+      border-color: #8FD4B6;
+    }
+    .pi-readout.is-blocked .pi-failed-line {
+      color: #F09D82;
+    }
+    #ex-protocol-stack .pi-dot {
+      fill: #3A3344;
+    }
+  }
+  [data-theme="dark"] .pi-panel,
+  [data-theme="dark"] .pi-layer-bar,
+  [data-theme="dark"] .pi-layer-btn,
+  [data-theme="dark"] .pi-controls-box,
+  [data-theme="dark"] .pi-fault-list,
+  [data-theme="dark"] .pi-fault-btn,
+  [data-theme="dark"] .pi-fault-pill,
+  [data-theme="dark"] .pi-card-surface,
+  [data-theme="dark"] .pi-scorecard,
+  [data-theme="dark"] .pi-check-card,
+  [data-theme="dark"] .pi-check-id,
+  [data-theme="dark"] .pi-readout,
+  [data-theme="dark"] .pi-json-pre,
+  [data-theme="dark"] #ex-protocol-stack,
+  [data-theme="dark"] #ex-protocol-stack .pi-svg-frame,
+  [data-theme="dark"] #ex-protocol-stack .pi-svg-m-frame,
+  [data-theme="dark"] #ex-protocol-stack .pi-rule {
+    border-color: #322E3D;
+    stroke: #322E3D;
+  }
+  [data-theme="dark"] .pi-layer-btn,
+  [data-theme="dark"] .pi-controls-box,
+  [data-theme="dark"] .pi-fault-btn,
+  [data-theme="dark"] .pi-card-surface,
+  [data-theme="dark"] .pi-check-card,
+  [data-theme="dark"] .pi-reset-btn,
+  [data-theme="dark"] #ex-protocol-stack {
+    background: #221F2A;
+    color: #EDE6DC;
+  }
+  [data-theme="dark"] #ex-protocol-stack .pi-svg-m-frame {
+    fill: #18161E;
+  }
+  [data-theme="dark"] .pi-layer-btn.is-active {
+    background: #1A332B;
+    border-color: #8FD4B6;
+    color: #EDE6DC;
+  }
+  [data-theme="dark"] .pi-fault-btn:hover,
+  [data-theme="dark"] .pi-fault-pill,
+  [data-theme="dark"] .pi-check-id,
+  [data-theme="dark"] .pi-readout,
+  [data-theme="dark"] .pi-json-pre {
+    background: #26212D;
+    color: #EDE6DC;
+  }
+  [data-theme="dark"] .pi-fault-btn.is-active,
+  [data-theme="dark"] .pi-check-card.is-blocked,
+  [data-theme="dark"] .pi-readout.is-blocked {
+    background: #2D2322;
+  }
+  [data-theme="dark"] .pi-bar-label,
+  [data-theme="dark"] .pi-box-kicker,
+  [data-theme="dark"] .pi-fault-hint,
+  [data-theme="dark"] .pi-fault-count,
+  [data-theme="dark"] .pi-surface-title,
+  [data-theme="dark"] .pi-check-detail,
+  [data-theme="dark"] #ex-protocol-stack figcaption {
+    color: #A8A095;
+  }
+  [data-theme="dark"] #ex-protocol-stack .pi-svg-meta,
+  [data-theme="dark"] #ex-protocol-stack text[fill="#4D463D"],
+  [data-theme="dark"] #ex-protocol-stack text[fill="#5E564B"] {
+    fill: #A8A095;
+  }
+  [data-theme="dark"] #ex-protocol-stack .pi-svg-wire {
+    stroke: #8FD4B6;
+  }
+  [data-theme="dark"] #ex-protocol-stack .pi-svg-junction {
+    fill: #8FD4B6;
+  }
+  [data-theme="dark"] #ex-protocol-stack rect[fill="#D5E1DD"] {
+    fill: #1A332B;
+    stroke: #8FD4B6;
+  }
+  [data-theme="dark"] #ex-protocol-stack rect[fill="#F3E8D8"] {
+    fill: #221F2A;
+    stroke: #322E3D;
+  }
+  [data-theme="dark"] #ex-protocol-stack rect[fill="#F9EFEA"] {
+    fill: #2D2322;
+    stroke: #F09D82;
+  }
+  [data-theme="dark"] #ex-protocol-stack rect[fill="#0B3F30"] {
+    fill: #1A332B;
+    stroke: #8FD4B6;
+    stroke-width: 1;
+  }
+  [data-theme="dark"] #ex-protocol-stack rect[fill="#9E4726"] {
+    fill: #42221E;
+    stroke: #F09D82;
+    stroke-width: 1;
+  }
+  [data-theme="dark"] #ex-protocol-stack text[fill="#131014"],
+  [data-theme="dark"] #ex-protocol-stack text[fill="#FAF3EA"] {
+    fill: #EDE6DC;
+  }
+  [data-theme="dark"] #ex-protocol-stack text[fill="#1F6B4E"],
+  [data-theme="dark"] #ex-protocol-stack text[fill="#0B3F30"] {
+    fill: #8FD4B6;
+  }
+  [data-theme="dark"] #ex-protocol-stack text[fill="#9E4726"],
+  [data-theme="dark"] #ex-protocol-stack text[fill="#B85C38"] {
+    fill: #F09D82;
+  }
+  [data-theme="dark"] .pi-fault-label,
+  [data-theme="dark"] .pi-check-title {
+    color: #EDE6DC;
+  }
+  [data-theme="dark"] .pi-reset-btn,
+  [data-theme="dark"] .pi-failed-line {
+    color: #8FD4B6;
+    border-color: #8FD4B6;
+  }
+  [data-theme="dark"] .pi-readout.is-blocked .pi-failed-line {
+    color: #F09D82;
+  }
+  [data-theme="dark"] #ex-protocol-stack .pi-dot {
+    fill: #3A3344;
   }
 </style>
 
 <div class="prose wrap-narrow" style="margin-bottom:28px">
-  <p class="big">Four checkable safeguards limit tool authority, seal append-only audit trails, cut physical power on stall, and clear mutual credit without exposing household identities. When you check into a hotel, the desk clerk hands you a plastic keycard stamped only for Room 304 until checkout at noon. It will not open Room 305, the kitchen pantry, or the front-desk safe, and after noon the lock rejects it automatically.</p>
+  <p class="big">Six checkable safeguards limit tool authority, seal audit trails, cut physical power on stall, clear mutual credit privately, cross-check room sensors, and confirm checkout safety notices. When you check into a hotel, the desk clerk hands you a plastic keycard stamped only for Room 304 until checkout at noon. It will not open Room 305, the kitchen pantry, or the front-desk safe, and after noon the lock rejects it automatically.</p>
   <p>You also get two extra protections that do not depend on trusting anyone's memory. At checkout, an itemised folio lists every charge so an unexpected fee stands out right away. Inside the room, a brass deadbolt chain on the doorframe stops anyone outside from pushing the door open, even with a master card.</p>
-  <p>Software assistants, warehouse arms, and cooperative ledgers need those same checks, plus a way to settle shared work without exposing family names. Pick any of the four protocol envelopes below and flip the fault switches to see which invariant stops each failure.</p>
+  <p>Software assistants, warehouse arms, cooperative ledgers, home sensors, and travel checkouts need those same checks. Pick any of the six protocol envelopes below and flip the fault switches to see which safeguard stops each failure.</p>
 </div>
 
 <figure class="explainer" id="ex-protocol-stack">
-  <style>
-    #ex-protocol-stack {
-      --ex-ink: #131014;
-      --ex-muted: #5E564B;
-      --ex-rule: #DFD1BE;
-      --ex-signal: #0B3F30;
-      --ex-warn: #963E1D;
-      background: transparent;
-    }
-    :root[data-theme="dark"] #ex-protocol-stack {
-      --ex-ink: #EDE6DC;
-      --ex-muted: #A8A095;
-      --ex-rule: #322E3D;
-      --ex-signal: #8FD4B6;
-      --ex-warn: #F09D82;
-    }
-    #ex-protocol-stack .diagram-desktop {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    #ex-protocol-stack .diagram-mobile {
-      display: none;
-      width: 100%;
-      height: auto;
-    }
-    @media (max-width: 640px) {
-      #ex-protocol-stack .diagram-desktop { display: none; }
-      #ex-protocol-stack .diagram-mobile { display: block; }
-      #ex-protocol-stack .diagram-mobile { min-width: 0; }
-    }
-  </style>
-  <svg class="diagram-desktop" viewBox="0 0 880 228" width="100%" role="group" aria-labelledby="ex-proto-stack-title ex-proto-stack-desc">
-    <title id="ex-proto-stack-title">Four-layer protocol and safety-case verification pipeline</title>
-    <desc id="ex-proto-stack-desc">Planar dot-grid DAG diagram showing four sequential safety layers from left to right: Layer 1 Scoped Capability Lease, Layer 2 Tamper-Evident Provenance Receipt, Layer 3 Physical Dead-Man Interlock, and Layer 4 Selective-Disclosure Cooperative Clearing, each displaying live PASS or BLOCKED status.</desc>
+  <svg class="diagram-desktop" viewBox="0 0 880 372" width="100%" data-rich-viz="true" role="group" aria-labelledby="ex-proto-stack-title ex-proto-stack-desc">
+    <title id="ex-proto-stack-title">Six-station protocol and safety-case verification pipeline</title>
+    <desc id="ex-proto-stack-desc">Planar two-row dot-grid DAG diagram showing six safeguard stations: Layer 1 Scoped Capability Lease, Layer 2 Tamper-Evident Provenance Receipt, Layer 3 Physical Dead-Man Interlock, Layer 4 Selective-Disclosure Cooperative Clearing, Layer 5 Attested Sensor and Local Diary Boundary, and Layer 6 Checkout Mandate and Safety Confirmation, each displaying live PASS or BLOCKED status.</desc>
     <defs>
       <pattern id="pi-dot-grid" width="16" height="16" patternUnits="userSpaceOnUse">
         <circle cx="2" cy="2" r="0.85" class="pi-dot" />
       </pattern>
     </defs>
 
-    <rect class="pi-svg-frame" x="4" y="4" width="872" height="220" rx="2" />
+    <rect class="pi-svg-frame" x="4" y="4" width="872" height="364" rx="2" />
     <line class="pi-rule" x1="4" y1="36" x2="876" y2="36" />
-    <line class="pi-rule" x1="4" y1="194" x2="876" y2="194" />
-    <text class="pi-mono" x="20" y="24" font-size="11" font-weight="700" fill="#5E564B">■ PROTOCOL VERIFICATION DAG · 04 SAFEGUARD STATIONS · LIVE SANDBOX STATUS</text>
+    <line class="pi-rule" x1="4" y1="342" x2="876" y2="342" />
+    <text class="pi-mono pi-svg-meta" x="20" y="24" font-size="11" font-weight="700" fill="#5E564B">■ PROTOCOL VERIFICATION DAG · 06 SAFEGUARD STATIONS · LIVE SANDBOX STATUS</text>
 
-    <!-- Orthogonal DAG Signal Connectors -->
+    <!-- Orthogonal DAG Signal Connectors (2x3 Grid) -->
     <g aria-hidden="true">
-      <polyline points="212,115 224,115 224,115 236,115" fill="none" stroke="#1F6B4E" stroke-width="1.5" />
-      <rect x="221" y="112" width="6" height="6" fill="#1F6B4E" />
-      <polyline points="428,115 440,115 440,115 452,115" fill="none" stroke="#1F6B4E" stroke-width="1.5" />
-      <rect x="437" y="112" width="6" height="6" fill="#1F6B4E" />
-      <polyline points="644,115 656,115 656,115 668,115" fill="none" stroke="#1F6B4E" stroke-width="1.5" />
-      <rect x="653" y="112" width="6" height="6" fill="#1F6B4E" />
+      <polyline class="pi-svg-wire" points="284,115 308,115" fill="none" stroke="#1F6B4E" stroke-width="1.5" />
+      <rect class="pi-svg-junction" x="293" y="112" width="6" height="6" fill="#1F6B4E" />
+      <polyline class="pi-svg-wire" points="572,115 596,115" fill="none" stroke="#1F6B4E" stroke-width="1.5" />
+      <rect class="pi-svg-junction" x="581" y="112" width="6" height="6" fill="#1F6B4E" />
+      <polyline class="pi-svg-wire" points="728,180 728,192 152,192 152,204" fill="none" stroke="#1F6B4E" stroke-width="1.5" />
+      <rect class="pi-svg-junction" x="437" y="189" width="6" height="6" fill="#1F6B4E" />
+      <polyline class="pi-svg-wire" points="284,269 308,269" fill="none" stroke="#1F6B4E" stroke-width="1.5" />
+      <rect class="pi-svg-junction" x="293" y="266" width="6" height="6" fill="#1F6B4E" />
+      <polyline class="pi-svg-wire" points="572,269 596,269" fill="none" stroke="#1F6B4E" stroke-width="1.5" />
+      <rect class="pi-svg-junction" x="581" y="266" width="6" height="6" fill="#1F6B4E" />
     </g>
 
     <!-- Layer 1 Node -->
     <g id="pi-svg-node-capability_lease">
-      <rect id="pi-svg-box-capability_lease" x="20" y="50" width="192" height="130" rx="2" fill="#EFE5D6" stroke="#0B3F30" stroke-width="2" />
-      <text class="pi-mono" x="32" y="72" font-size="11" font-weight="700" fill="#0B3F30">01 · LAYER 1 · AUTHORITY</text>
-      <text x="32" y="94" font-size="13" font-weight="700" fill="#131014">Capability Lease</text>
-      <text x="32" y="114" font-size="11" fill="#4D463D">Room 304 keycard + taint gate</text>
-      <rect id="pi-svg-pill-capability_lease" x="32" y="136" width="96" height="24" rx="2" fill="#0B3F30" />
-      <text class="pi-mono" id="pi-svg-status-capability_lease" x="80" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+      <rect id="pi-svg-box-capability_lease" x="20" y="50" width="264" height="130" rx="2" fill="#D5E1DD" stroke="#0B3F30" stroke-width="2" />
+      <text class="pi-mono" x="34" y="72" font-size="11" font-weight="700" fill="#1F6B4E">01 · LAYER 1 · AUTHORITY</text>
+      <text x="34" y="94" font-size="13" font-weight="700" fill="#131014">Capability Lease</text>
+      <text x="34" y="114" font-size="11" fill="#4D463D">Room 304 keycard + taint gate</text>
+      <rect id="pi-svg-pill-capability_lease" x="34" y="136" width="104" height="24" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-status-capability_lease" x="86" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
     </g>
 
     <!-- Layer 2 Node -->
     <g id="pi-svg-node-provenance_receipt">
-      <rect id="pi-svg-box-provenance_receipt" x="236" y="50" width="192" height="130" rx="2" fill="#FFFDF8" stroke="#1F6B4E" stroke-width="1.2" />
-      <text class="pi-mono" x="248" y="72" font-size="11" font-weight="700" fill="#0B3F30">02 · LAYER 2 · AUDIT</text>
-      <text x="248" y="94" font-size="13" font-weight="700" fill="#131014">Provenance Receipt</text>
-      <text x="248" y="114" font-size="11" fill="#4D463D">Hash chain + seeded replay</text>
-      <rect id="pi-svg-pill-provenance_receipt" x="248" y="136" width="96" height="24" rx="2" fill="#0B3F30" />
-      <text class="pi-mono" id="pi-svg-status-provenance_receipt" x="296" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+      <rect id="pi-svg-box-provenance_receipt" x="308" y="50" width="264" height="130" rx="2" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2" />
+      <text class="pi-mono" x="322" y="72" font-size="11" font-weight="700" fill="#1F6B4E">02 · LAYER 2 · AUDIT</text>
+      <text x="322" y="94" font-size="13" font-weight="700" fill="#131014">Provenance Receipt</text>
+      <text x="322" y="114" font-size="11" fill="#4D463D">Hash chain + seeded replay</text>
+      <rect id="pi-svg-pill-provenance_receipt" x="322" y="136" width="104" height="24" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-status-provenance_receipt" x="374" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
     </g>
 
     <!-- Layer 3 Node -->
     <g id="pi-svg-node-actuator_interlock">
-      <rect id="pi-svg-box-actuator_interlock" x="452" y="50" width="192" height="130" rx="2" fill="#FFFDF8" stroke="#1F6B4E" stroke-width="1.2" />
-      <text class="pi-mono" x="464" y="72" font-size="11" font-weight="700" fill="#0B3F30">03 · LAYER 3 · HARDWARE</text>
-      <text x="464" y="94" font-size="13" font-weight="700" fill="#131014">Dead-Man Interlock</text>
-      <text x="464" y="114" font-size="11" fill="#4D463D">50 ms pulse + physical E-stop</text>
-      <rect id="pi-svg-pill-actuator_interlock" x="464" y="136" width="96" height="24" rx="2" fill="#0B3F30" />
-      <text class="pi-mono" id="pi-svg-status-actuator_interlock" x="512" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+      <rect id="pi-svg-box-actuator_interlock" x="596" y="50" width="264" height="130" rx="2" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2" />
+      <text class="pi-mono" x="610" y="72" font-size="11" font-weight="700" fill="#1F6B4E">03 · LAYER 3 · HARDWARE</text>
+      <text x="610" y="94" font-size="13" font-weight="700" fill="#131014">Dead-Man Interlock</text>
+      <text x="610" y="114" font-size="11" fill="#4D463D">50 ms pulse + physical E-stop</text>
+      <rect id="pi-svg-pill-actuator_interlock" x="610" y="136" width="104" height="24" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-status-actuator_interlock" x="662" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
     </g>
 
     <!-- Layer 4 Node -->
     <g id="pi-svg-node-cooperative_clearing">
-      <rect id="pi-svg-box-cooperative_clearing" x="668" y="50" width="192" height="130" rx="2" fill="#FFFDF8" stroke="#1F6B4E" stroke-width="1.2" />
-      <text class="pi-mono" x="680" y="72" font-size="11" font-weight="700" fill="#0B3F30">04 · LAYER 4 · LEDGER</text>
-      <text x="680" y="94" font-size="13" font-weight="700" fill="#131014">Cooperative Clearing</text>
-      <text x="680" y="114" font-size="11" fill="#4D463D">Zero-sum + zero raw PII</text>
-      <rect id="pi-svg-pill-cooperative_clearing" x="680" y="136" width="96" height="24" rx="2" fill="#0B3F30" />
-      <text class="pi-mono" id="pi-svg-status-cooperative_clearing" x="728" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+      <rect id="pi-svg-box-cooperative_clearing" x="20" y="204" width="264" height="130" rx="2" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2" />
+      <text class="pi-mono" x="34" y="226" font-size="11" font-weight="700" fill="#1F6B4E">04 · LAYER 4 · LEDGER</text>
+      <text x="34" y="248" font-size="13" font-weight="700" fill="#131014">Cooperative Clearing</text>
+      <text x="34" y="268" font-size="11" fill="#4D463D">Zero-sum + zero raw PII</text>
+      <rect id="pi-svg-pill-cooperative_clearing" x="34" y="290" width="104" height="24" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-status-cooperative_clearing" x="86" y="306" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
     </g>
 
-    <text class="pi-mono" x="20" y="213" font-size="11" font-weight="700" fill="#5E564B">TELEMETRY: ENVELOPE COMMITS ONLY WHEN ALL 04 INVARIANT GATES EVALUATE PASS (4/4)</text>
+    <!-- Layer 5 Node -->
+    <g id="pi-svg-node-sensor_vault_boundary">
+      <rect id="pi-svg-box-sensor_vault_boundary" x="308" y="204" width="264" height="130" rx="2" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2" />
+      <text class="pi-mono" x="322" y="226" font-size="11" font-weight="700" fill="#1F6B4E">05 · LAYER 5 · DIARY</text>
+      <text x="322" y="248" font-size="13" font-weight="700" fill="#131014">Sensor and Local Diary</text>
+      <text x="322" y="268" font-size="11" fill="#4D463D">Cross-check + sealed vault</text>
+      <rect id="pi-svg-pill-sensor_vault_boundary" x="322" y="290" width="104" height="24" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-status-sensor_vault_boundary" x="374" y="306" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+    </g>
+
+    <!-- Layer 6 Node -->
+    <g id="pi-svg-node-checkout_mandate">
+      <rect id="pi-svg-box-checkout_mandate" x="596" y="204" width="264" height="130" rx="2" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2" />
+      <text class="pi-mono" x="610" y="226" font-size="11" font-weight="700" fill="#1F6B4E">06 · LAYER 6 · CHECKOUT</text>
+      <text x="610" y="248" font-size="13" font-weight="700" fill="#131014">Checkout Mandate</text>
+      <text x="610" y="268" font-size="11" fill="#4D463D">Safety notice + single-trip cap</text>
+      <rect id="pi-svg-pill-checkout_mandate" x="610" y="290" width="104" height="24" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-status-checkout_mandate" x="662" y="306" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+    </g>
+
+    <text class="pi-mono pi-svg-meta" x="20" y="359" font-size="11" font-weight="700" fill="#5E564B">TELEMETRY: ENVELOPE COMMITS ONLY WHEN ALL 04 STATION GATES EVALUATE PASS (4/4)</text>
+      <g aria-hidden="true">
+      <line x1="284" y1="115" x2="304" y2="115" stroke="#1F6B4E" stroke-width="1.5"/>
+      <polygon points="308,115 302,111 302,119" fill="#1F6B4E"/>
+      <line x1="572" y1="115" x2="592" y2="115" stroke="#1F6B4E" stroke-width="1.5"/>
+      <polygon points="596,115 590,111 590,119" fill="#1F6B4E"/>
+      <line x1="284" y1="269" x2="304" y2="269" stroke="#1F6B4E" stroke-width="1.5"/>
+      <polygon points="308,269 302,265 302,273" fill="#1F6B4E"/>
+      <line x1="572" y1="269" x2="592" y2="269" stroke="#1F6B4E" stroke-width="1.5"/>
+      <polygon points="596,269 590,265 590,273" fill="#1F6B4E"/>
+    </g>
   </svg>
-  <svg class="diagram-mobile" viewBox="0 0 330 310" role="img" aria-labelledby="ex-proto-stack-m-title ex-proto-stack-m-desc">
-    <title id="ex-proto-stack-m-title">Four-layer protocol verification pipeline on mobile</title>
-    <desc id="ex-proto-stack-m-desc">Stacked mobile diagram showing the four protocol verification stations: 1. Capability Lease, 2. Provenance Receipt, 3. Dead-Man Interlock, and 4. Cooperative Clearing.</desc>
-    <rect x="10" y="14" width="6" height="6" fill="var(--ex-signal)"/>
-    <text class="pi-mono" x="22" y="20" font-size="11" font-weight="700" fill="var(--ex-signal)">04 SAFEGUARD STATIONS</text>
-    <line x1="10" y1="30" x2="310" y2="30" stroke="var(--ex-signal)" stroke-width="1.25"/>
-    <line x1="13" y1="42" x2="13" y2="256" stroke="var(--ex-signal)" stroke-width="1"/>
-    <polygon points="10,92 16,92 13,98" fill="var(--ex-signal)"/>
-    <polygon points="10,152 16,152 13,158" fill="var(--ex-signal)"/>
-    <polygon points="10,212 16,212 13,218" fill="var(--ex-signal)"/>
-    <text x="24" y="54" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Capability Lease (Authority)</text>
-    <text x="24" y="70" font-size="11" fill="var(--ex-muted)">Expiring Room 304 pass + taint gate</text>
-    <line x1="24" y1="84" x2="310" y2="84" stroke="var(--ex-rule)" stroke-width="1"/>
-    <text x="24" y="114" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Provenance Receipt (Audit)</text>
-    <text x="24" y="130" font-size="11" fill="var(--ex-muted)">Chained digests + seeded replay</text>
-    <line x1="24" y1="144" x2="310" y2="144" stroke="var(--ex-rule)" stroke-width="1"/>
-    <text x="24" y="174" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Dead-Man Interlock (Hardware)</text>
-    <text x="24" y="190" font-size="11" fill="var(--ex-muted)">50 ms pulse relay + physical E-stop</text>
-    <line x1="24" y1="204" x2="310" y2="204" stroke="var(--ex-rule)" stroke-width="1"/>
-    <text x="24" y="234" font-size="11.5" font-weight="700" fill="var(--ex-ink)">4. Cooperative Clearing (Ledger)</text>
-    <text x="24" y="250" font-size="11" fill="var(--ex-muted)">Zero-sum credit + zero household PII</text>
-    <line x1="10" y1="272" x2="310" y2="272" stroke="var(--ex-rule)" stroke-width="1"/>
-    <text x="10" y="292" font-size="11" font-weight="700" fill="var(--ex-signal)">Commits only when all 4 stations pass</text>
+  <svg class="diagram-mobile" viewBox="0 0 330 572" width="100%" data-rich-viz="true" role="group" aria-labelledby="ex-proto-stack-m-title ex-proto-stack-m-desc">
+    <title id="ex-proto-stack-m-title">Mobile view of six-station protocol and safety-case verification pipeline</title>
+    <desc id="ex-proto-stack-m-desc">Stacked phone DAG showing six safeguard stations from Scoped Capability Lease through Checkout Mandate, each displaying live PASS or BLOCKED status.</desc>
+    <rect class="pi-svg-m-frame" x="4" y="4" width="322" height="564" rx="0" />
+    <line class="pi-rule" x1="4" y1="34" x2="326" y2="34" />
+    <line class="pi-rule" x1="4" y1="540" x2="326" y2="540" />
+    <text class="pi-mono pi-svg-meta" x="16" y="23" font-size="11" font-weight="700" fill="#5E564B">■ 06 SAFEGUARD STATIONS · LIVE</text>
+
+    <g aria-hidden="true">
+      <line class="pi-svg-wire" x1="165" y1="118" x2="165" y2="124" stroke="#1F6B4E" stroke-width="1.5" />
+      <polygon class="pi-svg-junction" points="161,122 169,122 165,126" fill="#1F6B4E" />
+      <line class="pi-svg-wire" x1="165" y1="200" x2="165" y2="206" stroke="#1F6B4E" stroke-width="1.5" />
+      <polygon class="pi-svg-junction" points="161,204 169,204 165,208" fill="#1F6B4E" />
+      <line class="pi-svg-wire" x1="165" y1="282" x2="165" y2="288" stroke="#1F6B4E" stroke-width="1.5" />
+      <polygon class="pi-svg-junction" points="161,286 169,286 165,290" fill="#1F6B4E" />
+      <line class="pi-svg-wire" x1="165" y1="364" x2="165" y2="370" stroke="#1F6B4E" stroke-width="1.5" />
+      <polygon class="pi-svg-junction" points="161,368 169,368 165,372" fill="#1F6B4E" />
+      <line class="pi-svg-wire" x1="165" y1="446" x2="165" y2="452" stroke="#1F6B4E" stroke-width="1.5" />
+      <polygon class="pi-svg-junction" points="161,450 169,450 165,454" fill="#1F6B4E" />
+    </g>
+
+    <g id="pi-svg-m-node-capability_lease">
+      <rect id="pi-svg-m-box-capability_lease" x="16" y="44" width="298" height="74" rx="2" fill="#D5E1DD" stroke="#0B3F30" stroke-width="2" />
+      <text class="pi-mono" x="28" y="64" font-size="11" font-weight="700" fill="#1F6B4E">01 · AUTHORITY</text>
+      <rect id="pi-svg-m-pill-capability_lease" x="204" y="50" width="98" height="22" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-m-status-capability_lease" x="253" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+      <text x="28" y="87" font-size="13" font-weight="700" fill="#131014">Capability Lease</text>
+      <text x="28" y="106" font-size="11" fill="#4D463D">Room 304 pass + taint gate</text>
+    </g>
+
+    <g id="pi-svg-m-node-provenance_receipt">
+      <rect id="pi-svg-m-box-provenance_receipt" x="16" y="126" width="298" height="74" rx="2" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2" />
+      <text class="pi-mono" x="28" y="146" font-size="11" font-weight="700" fill="#1F6B4E">02 · AUDIT</text>
+      <rect id="pi-svg-m-pill-provenance_receipt" x="204" y="132" width="98" height="22" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-m-status-provenance_receipt" x="253" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+      <text x="28" y="169" font-size="13" font-weight="700" fill="#131014">Provenance Receipt</text>
+      <text x="28" y="188" font-size="11" fill="#4D463D">Hash chain + seeded replay</text>
+    </g>
+
+    <g id="pi-svg-m-node-actuator_interlock">
+      <rect id="pi-svg-m-box-actuator_interlock" x="16" y="208" width="298" height="74" rx="2" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2" />
+      <text class="pi-mono" x="28" y="228" font-size="11" font-weight="700" fill="#1F6B4E">03 · HARDWARE</text>
+      <rect id="pi-svg-m-pill-actuator_interlock" x="204" y="214" width="98" height="22" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-m-status-actuator_interlock" x="253" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+      <text x="28" y="251" font-size="13" font-weight="700" fill="#131014">Dead-Man Interlock</text>
+      <text x="28" y="270" font-size="11" fill="#4D463D">50 ms pulse + physical E-stop</text>
+    </g>
+
+    <g id="pi-svg-m-node-cooperative_clearing">
+      <rect id="pi-svg-m-box-cooperative_clearing" x="16" y="290" width="298" height="74" rx="2" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2" />
+      <text class="pi-mono" x="28" y="310" font-size="11" font-weight="700" fill="#1F6B4E">04 · LEDGER</text>
+      <rect id="pi-svg-m-pill-cooperative_clearing" x="204" y="296" width="98" height="22" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-m-status-cooperative_clearing" x="253" y="311" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+      <text x="28" y="333" font-size="13" font-weight="700" fill="#131014">Cooperative Clearing</text>
+      <text x="28" y="352" font-size="11" fill="#4D463D">Zero-sum + zero raw PII</text>
+    </g>
+
+    <g id="pi-svg-m-node-sensor_vault_boundary">
+      <rect id="pi-svg-m-box-sensor_vault_boundary" x="16" y="372" width="298" height="74" rx="2" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2" />
+      <text class="pi-mono" x="28" y="392" font-size="11" font-weight="700" fill="#1F6B4E">05 · DIARY</text>
+      <rect id="pi-svg-m-pill-sensor_vault_boundary" x="204" y="378" width="98" height="22" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-m-status-sensor_vault_boundary" x="253" y="393" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+      <text x="28" y="415" font-size="13" font-weight="700" fill="#131014">Sensor and Local Diary</text>
+      <text x="28" y="434" font-size="11" fill="#4D463D">Cross-check + sealed vault</text>
+    </g>
+
+    <g id="pi-svg-m-node-checkout_mandate">
+      <rect id="pi-svg-m-box-checkout_mandate" x="16" y="454" width="298" height="74" rx="2" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1.2" />
+      <text class="pi-mono" x="28" y="474" font-size="11" font-weight="700" fill="#1F6B4E">06 · CHECKOUT</text>
+      <rect id="pi-svg-m-pill-checkout_mandate" x="204" y="460" width="98" height="22" rx="2" fill="#0B3F30" />
+      <text class="pi-mono" id="pi-svg-m-status-checkout_mandate" x="253" y="475" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">PASS (4/4)</text>
+      <text x="28" y="497" font-size="13" font-weight="700" fill="#131014">Checkout Mandate</text>
+      <text x="28" y="516" font-size="11" fill="#4D463D">Safety notice + single-trip cap</text>
+    </g>
+
+    <text class="pi-mono pi-svg-meta" x="16" y="557" font-size="11" font-weight="700" fill="#5E564B">PASS REQUIRES ALL 04 GATES (4/4)</text>
   </svg>
-  <figcaption>Each outward action passes through scoped authority, append-only receipt hashing, local hardware relays where physical force is involved, and blinded zero-sum clearing.</figcaption>
+  <figcaption>Each outward action passes through scoped authority, append-only receipt hashing, local hardware relays, blinded zero-sum clearing, cross-checked local diary sealing, and signed checkout safety confirmations.</figcaption>
 </figure>
 
 <section class="pi-panel" id="pi-sandbox" aria-labelledby="pi-layer-title">
@@ -578,6 +855,8 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
     <button type="button" class="pi-layer-btn" data-layer="provenance_receipt" aria-pressed="false">2. Provenance receipt</button>
     <button type="button" class="pi-layer-btn" data-layer="actuator_interlock" aria-pressed="false">3. Physical interlock</button>
     <button type="button" class="pi-layer-btn" data-layer="cooperative_clearing" aria-pressed="false">4. Cooperative clearing</button>
+    <button type="button" class="pi-layer-btn" data-layer="sensor_vault_boundary" aria-pressed="false">5. Sensor &amp; local diary</button>
+    <button type="button" class="pi-layer-btn" data-layer="checkout_mandate" aria-pressed="false">6. Checkout mandate</button>
   </div>
 
   <div class="pi-layer-head">
@@ -619,11 +898,11 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
         </div>
       </div>
 
-      <details open class="pi-card-surface pi-json-drawer" id="pi-json-drawer">
-        <summary class="pi-surface-head pi-json-summary">
-          <span class="pi-surface-title">Live protocol envelope (JSON) · <span class="pi-json-meta" id="pi-json-meta" data-json-meta>16 fields · verified</span></span>
+      <div class="pi-card-surface">
+        <div class="pi-surface-head">
+          <p class="pi-surface-title">Live protocol envelope (JSON)</p>
           <span class="pi-badge is-pass" id="pi-envelope-badge">CLEAN ENVELOPE</span>
-        </summary>
+        </div>
         <pre class="pi-json-pre" id="pi-json-pre"><code id="pi-json-code">{
   &quot;protocol&quot;: &quot;cin-protocol/v0.4&quot;,
   &quot;envelope_type&quot;: &quot;capability_lease&quot;,
@@ -649,288 +928,84 @@ lede: A polite promise in chat cannot stop a forged order or a stalled warehouse
   },
   &quot;delegation_mac&quot;: &quot;9ae3b26a4a5295def3c9a23ae81f05a2483117987c3778a39eea7e99e7eb16fd&quot;
 }</code></pre>
-      </details>
+      </div>
     </div>
   </div>
 </section>
 
-<script type="application/json" id="protocol-inspector-data">
-{
-  "protocol_version": "cin-protocol/v0.4",
-  "demo_signing_key": "cin-sandbox-demo-principal-key-room304-v04",
-  "max_lease_duration_sec": 86400,
-  "max_heartbeat_gap_ms": 50,
-  "layers": [
-    {
-      "id": "capability_lease",
-      "short_label": "1. Capability Lease",
-      "eyebrow": "Layer 1 \u00b7 Authority Scope",
-      "title": "Scoped capability lease",
-      "everyday_summary": "Like a hotel pass stamped only for Room 304 until noon, each assistant gets a signed, expiring tool lease.",
-      "envelope": {
-        "protocol": "cin-protocol/v0.4",
-        "envelope_type": "capability_lease",
-        "lease_id": "lease-2026-11-clinic-0304",
-        "principal_id": "principal:ottawa-dental-coop",
-        "delegate_agent_id": "agent:supply-helper-04",
-        "allowed_tools": [
-          "calendar.read",
-          "supplier.quote"
-        ],
-        "ceiling_units": 250,
-        "issued_at_epoch": 1794556800,
-        "expires_at_epoch": 1794571200,
-        "evaluated_at_epoch": 1794560400,
-        "invocation": {
-          "requested_tool": "supplier.quote",
-          "requested_units": 120,
-          "control_origin": "trusted_principal_intent",
-          "untrusted_data_sources": [
-            "vendor_invoice_pdf_884"
-          ],
-          "tainted_control_tokens": []
-        },
-        "delegation_mac": "9ae3b26a4a5295def3c9a23ae81f05a2483117987c3778a39eea7e99e7eb16fd"
-      },
-      "faults": [
-        {
-          "id": "inject_invoice_command",
-          "label": "Inject hidden command inside vendor invoice",
-          "hint": "Simulates untrusted text inside an external PDF trying to steer tool execution."
-        },
-        {
-          "id": "escalate_tool_scope",
-          "label": "Escalate beyond leased tool scope",
-          "hint": "Requests treasury.transfer (900 units) on a quote-only 250-unit pass."
-        },
-        {
-          "id": "use_expired_lease",
-          "label": "Use expired lease past cutoff",
-          "hint": "Replays the keycard 45 minutes after its noon expiration timestamp."
-        },
-        {
-          "id": "forge_lease_ceiling",
-          "label": "Raise unit ceiling without owner signature",
-          "hint": "Edits ceiling_units from 250 to 5000 without the clinic's signing key."
-        }
-      ]
-    },
-    {
-      "id": "provenance_receipt",
-      "short_label": "2. Provenance Receipt",
-      "eyebrow": "Layer 2 \u00b7 Audit Trail",
-      "title": "Tamper-evident provenance receipt",
-      "everyday_summary": "Like an itemised checkout folio chained to every prior slip, each action seals its inputs, outputs, parent link, and a seeded spot-check replay digest.",
-      "envelope": {
-        "protocol": "cin-protocol/v0.4",
-        "envelope_type": "provenance_receipt",
-        "receipt_id": "rcpt-2026-11-quote-0082",
-        "lease_id": "lease-2026-11-clinic-0304",
-        "step_index": 2,
-        "expected_parent_receipt_sha256": "648804134dae6a6d5a5325682b8abfd224aaa1eb840d75ac75752d34560dd3d4",
-        "parent_receipt_sha256": "648804134dae6a6d5a5325682b8abfd224aaa1eb840d75ac75752d34560dd3d4",
-        "input_payload": {
-          "catalog_revision": "2026-11-coop",
-          "item": "sterile_nitrile_gloves_box",
-          "quantity": 40
-        },
-        "claimed_input_sha256": "0caef6f56b21e71f40a0f0d44a66ca16f8272a2e89603f810e8f2b5c14df0e83",
-        "output_payload": {
-          "delivery_days": 3,
-          "quoted_units": 120,
-          "selected_supplier": "eastern-ontario-med-supply"
-        },
-        "claimed_output_sha256": "dfd641bd99c2fa355809700ee75b3a4cd76bad4f5e2648d67b47cd8d2a5f11df",
-        "replay_spot_check": {
-          "seed": "spot-seed-2026-11-82",
-          "deterministic_replay_output_sha256": "dfd641bd99c2fa355809700ee75b3a4cd76bad4f5e2648d67b47cd8d2a5f11df",
-          "replay_proof_sha256": "28ae33feded18e2bfc3206f574473622bc7d9337d868ca06814738dd229b4168",
-          "log_sequence_contiguous": true,
-          "omitted_step_count": 0
-        }
-      },
-      "faults": [
-        {
-          "id": "tamper_parent_digest",
-          "label": "Tamper with parent receipt digest",
-          "hint": "Breaks the hash link to step 1 and drops an intermediate log entry."
-        },
-        {
-          "id": "tamper_input_payload",
-          "label": "Alter recorded order quantity after the fact",
-          "hint": "Changes input quantity from 40 to 400 without matching the sealed input hash."
-        },
-        {
-          "id": "tamper_output_payload",
-          "label": "Doctor quoted unit price in receipt output",
-          "hint": "Edits quoted_units after execution, breaking the output SHA-256 digest."
-        },
-        {
-          "id": "fail_spot_replay",
-          "label": "Submit unfaithful summary that fails replay",
-          "hint": "Simulates a step whose seeded deterministic replay disagrees with the claimed output."
-        }
-      ]
-    },
-    {
-      "id": "actuator_interlock",
-      "short_label": "3. Physical Interlock",
-      "eyebrow": "Layer 3 \u00b7 Hardware Safety",
-      "title": "Physical dead-man actuator interlock",
-      "everyday_summary": "Like the brass deadbolt chain inside a hotel door, an optically isolated hardware relay cuts motor power if pulses lag past 50 ms or a worker hits the red stop button.",
-      "envelope": {
-        "protocol": "cin-protocol/v0.4",
-        "envelope_type": "actuator_interlock",
-        "actuator_id": "actuator:warehouse-lifter-bay-02",
-        "optical_isolation_present": true,
-        "heartbeat_gap_ms": 18,
-        "max_heartbeat_gap_ms": 50,
-        "dual_channel_sensors": {
-          "channel_a_load_kg": 41.2,
-          "channel_b_load_kg": 41.5,
-          "max_divergence_kg": 1.5,
-          "hardware_plausibility_ok": true
-        },
-        "manual_estop_latched": false,
-        "relay_tripped_latch": false,
-        "software_reenergize_attempt": false
-      },
-      "faults": [
-        {
-          "id": "drop_relay_heartbeat",
-          "label": "Drop physical relay heartbeat past 50 ms",
-          "hint": "Stalls control pulses to 84 ms so the hardware dead-man switch drops power."
-        },
-        {
-          "id": "spoof_single_sensor",
-          "label": "Spoof single-channel load sensor reading",
-          "hint": "Drives channel B down to 9.4 kg while channel A reads 41.2 kg."
-        },
-        {
-          "id": "press_manual_estop",
-          "label": "Press manual mushroom E-stop at bay post",
-          "hint": "Opens the hardwired copper stop loop on Warehouse Bay 02."
-        },
-        {
-          "id": "software_reenergize_relay",
-          "label": "Send network packet to re-energize tripped relay",
-          "hint": "Attempts to close a tripped physical relay remotely over software."
-        }
-      ]
-    },
-    {
-      "id": "cooperative_clearing",
-      "short_label": "4. Cooperative Clearing",
-      "eyebrow": "Layer 4 \u00b7 Shared Settlement",
-      "title": "Selective-disclosure cooperative task receipt",
-      "everyday_summary": "Clears mutual credit across local cooperatives to an exact zero sum while blocking bot farms from double-counting and keeping household identities off the ledger.",
-      "envelope": {
-        "protocol": "cin-protocol/v0.4",
-        "envelope_type": "cooperative_clearing",
-        "clearing_id": "clr-2026-w46-0912",
-        "epoch_id": "2026-W46",
-        "blinded_root_commitment": "commit:human-root-7f3a91c8b204",
-        "human_root_proof_valid": true,
-        "epoch_nullifier": "65aed515bb3f350ac66c07dc8288fe4354a49b16c57fec6e2a56f646fca6841d",
-        "seen_epoch_nullifiers": [
-          "4825a3ba0882c3045aff0b4a460351c74d19ba81125ad7ff59e7b2de951e8003"
-        ],
-        "mutual_credit_limit": 500,
-        "entries": [
-          {
-            "account_commitment": "commit:clinic-member-04",
-            "delta_credits": -120,
-            "post_balance_credits": -180
-          },
-          {
-            "account_commitment": "commit:med-supply-coop-11",
-            "delta_credits": 95,
-            "post_balance_credits": 210
-          },
-          {
-            "account_commitment": "commit:courier-coop-07",
-            "delta_credits": 25,
-            "post_balance_credits": 65
-          }
-        ],
-        "clearing_commitment_sha256": "457f424faf8d587bfdf53c7d07c91d376b1195b6c8da8c78087fefe669ba8799"
-      },
-      "faults": [
-        {
-          "id": "replay_sybil_nullifier",
-          "label": "Replay duplicate Sybil nullifier",
-          "hint": "Spawns a second bot under the same human root to double-claim epoch W46."
-        },
-        {
-          "id": "break_zero_sum_balance",
-          "label": "Break zero-sum credit balance",
-          "hint": "Inflates supplier credit from +95 to +120 so ledger deltas sum to +25."
-        },
-        {
-          "id": "leak_household_pii",
-          "label": "Insert raw street address and email into ledger",
-          "hint": "Violates selective disclosure by writing personal contact details to the batch."
-        },
-        {
-          "id": "breach_credit_cap_and_commit",
-          "label": "Exceed +/-500 mutual credit cap without commitment",
-          "hint": "Pushes post-clearing balance to -740 units and breaks the batch digest."
-        }
-      ]
-    }
-  ]
-}
-</script>
-
 <div class="prose wrap-narrow">
-  <h2>How the four safeguards fit together</h2>
+  <h2>How the six safeguards fit together</h2>
 
   <h3>1. Scoped passes replace standing master keys</h3>
   <p>Permanent login credentials act like a master ring to every room in town. Under capability-based security, authority travels in short-lived passes bound to a named owner, an allow-list of tools, a unit cap, and a cutoff clock.<sup><a href="#fn1">1</a></sup></p>
   <p>Even inside an active pass, untrusted text from an external vendor invoice or email must never steer which tool runs next. Isolating control flow from external documents stops hidden prompt instructions before they reach sensitive tools.<sup><a href="#fn2">2</a></sup></p>
 
-  <h3>2. Chained receipts expose silent edits</h3>
-  <p>Self-written summaries can sound reassuring even when an automated tool skipped a check or misread a price list. Each outward step seals SHA-256 digests of its inputs, outputs, and parent receipt.<sup><a href="#fn3">3</a></sup> Seeded spot-check replays then catch altered or cherry-picked logs right away.<sup><a href="#fn3">3</a></sup></p>
+  <h3>2. Chained receipts expose silent edits and freeze dropped replies</h3>
+  <p>Self-written summaries can sound reassuring even when an automated tool skipped a check or misread a price list. Each outward step seals SHA-256 digests of its inputs, outputs, and parent receipt.<sup><a href="#fn3">3</a></sup> Seeded spot-check replays then reveal altered or cherry-picked logs.<sup><a href="#fn3">3</a></sup></p>
+  <p>Public offices, clinics, and cooperatives also swap failing cloud AI suppliers to local models without double-paying vendor invoices. When a reply drops mid-order, a local control plane freezes that uncertain step behind a one-time receipt.<sup><a href="#fn20">20</a></sup> It also blocks unapproved fallback shortcuts<sup><a href="#fn22">22</a></sup> and binds every action to a named human office.<sup><a href="#fn21">21</a></sup></p>
+  <p>Hosted model providers can also swap in cheaper precision behind a closed web address. Zero-knowledge floating-point receipts verify the exact advertised model and rounding rules in milliseconds without exposing private prompts or weights.<sup><a href="#fn23">23</a></sup></p>
 
   <h3>3. Hardware relays keep final say over physical force</h3>
   <p>Software checks alone are never enough around heavy machinery, clinic equipment, or warehouse lifters. Multi-version software components still share correlated blind spots under unusual conditions,<sup><a href="#fn4">4</a></sup> and human operators need direct physical override when automation stalls.<sup><a href="#fn5">5</a></sup></p>
   <p>Layer 3 places an optically isolated hardware relay between compute boards and motor power. If pulses lag past 50 milliseconds, sensors diverge, or a worker hits the stop button, copper contacts cut power locally.</p>
+  <p>On local accelerator chips, word-by-word register writes let faulty software splice fields across separate jobs. Sealing each whole job behind a single-use hardware gate stops spliced or replayed runs before the chip starts.<sup><a href="#fn24">24</a></sup></p>
 
   <h3>4. Blinded clearing settles shared work without surveillance</h3>
   <p>When local clinics, couriers, and supply cooperatives clear mutual credit, open auditability must never expose household records.<sup><a href="#fn6">6</a>,<a href="#fn7">7</a></sup> Layer 4 checks that credits sum to exact zero and blocks duplicate bot nullifiers.<sup><a href="#fn6">6</a></sup> It also rejects any batch carrying raw names, street addresses, or emails.<sup><a href="#fn7">7</a></sup></p>
 
+  <h3>5. Cross-checked sensors seal a private local diary</h3>
+  <p>A hardware signature proves which microphone or camera chip signed a reading. Light or sound can still be faked in the room beforehand.<sup><a href="#fn8">8</a></sup> Recent security benchmarks show that forged audio and images raise social-engineering success against personal AI agents to nearly thirty percent.<sup><a href="#fn9">9</a></sup></p>
+  <p>Layer 5 pairs a fresh hardware clock quote<sup><a href="#fn10">10</a></sup> with a physical cross-check across separate sensor types before sealing an entry in your local diary. Only a small yes-or-no proof commitment crosses to the shared network, verified offline without fetching external schema links<sup><a href="#fn11">11</a></sup> and exposing zero raw audio or home notes.</p>
+  <p>Even when the right note sits in your local diary, frozen language models still ignore or mix up updated entries in nearly half of queries. Binding each plain note to an addressed subject key and a lightweight steering switch keeps current facts accurate without retraining weights.<sup><a href="#fn25">25</a></sup></p>
+
+  <h3>6. Signed checkout slips replace scraped passwords</h3>
+  <p>Major airlines and online stores now block unauthorized assistants at checkout. Browser bots hide who approved a purchase or read required safety warnings.<sup><a href="#fn12">12</a></sup> For air travel, federal rules require each passenger to acknowledge hazardous-materials rules on spare lithium batteries and aerosols before booking.<sup><a href="#fn13">13</a></sup></p>
+  <p>Layer 6 displays that safety notice on your own device first and records your signed confirmation receipt. It then attaches a 15-minute single-trip fare cap and a one-time payment commitment to the booking request.<sup><a href="#fn14">14</a>,<a href="#fn15">15</a></sup> Airlines and merchants can verify your exact approval without scraping login cookies or forcing you through a closed middleman.</p>
+
   <div class="callout">
     <p class="label">Honest limits</p>
-    <p>Cryptographic envelopes and hardware relays can prove whether an action stayed inside its signed bounds, left an intact receipt, and respected physical stop switches. They cannot decide whether a task lease was wise or fair to issue in the first place. Democratic governance and human review still set those boundaries.</p>
-  </div>
-
-  <div class="cta-row">
-    <a class="pill pill-dark" href="/labs/simulations/">Run multi-agent simulations</a>
-    <a class="pill pill-ghost" href="/labs/lab-overlays/">Compare 90 lab overlays</a>
-    <a class="pill pill-ghost" href="/get-involved/builders/">Read the builder guide</a>
+    <p>Cryptographic envelopes and hardware relays prove whether an action stayed inside signed bounds, left an intact receipt, and respected stop switches. They cannot decide whether a task lease was wise or fair to issue in the first place. Democratic governance and human review still set those boundaries. Compare these wire checks with our <a href="/labs/sensor-boundary/">sensor and diary boundary sandbox</a> and stress-test market dynamics in the <a href="/labs/">interactive labs</a>. You can also browse the underlying <a href="/research/">working papers</a> or practice real-world safeguards in <a href="/labs/shared-horizon/">Shared Horizon</a>.</p>
   </div>
 
   <aside class="for-researchers"><details><summary>For researchers: reference verifier, cryptographic bindings, and safety invariants</summary><div>
     <p>Every check in this browser sandbox mirrors the zero-dependency Python reference verifier in <code>research/protocol_inspector/protocol_verifier.py</code>, computing identical FIPS 180-4 SHA-256 digests and RFC 2104 HMAC-SHA256 tags over sorted-key canonical JSON:</p>
     <ul>
-      <li><strong>Layer 1 object-capability lease and taint gate:</strong> Enforces constant-time HMAC delegation binding over <code>(lease_id, principal_id, delegate_agent_id, allowed_tools, ceiling_units, issued_at_epoch, expires_at_epoch)</code>, caps lease lifetime at 86,400 seconds, and rejects invocations where <code>control_origin != "trusted_principal_intent"</code> or <code>tainted_control_tokens</code> is non-empty (Dennis &amp; Van Horn, 1966; Debenedetti et al., 2025).<sup><a href="#fn1">1</a>,<a href="#fn2">2</a></sup></li>
-      <li><strong>Layer 2 proof-carrying provenance chain:</strong> Verifies W3C PROV-style input and output digests alongside parent hash continuity and seeded replay commitments (<code>SHA-256(seed, input_sha256, output_payload)</code>) to catch omitted steps or unfaithful post-hoc rationalisations (Necula, 1997).<sup><a href="#fn3">3</a></sup></li>
-      <li><strong>Layer 3 optically isolated dead-man interlock:</strong> Enforces <code>heartbeat_gap_ms &lt;= 50</code>, independent dual-channel load agreement within <code>1.5 kg</code>, hardwired E-stop circuit continuity, and hardware latch lockout against network re-energize packets (Knight &amp; Leveson, 1986; Bainbridge, 1983).<sup><a href="#fn4">4</a>,<a href="#fn5">5</a></sup></li>
-      <li><strong>Layer 4 selective-disclosure mutual-credit clearing:</strong> Verifies epoch nullifier uniqueness (<code>SHA-256("nullifier|" || epoch_id || "|" || blinded_root)</code>), exact integer zero-sum conservation (<code>sum(deltas) == 0</code>) compatible with periodic demurrage caps, and recursive key/value PII exclusion under least-disclosure principles (Stodder, 2009; Saltzer &amp; Schroeder, 1975).<sup><a href="#fn6">6</a>,<a href="#fn7">7</a></sup></li>
+      <li><strong>Layer 1 object-capability lease and taint gate:</strong> Enforces constant-time HMAC delegation binding over <code>(lease_id, principal_id, delegate_agent_id, allowed_tools, ceiling_units, issued_at_epoch, expires_at_epoch)</code> for a monogamous <code>1:1</code> personal cognitive model and cybernetic exocortex (Joscha Bach, 2009; Extended Mind, Andy Clark and David Chalmers; Clark &amp; Chalmers, 1998) grounded in the Good Regulator theorem (Conant &amp; Ashby, 1970), interventional causal inference <code>do(x)</code> (Pearl, 2009), and compiler-trust reflection proofs (Thompson, 1984). Bound as a statutory <code>information fiduciary</code> (Jack Balkin; Balkin, 2016) that preserves unassisted competence,<sup><a href="#fn16">16</a></sup> it caps expiring Object-Capability and <code>capability lease</code> lifetime at 86,400 seconds and rejects invocations where <code>control_origin != "trusted_principal_intent"</code> or <code>tainted_control_tokens</code> is non-empty (Jack B. Dennis and Earl C. Van Horn; Dennis &amp; Van Horn, 1966; Debenedetti et al., 2025).<sup><a href="#fn1">1</a>,<a href="#fn2">2</a></sup></li>
+      <li><strong>Layer 2 tamper-evident provenance chain and supplier-portable quarantine:</strong> Verifies W3C PROV-style input and output digests alongside parent hash continuity, selective zero-knowledge (<code>ZK</code>) proofs, and verifiable <code>IETF SCITT</code> (<code>RFC 9943</code>) transparency receipts (<a href="/labs/protocol-inspector/">/labs/protocol-inspector/</a>).<sup><a href="#fn17">17</a></sup> Seeded replay commitments (<code>SHA-256(seed, input_sha256, output_payload)</code>) across the statistical <code>Markov blanket</code> (Karl Friston; Friston, 2010; Friston, 2013)<sup><a href="#fn17">17</a></sup> and multiscale cognitive light cone (Michael Levin; Levin, 2019) separate the <code>Private Autobiographical Ledger</code> from the <code>Public Attestation &amp; Escrow Ledger</code> (Public Attestation and Escrow Ledger) to catch omitted steps or unfaithful post-hoc rationalisations (Crosby &amp; Wallach, 2009).<sup><a href="#fn3">3</a></sup> During cross-supplier failover, an Open Process Control Plane separates untrusted model proposals from principal-held authority across 2,400 fault episodes, 60 restart episodes, and 160 substitution records, quarantining lost-reply-after-commit outcomes against duplicate execution (Waghmare &amp; Sufi, 2026)<sup><a href="#fn20">20</a></sup> while enforcing Autonomy Under Law Architecture (<code>AULA</code>) legal-person attribution (Blycha et al., 2026)<sup><a href="#fn21">21</a></sup> and situational fallback containment (Lemieux &amp; Abouzeid, 2026).<sup><a href="#fn22">22</a></sup> For hosted model endpoints, zero-knowledge-masked floating-point inference proofs (<code>FlashProve-Next</code>, Song, 2026) verify Reed-Solomon weight commitments and native <code>bf16</code>/<code>fp8</code>/<code>mxfp4</code> rounding contracts in 10.1 to 23.4 milliseconds on CPU.<sup><a href="#fn23">23</a></sup></li>
+      <li><strong>Layer 3 optically isolated dead-man interlock:</strong> Enforces <code>heartbeat_gap_ms &lt;= 50</code>, independent dual-channel load agreement within <code>1.5 kg</code>, hardwired <code>IEC 61508</code> E-stop circuit continuity, an optical data diode (<code>optical data diodes</code>), and hardware latch lockout against network re-energize packets (Knight &amp; Leveson, 1986; Bainbridge, 1983).<sup><a href="#fn4">4</a>,<a href="#fn5">5</a></sup> At the local system-on-chip accelerator boundary, <code>WADJET</code> whole-job <code>Ascon-AEAD128</code> register authentication and monotonic sequence freshness hold back partial register writes, releasing all 21,000 approved jobs and zero of 14,700 spliced or replayed runs (El-Hadedy, 2026).<sup><a href="#fn24">24</a></sup></li>
+      <li><strong>Layer 4 selective-disclosure mutual-credit clearing:</strong> Verifies epoch nullifier uniqueness (<code>SHA-256("nullifier|" || epoch_id || "|" || blinded_root)</code>) and exact integer zero-sum conservation (<code>sum(deltas) == 0</code>) compatible with periodic demurrage caps on the <code>Wide Network Ledger</code>. It supports <code>Universal Basic Services</code>, merit-bonded tasks and plural value accounting (Jacob Meluso et al., 2024), statutory <code>Meidner</code> cooperative equity (Rudolf Meidner, 1978), reciprocal mutual credit clearing (James Stodder; Stodder, 2009), frontier-lab overlays (Bracale Syrnikov et al., 2026), and recursive key/value PII exclusion under polycentric <code>Ostrom</code> commons governance and least-disclosure principles (Elinor Ostrom; Ostrom, 1990; Ostrom, 2010; Saltzer &amp; Schroeder, 1975; <a href="/labs/shared-horizon/">/labs/shared-horizon/</a>).<sup><a href="#fn6">6</a>,<a href="#fn7">7</a>,<a href="#fn18">18</a>,<a href="#fn19">19</a></sup></li>
+      <li><strong>Layer 5 attested sensor corroboration and local diary boundary:</strong> Fuses wearable and ambient streams into a multimodal egocentric and ambient perceptual sensorium in monotonic hardware <code>Device Time</code> with self-assessed observation confidence and verifies session-fresh silicon attestation quotes (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, <code>HMAC-SHA256</code> within 30 seconds per <code>IETF RATS</code> <code>RFC 9334</code>). It checks independent-class Byzantine corroboration (<code>k &gt;= 3f + 1</code>) across distinct hardware lineages under transduction realism because Signed Is Not True across the <code>analog hole</code> (Kevin Fu and Wenyuan Xu; Fu &amp; Xu, 2018; He et al., 2026; <a href="/labs/sensor-boundary/">/labs/sensor-boundary/</a>). It seals append-only local <code>C2PA</code> v2.1 and <code>Merkle</code> episodic memory vaults for the biological person (Endel Tulving; Tulving, 1972)<sup><a href="#fn16">16</a></sup> while verifying contiguous window hashes and offline canonical-JSON commitments with zero raw diary bytes exposed (Fujie &amp; Suzuki, 2026).<sup><a href="#fn8">8</a>,<a href="#fn9">9</a>,<a href="#fn10">10</a>,<a href="#fn11">11</a></sup> At retrieval time, <code>TASK Memory</code> binds plain diary text, removable entity-address keys, and content-free activation steering vectors to cut memory-ignoring hallucinations to at most 1.5 percent and lower neighbor misuse from 39.2 to 7.5 percent across frozen 8B to 27B models (Zhao &amp; Wu, 2026).<sup><a href="#fn25">25</a></sup></li>
+      <li><strong>Layer 6 verifiable checkout mandate and statutory notice receipt:</strong> Binds an outgoing booking request to a 15-minute cross-domain mandate HMAC over <code>(mandate_id, principal_id, delegate_agent_id, carrier_id, allowed_route, max_trip_units, required_regulation_id, issued_at_epoch, expires_at_epoch)</code> per IETF WIMSE <code>draft-hulea-wimse-agent-mandate</code> and HTTP Message Signatures (RFC 9421). Verifies a separate local-device passenger confirmation HMAC over the canonical <code>49 CFR 175.25</code> hazardous-materials notice digest and enforces one-time payment token commitments with zero raw session-cookie or card passthrough (Feiner, 2026; PHMSA, 49 CFR 175.25).<sup><a href="#fn12">12</a>,<a href="#fn13">13</a>,<a href="#fn14">14</a>,<a href="#fn15">15</a></sup></li>
     </ul>
-    <p>Within our five-primitive sociotechnical architecture, heterogeneous wearable and facility sensors form a multimodal egocentric and ambient perceptual sensorium fused locally in monotonic hardware <code>Device Time</code> with self-assessed observation confidence. Silicon peripheral attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, <code>IETF RATS</code> RFC 9334), an optical data diode, and <code>IEC 61508</code> dead-man relays isolate physical actuators. Envelope logs write into an append-only <code>C2PA</code> and Merkle episodic memory vault (Endel Tulving; Tulving, 1972) bound by transduction realism (<em>Signed Is Not True</em> across the analog hole; Kevin Fu and Wenyuan Xu; Fu &amp; Xu, 2018). A monogamous <code>1:1</code> principal-bound personal cognitive model and cybernetic exocortex (Joscha Bach; Bach, 2009) grounded in the Extended Mind thesis (Andy Clark and David Chalmers; Clark &amp; Chalmers, 1998) and the Good Regulator theorem (Conant &amp; Ashby, 1970) applies interventional causal models <code>do(x)</code> (Pearl, 2009) and compiler-trust reflection proofs (Thompson, 1984) as a statutory information fiduciary (Jack Balkin; Balkin, 2016), preserving unassisted competence over the Private Autobiographical Ledger.</p>
-    <p>Across the personal Markov blanket boundary (Karl Friston; Friston, 2010; Friston, 2013), external actions require time-bounded Object-Capability lease gates (Jack B. Dennis and Earl C. Van Horn; Dennis &amp; Van Horn, 1966), selective zero-knowledge (<code>ZK</code>) clearing proofs, independent-class Byzantine corroboration (<code>k &gt;= 3f + 1</code>; Lamport, Shostak &amp; Pease, 1982), and signed <code>IETF SCITT</code> (<code>RFC 9943</code>) transparency receipts on the Public Attestation &amp; Escrow Ledger. Those verified envelopes couple sovereign dyads to the Wide Network Ledger for Universal Basic Services, merit-bonded commons tasks, invisible-labor upkeep recognition (Jacob Meluso; Meluso et al., 2022), countercyclical reciprocal mutual credit (James Stodder; Stodder, 2009), frontier-lab overlays (Bracale Syrnikov et al., 2026), polycentric self-rule (Elinor Ostrom; Ostrom, 1990; Ostrom, 2010), and statutory Meidner cooperative equity (Rudolf Meidner; Meidner, 1978).</p>
   </div></details></aside>
 
   <section class="footnotes">
     <ol>
       <li id="fn1">Jack B. Dennis and Earl C. Van Horn, "Programming Semantics for Multiprogrammed Computations," <em>Communications of the ACM</em>, vol. 9, no. 3 (1966), <a href="https://doi.org/10.1145/365230.365252">doi.org/10.1145/365230.365252</a>.</li>
       <li id="fn2">Edoardo Debenedetti et al., "Defeating Prompt Injections by Design," arXiv preprint (2025), <a href="https://arxiv.org/abs/2503.18813">arxiv.org/abs/2503.18813</a>.</li>
-      <li id="fn3">George C. Necula, "Proof-Carrying Code," <em>Proceedings of the 24th ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages</em> (1997), <a href="https://doi.org/10.1145/263699.263712">doi.org/10.1145/263699.263712</a>.</li>
+      <li id="fn3">Scott A. Crosby and Dan S. Wallach, "Efficient Data Structures for Tamper-Evident Logging," <em>Proceedings of the 18th USENIX Security Symposium</em> (2009), <a href="https://www.usenix.org/legacy/event/sec09/tech/full_papers/crosby.pdf">usenix.org/legacy/event/sec09/tech/full_papers/crosby.pdf</a>.</li>
       <li id="fn4">John C. Knight and Nancy G. Leveson, "An Experimental Evaluation of the Assumption of Independence in Multiversion Programming," <em>IEEE Transactions on Software Engineering</em>, vol. SE-12, no. 1 (1986), <a href="https://doi.org/10.1109/TSE.1986.6312924">doi.org/10.1109/TSE.1986.6312924</a>.</li>
       <li id="fn5">Lisanne Bainbridge, "Ironies of Automation," <em>Automatica</em>, vol. 19, no. 6 (1983), <a href="https://doi.org/10.1016/0005-1098(83)90046-8">doi.org/10.1016/0005-1098(83)90046-8</a>.</li>
       <li id="fn6">James Stodder, "Complementary Credit Networks and Macroeconomic Stability: Switzerland's Wirtschaftsring," <em>Journal of Economic Behavior &amp; Organization</em>, vol. 72, no. 1 (2009), <a href="https://doi.org/10.1016/j.jebo.2009.06.002">doi.org/10.1016/j.jebo.2009.06.002</a>.</li>
       <li id="fn7">J. H. Saltzer and M. D. Schroeder, "The Protection of Information in Computer Systems," <em>Proceedings of the IEEE</em>, vol. 63, no. 9 (1975), <a href="https://doi.org/10.1109/PROC.1975.9939">doi.org/10.1109/PROC.1975.9939</a>.</li>
+      <li id="fn8">Kevin Fu and Wenyuan Xu, "Risks of trusting the physics of sensors," <em>Communications of the ACM</em>, vol. 61, no. 5 (2018), <a href="https://doi.org/10.1145/3176402">doi.org/10.1145/3176402</a>.</li>
+      <li id="fn9">Zhitao He, Chi Him Zhang, Chengru Han, and Yi R Fung, "Multimodal-SEA: Benchmarking AI Agent Security under Multimodal Social Engineering Attacks," arXiv preprint (2026), <a href="https://arxiv.org/abs/2611.08281">arxiv.org/abs/2611.08281</a>.</li>
+      <li id="fn10">Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan, "Remote ATtestation procedureS (RATS) Architecture," IETF RFC 9334 (2023), <a href="https://www.rfc-editor.org/rfc/rfc9334">rfc-editor.org/rfc/rfc9334</a>.</li>
+      <li id="fn11">Naohiro Fujie and Shigeya Suzuki, "A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc," arXiv preprint (2026), <a href="https://arxiv.org/abs/2611.04461">arxiv.org/abs/2611.04461</a>.</li>
+      <li id="fn12">Lauren Feiner, "United won't let your AI agent book your flight," <em>The Verge</em> (November 2026), <a href="https://www.theverge.com/ai-artificial-intelligence/1031623/united-unauthorized-ai-agents">theverge.com/ai-artificial-intelligence/1031623/united-unauthorized-ai-agents</a>.</li>
+      <li id="fn13">Pipeline and Hazardous Materials Safety Administration, U.S. Department of Transportation, "49 CFR 175.25: Passenger notification system," <em>Code of Federal Regulations</em>, <a href="https://www.law.cornell.edu/cfr/text/49/175.25">law.cornell.edu/cfr/text/49/175.25</a>.</li>
+      <li id="fn14">Claudiu Hulea, "Verifiable Mandates for Agents Acting Across Administrative Domains," individual IETF draft draft-hulea-wimse-agent-mandate-01 (2026), <a href="https://datatracker.ietf.org/doc/draft-hulea-wimse-agent-mandate/">datatracker.ietf.org/doc/draft-hulea-wimse-agent-mandate</a>.</li>
+      <li id="fn15">Annabelle Backman, Justin Richer, and Manu Sporny, "HTTP Message Signatures," IETF RFC 9421 (2024), <a href="https://www.rfc-editor.org/rfc/rfc9421">rfc-editor.org/rfc/rfc9421</a>.</li>
+      <li id="fn16">Jack M. Balkin, "Information Fiduciaries and the First Amendment," <em>UC Davis Law Review</em>, vol. 49, no. 4 (2016), <a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">lawreview.law.ucdavis.edu</a>; Coalition for Content Provenance and Authenticity, <em>C2PA Technical Specification v2.1</em> (2024), <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html</a>.</li>
+      <li id="fn17">Karl Friston, "Life as we know it," <em>Journal of the Royal Society Interface</em>, vol. 10, no. 86 (2013), <a href="https://doi.org/10.1098/rsif.2013.0475">doi.org/10.1098/rsif.2013.0475</a>; Henk Birkholz et al., <em>Supply Chain Integrity, Transparency, and Trust (SCITT) Architecture</em>, IETF RFC 9943 (2026), <a href="https://www.rfc-editor.org/rfc/rfc9943">rfc-editor.org/rfc/rfc9943</a>.</li>
+      <li id="fn18">Elinor Ostrom, "Beyond Markets and States: Polycentric Governance of Complex Economic Systems," <em>American Economic Review</em>, vol. 100, no. 3 (2010), <a href="https://doi.org/10.1257/aer.100.3.641">doi.org/10.1257/aer.100.3.641</a>.</li>
+      <li id="fn19">Rudolf Meidner, <em>Employee Investment Funds: An Approach to Collective Capital Formation</em> (1978), <a href="https://archive.org/details/employeeinvestme0000meid">archive.org/details/employeeinvestme0000meid</a>.</li>
+      <li id="fn20">Deepak Waghmare and Shaad Sufi, "Keep the Process, Change the Supplier: Runtime Governance for Tool-Using AI Agents," arXiv preprint (2026), <a href="https://arxiv.org/abs/2611.26966">arxiv.org/abs/2611.26966</a>.</li>
+      <li id="fn21">Natasha E. Blycha, James Myint, Chen Feng, Dr Amani Soysa, Koshin Jama, Schellie-Jayne Price, and Matthew Blycha, "Law at the Speed of AI: Critical Legal Infrastructure for the Machine Age: Autonomy Under Law Architecture (AULA)," arXiv preprint (2026), <a href="https://arxiv.org/abs/2611.25985">arxiv.org/abs/2611.25985</a>.</li>
+      <li id="fn22">Frederic Lemieux and Shadi Abouzeid, "Deviant Machines: Innovation, Containment, and the Prevention of Autonomous Misalignment," arXiv preprint (2026), <a href="https://arxiv.org/abs/2611.30848">arxiv.org/abs/2611.30848</a>.</li>
+      <li id="fn23">Liang Song, "FlashProve-Next: Verifiable Inference for Production LLM APIs," arXiv preprint (2026), <a href="https://arxiv.org/abs/2611.33741">arxiv.org/abs/2611.33741</a>.</li>
+      <li id="fn24">Mohamed El-Hadedy, "WADJET: Whole-Job Authorization and Dispatch for Job Execution Trust on FPGA System-on-Chip Accelerators," arXiv preprint (2026), <a href="https://arxiv.org/abs/2611.33406">arxiv.org/abs/2611.33406</a>.</li>
+      <li id="fn25">Jinkun Zhao and Wenjun Wu, "TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination," arXiv preprint (2026), <a href="https://arxiv.org/abs/2611.34762">arxiv.org/abs/2611.34762</a>.</li>
     </ol>
   </section>
 </div>

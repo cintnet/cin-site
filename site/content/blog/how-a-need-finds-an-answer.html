@@ -4,11 +4,11 @@ description: Why asking for help online shouldn't mean broadcasting your private
 reader: General readers and community builders
 takeaway: Understand how a personal assistant can look for answers in concentric circles (your own memory first, then trusted neighbours, then wider networks) revealing less about you at every step.
 template: article
-date: 2026-03-06
+date: 2026-11-06
 order: 20
 category: Living
 minutes: 9
-lede: When you ask an assistant for help, such as finding a plumber or a ladder, it should search in widening circles. It should check your records first, then trusted contacts, and finally the open network, sharing less about you at each step. Today's commercial platforms do the opposite.
+lede: An assistant finding help should search in widening circles: your own records first, then trusted friends, then the open network. At each step outward, it reveals less about you. Most commercial platforms do the reverse.
 image: post-how-a-need-finds-an-answer.jpg
 image_alt: Warm book-plate illustration of concentric ripples spreading gently across a quiet pond between neighbourhood houses.
 ---
@@ -35,12 +35,10 @@ image_alt: Warm book-plate illustration of concentric ripples spreading gently a
       --ex-slip: #F3E8D8;
       --ex-ink: #131014;
       --ex-muted: #5E564B;
-      --ex-rule: #D8C8B2;
-      --ex-signal: #0B3F30;
-      --ex-accent: #1F6B4E;
-      --ex-warn: #9E4726;
-      --ex-amber: #805113;
-      margin: 2.1rem 0;
+      --ex-rule: #E1D3C0;
+      --ex-accent: #0B3F30;
+      --ex-signal: #B85C38;
+      margin: 1.8em 0 2em;
       padding: 1.35rem 0 1.15rem;
       background: transparent;
       border: 0;
@@ -48,18 +46,77 @@ image_alt: Warm book-plate illustration of concentric ripples spreading gently a
       border-bottom: 1px solid var(--ex-rule);
       border-radius: 0;
       box-shadow: none;
-      color: var(--ex-ink);
     }
-    :root[data-theme="dark"] #ex-need-finds-answer {
-      --ex-paper: #1C1A24;
-      --ex-slip: #262331;
-      --ex-ink: #EDE6DC;
-      --ex-muted: #C2B8AC;
-      --ex-rule: #3A3548;
-      --ex-signal: #8FD4B6;
-      --ex-accent: #8FD4B6;
-      --ex-warn: #F09D82;
-      --ex-amber: #E0A64B;
+    @media (prefers-color-scheme: dark) {
+      #ex-need-finds-answer {
+        --ex-rule: #322E3D;
+        background: transparent;
+        border-color: #322E3D;
+      }
+      #ex-need-finds-answer rect[fill="#FAF3EA"],
+      #ex-need-finds-answer rect[fill="#F3E8D8"] {
+        fill: #18161E;
+        stroke: #322E3D;
+      }
+      #ex-need-finds-answer text[fill="#131014"],
+      #ex-need-finds-answer text[fill="#5E564B"] {
+        fill: #EDE6DC;
+      }
+      #ex-need-finds-answer text[fill="#0B3F30"],
+      #ex-need-finds-answer text[fill="#1F6B4E"],
+      #ex-need-finds-answer polygon[fill="#0B3F30"],
+      #ex-need-finds-answer polygon[fill="#1F6B4E"] {
+        fill: #8FD4B6;
+      }
+      #ex-need-finds-answer line[stroke="#0B3F30"],
+      #ex-need-finds-answer line[stroke="#1F6B4E"] {
+        stroke: #8FD4B6;
+      }
+      #ex-need-finds-answer text[fill="#B85C38"],
+      #ex-need-finds-answer polygon[fill="#B85C38"] {
+        fill: #F09D82;
+      }
+      #ex-need-finds-answer line[stroke="#B85C38"] {
+        stroke: #F09D82;
+      }
+      #ex-need-finds-answer figcaption {
+        color: #A8A095;
+      }
+    }
+    :root[data-theme="dark"] #ex-need-finds-answer,
+    [data-theme="dark"] #ex-need-finds-answer {
+      --ex-rule: #322E3D;
+      background: transparent;
+      border-color: #322E3D;
+    }
+    [data-theme="dark"] #ex-need-finds-answer rect[fill="#FAF3EA"],
+    [data-theme="dark"] #ex-need-finds-answer rect[fill="#F3E8D8"] {
+      fill: #18161E;
+      stroke: #322E3D;
+    }
+    [data-theme="dark"] #ex-need-finds-answer text[fill="#131014"],
+    [data-theme="dark"] #ex-need-finds-answer text[fill="#5E564B"] {
+      fill: #EDE6DC;
+    }
+    [data-theme="dark"] #ex-need-finds-answer text[fill="#0B3F30"],
+    [data-theme="dark"] #ex-need-finds-answer text[fill="#1F6B4E"],
+    [data-theme="dark"] #ex-need-finds-answer polygon[fill="#0B3F30"],
+    [data-theme="dark"] #ex-need-finds-answer polygon[fill="#1F6B4E"] {
+      fill: #8FD4B6;
+    }
+    [data-theme="dark"] #ex-need-finds-answer line[stroke="#0B3F30"],
+    [data-theme="dark"] #ex-need-finds-answer line[stroke="#1F6B4E"] {
+      stroke: #8FD4B6;
+    }
+    [data-theme="dark"] #ex-need-finds-answer text[fill="#B85C38"],
+    [data-theme="dark"] #ex-need-finds-answer polygon[fill="#B85C38"] {
+      fill: #F09D82;
+    }
+    [data-theme="dark"] #ex-need-finds-answer line[stroke="#B85C38"] {
+      stroke: #F09D82;
+    }
+    [data-theme="dark"] #ex-need-finds-answer figcaption {
+      color: #A8A095;
     }
     #ex-need-finds-answer svg {
       display: block;
@@ -77,160 +134,147 @@ image_alt: Warm book-plate illustration of concentric ripples spreading gently a
       width: 100%;
       height: auto;
     }
-    #ex-need-finds-answer .ex-mono {
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      letter-spacing: 0.05em;
-    }
-    #ex-need-finds-answer .ex-spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1.4rem;
-      margin-top: 0.95rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-    #ex-need-finds-answer .ex-spec-col {
-      padding-left: 0.75rem;
-      border-left: 2px solid var(--ex-rule);
-    }
-    #ex-need-finds-answer .ex-spec-col.is-signal {
-      border-left-color: var(--ex-signal);
-    }
-    #ex-need-finds-answer .ex-spec-col.is-warn {
-      border-left-color: var(--ex-warn);
-    }
-    #ex-need-finds-answer .ex-spec-col.is-amber {
-      border-left-color: var(--ex-amber);
-    }
-    #ex-need-finds-answer .ex-spec-kicker {
-      display: block;
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ex-muted);
-      margin-bottom: 0.22rem;
-    }
-    #ex-need-finds-answer .ex-spec-body {
-      color: var(--ex-ink);
-    }
-    @media (max-width: 680px) {
-      #ex-need-finds-answer .ex-spec-grid {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
+    @media (max-width: 640px) {
+      #ex-need-finds-answer .diagram-desktop {
+        display: none;
+      }
+      #ex-need-finds-answer .diagram-mobile {
+        display: block;
       }
     }
-    #ex-need-finds-answer figcaption {
-      margin-top: 0.9rem;
-      padding-top: 0.7rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--ex-muted);
-      text-align: left;
-    }
-    @media (max-width: 640px) {
-      #ex-need-finds-answer .diagram-desktop { display: none; }
-      #ex-need-finds-answer .diagram-mobile { display: block; }
-    }
     @media (max-width: 600px) {
-      #ex-need-finds-answer .diagram-desktop { display: none; }
-      #ex-need-finds-answer .diagram-mobile { display: block; }
+      #ex-need-finds-answer .diagram-desktop {
+        display: none;
+      }
+      #ex-need-finds-answer .diagram-mobile {
+        display: block;
+      }
     }
   </style>
-  <div class="ex-canvas">
-    <svg class="diagram-desktop" viewBox="0 0 680 356" role="img" aria-labelledby="ex-need-title ex-need-desc">
-      <title id="ex-need-title">Comparing Ad-Driven Attention Bidding to Concentric Signed Need-to-Skill Matching</title>
-      <desc id="ex-need-desc">Two-panel diagram comparing Ad-Driven Attention Bidding, where a household search is auctioned to commissioned bidders, against Concentric Signed Need-to-Skill Matching across a consent bridge.</desc>
-      <g>
-        <rect x="16" y="16" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="29" y="22" font-size="11" font-weight="700" fill="var(--ex-warn)">AD-DRIVEN ATTENTION BIDDING</text>
-        <text x="29" y="38" font-size="11.5" fill="var(--ex-muted)">Household question broadcast to commercial ad auction</text>
-        <line x1="22" y1="62" x2="640" y2="62" stroke="var(--ex-warn)" stroke-width="1.25" stroke-dasharray="4 3"/>
-        <rect x="16" y="59" width="6" height="6" fill="var(--ex-warn)"/>
-        <line x1="19" y1="65" x2="19" y2="77" stroke="var(--ex-warn)" stroke-width="1"/>
-        <text x="16" y="92" font-size="12" font-weight="700" fill="var(--ex-ink)">Tap Washer Query</text>
-        <text x="16" y="108" font-size="11" fill="var(--ex-muted)">Phone &amp; address uploaded</text>
-        <rect x="232" y="59" width="6" height="6" fill="var(--ex-warn)"/>
-        <line x1="235" y1="65" x2="235" y2="77" stroke="var(--ex-warn)" stroke-width="1"/>
-        <text x="232" y="92" font-size="12" font-weight="700" fill="var(--ex-ink)">Central Ad Auction</text>
-        <text x="232" y="108" font-size="11" fill="var(--ex-muted)">Ranks by spend, not craft</text>
-        <rect x="448" y="59" width="6" height="6" fill="var(--ex-warn)"/>
-        <line x1="451" y1="65" x2="451" y2="77" stroke="var(--ex-warn)" stroke-width="1"/>
-        <text x="448" y="92" font-size="12" font-weight="700" fill="var(--ex-ink)">Loudest Bidders Win</text>
-        <text x="448" y="108" font-size="11" fill="var(--ex-muted)">Remodel ads &amp; spam calls</text>
-      </g>
-      <line x1="16" y1="178" x2="664" y2="178" stroke="var(--ex-rule)" stroke-width="1"/>
-      <g>
-        <rect x="16" y="192" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="29" y="198" font-size="11" font-weight="700" fill="var(--ex-signal)">CONCENTRIC NEED-TO-SKILL BRIDGE</text>
-        <text x="29" y="214" font-size="11.5" fill="var(--ex-muted)">Concentric circles strip private detail until both sides say yes</text>
-        <line x1="22" y1="238" x2="640" y2="238" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <rect x="16" y="235" width="6" height="6" fill="var(--ex-signal)"/>
-        <line x1="19" y1="241" x2="19" y2="253" stroke="var(--ex-signal)" stroke-width="1"/>
-        <text x="16" y="268" font-size="12" font-weight="700" fill="var(--ex-ink)">Own Notes &amp; Circle</text>
-        <text x="16" y="284" font-size="11" fill="var(--ex-muted)">Diary stays at home</text>
-        <rect x="232" y="235" width="6" height="6" fill="var(--ex-signal)"/>
-        <line x1="235" y1="241" x2="235" y2="253" stroke="var(--ex-signal)" stroke-width="1"/>
-        <text x="232" y="268" font-size="12" font-weight="700" fill="var(--ex-ink)">Signed Consent Bridge</text>
-        <text x="232" y="284" font-size="11" fill="var(--ex-muted)">Strips name; checks track record</text>
-        <rect x="448" y="235" width="6" height="6" fill="var(--ex-signal)"/>
-        <line x1="451" y1="241" x2="451" y2="253" stroke="var(--ex-signal)" stroke-width="1"/>
-        <text x="448" y="268" font-size="12" font-weight="700" fill="var(--ex-ink)">Local Neighbour Skill</text>
-        <text x="448" y="284" font-size="11" fill="var(--ex-muted)">Direct link, zero ad tax</text>
-      </g>
-    </svg>
-    <svg class="diagram-mobile" viewBox="0 0 300 412" role="img" aria-labelledby="ex-need-m-title ex-need-m-desc">
-      <title id="ex-need-m-title">Comparing Ad-Driven Attention Bidding to Concentric Signed Need-to-Skill Matching (Mobile)</title>
-      <desc id="ex-need-m-desc">Stacked mobile diagram comparing commercial ad auctions against concentric need-to-skill matching with mutual consent.</desc>
-      <g>
-        <rect x="10" y="14" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="22" y="20" font-size="11" font-weight="700" fill="var(--ex-warn)">AD-DRIVEN ATTENTION BIDDING</text>
-        <text x="10" y="38" font-size="11" fill="var(--ex-muted)">Question sent to commercial ad auction</text>
-        <line x1="10" y1="48" x2="290" y2="48" stroke="var(--ex-warn)" stroke-width="1.25" stroke-dasharray="4 3"/>
-        <text x="16" y="70" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Tap Washer Query</text>
-        <text x="16" y="86" font-size="11" fill="var(--ex-muted)">Phone and home address uploaded</text>
-        <line x1="14" y1="90" x2="14" y2="100" stroke="var(--ex-warn)" stroke-width="1.25"/>
-        <polygon points="11,98 17,98 14,104" fill="var(--ex-warn)"/>
-        <text x="16" y="118" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Central Ad Auction</text>
-        <text x="16" y="134" font-size="11" fill="var(--ex-muted)">Ranks by ad spend over craft</text>
-        <line x1="14" y1="138" x2="14" y2="148" stroke="var(--ex-warn)" stroke-width="1.25"/>
-        <polygon points="11,146 17,146 14,152" fill="var(--ex-warn)"/>
-        <text x="16" y="166" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Loudest Bidders Win</text>
-        <text x="16" y="182" font-size="11" fill="var(--ex-muted)">Remodel pitches and spam calls</text>
-      </g>
-      <line x1="10" y1="202" x2="290" y2="202" stroke="var(--ex-rule)" stroke-width="1"/>
-      <g>
-        <rect x="10" y="218" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="22" y="224" font-size="11" font-weight="700" fill="var(--ex-signal)">CONCENTRIC NEED BRIDGE</text>
-        <text x="10" y="242" font-size="11" fill="var(--ex-muted)">Circles strip detail until mutual consent</text>
-        <line x1="10" y1="252" x2="290" y2="252" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <text x="16" y="274" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Own Notes &amp; Household</text>
-        <text x="16" y="290" font-size="11" fill="var(--ex-muted)">Private diary stays on device</text>
-        <line x1="14" y1="294" x2="14" y2="304" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <polygon points="11,302 17,302 14,308" fill="var(--ex-signal)"/>
-        <text x="16" y="322" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Signed Consent Bridge</text>
-        <text x="16" y="338" font-size="11" fill="var(--ex-muted)">Strips name; checks local receipts</text>
-        <line x1="14" y1="342" x2="14" y2="352" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <polygon points="11,350 17,350 14,356" fill="var(--ex-signal)"/>
-        <text x="16" y="370" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Local Neighbour Skill</text>
-        <text x="16" y="386" font-size="11" fill="var(--ex-muted)">Direct introduction, zero ad tax</text>
-      </g>
-    </svg>
-  </div>
-  <div class="ex-spec-grid">
-    <div class="ex-spec-col is-warn">
-      <span class="ex-spec-kicker">Commercial ad auction</span>
-      <div class="ex-spec-body">Exports your contact details to data brokers and ranks replies by ad spend over neighbourhood craft.</div>
-    </div>
-    <div class="ex-spec-col is-signal">
-      <span class="ex-spec-kicker">Concentric matchmaking bridge</span>
-      <div class="ex-spec-body">Checks your own notes and trusted circles first, introducing a verified local neighbour only after mutual consent.</div>
-    </div>
-  </div>
+  <svg class="diagram-desktop" viewBox="0 0 680 356" width="100%" role="img" aria-labelledby="ex-need-title ex-need-desc">
+    <title id="ex-need-title">Comparing Ad-Driven Attention Bidding to Quiet Signed Need-to-Skill Matching</title>
+    <desc id="ex-need-desc">Two-panel diagram comparing Ad-Driven Attention Bidding, where a household search is auctioned to commissioned bidders, against Quiet Signed Need-to-Skill Matching across a concentric bridge with mutual consent.</desc>
+
+    <!-- TOP PANEL: Ad-Driven Attention Bidding -->
+    <rect x="14" y="14" width="652" height="146" rx="8" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5"/>
+    <rect x="26" y="24" width="208" height="22" rx="11" fill="#B85C38"/>
+    <text x="130" y="39" text-anchor="middle" fill="#FAF3EA" font-size="11" font-weight="700" letter-spacing="0.04em">AD-DRIVEN ATTENTION BIDDING</text>
+    <text x="244" y="39" fill="#B85C38" font-size="12" font-weight="600">Need broadcast to ad auction; loudest bidder wins the room</text>
+
+    <!-- Left Box: Exposed Household -->
+    <rect x="26" y="56" width="194" height="90" rx="6" fill="#F3E8D8" stroke="#5E564B" stroke-width="1"/>
+    <text x="38" y="76" fill="#131014" font-size="12" font-weight="700">Your Household Question</text>
+    <text x="38" y="98" fill="#5E564B" font-size="11">&#8226; 2-cent washer; address uploaded</text>
+    <text x="38" y="122" fill="#B85C38" font-size="11" font-weight="600">&#8226; Profile sold to data brokers</text>
+
+    <!-- Arrow 1 -->
+    <line x1="226" y1="101" x2="274" y2="101" stroke="#B85C38" stroke-width="2" stroke-dasharray="5 3"/>
+    <polygon points="274,97 282,101 274,105" fill="#B85C38"/>
+
+    <!-- Middle Box: Central Ad Auction -->
+    <rect x="288" y="56" width="166" height="90" rx="6" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.4"/>
+    <text x="300" y="76" fill="#B85C38" font-size="12" font-weight="700">Central Ad Auction</text>
+    <text x="300" y="98" fill="#5E564B" font-size="11">&#8226; Ranks by ad spend, not skill</text>
+    <text x="300" y="122" fill="#5E564B" font-size="11">&#8226; Middleman fee &amp; tracking log</text>
+
+    <!-- Arrow 2 -->
+    <line x1="460" y1="101" x2="504" y2="101" stroke="#B85C38" stroke-width="2" stroke-dasharray="5 3"/>
+    <polygon points="504,97 512,101 504,105" fill="#B85C38"/>
+
+    <!-- Right Box: Shouting Salespeople -->
+    <rect x="518" y="56" width="134" height="90" rx="6" fill="#F3E8D8" stroke="#B85C38" stroke-width="1"/>
+    <text x="528" y="76" fill="#131014" font-size="11" font-weight="700">Loudest Bidders</text>
+    <text x="528" y="98" fill="#B85C38" font-size="11" font-weight="600">&#8226; Pushes kitchen remodel</text>
+    <text x="528" y="122" fill="#5E564B" font-size="11">&#8226; Spam calls; craft buried</text>
+
+    <!-- BOTTOM PANEL: Quiet Signed Need-to-Skill Bridge -->
+    <rect x="14" y="174" width="652" height="168" rx="8" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.6"/>
+    <rect x="26" y="184" width="222" height="22" rx="11" fill="#0B3F30"/>
+    <text x="137" y="199" text-anchor="middle" fill="#FAF3EA" font-size="11" font-weight="700" letter-spacing="0.04em">QUIET NEED-TO-SKILL BRIDGE</text>
+    <text x="258" y="199" fill="#0B3F30" font-size="12" font-weight="600">Concentric circles strip detail; bridge connects only by mutual consent</text>
+
+    <!-- Left Box: Personal Assistant -->
+    <rect x="26" y="216" width="186" height="112" rx="6" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.3"/>
+    <text x="38" y="236" fill="#0B3F30" font-size="12" font-weight="700">Your Personal Assistant</text>
+    <text x="38" y="255" fill="#131014" font-size="11">1. Checks own shed &amp; notes first</text>
+    <text x="38" y="272" fill="#5E564B" font-size="11">2. Asks trusted neighbours</text>
+    <text x="38" y="289" fill="#5E564B" font-size="11">3. Strips name for wider ring</text>
+    <text x="38" y="306" fill="#0B3F30" font-size="11" font-weight="600">Diary &amp; phone stay at home</text>
+
+    <!-- Bridge Visual -->
+    <path d="M220,282 Q335,232 450,282" fill="none" stroke="#0B3F30" stroke-width="2.5"/>
+    <line x1="220" y1="286" x2="450" y2="286" stroke="#1F6B4E" stroke-width="1.2"/>
+    <rect x="250" y="220" width="170" height="52" rx="5" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.2"/>
+    <text x="335" y="238" text-anchor="middle" fill="#0B3F30" font-size="11" font-weight="700">Signed Matchmaking Bridge</text>
+    <text x="335" y="253" text-anchor="middle" fill="#5E564B" font-size="11">&#8220;Need: Piano lessons, Tue 4pm&#8221;</text>
+    <text x="335" y="266" text-anchor="middle" fill="#0B3F30" font-size="11" font-weight="600">Zero ad bidding &#183; Verified track record</text>
+    <text x="335" y="305" text-anchor="middle" fill="#5E564B" font-size="11">Introduction only after both sides say Yes</text>
+
+    <!-- Right Box: Neighbour Skill -->
+    <rect x="460" y="216" width="192" height="112" rx="6" fill="#0B3F30"/>
+    <text x="472" y="236" fill="#FAF3EA" font-size="12" font-weight="700">Trusted Local Skill</text>
+    <text x="472" y="256" fill="#D5E1DD" font-size="11">&#8226; Retired teacher two streets over</text>
+    <text x="472" y="273" fill="#D5E1DD" font-size="11">&#8226; Verified by neighbour receipts</text>
+    <text x="472" y="290" fill="#D5E1DD" font-size="11">&#8226; No platform commission tax</text>
+    <text x="472" y="307" fill="#FAF3EA" font-size="11" font-weight="600">&#8226; Direct human connection</text>
+  </svg>
+  <svg class="diagram-mobile" viewBox="0 0 330 520" width="100%" role="img" aria-labelledby="ex-need-m-title ex-need-m-desc">
+    <title id="ex-need-m-title">Comparing Ad-Driven Attention Bidding to Quiet Signed Need-to-Skill Matching (Mobile)</title>
+    <desc id="ex-need-m-desc">Stacked mobile layout contrasting broadcast ad auctions against quiet signed need-to-skill matching across concentric boundaries with mutual consent.</desc>
+
+    <!-- TOP PANEL: Ad-Driven Attention Bidding -->
+    <rect x="10" y="10" width="310" height="230" rx="8" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5"/>
+    <rect x="18" y="18" width="195" height="22" rx="11" fill="#B85C38"/>
+    <text x="115" y="33" text-anchor="middle" fill="#FAF3EA" font-size="11" font-weight="700" letter-spacing="0.04em">AD-DRIVEN AUCTION</text>
+    <text x="18" y="55" fill="#B85C38" font-size="11" font-weight="600">Broadcast to commercial auction</text>
+
+    <rect x="18" y="65" width="294" height="48" rx="5" fill="#F3E8D8" stroke="#5E564B" stroke-width="1"/>
+    <text x="28" y="82" fill="#131014" font-size="11.5" font-weight="700">1. Household Question</text>
+    <text x="28" y="100" fill="#5E564B" font-size="11">Tap washer query; address uploaded</text>
+
+    <line x1="165" y1="113" x2="165" y2="127" stroke="#B85C38" stroke-width="2" stroke-dasharray="3 3"/>
+    <polygon points="161,127 165,133 169,127" fill="#B85C38"/>
+
+    <rect x="18" y="133" width="294" height="48" rx="5" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.2"/>
+    <text x="28" y="150" fill="#B85C38" font-size="11.5" font-weight="700">2. Central Ad Auction</text>
+    <text x="28" y="168" fill="#5E564B" font-size="11">Ranks by spend; data sold to brokers</text>
+
+    <line x1="165" y1="181" x2="165" y2="193" stroke="#B85C38" stroke-width="2" stroke-dasharray="3 3"/>
+    <polygon points="161,193 165,199 169,193" fill="#B85C38"/>
+
+    <rect x="18" y="199" width="294" height="34" rx="5" fill="#F3E8D8" stroke="#B85C38" stroke-width="1"/>
+    <text x="28" y="215" fill="#131014" font-size="11.5" font-weight="700">3. Loudest Bidders Win</text>
+    <text x="28" y="227" fill="#B85C38" font-size="11" font-weight="600">Spam calls and kitchen remodel ads</text>
+
+    <!-- MIDDLE DIVIDER -->
+    <line x1="10" y1="248" x2="320" y2="248" stroke="#D8C8B2" stroke-width="1"/>
+
+    <!-- BOTTOM PANEL: Quiet Signed Need-to-Skill Bridge -->
+    <rect x="10" y="258" width="310" height="252" rx="8" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.6"/>
+    <rect x="18" y="266" width="210" height="22" rx="11" fill="#0B3F30"/>
+    <text x="123" y="281" text-anchor="middle" fill="#FAF3EA" font-size="11" font-weight="700" letter-spacing="0.04em">CONCENTRIC TRUST BRIDGE</text>
+    <text x="18" y="302" fill="#0B3F30" font-size="11" font-weight="600">Strips detail; connects by mutual consent</text>
+
+    <rect x="18" y="312" width="294" height="54" rx="5" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.2"/>
+    <text x="28" y="330" fill="#0B3F30" font-size="11.5" font-weight="700">1. Personal Assistant</text>
+    <text x="28" y="346" fill="#131014" font-size="11">Checks own notes; diary stays at home</text>
+    <text x="28" y="360" fill="#0B3F30" font-size="11" font-weight="600">Strips name before wider ring</text>
+
+    <line x1="165" y1="366" x2="165" y2="380" stroke="#0B3F30" stroke-width="2"/>
+    <polygon points="161,380 165,386 169,380" fill="#0B3F30"/>
+
+    <rect x="18" y="386" width="294" height="48" rx="5" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.3"/>
+    <text x="28" y="403" fill="#0B3F30" font-size="11.5" font-weight="700">2. Signed Matchmaking Bridge</text>
+    <text x="28" y="419" fill="#5E564B" font-size="11">&#8220;Need: Piano lessons, Tue 4pm&#8221;</text>
+    <text x="28" y="431" fill="#0B3F30" font-size="11" font-weight="600">Zero ad bidding &#183; Verified receipts</text>
+
+    <line x1="165" y1="434" x2="165" y2="448" stroke="#0B3F30" stroke-width="2"/>
+    <polygon points="161,448 165,454 169,448" fill="#0B3F30"/>
+
+    <rect x="18" y="454" width="294" height="48" rx="5" fill="#0B3F30"/>
+    <text x="28" y="471" fill="#FAF3EA" font-size="11.5" font-weight="700">3. Trusted Local Skill</text>
+    <text x="28" y="488" fill="#D5E1DD" font-size="11">Direct introduction after both say Yes</text>
+  </svg>
   <figcaption>Commercial search turns every everyday need into an auction among commissioned salespeople. Concentric routing checks your own notes and trusted circles first, crossing a matchmaking bridge without selling either person's private contact details.</figcaption>
 </figure>
 
@@ -240,11 +284,13 @@ image_alt: Warm book-plate illustration of concentric ripples spreading gently a
 
 <p>The anthropologist Robin Dunbar showed that human social networks naturally arrange themselves into distinct layers of trust.<sup><a href="#fn-1" id="fnref-1">1</a></sup> They scale outward from an inner circle of five close confidants to wider rings of fifteen, fifty, and a hundred and fifty people. Each circle works because it carries a different habit of candour.</p>
 
-<p>With the people in your own kitchen, you share raw context because they already know your life. With a friend of a friend, you share the practical question and leave the personal history at home. With a stranger across town, you share only the barest description of the job until both sides choose to meet. Privacy works as a series of doors that open gradually, matching how much you reveal to how much trust a relationship has earned.</p>
+<p>With the people in your own kitchen, you share raw context because they already know your life. With a friend of a friend, you share the practical question and leave the personal history at home. With a stranger across town, you share only the barest description of the job until both sides choose to meet.</p>
+
+<p>Privacy works best as a series of doors that open gradually, matching how much you reveal to how much trust a relationship has earned.</p>
 
 <h2>Four rings, from your own shed to the open commons</h2>
 
-<p>We have been designing a different way for software to help a need find an answer. On your own device, <a href="/blog/an-assistant-that-works-only-for-you/">an assistant that works only for you</a> looks outward in four concentric rings without uploading your problem to a central marketplace. At every step outward, it strips away personal detail, and it stops searching the moment a good answer arrives.</p>
+<p>We have been designing a different way for software to help a need find an answer. With <a href="/blog/an-assistant-that-works-only-for-you/">an assistant that works only for you</a> on your own device, your problem stays off central marketplaces while the software looks outward in four concentric rings. At every step outward, it strips away personal detail, and it stops searching the moment a good answer arrives.</p>
 
 <h3>Ring 1: Your own memory and household</h3>
 
@@ -307,8 +353,10 @@ image_alt: Warm book-plate illustration of concentric ripples spreading gently a
   <details>
     <summary>For researchers</summary>
     <div>
-      <p>Concentric query routing combines Dunbar's layered social graph structure with local differential privacy budgets (Dwork and Roth, 2014) enforced at the on-device Markov blanket boundary (Karl Friston; Friston, 2010; Friston, 2013). Within CIN's five-primitive architecture, wearable and ambient sensors form an egocentric and ambient perceptual sensorium synchronized in hardware Device Time with self-assessed observation confidence and PUF, TCG DICE, DMTF SPDM, and IETF RATS (RFC 9334) attestation. An optical data diode and IEC 61508 dead-man relays isolate physical actuators under analog transduction realism, because Signed Is Not True across the analog hole (Kevin Fu and Wenyuan Xu, 2018; <a href="/labs/sensor-boundary/">/labs/sensor-boundary/</a>). Raw requests remain inside an append-only C2PA v2.1 and Merkle episodic memory vault (Endel Tulving, 1972) served by a monogamous 1:1 personal cognitive model and cybernetic exocortex (Joscha Bach, 2009; Extended Mind, Andy Clark and David Chalmers; Clark &amp; Chalmers, 1998; Good Regulator theorem, Conant &amp; Ashby, 1970; interventional causal inference <code>do(x)</code>, Pearl, 2009; compiler-trust verification, Thompson, 1984) operating as a statutory information fiduciary (Jack Balkin; Balkin, 2016) that preserves unassisted competence.<sup><a href="#fn-4" id="fnref-4">4</a></sup></p>
-      <p>At the boundary between the Private Autobiographical Ledger and the Public Attestation and Escrow Ledger (Public Attestation &amp; Escrow Ledger), each outward hop strips attributes inside an Object-Capability sandbox and expiring capability lease (Jack B. Dennis and Earl C. Van Horn; Dennis &amp; Van Horn, 1966). Each hop emits selective zero-knowledge (ZK) proofs and verifiable IETF SCITT (RFC 9943) receipts (<a href="/labs/protocol-inspector/">/labs/protocol-inspector/</a>), and corroborates high-stakes claims across independent sensor classes by Byzantine quorum (<code>k &gt;= 3f + 1</code>). Cross-household need matching uses Private Set Intersection with threshold disclosure (Freedman, Nissim, and Pinkas, 2004). Matched dyads settle cooperative and merit-bonded tasks across the Wide Network Ledger to support Universal Basic Services, plural value accounting (Jacob Meluso et al., 2025), reciprocal mutual credit clearing (James Stodder, 2009), Meidner share-issuance funds (Rudolf Meidner, 1978), frontier-lab overlays (Bracale Syrnikov et al., 2026), and polycentric Ostrom commons governance (Elinor Ostrom; Ostrom, 1990; <a href="/labs/shared-horizon/">/labs/shared-horizon/</a>).<sup><a href="#fn-5" id="fnref-5">5</a></sup></p>
+      <p>Within CIN's five-primitive functional deliverable, concentric query routing begins at a perceptual sensorium synchronized in monotonic hardware <code>Device Time</code> with self-assessed observation confidence via silicon peripheral attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, <code>IETF RATS</code> RFC 9334), optical data diodes, and <code>IEC 61508</code> dead-man interlocks.</p>
+      <p>Observations are sealed in a local append-only <code>C2PA</code>/Merkle episodic memory vault (Endel Tulving; Tulving, 1972) encrypted for the biological person under transduction realism (<em>Signed Is Not True</em> across the analog hole; Kevin Fu and Wenyuan Xu, Fu &amp; Xu, 2018).<sup><a href="#fn-7" id="fnref-7">7</a></sup> The vault is governed by a monogamous <code>1:1</code> personal cognitive model and cybernetic exocortex (Joscha Bach; Bach; Andy Clark &amp; David Chalmers; Clark &amp; Chalmers, 1998) acting as a statutory information fiduciary (Jack Balkin; Balkin, 2016)<sup><a href="#fn-5" id="fnref-5">5</a></sup> protecting unassisted competence across an active-inference Markov blanket (Karl Friston; Friston, 2013).<sup><a href="#fn-4" id="fnref-4">4</a></sup></p>
+      <p>Each outward ring enforces differential privacy budgets (Dwork and Roth, 2014), external service-agent delegation benchmarks (Li, Lu, &amp; Yu, 2026, <code>arXiv:2611.07508</code>), and selective <code>ZK</code> proofs inside an Object-Capability sandbox (Jack B. Dennis and Earl C. Van Horn, Dennis &amp; Van Horn, 1966) with expiring capability lease bounds. Independent-class <code>k &gt;= 3f + 1</code> Byzantine corroboration separates the Private Autobiographical Ledger from the Public Attestation &amp; Escrow Ledger (Public Attestation and Escrow Ledger) and its <code>IETF SCITT</code> (<code>RFC 9943</code>) receipts.</p>
+      <p>Cross-household matching uses Private Set Intersection (Freedman, Nissim, and Pinkas, 2004) on the Wide Network Ledger under polycentric rules across overlapping cognitive light cones (Elinor Ostrom; Ostrom, 1990; Michael Levin; Levin, 2019)<sup><a href="#fn-6" id="fnref-6">6</a></sup> supporting Universal Basic Services, Jacob Meluso invisible-labor upkeep estimation, counter-cyclical reciprocal mutual credit (James Stodder; Stodder, 2009), and statutory Rudolf Meidner cooperative equity (Meidner, 1978).<sup><a href="#fn-7">7</a></sup> Inspect interactive walkthroughs in <a href="/labs/protocol-inspector/">Protocol Inspector</a> (<a href="/labs/protocol-inspector/">/labs/protocol-inspector/</a>), <a href="/labs/sensor-boundary/">Sensor Boundary</a> (<a href="/labs/sensor-boundary/">/labs/sensor-boundary/</a>), and <a href="/labs/shared-horizon/">Shared Horizon</a> (<a href="/labs/shared-horizon/">/labs/shared-horizon/</a>).</p>
     </div>
   </details>
 </aside>
@@ -319,7 +367,9 @@ image_alt: Warm book-plate illustration of concentric ripples spreading gently a
     <li id="fn-1">Robin I. M. Dunbar (1992), <a href="https://doi.org/10.1016/0047-2484(92)90081-J">"Neocortex Size as a Constraint on Group Size in Primates,"</a> <em>Journal of Human Evolution</em>, 22(6), 469–493. <a href="#fnref-1" aria-label="Back to text">↩</a></li>
     <li id="fn-2">Cynthia Dwork and Aaron Roth (2014), <a href="https://doi.org/10.1561/0400000042">"The Algorithmic Foundations of Differential Privacy,"</a> <em>Foundations and Trends in Theoretical Computer Science</em>, 9(3–4), 211–407. <a href="#fnref-2" aria-label="Back to text">↩</a></li>
     <li id="fn-3">Michael J. Freedman, Kobbi Nissim, and Benny Pinkas (2004), <a href="https://doi.org/10.1007/978-3-540-24676-3_1">"Efficient Private Matching and Set Intersection,"</a> in <em>Advances in Cryptology — EUROCRYPT 2004</em>, Lecture Notes in Computer Science, vol. 3027, 1–19. <a href="#fnref-3" aria-label="Back to text">↩</a></li>
-    <li id="fn-4">Kevin Fu and Wenyuan Xu (2018), <a href="https://doi.org/10.1145/3176402">"Risks of Trusting the Physics of Sensors,"</a> <em>Communications of the ACM</em>, 61(2), 20–23; Henk Birkholz et al. (2023), <a href="https://www.rfc-editor.org/rfc/rfc9334">IETF RFC 9334: Remote ATtestation procedureS (RATS) Architecture</a>; Coalition for Content Provenance and Authenticity (2024), <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">C2PA Technical Specification v2.1</a>; Jack M. Balkin (2016), <a href="https://lawreview.law.ucdavis.edu/issues/49/4/lecture/information-fiduciaries-and-first-amendment">"Information Fiduciaries and the First Amendment,"</a> <em>UC Davis Law Review</em>, 49(4), 1183–1234.</li>
-    <li id="fn-5">Karl Friston (2013), <a href="https://doi.org/10.1098/rsif.2013.0475">"Life as We Know It,"</a> <em>Journal of the Royal Society Interface</em>, 10(86), 20130475; Jack B. Dennis and Earl C. Van Horn (1966), <a href="https://doi.org/10.1145/365230.365252">"Programming Semantics for Multiprogrammed Computations,"</a> <em>Communications of the ACM</em>, 9(3), 143–155; Henk Birkholz et al. (2026), <a href="https://www.rfc-editor.org/rfc/rfc9943">IETF RFC 9943: An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)</a>; Rudolf Meidner (1978), <a href="https://archive.org/details/employeeinvestme0000meid"><em>Employee Investment Funds: An Approach to Collective Capital Formation</em></a>; Elinor Ostrom (1990), <a href="https://doi.org/10.1017/CBO9780511807763"><em>Governing the Commons</em></a>.</li>
+    <li id="fn-4">Karl Friston (2013), <a href="https://doi.org/10.1098/rsif.2013.0475">"Life as We Know It,"</a> <em>Journal of the Royal Society Interface</em>, 10(86), 20130475. <a href="#fnref-4" aria-label="Back to text">↩</a></li>
+    <li id="fn-5">Jack M. Balkin (2016), <a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">"Information Fiduciaries and the First Amendment,"</a> <em>UC Davis Law Review</em>, 49(4), 1183–1234. <a href="#fnref-5" aria-label="Back to text">↩</a></li>
+    <li id="fn-6">Elinor Ostrom (1990), <a href="https://doi.org/10.1017/CBO9780511807763"><em>Governing the Commons: The Evolution of Institutions for Collective Action</em></a>, Cambridge University Press. <a href="#fnref-6" aria-label="Back to text">↩</a></li>
+    <li id="fn-7">Kevin Fu and Wenyuan Xu (2018), <a href="https://doi.org/10.1145/3176402">"Risks of Trusting the Physics of Sensors,"</a> <em>Communications of the ACM</em>, 61(2), 20–23; Henk Birkholz et al. (2023), <a href="https://www.rfc-editor.org/rfc/rfc9334">IETF RFC 9334: Remote ATtestation procedureS (RATS) Architecture</a>; Coalition for Content Provenance and Authenticity (2024), <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">C2PA Technical Specification v2.1</a>; Jack B. Dennis and Earl C. Van Horn (1966), <a href="https://doi.org/10.1145/365230.365252">"Programming Semantics for Multiprogrammed Computations,"</a> <em>Communications of the ACM</em>, 9(3), 143–155; Henk Birkholz et al. (2026), <a href="https://www.rfc-editor.org/rfc/rfc9943">IETF RFC 9943: An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)</a>; and Rudolf Meidner (1978), <a href="https://archive.org/details/employeeinvestme0000meid"><em>Employee Investment Funds: An Approach to Collective Capital Formation</em></a>. <a href="#fnref-7" aria-label="Back to text">↩</a></li>
   </ol>
 </section>

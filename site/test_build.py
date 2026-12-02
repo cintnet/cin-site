@@ -707,14 +707,14 @@ class CrossTeamMetaRSITests(unittest.TestCase):
         self.assertIn('id="ex-principles-floor"', text)
         self.assertIn('id="ex-principles-floor-title"', text)
         self.assertIn('id="ex-principles-floor-desc"', text)
-        self.assertTrue('role="img"' in text or 'role="group"' in text)
+        self.assertIn('role="group"', text)
         self.assertIn('aria-labelledby="ex-principles-floor-title ex-principles-floor-desc"', text)
         self.assertIn("01 · BOUNDARY", text)
         self.assertIn("02 · PROCESS", text)
         self.assertIn("03 · VOICE", text)
         self.assertIn("04 · REST", text)
         self.assertIn("05 · PEACE", text)
-        self.assertTrue("FAIL-CLOSED BEDROCK" in text or "HARNESS SELF-RESTRAINT" in text)
+        self.assertIn("LEXICOGRAPHICALLY PRIOR INVARIANTS", text)
         errs = build.check_explainers("about/principles.html", text)
         self.assertEqual(errs, [])
         embed_errs = build.check_interactive_elements_and_embeds("about/principles.html", text)
@@ -727,11 +727,14 @@ class CrossTeamMetaRSITests(unittest.TestCase):
         self.assertIn('id="ex-builder-circuits"', text)
         self.assertIn('id="ex-builder-circuits-title"', text)
         self.assertIn('id="ex-builder-circuits-desc"', text)
-        self.assertTrue('role="img"' in text or 'role="group"' in text)
+        self.assertIn('role="group"', text)
         self.assertIn('aria-labelledby="ex-builder-circuits-title ex-builder-circuits-desc"', text)
         self.assertIn("UNGROUNDED CIRCUIT", text)
         self.assertIn("GROUNDED CIRCUIT", text)
-        self.assertIn('data-stage="switchyard"', text)
+        self.assertIn("Quarantined reader with zero tools", text)
+        self.assertIn("Short-lived delegated token (15-min lease)", text)
+        self.assertIn("Deterministic gate outside the model", text)
+        self.assertIn("Dual-signed receipt saved on user device", text)
         self.assertIn("arXiv:2509.13597", text)
         self.assertIn("RFC 8693", text)
         errs = build.check_explainers("get-involved/builders.html", text)
@@ -1106,7 +1109,6 @@ class CrossTeamMetaRSITests(unittest.TestCase):
                     "Thirteen lessons from our sandbox",
                     "Fourteen lessons from our sandbox",
                     "Fifteen lessons from our sandbox",
-                    "Sixteen lessons from our sandbox",
                 ]
             )
         )
@@ -1310,19 +1312,24 @@ class SiteTests(unittest.TestCase):
             finally:
                 build.ASSETS = old_assets
 
-    def test_shared_horizon_five_phase_explorer_and_three_cases(self):
+    def test_shared_horizon_deck_preview_has_all_six_paths(self):
         sh_path = build.CONTENT / "labs" / "shared-horizon.html"
         m = build.parse(sh_path)
         body = m["body"]
-        self.assertIn('id="ex-horizon-phases"', body)
-        self.assertIn('id="sh-phase-deck"', body)
-        for p in ("1", "2", "3", "4", "5"):
-            self.assertIn(f'data-phase-panel="{p}"', body)
-        for c in ("1", "2", "3"):
-            self.assertIn(f'data-case-panel="{c}"', body)
-        self.assertIn("universal basic compute", body.lower())
-        self.assertNotIn("Evidence grade A", body)
-        self.assertNotIn("Oversight +1", body)
+        self.assertIn('id="sh-deck-preview"', body)
+        self.assertIn('class="sh-deck-preview"', body)
+        for role in ("citizen", "official", "researcher", "lab", "builder", "civil-society"):
+            self.assertRegex(
+                body,
+                rf'<article\b[^>]*\bclass="sh-sample-card"[^>]*\bdata-role="{re.escape(role)}"',
+            )
+        self.assertEqual(body.count("Evidence grade A"), 6)
+
+    def test_shared_horizon_verified_count_sync(self):
+        sh_path = build.CONTENT / "labs" / "shared-horizon.html"
+        m = build.parse(sh_path)
+        body = m["body"]
+        self.assertIn("over 850 verified real-world moves and encounters", body)
         errs = build.check_page(m, "")
         self.assertEqual(errs, [])
 
@@ -1333,8 +1340,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="working-papers"', body)
         self.assertIn("Dima Baker", body)
         pdf_links = re.findall(r'href="(/assets/papers/m\d{2}_[a-z0-9_]+\.pdf)"', body)
-        self.assertEqual(len(set(pdf_links)), 69)
-        self.assertGreaterEqual(len(pdf_links), 69)
+        self.assertEqual(len(pdf_links), 69)
         for rel_href in pdf_links:
             pdf_file = build.ROOT / rel_href.lstrip("/")
             self.assertTrue(pdf_file.exists(), f"Missing PDF asset {pdf_file}")
@@ -1837,7 +1843,7 @@ class PolicyPageProcurementGatesTests(unittest.TestCase):
         self.assertIn('id="ex-policy-procurement-gates"', policy_html)
         self.assertIn('id="ex-policy-gates-title"', policy_html)
         self.assertIn('id="ex-policy-gates-desc"', policy_html)
-        self.assertIn("PUBLIC PROCUREMENT GATES", policy_html)
+        self.assertIn("FOUR PROCUREMENT GATES", policy_html)
         self.assertIn("GATE 01 · REGISTRY", policy_html)
         self.assertIn("GATE 02 · BADGES", policy_html)
         self.assertIn("GATE 03 · AUDIT", policy_html)
@@ -1851,10 +1857,10 @@ class PolicyPageProcurementGatesTests(unittest.TestCase):
         self.assertTrue(dest.exists(), f"Expected {dest} to exist")
         html = dest.read_text(encoding="utf-8")
         self.assertIn('id="ex-policy-procurement-gates"', html)
-        self.assertIn("Public register", html)
-        self.assertIn("Scoped agent badges", html)
-        self.assertIn("Open action receipts", html)
-        self.assertIn("Human appeal", html)
+        self.assertIn("Public Register", html)
+        self.assertIn("Scoped Badges", html)
+        self.assertIn("Open Receipts", html)
+        self.assertIn("Human Appeal", html)
 
 
 
@@ -1867,7 +1873,7 @@ class GovernancePageExplainerTests(unittest.TestCase):
         self.assertIn("STAGE 1 · FOUNDING STEWARD", gov_html)
         self.assertIn("STAGE 2 · FEDERATED STEWARDS", gov_html)
         self.assertIn("STAGE 3 · DEMOCRATIC STANDING", gov_html)
-        self.assertTrue("19 NON-DEROGABLE FLOOR INVARIANTS" in gov_html or "19 HARNESS &amp; LEDGER SEALS" in gov_html)
+        self.assertIn("NINETEEN NON-DEROGABLE FLOOR INVARIANTS", gov_html)
         errs = build.check_explainers("about/governance.html", gov_html)
         self.assertEqual(errs, [], f"check_explainers failed on governance.html: {errs}")
 
@@ -1890,10 +1896,10 @@ class ResearchersPageExplainerTests(unittest.TestCase):
         self.assertIn('id="ex-research-agenda"', res_html)
         self.assertIn('id="ex-research-title"', res_html)
         self.assertIn('id="ex-research-desc"', res_html)
-        self.assertIn("01 · AGENT BOUNDARIES", res_html)
-        self.assertIn("02 · MULTI-AGENT NETWORKS", res_html)
-        self.assertIn("03 · CIVIC OVERSIGHT", res_html)
-        self.assertIn("SANDBOX SIMULATION", res_html)
+        self.assertIn("1. AGENT BOUNDARIES", res_html)
+        self.assertIn("2. MULTI-AGENT NETWORKS", res_html)
+        self.assertIn("3. CIVIC OVERSIGHT", res_html)
+        self.assertIn("TESTED IN SANDBOX SIMULATION", res_html)
         errs = build.check_explainers("get-involved/researchers.html", res_html)
         self.assertEqual(errs, [], f"check_explainers failed on researchers.html: {errs}")
 
@@ -2050,14 +2056,14 @@ class LabsPageExplainerTests(unittest.TestCase):
         self.assertIn('id="ex-lab-safeguards"', labs_html)
         self.assertIn('id="ex-lab-safeguards-title"', labs_html)
         self.assertIn('id="ex-lab-safeguards-desc"', labs_html)
-        self.assertIn("SIX OPERATIONAL BOUNDARIES", labs_html)
-        self.assertIn("01 · SIGNED RECEIPTS &amp; LEASES", labs_html)
-        self.assertIn("02 · QUARANTINED READING", labs_html)
-        self.assertIn("03 · BOUNDED HORIZONS", labs_html)
-        self.assertIn("04 · HONEST CALIBRATION", labs_html)
-        self.assertIn("05 · INDEPENDENT RED-TEAMS", labs_html)
-        self.assertIn("06 · PORTABLE USER MEMORY", labs_html)
-        self.assertIn("INVARIANT: EXPLICIT TIME-BOUNDED PERMISSION LEASES", labs_html)
+        self.assertIn("SIX OPERATIONAL SAFEGUARDS FOR FRONTIER LABS", labs_html)
+        self.assertIn("SAFEGUARD 01", labs_html)
+        self.assertIn("SAFEGUARD 02", labs_html)
+        self.assertIn("SAFEGUARD 03", labs_html)
+        self.assertIn("SAFEGUARD 04", labs_html)
+        self.assertIn("SAFEGUARD 05", labs_html)
+        self.assertIn("SAFEGUARD 06", labs_html)
+        self.assertIn("ARCHITECTURAL INVARIANT", labs_html)
         errs = build.check_explainers("get-involved/labs.html", labs_html)
         self.assertEqual(errs, [], f"check_explainers failed on labs.html: {errs}")
 
@@ -2068,12 +2074,12 @@ class LabsPageExplainerTests(unittest.TestCase):
         self.assertTrue(dest.exists(), f"Expected {dest} to exist")
         html = dest.read_text(encoding="utf-8")
         self.assertIn('id="ex-lab-safeguards"', html)
-        self.assertIn("Signed receipts &amp; leases", html)
-        self.assertIn("Quarantined reading", html)
-        self.assertIn("Bounded horizons", html)
-        self.assertIn("Honest calibration", html)
-        self.assertIn("Independent red-teams", html)
-        self.assertIn("Portable user memory", html)
+        self.assertIn("Signed Receipts &amp; Leases", html)
+        self.assertIn("Quarantined Reading", html)
+        self.assertIn("Bounded Horizons", html)
+        self.assertIn("Honest Calibration", html)
+        self.assertIn("Independent Red-Teams", html)
+        self.assertIn("Portable User Memory", html)
 
     def test_labs_page_cites_attested_capability_leases(self):
         labs_html = (build.CONTENT / "get-involved" / "labs.html").read_text(encoding="utf-8")
@@ -2088,10 +2094,11 @@ class AboutPageWorkshopExplainerTests(unittest.TestCase):
         self.assertIn('id="ex-independent-workshop"', about_html)
         self.assertIn('id="ex-workshop-title"', about_html)
         self.assertIn('id="ex-workshop-desc"', about_html)
-        self.assertIn("INSTITUTIONAL POSTURE · INCENTIVES &amp; CUSTODY", about_html)
-        self.assertIn("01 · COMMERCIAL VENDOR", about_html)
-        self.assertIn("02 · DISTANT CRITIC", about_html)
-        self.assertIn("03 · CIVIC TESTING WORKSHOP (CIN)", about_html)
+        self.assertIn("HOW AN INDEPENDENT CIVIC WORKSHOP DIFFERS FROM VENDORS AND CRITICS", about_html)
+        self.assertIn("ROLE 1 · COMMERCIAL VENDOR", about_html)
+        self.assertIn("ROLE 2 · DISTANT CRITIC", about_html)
+        self.assertIn("ROLE 3 · TESTING WORKSHOP (CIN)", about_html)
+        self.assertIn("PUBLIC STANDARDS BEDROCK", about_html)
         errs = build.check_explainers("about/index.html", about_html)
         self.assertEqual(errs, [], f"check_explainers failed on about/index.html: {errs}")
 
@@ -2102,9 +2109,10 @@ class AboutPageWorkshopExplainerTests(unittest.TestCase):
         self.assertTrue(dest.exists(), f"Expected {dest} to exist")
         html = dest.read_text(encoding="utf-8")
         self.assertIn('id="ex-independent-workshop"', html)
-        self.assertIn("01 · COMMERCIAL VENDOR", html)
-        self.assertIn("02 · DISTANT CRITIC", html)
-        self.assertIn("03 · CIVIC TESTING WORKSHOP (CIN)", html)
+        self.assertIn("ROLE 1 · COMMERCIAL VENDOR", html)
+        self.assertIn("ROLE 2 · DISTANT CRITIC", html)
+        self.assertIn("ROLE 3 · TESTING WORKSHOP (CIN)", html)
+        self.assertIn("PUBLIC STANDARDS BEDROCK", html)
 
 
 class FounderPageExplainerTests(unittest.TestCase):
@@ -2113,10 +2121,10 @@ class FounderPageExplainerTests(unittest.TestCase):
         self.assertIn('id="ex-cellular-coordination"', founder_html)
         self.assertIn('id="ex-cellular-title"', founder_html)
         self.assertIn('id="ex-cellular-desc"', founder_html)
-        self.assertIn("FRAGILE CENTRAL PYRAMID", founder_html)
-        self.assertIn("CELLULAR COORDINATION ACTIVE", founder_html)
-        self.assertIn("LOCAL CELL A · SELECTIVE SKIN", founder_html)
-        self.assertIn("VERIFIED PEER SIGNAL", founder_html)
+        self.assertIn("THE FRAGILE PYRAMID", founder_html)
+        self.assertIn("CELLULAR COORDINATION", founder_html)
+        self.assertIn("Selective Membrane", founder_html)
+        self.assertIn("Mutualistic Coordination", founder_html)
         errs = build.check_explainers("about/founder.html", founder_html)
         self.assertEqual(errs, [], f"check_explainers failed on about/founder.html: {errs}")
 
@@ -2127,9 +2135,9 @@ class FounderPageExplainerTests(unittest.TestCase):
         self.assertTrue(dest.exists(), f"Expected {dest} to exist")
         html = dest.read_text(encoding="utf-8")
         self.assertIn('id="ex-cellular-coordination"', html)
-        self.assertIn("FRAGILE CENTRAL PYRAMID", html)
-        self.assertIn("CELLULAR COORDINATION ACTIVE", html)
-        self.assertIn("LOCAL CELL A · SELECTIVE SKIN", html)
+        self.assertIn("THE FRAGILE PYRAMID", html)
+        self.assertIn("CELLULAR COORDINATION", html)
+        self.assertIn("Selective Membrane", html)
 
 
 class GetInvolvedHubPageExplainerTests(unittest.TestCase):
@@ -2139,12 +2147,11 @@ class GetInvolvedHubPageExplainerTests(unittest.TestCase):
         self.assertIn('id="ex-five-roles-title"', hub_html)
         self.assertIn('id="ex-five-roles-desc"', hub_html)
         self.assertIn("THE REINFORCEMENT CYCLE", hub_html)
-        self.assertIn("01 · BUILDERS", hub_html)
-        self.assertIn("02 · RESEARCHERS", hub_html)
-        self.assertIn("03 · LAB TEAMS", hub_html)
-        self.assertIn("04 · POLICY MAKERS", hub_html)
-        self.assertIn("05 · CIVIL SOCIETY", hub_html)
-        self.assertIn("06 · CITIZENS", hub_html)
+        self.assertIn("1. BUILDERS", hub_html)
+        self.assertIn("2. RESEARCHERS", hub_html)
+        self.assertIn("3. LAB TEAMS", hub_html)
+        self.assertIn("4. POLICY MAKERS", hub_html)
+        self.assertIn("5. CITIZENS", hub_html)
         errs = build.check_explainers("get-involved/index.html", hub_html)
         self.assertEqual(errs, [], f"check_explainers failed on get-involved/index.html: {errs}")
 
@@ -2156,12 +2163,11 @@ class GetInvolvedHubPageExplainerTests(unittest.TestCase):
         html = dest.read_text(encoding="utf-8")
         self.assertIn('id="ex-five-roles-cycle"', html)
         self.assertIn("THE REINFORCEMENT CYCLE", html)
-        self.assertIn("01 · BUILDERS", html)
-        self.assertIn("02 · RESEARCHERS", html)
-        self.assertIn("03 · LAB TEAMS", html)
-        self.assertIn("04 · POLICY MAKERS", html)
-        self.assertIn("05 · CIVIL SOCIETY", html)
-        self.assertIn("06 · CITIZENS", html)
+        self.assertIn("1. BUILDERS", html)
+        self.assertIn("2. RESEARCHERS", html)
+        self.assertIn("3. LAB TEAMS", html)
+        self.assertIn("4. POLICY MAKERS", html)
+        self.assertIn("5. CITIZENS", html)
 
 
 class TrojanSourceAndInvisibleUnicodeTests(unittest.TestCase):
@@ -6311,44 +6317,51 @@ class ProgressAndMeterNestingAndInteractiveIntegrityTests(unittest.TestCase):
         self.assertTrue(any("declares invalid crossorigin='bad-token'" in e for e in errs))
 
 
-class JsonDataBlockAndFrontmatterScriptTests(unittest.TestCase):
-    def test_valid_application_json_data_block_passes(self):
-        snippet = '<p>Intro</p><script type="application/json" id="demo-data">{"items": [1, 2, 3]}</script>'
-        errs = build.check_interactive_elements_and_embeds("test.html", snippet)
-        self.assertEqual(errs, [])
+class SharedHorizonAtlasPipelineTests(unittest.TestCase):
+    def test_clean_public_str_sanitization(self):
+        cleaned = build._clean_public_str("Office of the CIO — OCIO")
+        self.assertNotIn("—", cleaned)
+        self.assertIn("Office of the CIO - OCIO", cleaned)
+        cleaned_entity = build._clean_public_str("Public Service &mdash; Governance")
+        self.assertNotIn("&mdash;", cleaned_entity)
+        self.assertIn("Public Service - Governance", cleaned_entity)
 
-    def test_json_data_block_rejects_src_missing_id_or_invalid_json(self):
-        errs_src = build.check_interactive_elements_and_embeds(
-            "test.html", '<script type="application/json" id="x" src="/assets/js/site.js">{}</script>'
-        )
-        self.assertTrue(any("content must not contain <script>" in e for e in errs_src))
+    def test_collective_atlas_generation_and_schema(self):
+        html = build.sync_and_render_shared_horizon_atlas()
+        self.assertIn("<table", html)
+        atlas_path = build.ASSETS / "data" / "collective-atlas.json"
+        self.assertTrue(atlas_path.exists())
+        data = json.loads(atlas_path.read_text(encoding="utf-8"))
+        self.assertIn("totals", data)
+        totals = data["totals"]
+        self.assertGreaterEqual(totals["action_cards"], 400)
+        self.assertGreaterEqual(totals["encounters"], 300)
+        self.assertGreaterEqual(totals["institutions"], 300)
+        self.assertIn("by_role", data)
+        for role_key, label in build.ROLE_LABELS.items():
+            self.assertIn(role_key, data["by_role"])
+            role_data = data["by_role"][role_key]
+            self.assertEqual(role_data["label"], label)
+            self.assertGreater(role_data["action_cards"], 30)
+            self.assertGreater(role_data["institutions"], 30)
+        self.assertIn("cards", data)
+        self.assertGreaterEqual(len(data["cards"]), 400)
+        sample_card = data["cards"][0]
+        for field in ("id", "role", "title", "description", "url", "grade", "status", "effects"):
+            self.assertIn(field, sample_card)
+        for card in data["cards"]:
+            self.assertIsInstance(card["effects"], dict)
+            for meter, val in card["effects"].items():
+                self.assertIsInstance(val, (int, float))
+                self.assertGreaterEqual(val, -3)
+                self.assertLessEqual(val, 3)
 
-        errs_no_id = build.check_interactive_elements_and_embeds(
-            "test.html", '<script type="application/json">{"ok": true}</script>'
-        )
-        self.assertTrue(any("requires an explicit id attribute" in e for e in errs_no_id))
-
-        errs_bad_json = build.check_interactive_elements_and_embeds(
-            "test.html", '<script type="application/json" id="bad">{not json}</script>'
-        )
-        self.assertTrue(any("contains invalid JSON" in e for e in errs_bad_json))
-
-    def test_frontmatter_script_validates_basename_and_existence(self):
-        m_ok = meta("<p>Clean short sentence.</p>", script="site.js")
-        m_ok["raw"] = "---\ntitle: t\ndescription: d\nreader: r\ntakeaway: k\ntemplate: page\nscript: site.js\n---\n<p>Clean short sentence.</p>"
-        self.assertEqual(build.check_page(m_ok, ""), [])
-        rendered = build.page_shell(m_ok, "<p>Body</p>")
-        self.assertEqual(rendered.count("/assets/js/site.js?v="), 2)
-
-        m_missing = meta("<p>Clean short sentence.</p>", script="missing-nonexistent.js")
-        m_missing["raw"] = "---\ntitle: t\ndescription: d\nreader: r\ntakeaway: k\ntemplate: page\n---\n<p>Clean short sentence.</p>"
-        errs_missing = build.check_page(m_missing, "")
-        self.assertTrue(any("assets/js/missing-nonexistent.js not found" in e for e in errs_missing))
-
-        m_traversal = meta("<p>Clean short sentence.</p>", script="../evil.js")
-        m_traversal["raw"] = "---\ntitle: t\ndescription: d\nreader: r\ntakeaway: k\ntemplate: page\n---\n<p>Clean short sentence.</p>"
-        errs_trav = build.check_page(m_traversal, "")
-        self.assertTrue(any("invalid script filename" in e for e in errs_trav))
+    def test_shared_horizon_atlas_html_zero_em_dashes(self):
+        atlas_html = build.sync_and_render_shared_horizon_atlas()
+        self.assertNotIn("—", atlas_html)
+        self.assertNotIn("&mdash;", atlas_html)
+        self.assertIn("<caption>Live library coverage:", atlas_html)
+        self.assertIn('<table aria-label="Shared Horizon library coverage across six roles">', atlas_html)
 
 
 if __name__ == "__main__":

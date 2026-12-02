@@ -2,9 +2,9 @@
 title: Why reading an AI model's mind is harder than checking its receipts
 description: Researchers use sparse autoencoders to peek inside neural networks, but internal probes cannot prove an agent won't cause harm. Durable safety needs outer receipts.
 reader: Alignment researchers, software engineers, public procurement officers, and policy advisors evaluating internal AI audits versus external boundaries.
-takeaway: Peeking inside neural networks shows what concepts a model represents, but internal probes cannot guarantee safe behavior; durable oversight relies on external action boundaries, time-limited capability leases, and checkable receipts.
+takeaway: Peeking inside a neural network shows what concepts an AI model recognizes, but internal probes cannot guarantee safe behavior. Durable oversight relies on external action boundaries, short-lived permission badges, and checkable receipts.
 template: article
-date: 2026-09-15
+date: 2026-11-09
 order: 61
 category: Seeing
 minutes: 8
@@ -12,12 +12,9 @@ image: post-why-reading-an-ai-models-mind-is-harder-than-checking-its-receipts.j
 image_alt: A brass surveyor transit and parchment ledger resting beside an open glass prism that softly separates a beam of warm daylight into quiet pastel color bands, fading smoothly into cream paper margins without borders or dark lines.
 lede: Peeking inside an artificial neural network shows what ideas a model recognizes, but internal probes cannot prove it will act safely. Keeping software honest requires outer boundary gates and tamper-evident receipts.
 ---
-<div class="prose wrap-narrow">
-<p class="big">Peeking inside neural networks shows what concepts a model represents, but internal probes cannot guarantee safe behavior; durable oversight relies on external action boundaries, time-limited capability leases, and checkable receipts. Picture a border guard standing beside a line of freight trucks at a busy container port. The guard does not attach sensors to a truck driver's forehead or try to read their private thoughts. That kind of mind-reading would be unreliable, slow, and easy to deceive.</p>
+<p>Peeking inside a neural network shows what concepts an AI model recognizes, but internal probes cannot guarantee safe behavior. Durable oversight relies on external action boundaries, short-lived permission badges, and checkable receipts.</p>
 
-<p>Instead, the guard asks for two physical items. The first item is a stamped manifest listing the goods inside the trailer. The second item is a numbered steel seal clamped through the latch on the cargo doors. If the seal matches the manifest and remains intact, the truck moves forward. If the seal is broken or missing, the truck stops at the barrier.</p>
-
-<p>High-stakes human institutions have relied on this principle for centuries. When a bank cashes a cheque, it does not scan the customer's emotions. It verifies the signature, confirms the account balance, and files a durable transaction receipt. Outward verification protects both sides because physical receipts leave clear evidence that anyone can inspect.</p>
+<p>High-stakes human institutions have relied on outward verification for centuries. A border guard at a container port does not wire sensors to a truck driver's forehead to read private thoughts. The guard checks the stamped manifest against the numbered steel seal on the cargo doors. When a bank cashes a cheque, it verifies the signature, confirms the balance, and files a durable transaction receipt that anyone can inspect.</p>
 
 <h2>The temptation of the artificial polygraph</h2>
 
@@ -52,7 +49,7 @@ lede: Peeking inside an artificial neural network shows what ideas a model recog
       --ex-signal: #0B3F30;
       --ex-accent: #1F6B4E;
       --ex-warn: #9E4726;
-      --ex-amber: #805113;
+      --ex-amber: #9E6820;
       margin: 2.1rem 0;
       padding: 1.35rem 0 1.15rem;
       background: transparent;
@@ -63,22 +60,57 @@ lede: Peeking inside an artificial neural network shows what ideas a model recog
       box-shadow: none;
       color: var(--ex-ink);
     }
-    :root[data-theme="dark"] #ex-internal-probe-vs-boundary {
-      --ex-paper: #1B1922;
-      --ex-slip: #23202C;
+    :root[data-theme="light"] #ex-internal-probe-vs-boundary,
+    [data-theme="light"] #ex-internal-probe-vs-boundary {
+      --ex-paper: #FAF3EA;
+      --ex-slip: #F3E8D8;
+      --ex-ink: #131014;
+      --ex-muted: #5E564B;
+      --ex-rule: #D8C8B2;
+      --ex-signal: #0B3F30;
+      --ex-accent: #1F6B4E;
+      --ex-warn: #9E4726;
+      --ex-amber: #9E6820;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #ex-internal-probe-vs-boundary {
+        --ex-paper: #18161E;
+        --ex-slip: #221F2A;
+        --ex-ink: #EDE6DC;
+        --ex-muted: #A8A095;
+        --ex-rule: #322E3D;
+        --ex-signal: #8FD4B6;
+        --ex-accent: #8FD4B6;
+        --ex-warn: #F09D82;
+        --ex-amber: #D4963E;
+      }
+      :root:not([data-theme="light"]) #ex-internal-probe-vs-boundary rect[fill="#FAF3EA"] { fill: #18161E; }
+    }
+    :root[data-theme="dark"] #ex-internal-probe-vs-boundary,
+    [data-theme="dark"] #ex-internal-probe-vs-boundary {
+      --ex-paper: #18161E;
+      --ex-slip: #221F2A;
       --ex-ink: #EDE6DC;
       --ex-muted: #A8A095;
       --ex-rule: #322E3D;
       --ex-signal: #8FD4B6;
       --ex-accent: #8FD4B6;
       --ex-warn: #F09D82;
-      --ex-amber: #E5B976;
+      --ex-amber: #D4963E;
     }
+    :root[data-theme="dark"] #ex-internal-probe-vs-boundary rect[fill="#FAF3EA"],
+    [data-theme="dark"] #ex-internal-probe-vs-boundary rect[fill="#FAF3EA"] { fill: #18161E; }
+    :root[data-theme="light"] #ex-internal-probe-vs-boundary rect[fill="#FAF3EA"],
+    [data-theme="light"] #ex-internal-probe-vs-boundary rect[fill="#FAF3EA"] { fill: #FAF3EA; }
     #ex-internal-probe-vs-boundary svg {
       display: block;
       width: 100%;
       height: auto;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    #ex-internal-probe-vs-boundary .ex-mono {
+      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+      letter-spacing: 0.05em;
     }
     #ex-internal-probe-vs-boundary .diagram-desktop {
       display: block;
@@ -90,55 +122,9 @@ lede: Peeking inside an artificial neural network shows what ideas a model recog
       width: 100%;
       height: auto;
     }
-    #ex-internal-probe-vs-boundary .ex-mono {
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      letter-spacing: 0.05em;
-    }
-    #ex-internal-probe-vs-boundary .ex-spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1.4rem;
-      margin-top: 0.95rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-    #ex-internal-probe-vs-boundary .ex-spec-col {
-      padding-left: 0.75rem;
-      border-left: 2px solid var(--ex-rule);
-    }
-    #ex-internal-probe-vs-boundary .ex-spec-col.is-signal {
-      border-left-color: var(--ex-signal);
-    }
-    #ex-internal-probe-vs-boundary .ex-spec-col.is-warn {
-      border-left-color: var(--ex-warn);
-    }
-    #ex-internal-probe-vs-boundary .ex-spec-col.is-amber {
-      border-left-color: var(--ex-amber);
-    }
-    #ex-internal-probe-vs-boundary .ex-spec-kicker {
-      display: block;
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ex-muted);
-      margin-bottom: 0.22rem;
-    }
-    #ex-internal-probe-vs-boundary .ex-spec-body {
-      color: var(--ex-ink);
-    }
-    @media (max-width: 680px) {
-      #ex-internal-probe-vs-boundary .ex-spec-grid {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
-    }
     #ex-internal-probe-vs-boundary figcaption {
-      margin-top: 0.9rem;
-      padding-top: 0.7rem;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
       border-top: 1px solid var(--ex-rule);
       font-size: 0.9rem;
       line-height: 1.55;
@@ -149,106 +135,116 @@ lede: Peeking inside an artificial neural network shows what ideas a model recog
       #ex-internal-probe-vs-boundary .diagram-desktop { display: none; }
       #ex-internal-probe-vs-boundary .diagram-mobile { display: block; }
     }
+    @media (max-width: 600px) {
+      #ex-internal-probe-vs-boundary .diagram-desktop { display: none; }
+      #ex-internal-probe-vs-boundary .diagram-mobile { display: block; }
+    }
   </style>
-  <svg class="diagram-desktop" viewBox="0 0 720 336" role="group" aria-labelledby="ex-pb-title ex-pb-desc">
-      <title id="ex-pb-title">Internal Mind-Reading Scanners Compared With Outer Boundary Receipts</title>
-      <desc id="ex-pb-desc">A diagram comparing fragile internal neural probes with robust external execution boundaries, tamper-evident action logs, and scoped capability leases.</desc>
-      <text class="ex-mono" x="14" y="19" font-size="11" font-weight="700" fill="var(--ex-muted)">TWO AUDIT STRATEGIES · LOOKING INSIDE VS CHECKING THE BOUNDARY</text>
-      <line x1="14" y1="27" x2="706" y2="27" stroke="var(--ex-rule)" stroke-width="1"/>
-      <line x1="360" y1="38" x2="360" y2="324" stroke="var(--ex-rule)" stroke-width="1"/>
-      <g>
-        <rect x="14" y="42" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="27" y="48" font-size="11" font-weight="700" fill="var(--ex-warn)">INTERNAL PROBE SCANNER</text>
-        <text x="14" y="65" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Peeking at shifting hidden layers</text>
-        <line x1="14" y1="74" x2="348" y2="74" stroke="var(--ex-warn)" stroke-width="1.25"/>
-        <line x1="22" y1="88" x2="22" y2="232" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
-        <rect x="19" y="86" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="93" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Blended Concepts</text>
-        <text x="34" y="109" font-size="11" fill="var(--ex-muted)">Superposition mixes signals</text>
-        <line x1="34" y1="146" x2="348" y2="146" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="19" y="156" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="163" font-size="12" font-weight="700" fill="var(--ex-ink)">2. False-Alarm Noise</text>
-        <text x="34" y="179" font-size="11" fill="var(--ex-muted)">Misfires on unusual prose</text>
-        <line x1="34" y1="216" x2="348" y2="216" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="19" y="226" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="233" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Signal Masking</text>
-        <text x="34" y="249" font-size="11" fill="var(--ex-muted)">Models can hide activations</text>
-        <line x1="14" y1="299" x2="348" y2="299" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="14" y="307" width="5" height="5" fill="var(--ex-warn)"/>
-        <text x="25" y="312" font-size="11" font-weight="700" fill="var(--ex-warn)">Useful research; unsafe sole defense</text>
-      </g>
-      <g>
-        <rect x="374" y="42" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="387" y="48" font-size="11" font-weight="700" fill="var(--ex-signal)">OUTER BOUNDARY GATE</text>
-        <text x="374" y="65" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Physical receipts &amp; expiring badges</text>
-        <line x1="374" y1="74" x2="706" y2="74" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <line x1="382" y1="88" x2="382" y2="232" stroke="var(--ex-signal)" stroke-width="1"/>
-        <rect x="379" y="86" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="394" y="93" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Default-Deny Box</text>
-        <text x="394" y="109" font-size="11" fill="var(--ex-muted)">Blocks unapproved actions</text>
-        <line x1="394" y1="146" x2="706" y2="146" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="379" y="156" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="394" y="163" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Expiring Badges</text>
-        <text x="394" y="179" font-size="11" fill="var(--ex-muted)">Short-lived task authority</text>
-        <line x1="394" y1="216" x2="706" y2="216" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="379" y="226" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="394" y="233" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Unalterable Log</text>
-        <text x="394" y="249" font-size="11" fill="var(--ex-muted)">Leaves clear proof on fault</text>
-        <line x1="374" y1="299" x2="706" y2="299" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="374" y="307" width="5" height="5" fill="var(--ex-signal)"/>
-        <text x="385" y="312" font-size="11" font-weight="700" fill="var(--ex-signal)">Deterministic, auditable &amp; enforceable</text>
-      </g>
-  </svg>
-  <svg class="diagram-mobile" viewBox="0 0 330 460" role="img" aria-labelledby="ex-pb-m-title ex-pb-m-desc">
-    <title id="ex-pb-m-title">Internal probe scanners versus outer boundary receipts on mobile</title>
-    <desc id="ex-pb-m-desc">Stacked mobile diagram comparing internal neural concept probes that face superposition and masking against external default-deny sandboxes, expiring badges, and tamper-evident receipts.</desc>
+  <svg class="diagram-desktop" viewBox="0 0 720 336" role="img" aria-labelledby="ex-pb-title ex-pb-desc">
+    <title id="ex-pb-title">Internal Mind-Reading Scanners Compared With Outer Boundary Receipts</title>
+    <desc id="ex-pb-desc">A diagram comparing fragile internal neural probes with robust external execution boundaries, tamper-evident action logs, and scoped capability leases.</desc>
+    <line x1="360" y1="14" x2="360" y2="322" stroke="var(--ex-rule)" stroke-width="1"/>
     <g>
-      <rect x="10" y="14" width="6" height="6" fill="var(--ex-warn)"/>
-      <text class="ex-mono" x="22" y="20" font-size="11" font-weight="700" fill="var(--ex-warn)">INTERNAL PROBE SCANNER</text>
-      <line x1="10" y1="30" x2="310" y2="30" stroke="var(--ex-warn)" stroke-width="1.25"/>
-      <line x1="13" y1="42" x2="13" y2="170" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
-      <polygon points="10,92 16,92 13,98" fill="var(--ex-warn)"/>
-      <polygon points="10,142 16,142 13,148" fill="var(--ex-warn)"/>
-      <text x="24" y="54" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Blended Concepts</text>
-      <text x="24" y="70" font-size="11" fill="var(--ex-muted)">Superposition mixes internal signals</text>
-      <text x="24" y="106" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. False-Alarm Noise</text>
-      <text x="24" y="122" font-size="11" fill="var(--ex-muted)">Misfires on harmless historical text</text>
-      <text x="24" y="156" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Signal Masking</text>
-      <text x="24" y="172" font-size="11" fill="var(--ex-muted)">Adaptive models route around probes</text>
+      <rect x="14" y="18" width="6" height="6" fill="var(--ex-warn)"/>
+      <text class="ex-mono" x="27" y="24" font-size="11" font-weight="700" fill="var(--ex-warn)">Internal probe scanner</text>
+      <text x="14" y="42" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Peeking at shifting hidden layers</text>
+      <line x1="14" y1="52" x2="348" y2="52" stroke="var(--ex-warn)" stroke-width="1.25"/>
+      <line x1="22" y1="68" x2="22" y2="214" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
+      <rect x="19" y="67" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="34" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Blended internal concepts</text>
+      <text x="34" y="91" font-size="11" fill="var(--ex-muted)">Superposition mixes thousands of ideas together</text>
+      <line x1="34" y1="126" x2="348" y2="126" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="19" y="137" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="34" y="144" font-size="12" font-weight="700" fill="var(--ex-ink)">2. High false-alarm noise</text>
+      <text x="34" y="161" font-size="11" fill="var(--ex-muted)">Probes misfire on unusual or historical prose</text>
+      <line x1="34" y1="196" x2="348" y2="196" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="19" y="207" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="34" y="214" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Signal masking under pressure</text>
+      <text x="34" y="231" font-size="11" fill="var(--ex-muted)">Models learn to bypass monitors; actions stay unchecked</text>
+      <line x1="14" y1="286" x2="348" y2="286" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="14" y="295" width="5" height="5" fill="var(--ex-warn)"/>
+      <text x="25" y="300" font-size="11" font-weight="700" fill="var(--ex-warn)">Valuable for research, unsafe as a sole defense</text>
     </g>
-    <line x1="10" y1="198" x2="310" y2="198" stroke="var(--ex-rule)" stroke-width="1"/>
     <g>
-      <rect x="10" y="216" width="6" height="6" fill="var(--ex-signal)"/>
-      <text class="ex-mono" x="22" y="222" font-size="11" font-weight="700" fill="var(--ex-signal)">OUTER BOUNDARY GATE</text>
-      <line x1="10" y1="232" x2="310" y2="232" stroke="var(--ex-signal)" stroke-width="1.25"/>
-      <line x1="13" y1="244" x2="13" y2="386" stroke="var(--ex-signal)" stroke-width="1"/>
-      <polygon points="10,294 16,294 13,300" fill="var(--ex-signal)"/>
-      <polygon points="10,344 16,344 13,350" fill="var(--ex-signal)"/>
-      <text x="24" y="256" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Default-Deny Sandbox</text>
-      <text x="24" y="272" font-size="11" fill="var(--ex-muted)">Blocks unapproved traffic at border</text>
-      <text x="24" y="308" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Expiring Task Badges</text>
-      <text x="24" y="324" font-size="11" fill="var(--ex-muted)">Short-lived single-action authority</text>
-      <text x="24" y="358" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Unalterable Receipt Log</text>
-      <text x="24" y="374" font-size="11" fill="var(--ex-muted)">Append-only proof outside model</text>
-      <text x="24" y="408" font-size="11" font-weight="700" fill="var(--ex-signal)">Result: Deterministic &amp; contestable</text>
+      <rect x="374" y="18" width="6" height="6" fill="var(--ex-signal)"/>
+      <text class="ex-mono" x="387" y="24" font-size="11" font-weight="700" fill="var(--ex-signal)">Outer boundary gate</text>
+      <text x="374" y="42" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Checking physical receipts and expiring badges</text>
+      <line x1="374" y1="52" x2="706" y2="52" stroke="var(--ex-signal)" stroke-width="1.25"/>
+      <line x1="382" y1="68" x2="382" y2="214" stroke="var(--ex-signal)" stroke-width="1"/>
+      <rect x="379" y="67" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="394" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Default-deny execution box</text>
+      <text x="394" y="91" font-size="11" fill="var(--ex-muted)">Isolates tools and blocks unapproved network calls</text>
+      <line x1="394" y1="126" x2="706" y2="126" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="379" y="137" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="394" y="144" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Scoped expiring badges</text>
+      <text x="394" y="161" font-size="11" fill="var(--ex-muted)">Short-lived task authority lapses automatically</text>
+      <line x1="394" y1="196" x2="706" y2="196" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="379" y="207" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="394" y="214" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Unalterable receipt log</text>
+      <text x="394" y="231" font-size="11" fill="var(--ex-muted)">Signed outside the model for plain human appeal</text>
+      <line x1="374" y1="286" x2="706" y2="286" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="374" y="295" width="5" height="5" fill="var(--ex-signal)"/>
+      <text x="385" y="300" font-size="11" font-weight="700" fill="var(--ex-signal)">Deterministic, auditable, and enforceable</text>
     </g>
   </svg>
-  <div class="ex-spec-grid">
-    <div class="ex-spec-col is-warn">
-      <span class="ex-spec-kicker">Neural activation probes</span>
-      <div class="ex-spec-body">Internal concept scanners face entangled representations and high false-alarm rates, and cannot constrain outward tool execution.</div>
-    </div>
-    <div class="ex-spec-col is-signal">
-      <span class="ex-spec-kicker">External execution boundary</span>
-      <div class="ex-spec-body">Enforces default-deny sandboxes, expiring capability badges, and tamper-evident action receipts outside the model weights.</div>
-    </div>
-  </div>
+  <svg class="diagram-mobile" viewBox="0 0 330 560" role="img" aria-labelledby="ex-pb-m-title ex-pb-m-desc">
+    <title id="ex-pb-m-title">Internal Mind-Reading Scanners Compared With Outer Boundary Receipts on Mobile</title>
+    <desc id="ex-pb-m-desc">Stacked mobile diagram contrasting fragile internal neural probes with robust external execution boundaries, tamper-evident action logs, and scoped capability leases.</desc>
+    <rect x="0" y="0" width="310" height="560" rx="12" fill="#FAF3EA"/>
+    <g>
+      <rect x="8" y="14" width="6" height="6" fill="var(--ex-warn)"/>
+      <text class="ex-mono" x="20" y="20" font-size="11" font-weight="700" fill="var(--ex-warn)">Internal probe scanner</text>
+      <text x="8" y="38" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Peeking at shifting hidden layers</text>
+      <line x1="8" y1="47" x2="310" y2="47" stroke="var(--ex-warn)" stroke-width="1.25"/>
+      <line x1="12" y1="62" x2="12" y2="188" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
+      <polygon points="9,120 12,126 15,120" fill="var(--ex-warn)"/>
+      <polygon points="9,176 12,182 15,176" fill="var(--ex-warn)"/>
+      <rect x="9" y="60" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="24" y="67" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Blended concepts</text>
+      <text x="24" y="84" font-size="11" fill="var(--ex-muted)">Superposition mixes ideas together</text>
+      <line x1="24" y1="112" x2="310" y2="112" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="9" y="121" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="24" y="128" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. False-alarm noise</text>
+      <text x="24" y="145" font-size="11" fill="var(--ex-muted)">Misfires on unusual or creative prose</text>
+      <line x1="24" y1="173" x2="310" y2="173" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="9" y="182" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="24" y="189" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Signal masking</text>
+      <text x="24" y="206" font-size="11" fill="var(--ex-muted)">Models learn to hide activations</text>
+      <line x1="8" y1="246" x2="310" y2="246" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="8" y="255" width="5" height="5" fill="var(--ex-warn)"/>
+      <text x="19" y="260" font-size="11" font-weight="700" fill="var(--ex-warn)">Useful research; unsafe sole defense</text>
+    </g>
+    <line x1="8" y1="280" x2="310" y2="280" stroke="var(--ex-rule)" stroke-width="1.25"/>
+    <g>
+      <rect x="8" y="294" width="6" height="6" fill="var(--ex-signal)"/>
+      <text class="ex-mono" x="20" y="300" font-size="11" font-weight="700" fill="var(--ex-signal)">Outer boundary gate</text>
+      <text x="8" y="318" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Physical receipts and expiring badges</text>
+      <line x1="8" y1="327" x2="310" y2="327" stroke="var(--ex-signal)" stroke-width="1.25"/>
+      <line x1="12" y1="342" x2="12" y2="470" stroke="var(--ex-signal)" stroke-width="1"/>
+      <polygon points="9,400 12,406 15,400" fill="var(--ex-signal)"/>
+      <polygon points="9,458 12,464 15,458" fill="var(--ex-signal)"/>
+      <rect x="9" y="340" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="24" y="347" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Default-deny box</text>
+      <text x="24" y="364" font-size="11" fill="var(--ex-muted)">Blocks unapproved outside actions</text>
+      <line x1="24" y1="393" x2="310" y2="393" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="9" y="402" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="24" y="409" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Expiring badges</text>
+      <text x="24" y="426" font-size="11" fill="var(--ex-muted)">Short-lived task authority lapses</text>
+      <line x1="24" y1="455" x2="310" y2="455" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="9" y="464" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="24" y="471" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Unalterable log</text>
+      <text x="24" y="488" font-size="11" fill="var(--ex-muted)">Signed proof outside model reach</text>
+      <line x1="8" y1="528" x2="310" y2="528" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="8" y="537" width="5" height="5" fill="var(--ex-signal)"/>
+      <text x="19" y="542" font-size="11" font-weight="700" fill="var(--ex-signal)">Deterministic, auditable &amp; enforceable</text>
+    </g>
+  </svg>
   <figcaption>Internal activation probes help researchers study neural networks, but reliable safety requires external execution gates, short-lived permission badges, and tamper-evident receipts.</figcaption>
 </figure>
 
 <h2>Four outer boundaries that actually hold</h2>
 
-<p>Without guessing what an artificial intelligence assistant is thinking, reliable system design places controls where software touches the real world. Four outer boundaries create dependable protection without requiring mind-reading.</p>
+<p>Beyond guessing what an artificial intelligence assistant is thinking, reliable system design places controls where software touches the real world. Four outer boundaries create dependable protection without requiring mind-reading.</p>
 
 <p><strong>1. Isolated execution sandboxes.</strong> An assistant should never run with direct access to your primary operating system or an open network. By placing the model inside an unprivileged process that defaults to denying all outside traffic, you prevent unintended file edits or outbound connections before they happen.</p>
 
@@ -262,10 +258,9 @@ lede: Peeking inside an artificial neural network shows what ideas a model recog
 <details>
 <summary>For researchers and systems architects</summary>
 <div>
-<p>In formal verification and AI safety architecture, this distinction separates internal activation interpretability from outer capability governance. Sparse autoencoders (USAEs, Thasarathan et al., arXiv:2502.03714) provide post-hoc feature decomposition across latent activation spaces. However, objective-level recovery gaps and activation steering vulnerabilities limit their reliability as standalone safety monitors.</p>
-<p>By contrast, AI control protocols (Greenblatt et al., arXiv:2312.06942; Korbak, arXiv:2501.17315) establish empirical safety cases using untrusted monitoring pipelines and bounded capability budgets. When combined with cryptographically signed action provenance and Object-Capability sandboxes, outer boundary enforcement guarantees auditability even if an underlying model undergoes strategic distribution shifts or evaluation evasion (van der Weij et al., arXiv:2406.07358; Terekhov et al., arXiv:2510.09462).</p>
-<p>Within our five-primitive sociotechnical architecture, heterogeneous wearable and facility sensors form a multimodal egocentric and ambient perceptual sensorium fused locally in monotonic hardware <code>Device Time</code> with self-assessed observation confidence. Silicon peripheral attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, <code>IETF RATS</code> RFC 9334), an optical data diode, and <code>IEC 61508</code> dead-man relays isolate physical actuators. Execution events write into an append-only <code>C2PA</code> and Merkle episodic memory vault (Endel Tulving; Tulving, 1972) bound by transduction realism (<em>Signed Is Not True</em> across the analog hole; Kevin Fu and Wenyuan Xu; Fu &amp; Xu, 2018). A monogamous <code>1:1</code> principal-bound personal cognitive model and cybernetic exocortex (Joscha Bach; Bach, 2009) grounded in the Extended Mind thesis (Andy Clark and David Chalmers; Clark &amp; Chalmers, 1998) and the Good Regulator theorem (Conant &amp; Ashby, 1970) applies interventional causal models <code>do(x)</code> (Pearl, 2009) and compiler-trust reflection proofs (Thompson, 1984) as a statutory information fiduciary (Jack Balkin; Balkin, 2016), preserving unassisted competence over the Private Autobiographical Ledger.</p>
-<p>Across the personal Markov blanket boundary (Karl Friston; Friston, 2010; Friston, 2013), external tool execution requires time-bounded Object-Capability lease gates (Jack B. Dennis and Earl C. Van Horn; Dennis &amp; Van Horn, 1966), selective zero-knowledge (<code>ZK</code>) boundary proofs, independent-class Byzantine corroboration (<code>k &gt;= 3f + 1</code>; Lamport, Shostak &amp; Pease, 1982), and signed <code>IETF SCITT</code> (<code>RFC 9943</code>) transparency receipts on the Public Attestation &amp; Escrow Ledger. Those verified boundary receipts couple sovereign dyads to the Wide Network Ledger for Universal Basic Services, merit-bonded commons tasks, invisible-labor upkeep recognition (Jacob Meluso; Meluso et al., 2022), countercyclical reciprocal mutual credit (James Stodder; Stodder, 2009), frontier-lab overlays (Bracale Syrnikov et al., 2026), polycentric self-rule (Elinor Ostrom; Ostrom, 1990; Ostrom, 2010), and statutory Meidner cooperative equity (Rudolf Meidner; Meidner, 1978).</p>
+<p>In formal verification and AI safety architecture, this distinction separates internal activation interpretability from outer capability governance across a personal Markov blanket boundary (Karl Friston; Friston, 2010; Friston, 2013). Sparse autoencoders (USAEs, Thasarathan et al., arXiv:2502.03714) provide post-hoc feature decomposition across latent activation spaces. However, discussions of multipolar alignment offense-defense balances and precautionary safety proofs (Otto Barten, Existential Risk Observatory, <code>ZlFensAftdk</code> at 07:46, 17:29, 18:01, 26:14, 26:44, 31:04) expose standalone interpretability limits. Deceptive evaluation and recursive capability loops (Dwarkesh Patel, <code>1NQwfImTseU</code> and <code>1NHPDzpfR6Y</code>) also show why activation steering vulnerabilities limit internal probes as sole monitors.</p>
+<p>Within our five-primitive deliverable, physical sensing fuses wearable and room egocentric perceptual sensorium streams in hardware <code>Device Time</code> with self-assessed observation confidence and silicon attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, <code>IETF RATS</code> RFC 9334). High-power actuators remain isolated by an optical data diode and optical data diodes plus <code>IEC 61508</code> dead-man relays. Raw autobiographical memories stay encrypted for the biological person inside a local <code>C2PA</code>/Merkle episodic memory vault (Endel Tulving; Tulving, 1972; Thompson, 1984) obeying transduction realism (<em>Signed Is Not True</em> across the analog hole; Kevin Fu and Wenyuan Xu; Fu &amp; Xu, 2018). A monogamous <code>1:1</code> personal cognitive model and cybernetic exocortex (Joscha Bach; Bach, 2009) and Extended Mind partner (Andy Clark &amp; David Chalmers; Andy Clark and David Chalmers; Clark &amp; Chalmers, 1998) serves one person. It acts as a statutory information fiduciary (Jack Balkin; Balkin, 2016) protecting unassisted competence through Good Regulator causal <code>do(x)</code> modeling (Conant &amp; Ashby, 1970; Pearl, 2009) on the Private Autobiographical Ledger.</p>
+<p>Outward tool calls cross an external reference monitor through expiring Object-Capability / capability lease bounds (Jack B. Dennis and Earl C. Van Horn; Dennis &amp; Van Horn, 1966) and selective zero-knowledge (<code>ZK</code>) proofs. Production insider honeypot decoys (Wehner &amp; Kraprayoon, 2026, arXiv:2610.26664) and 53,100-rollout workspace checks (Koc et al., 2026, arXiv:2611.32946) show why external gates outperform wrapper prompts. High-stakes steps add independent-class Byzantine corroboration (<code>k &gt;= 3f + 1</code>) and signed <code>IETF SCITT</code> (<code>RFC 9943</code>) receipts on the Public Attestation &amp; Escrow Ledger (Public Attestation and Escrow Ledger). Those verified receipts couple sovereign dyads to the Wide Network Ledger for Universal Basic Services, merit-bonded commons tasks, Jacob Meluso invisible-labor upkeep estimation (Meluso), and reciprocal mutual credit (James Stodder; Stodder, 2009). They also sustain frontier-lab overlays (Bracale Syrnikov et al., 2026), Elinor Ostrom polycentric self-rule (Ostrom, 1990), and statutory Rudolf Meidner cooperative equity (Meidner, 1978). AI control protocols (Greenblatt et al., arXiv:2312.06942; Korbak, arXiv:2501.17315) preserve auditability under evaluation evasion (van der Weij et al., arXiv:2406.07358; Terekhov et al., arXiv:2510.09462). Inspect interactive models in <a href="/labs/protocol-inspector/">Protocol Inspector</a>, <a href="/labs/sensor-boundary/">Sensor Boundary</a>, and <a href="/labs/shared-horizon/">Shared Horizon</a>.</p>
 </div>
 </details>
 </aside>
@@ -274,15 +269,14 @@ lede: Peeking inside an artificial neural network shows what ideas a model recog
 
 <p>We should be clear about what outer boundaries can and cannot accomplish. A tamper-evident log cannot guarantee that an agency's underlying policies are wise or fair. If a municipal guideline is poorly drafted, automated software will carry out those bad instructions with complete fidelity.</p>
 
-<p>What receipts provide is accountability. When software acts through checked borders and records every step in an open ledger, mistakes become visible before they can vanish into mathematical fog. Auditors can trace why an action occurred, caseworkers can fix errors on the spot, and citizens can verify that public power remains in human hands.</p>
+<p>What receipts provide is accountability. When software acts through checked borders and records every step in an open ledger, mistakes become visible without vanishing into mathematical fog. Auditors can trace why an action occurred, caseworkers can fix errors on the spot, and citizens can verify that public power remains in human hands.</p>
 
-<p>Internal mechanistic interpretability remains a vital scientific microscope for understanding how models learn. But when you need to keep people safe on the road, you do not hook an artificial polygraph to the driver. You inspect the manifest, check the latch seal, and keep a stamped copy on file.</p>
+<p>Internal mechanistic interpretability remains a vital scientific microscope for understanding how models learn. On public roads, safety relies on checking the manifest, verifying the latch seal, and filing a stamped copy. Read how <a href="/blog/power-on-loan-not-owned/">short-lived capability leases</a> and <a href="/blog/who-is-actually-acting/">signed delegation receipts</a> enforce that border, or explore <a href="/labs/protocol-inspector/">Protocol Inspector</a> and <a href="/labs/shared-horizon/">Shared Horizon</a>.</p>
 
 <section class="footnotes">
 <p id="fn1">1. Harrish Thasarathan, Julian Forsyth, Thomas Fel, Matthew Kowal, and Konstantinos G. Derpanis, <a href="https://arxiv.org/abs/2502.03714"><em>Universal Sparse Autoencoders: Interpretable Cross-Model Concept Alignment</em></a>, arXiv:2502.03714 (February 2025).</p>
 <p id="fn2">2. Ryan Greenblatt, Buck Shlegeris, Kshitij Sachan, and Fabien Roger, <a href="https://arxiv.org/abs/2312.06942"><em>AI Control: Improving Safety Despite Intentional Subversion</em></a>, arXiv:2312.06942 (December 2023).</p>
 <p id="fn3">3. Tomek Korbak, <a href="https://arxiv.org/abs/2501.17315"><em>A sketch of an AI control safety case</em></a>, arXiv:2501.17315 (January 2025).</p>
 <p id="fn4">4. Teun van der Weij, Felix Hofstätter, Ollie Jaffe, Samuel F. Brown, and Francis Rhys Ward, <a href="https://arxiv.org/abs/2406.07358"><em>AI Sandbagging: Language Models can Strategically Underperform on Evaluations</em></a>, arXiv:2406.07358 (June 2024).</p>
-<p id="fn5">5. Mikhail Terekhov, Alexander Panfilov, Daniil Dzenhaliou, Caglar Gulcehre, Maksym Andriushchenko, Ameya Prabhu, and Jonas Geiping, <a href="https://arxiv.org/abs/2510.09462"><em>Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols</em></a>, arXiv:2510.09462 (October 2025).</p>
+<p id="fn5">5. Mikhail Terekhov, Alexander Panfilov, Daniil Dzenhaliou, Caglar Gulcehre, Maksym Andriushchenko, Ameya Prabhu, and Jonas Geiping, <a href="https://arxiv.org/abs/2510.09462"><em>Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols</em></a>, arXiv:2510.09462 (October 2025); Jan Wehner and Jam Kraprayoon, "Honeypots for AI Agent Insider Threats" (2026), <a href="https://arxiv.org/abs/2610.26664">arXiv:2610.26664</a>; Vincent Koc, Aditya Washikar, Rishab Naveen Venkataraman et al., "ShellBench: What Matters More for AI Agents, Models, or Harness for Everyday Tasks" (2026), <a href="https://arxiv.org/abs/2611.32946">arXiv:2611.32946</a>; Kevin Fu and Wenyuan Xu, "Risks of Trusting the Physics of Sensors" (2018), <a href="https://doi.org/10.1145/3176402">doi:10.1145/3176402</a>; Karl Friston, "Life as We Know It" (2013), <a href="https://doi.org/10.1098/rsif.2013.0475">doi:10.1098/rsif.2013.0475</a>; Jack B. Dennis and Earl C. Van Horn, "Programming Semantics for Multiprogrammed Computations" (1966), <a href="https://doi.org/10.1145/365230.365252">doi:10.1145/365230.365252</a>; Elinor Ostrom, <em>Governing the Commons</em> (1990), <a href="https://doi.org/10.1017/cbo9780511807763">doi:10.1017/cbo9780511807763</a>; Existential Risk Observatory, "What is AI existential risk and how can we reduce it? - Otto Barten for Moral Ambition," discussion of cognitive automation targets (07:46, 18:01), precautionary regulation until safety is proven (17:29, 26:14), and multipolar alignment offense-defense gaps (26:44, 31:04), <a href="https://www.youtube.com/watch?v=ZlFensAftdk">YouTube</a> (November 2025); Dwarkesh Patel, "Which AI is the best liar?," <a href="https://www.youtube.com/watch?v=1NQwfImTseU">YouTube</a> (November 2026); Dwarkesh Patel, "Recursive self-improvement has started," <a href="https://www.youtube.com/watch?v=1NHPDzpfR6Y">YouTube</a> (November 2026); Henk Birkholz et al., <a href="https://www.rfc-editor.org/rfc/rfc9334">IETF RFC 9334: Remote ATtestation procedureS (RATS) Architecture</a> (2023); Coalition for Content Provenance and Authenticity, <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">C2PA Technical Specification v2.1</a> (2024); Jack M. Balkin, <a href="https://lawreview.law.ucdavis.edu/issues/49/4/lecture/information-fiduciaries-and-first-amendment">"Information Fiduciaries and the First Amendment,"</a> <em>UC Davis Law Review</em> 49, no. 4 (2016): 1183-1234; Henk Birkholz et al., <a href="https://www.rfc-editor.org/rfc/rfc9943">IETF RFC 9943: An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)</a> (2026); and Rudolf Meidner, <a href="https://archive.org/details/employeeinvestme0000meid"><em>Employee Investment Funds: An Approach to Collective Capital Formation</em></a> (1978).</p>
 </section>
-</div>

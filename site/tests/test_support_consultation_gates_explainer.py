@@ -55,7 +55,7 @@ class SupportConsultationGatesExplainerTests(unittest.TestCase):
 
         self.assertEqual(root.tag.split("}")[-1], "svg")
         self.assertIn("viewBox", root.attrib)
-        self.assertEqual(root.attrib["viewBox"], "0 0 680 220")
+        self.assertEqual(root.attrib["viewBox"], "0 0 680 340")
 
     def test_accessibility_bindings(self):
         """SVG must provide role='group' or 'img' and match aria-labelledby to title and desc IDs."""
@@ -68,16 +68,12 @@ class SupportConsultationGatesExplainerTests(unittest.TestCase):
         self.assertIn('<desc id="ex-consultation-desc">', body)
 
     def test_spec_05_color_palette(self):
-        """Diagram must use switchyard stage structure with terracotta, forest green, and cream tokens."""
+        """Diagram must use warm cream, terracotta, and deep forest green palette tokens."""
         body = self.fig_match.group(1)
-        self.assertIn('data-stage="switchyard"', body, "Missing interactive switchyard stage")
-        self.assertIn('data-rail-option="gated"', body)
-        self.assertIn('data-rail-option="rushed"', body)
+        self.assertIn("#FAF3EA", body, "Missing warm cream #FAF3EA token")
         self.assertIn("#B85C38", body, "Missing terracotta #B85C38 hazard token")
         self.assertIn("#0B3F30", body, "Missing deep forest green #0B3F30 token")
-        stages_css = (SITE_ROOT / "assets" / "css" / "stages.css").read_text(encoding="utf-8")
-        self.assertIn("#FAF3EA", stages_css, "Missing warm cream #FAF3EA token in stages.css")
-        self.assertIn("#1F6B4E", stages_css, "Missing sage green #1F6B4E token in stages.css")
+        self.assertIn("#1F6B4E", body, "Missing sage green #1F6B4E token")
 
     def test_plain_language_voice_gates(self):
         """Figcaption and Q&A text must obey <= 22 median sentence length and zero > 35 words."""

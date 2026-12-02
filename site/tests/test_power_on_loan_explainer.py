@@ -41,7 +41,7 @@ class TestPowerOnLoanExplainer(unittest.TestCase):
         fig = match.group(0)
 
         self.assertIn('class="diagram-mobile"', fig)
-        self.assertTrue('viewBox="0 0 330 560"' in fig or 'viewBox="0 0 300 560"' in fig)
+        self.assertIn('viewBox="0 0 330 560"', fig)
         self.assertIn('aria-labelledby="ex-power-lease-m-title ex-power-lease-m-desc"', fig)
         self.assertIn('<title id="ex-power-lease-m-title">', fig)
         self.assertIn('<desc id="ex-power-lease-m-desc">', fig)

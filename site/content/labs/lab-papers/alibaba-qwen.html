@@ -1,7 +1,7 @@
 ---
-title: Alibaba Cloud Qwen: Alignment, Governance, and Safe ASI Paper
+title: Alibaba Cloud Qwen: Alignment and Governance Paper
 heading: Local edge loyalty and signed cloud leases across Qwen and Bailian
-eyebrow: Lab Technical Paper · LAB-15
+eyebrow: Lab Technical Paper
 description: Five-part technical and governance paper detailing how CIN pairs Alibaba Qwen open edge models with local vaults, signed Bailian cloud leases, build provenance, and merchant bargaining shields.
 reader: Leadership, alignment and security engineers at Alibaba Cloud Qwen, peer AI labs, safety evaluators, and public regulators.
 takeaway: Compact Qwen open weights protect everyday users and small merchants when anchored inside local vaults with signed Bailian cloud leases and cryptographic build provenance.
@@ -11,17 +11,17 @@ section: labs
 lede: Compact Qwen open weights protect everyday users and small merchants inside local vaults with signed Bailian cloud leases and cryptographic build provenance.
 ---
 <section class="wrap">
-  <nav class="lp-breadcrumb" aria-label="Lab paper navigation"><a href="/labs/lab-papers/">← All Lab Technical Papers</a><span>·</span><a href="/labs/lab-overlays/">Compare in 93-Group Overlays</a><span>·</span><a href="/research/">Research Workspace</a></nav>
+  <nav class="lp-breadcrumb" aria-label="Lab paper navigation"><a href="/labs/">← All Interactive Labs</a><span>·</span><a href="/get-involved/labs/">For AI Labs</a><span>·</span><a href="/research/">Research Workspace</a></nav>
 
   <div class="prose wrap-narrow">
-    <p class="big">Compact Qwen open weights protect everyday users and small merchants when anchored inside local vaults with signed Bailian cloud leases and cryptographic build provenance. A wholesale hardware market can sell pocket wrenches that fit in a backpack while operating the giant freight depot next door.</p>
-    <p>Alibaba Cloud Qwen ships the world's most downloaded multi-size open models alongside Asia-Pacific's largest commercial cloud platform. That split identity brings broad multilingual access on personal devices while exposing stripped edge guardrails, opaque API middlemen, and marketplace bargaining imbalances.</p>
+    <p class="big">Compact Qwen open weights protect everyday users and small merchants when anchored inside local vaults with signed Bailian cloud leases and cryptographic build provenance.</p>
+    <p>A wholesale hardware market can sell pocket wrenches that fit in a backpack while operating the giant freight depot next door. Alibaba Cloud Qwen ships the world's most downloaded multi-size open models alongside Asia-Pacific's largest commercial cloud platform. That split identity brings broad multilingual access on personal devices. Yet it also exposes stripped edge guardrails, opaque API middlemen, and marketplace bargaining imbalances.</p>
   </div>
 
   <div class="lp-dossier" role="region" aria-label="Alibaba Cloud Qwen technical dossier">
     <div class="lp-dossier-head">
-      <span>LAB-15 · Alibaba Cloud Qwen</span>
-      <span>Jurisdiction: Hangzhou, China &amp; Asia-Pacific · Liaison: cin.liaison.alibaba_qwen</span>
+      <span>Alibaba Cloud Qwen</span>
+      <span>Jurisdiction: Hangzhou, China &amp; Asia-Pacific · Independent reading, no affiliation</span>
     </div>
     <div class="lp-dossier-grid">
       <div class="lp-dossier-cell">
@@ -43,7 +43,7 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
     </div>
   </div>
 
-  <nav class="lp-toc" aria-label="Paper sections"><a href="#sec-1">01 · Alignment Bottlenecks</a><a href="#sec-2">02 · CIN Technical Integration</a><a href="#sec-3">03 · Inter-Lab Options</a><a href="#sec-4">04 · Government Options</a><a href="#sec-5">05 · Safe ASI &amp; Economy</a></nav>
+  <nav class="lp-toc" aria-label="Paper sections"><a href="#sec-1">01 · Alignment Bottlenecks</a><a href="#sec-2">02 · CIN Technical Integration</a><a href="#sec-3">03 · Inter-Lab Options</a><a href="#sec-4">04 · Government Options</a><a href="#sec-5">05 · Shared Economy</a></nav>
 
   <figure class="explainer lp-arch-fig" id="ex-lp-alibaba-qwen">
     <style>
@@ -75,6 +75,33 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
         line-height: 1.5;
         color: var(--ex-muted);
         text-align: left;
+      }
+      @media (prefers-color-scheme: dark) {
+        #ex-lp-alibaba-qwen {
+          --ex-rule: #322E3D;
+          --ex-ink: #EDE6DC;
+          --ex-muted: #A8A095;
+        }
+        #ex-lp-alibaba-qwen rect[fill="#FAF3EA"],
+        #ex-lp-alibaba-qwen rect[fill="#FFFDF9"],
+        #ex-lp-alibaba-qwen rect[fill="#F4EBDD"] {
+          fill: #221F2A;
+        }
+        #ex-lp-alibaba-qwen text[fill="#131014"],
+        #ex-lp-alibaba-qwen text[fill="#26211C"],
+        #ex-lp-alibaba-qwen text[fill="#4A433A"] {
+          fill: #EDE6DC;
+        }
+        #ex-lp-alibaba-qwen text[fill="#0B3F30"] { fill: #8FD4B6; }
+        #ex-lp-alibaba-qwen text[fill="#963E1D"] { fill: #F09D82; }
+        #ex-lp-alibaba-qwen rect[stroke="#0B3F30"],
+        #ex-lp-alibaba-qwen line[stroke="#0B3F30"],
+        #ex-lp-alibaba-qwen path[stroke="#0B3F30"] { stroke: #8FD4B6; }
+        #ex-lp-alibaba-qwen rect[stroke="#963E1D"],
+        #ex-lp-alibaba-qwen line[stroke="#963E1D"],
+        #ex-lp-alibaba-qwen path[stroke="#963E1D"] { stroke: #F09D82; }
+        #ex-lp-alibaba-qwen polygon[fill="#0B3F30"] { fill: #8FD4B6; }
+        #ex-lp-alibaba-qwen polygon[fill="#963E1D"] { fill: #F09D82; }
       }
       :root[data-theme="dark"] #ex-lp-alibaba-qwen,
       [data-theme="dark"] #ex-lp-alibaba-qwen {
@@ -231,7 +258,7 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
       </div>
 
       <aside class="for-researchers"><details><summary>For researchers: formal protocol and verification details</summary><div>
-        <p>Downstream LoRA and TIES-Merging fine-tunes readily erase DPO refusal directions across Apache-2.0 Qwen2.5 and Qwen3 checkpoints while leaving <code>Qwen-Agent</code> GUI and shell actuators exposed to indirect prompt injection. On the hosted side, Wu et al. (2026) audit commercial LLM API relays and document silent quantization substitution, inflated tool-permission scopes, and unverified billing drift whenever callers lack end-to-end cryptographic execution attestations.</p>
+        <p>Downstream LoRA and TIES-Merging fine-tunes readily erase DPO refusal directions across Apache-2.0 Qwen2.5 and Qwen3 checkpoints while leaving <code>Qwen-Agent</code> GUI and shell actuators exposed to indirect prompt injection. On the hosted side, Wu et al. (2026<sup><a href="#fn1">1</a></sup>) audit commercial LLM API relays and document silent quantization substitution, inflated tool-permission scopes, and unverified billing drift whenever callers lack end-to-end cryptographic execution attestations.</p>
       </div></details></aside>
     </div>
   </section>
@@ -257,13 +284,15 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
           <p>Every remote cloud or e-commerce call carries a time-limited hardware lease locking exact model hashes, spending limits, and narrow tool permissions.</p>
         </div>
         <div class="lp-option">
-          <h3>Prompt-fenced GUI automation</h3>
+          <h3>Prompt-fenced screen automation</h3>
           <p>Separating trusted user instructions from untrusted supplier emails or QR codes stops hidden prompt injections from seizing local files or payment tools.</p>
         </div>
       </div>
 
       <aside class="for-researchers"><details><summary>For researchers: formal protocol and verification details</summary><div>
-        <p>Within CIN's five-primitive functional deliverable, local perception synchronizes in monotonic hardware <code>Device Time</code> with self-assessed observation confidence under <code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, and <code>IETF RATS</code> RFC 9334 peripheral attestation, separated by optical data diodes and <code>IEC 61508</code> dead-man relays. Following Kleppmann et al. (2019), observations enter an append-only <code>C2PA</code>/Merkle episodic memory vault (Endel Tulving; Tulving, 1972) under transduction realism (<em>Signed Is Not True</em> across the analog hole; Fu &amp; Xu, 2018), governed by a monogamous <code>1:1</code> personal cognitive model and cybernetic exocortex (Joscha Bach; Bach; Andy Clark &amp; David Chalmers; Clark &amp; Chalmers, 1998) acting as a statutory information fiduciary (Jack Balkin; Balkin, 2016) protecting unassisted competence across an active-inference Markov blanket (Karl Friston; Friston, 2013).</p>
+        <p>Following Kleppmann et al. (2019<sup><a href="#fn2">2</a></sup>), a monogamous <code>1:1</code> personal cognitive model (Bach, 2009; Clark &amp; Chalmers, 1998<sup><a href="#fn6">6</a></sup>) acting as a statutory information fiduciary (Balkin, 2016) runs inside an append-only <code>C2PA</code>/Merkle vault on the Private Autobiographical Ledger. Sensorium inputs fuse in hardware <code>Device Time</code> with silicon attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, and <code>IETF RATS</code> RFC 9334<sup><a href="#fn7">7</a></sup>), optical data diodes, and <code>IEC 61508</code> dead-man relays while honoring transduction realism (<em>Signed Is Not True</em> across the analog hole, Fu &amp; Xu, 2018<sup><a href="#fn8">8</a></sup>). Outbound delegation across the personal Markov blanket (Friston, 2013<sup><a href="#fn9">9</a></sup>) onto the Public Attestation &amp; Escrow Ledger enforces ACLE-MCP <code>Object-Capability</code> capability leases (Ding et al., 2026<sup><a href="#fn3">3</a></sup>) verifying model-manifest digests against relay tampering across <a href="/labs/sensor-boundary/">Sensor Boundary</a> and <a href="/labs/protocol-inspector/">Protocol Inspector</a>.</p>
+      
+        <p>Within CIN's five-primitive functional deliverable, local perception synchronizes in monotonic hardware <code>Device Time</code> with self-assessed observation confidence under <code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, and <code>IETF RATS</code> RFC 9334 peripheral attestation, separated by optical data diodes and <code>IEC 61508</code> dead-man relays. Following Kleppmann et al. (2019), observations enter an append-only <code>C2PA</code>/Merkle episodic memory vault (Endel Tulving; Tulving, 1972) under transduction realism (<em>Signed Is Not True</em> across the analog hole; Fu &amp; Xu, 2018), governed by a monogamous <code>1:1</code> personal cognitive model and cybernetic exocortex (Joscha Bach; Bach; Andy Clark &amp; David Chalmers; Clark &amp; Chalmers, 1998) acting as a statutory information fiduciary (Jack Balkin; Balkin, 2016) for the biological person protecting unassisted competence across an active-inference Markov blanket (Karl Friston; Friston, 2013).</p>
         <p>Outbound delegation separates the Private Autobiographical Ledger from the Public Attestation &amp; Escrow Ledger (Public Attestation and Escrow Ledger) with selective <code>ZK</code> proofs and <code>CaMeL</code> taint-tracked data-control isolation. It enforces <code>ACLE-MCP</code> <code>Object-Capability</code> and expiring capability lease bounds (Dennis &amp; Van Horn, 1966; Ding et al., 2026), <code>IETF SCITT</code> (<code>RFC 9943</code>) receipts, and independent-class <code>k &gt;= 3f + 1</code> Byzantine corroboration. Inspect interactive walkthroughs in <a href="/labs/protocol-inspector/">Protocol Inspector</a>, <a href="/labs/sensor-boundary/">Sensor Boundary</a>, and <a href="/labs/shared-horizon/">Shared Horizon</a>.</p>
       </div></details></aside>
     </div>
@@ -274,11 +303,11 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
     <h2>Signed open-weight supply chains and pre-release patching sprints</h2>
     <div class="prose wrap-narrow">
       <p>Qwen, DeepSeek, Meta Llama, Mistral, and Hugging Face supply the foundation weights behind millions of global applications. Unmarked mirror copies and uncoordinated code-model drops leave open-source software maintainers racing behind automated exploit tools.</p>
-      <p>CIN establishes a shared open-weight provenance compact built on transparent software signing.<sup><a href="#fn4">4</a></sup> Every Qwen checkpoint ships with cryptographic build manifests binding weight hashes, tokenizers, and safety evaluations, paired with pre-release defensive cyber-patching sprints before new Qwen-Coder releases go public.</p>
+      <p>A shared open-weight provenance compact builds on transparent software signing.<sup><a href="#fn4">4</a></sup> Every Qwen checkpoint ships with cryptographic build manifests binding weight hashes, tokenizers, and safety evaluations. Pre-release defensive patching sprints then run before new Qwen-Coder checkpoints go public.</p>
 
       <div class="lp-options-grid">
         <div class="lp-option">
-          <h3>Sigstore and C2PA build manifests</h3>
+          <h3>Signed software build manifests</h3>
           <p>Every open checkpoint carries a signed bill of materials so hospitals, banks, and builders can verify untouched weights across mirror downloads.</p>
         </div>
         <div class="lp-option">
@@ -296,6 +325,8 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
       </div>
 
       <aside class="for-researchers"><details><summary>For researchers: formal protocol and verification details</summary><div>
+        <p>Using Sigstore transparency logs (Newman, Meyers, and Torres-Arias, 2022<sup><a href="#fn4">4</a></sup>) and <code>C2PA</code> manifests, Qwen binds tensor Merkle roots to quantization kernels and benchmark hashes across Hugging Face and ModelScope mirrors. For closed Qwen-Max and pre-release Qwen-Coder checkpoints, non-interactive ZK / zkLLM proofs on <code>IETF SCITT</code> RFC 9943<sup><a href="#fn10">10</a></sup> ledgers attest clean cyber and CBRN uplift evaluations alongside Proof-Carrying Code remediation patches.</p>
+      
         <p>Using Sigstore transparency logs (Newman, Meyers, and Torres-Arias, 2022) and C2PA manifests, Qwen binds tensor Merkle roots to quantization kernels and benchmark hashes across Hugging Face and ModelScope mirrors. For closed Qwen-Max and pre-release Qwen-Coder checkpoints, non-interactive zkLLM proofs on IETF SCITT ledgers attest clean cyber and CBRN uplift evaluations alongside Proof-Carrying Code remediation patches.</p>
       </div></details></aside>
     </div>
@@ -306,7 +337,7 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
     <h2>Cross-border trade receipts and scrutable public procurement</h2>
     <div class="prose wrap-narrow">
       <p>Alibaba Cloud operates across China's TC260 standards, Singapore and Japan AI Safety Institutes, and European AI rules. Conflicting demands for raw server inspections threaten to fracture regional commerce or trigger sudden border blocks.</p>
-      <p>CIN keeps regional trade open through bilateral zero-knowledge compliance receipts on the Wide Network Ledger. When cities procure Bailian or Qwen agents for transit, customs, or public benefits, administrative law requires scrutable public receipts and clear human appeal paths.<sup><a href="#fn5">5</a></sup></p>
+      <p>CIN keeps regional trade open through bilateral zero-knowledge compliance receipts on the shared public ledger. When cities procure Bailian or Qwen agents for transit, customs, or public benefits, administrative law requires scrutable public receipts and clear human appeal paths.<sup><a href="#fn5">5</a></sup></p>
 
       <div class="lp-options-grid">
         <div class="lp-option">
@@ -328,17 +359,19 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
       </div>
 
       <aside class="for-researchers"><details><summary>For researchers: formal protocol and verification details</summary><div>
+        <p>Grounded in Caputo (2026<sup><a href="#fn5">5</a></sup>) on administrative scrutability, CIN enforces risk-scaled asymmetric transparency: household vaults disclose zero raw state, whereas municipal Bailian deployments log <code>IETF SCITT</code> schema digests, <code>Object-Capability</code> capability lease bounds, <code>k &gt;= 3f + 1</code> independent-class Byzantine corroboration, and subgroup calibration metrics across <a href="/labs/shared-horizon/">Shared Horizon</a>.</p>
+      
         <p>Grounded in Caputo (2026) on administrative scrutability, CIN enforces risk-scaled asymmetric transparency: household vaults disclose zero raw state, whereas municipal Bailian deployments log IETF SCITT schema digests, Object-Capability bounds, and subgroup calibration metrics. Cross-border commercial agents negotiate over IETF QUIC Second Road channels carrying selective zero-knowledge compliance proofs recognized across TC260, Singapore AISI, J-AISI, and EU AI Office profiles.</p>
       </div></details></aside>
     </div>
   </section>
 
   <section class="lp-sec" id="sec-5">
-    <p class="lp-sec-kicker">Section 05 · Safe ASI Adoption and Macroeconomic Stability</p>
+    <p class="lp-sec-kicker">Section 05 · Safe Frontier Adoption and Macroeconomic Stability</p>
     <h2>Protecting small merchants, workshops, and gig workers from squeeze</h2>
     <div class="prose wrap-narrow">
       <p>When giant digital marketplaces run stronger pricing and routing models than individual sellers or couriers, small businesses lose bargaining power. Running loyal 1:1 Qwen assistants on local phones and shop laptops gives independent merchants, farmers, and drivers a private contract and pricing shield on their own side.</p>
-      <p>Backed by Universal Basic Compute, small firms use local Qwen-Coder tools to build custom inventory and bookkeeping software.<sup><a href="#fn6">6</a></sup> Automated supply hubs share ownership broadly to prevent income concentration<sup><a href="#fn7">7</a></sup> and settle regional trade through zero-interest mutual credit.</p>
+      <p>Backed by Universal Basic Compute, small firms use local Qwen-Coder tools to build custom inventory and bookkeeping software.<sup><a href="#fn2">2</a></sup> Automated supply hubs share ownership broadly to prevent income concentration<sup><a href="#fn11">11</a></sup> and settle regional trade through zero-interest mutual credit.</p>
 
       <div class="lp-options-grid">
         <div class="lp-option">
@@ -346,8 +379,8 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
           <p>Local Qwen assistants audit platform fee changes, ad auctions, and dispatch rules in real time to protect small sellers and gig workers.</p>
         </div>
         <div class="lp-option">
-          <h3>SME customer-built software</h3>
-          <p>Workshops, clinics, and co-ops generate and verify multilingual ERP, scheduling, and shop-floor software locally without recurring SaaS lock-in.</p>
+          <h3>Customer-built local software</h3>
+          <p>Workshops, clinics, and co-ops generate multilingual accounting and scheduling software locally. They verify shop-floor tools without recurring cloud rental lock-in.</p>
         </div>
         <div class="lp-option">
           <h3>Cooperative logistics equity</h3>
@@ -360,6 +393,8 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
       </div>
 
       <aside class="for-researchers"><details><summary>For researchers: formal protocol and verification details</summary><div>
+        <p>Local fiduciary Qwen-Coder synthesis over local-first state (Kleppmann et al., 2019<sup><a href="#fn2">2</a></sup>) eliminates SaaS rent extraction for small enterprises. On the Wide Network Ledger, polycentric commons governance (Ostrom, 2010<sup><a href="#fn11">11</a></sup>), merit-bonded cooperative estimation (Meluso et al., 2022), and Universal Basic Services pair automated supply-chain hubs with statutory Rudolf Meidner (1978) cooperative equity trusts and counter-cyclical mutual credit clearing (Stodder, 2009<sup><a href="#fn12">12</a></sup>) audited via <code>k</code>-truss subgraph tests.</p>
+      
         <p>On the Wide Network Ledger, local fiduciary Qwen-Coder synthesis (Malo, Yu, and Qiu, 2026) paired with Universal Basic Services and Jacob Meluso invisible-labor upkeep estimation (Meluso et al., 2024) eliminates SaaS rent extraction for small enterprises. To counter the automation-driven distribution shocks modeled by Korinek and Stiglitz (2017), Primitive 5 pairs automated supply-chain hubs with statutory Rudolf Meidner cooperative equity trusts (Meidner, 1978), polycentric commons governance (Elinor Ostrom; Ostrom, 1990; Ostrom, 2010), and conservation-checked counter-cyclical reciprocal mutual credit clearing (James Stodder; Stodder, 2009) audited via <code>k</code>-truss subgraph tests.</p>
       </div></details></aside>
     </div>
@@ -373,8 +408,13 @@ lede: Compact Qwen open weights protect everyday users and small merchants insid
         <li id="fn3">Zhiyang Ding, Yang Luo, Guangpu Chen, Qingni Shen, and Zhonghai Wu, "ACLE-MCP: Attested Capability Leases for Execution-Time Trust in Remote LLM Tool Use" (2026), <a href="https://arxiv.org/abs/2609.02690">arxiv.org/abs/2609.02690</a>.</li>
         <li id="fn4">Zachary Newman, John Speed Meyers, and Santiago Torres-Arias, "Sigstore: Software Signing for Everybody" (2022), <a href="https://doi.org/10.1145/3548606.3560596">doi.org/10.1145/3548606.3560596</a>.</li>
         <li id="fn5">Nicholas Caputo, "Administrative Law's Fourth Settlement: AI and the Scrutable State" (2026), <a href="https://arxiv.org/abs/2602.09678">arxiv.org/abs/2602.09678</a>.</li>
-        <li id="fn6">Ripon Chandra Malo, Zimeng Yu, and Tong Qiu, "The Customer Is the Builder: How AI Coding Agents Are Rewriting the Economics of Software" (2026), <a href="https://arxiv.org/abs/2610.30307">arxiv.org/abs/2610.30307</a>.</li>
-        <li id="fn7">Anton Korinek and Joseph E. Stiglitz, "Artificial Intelligence and Its Implications for Income Distribution and Unemployment" (2017), <a href="https://doi.org/10.3386/w24174">doi.org/10.3386/w24174</a>.</li>
+        <li id="fn6">Andy Clark and David Chalmers, "The Extended Mind" (1998), <a href="https://doi.org/10.1093/analys/58.1.7">doi.org/10.1093/analys/58.1.7</a>.</li>
+        <li id="fn7">Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan, "Remote ATtestation procedureS (RATS) Architecture" (2023), <a href="https://www.rfc-editor.org/rfc/rfc9334">rfc-editor.org/rfc/rfc9334</a>.</li>
+        <li id="fn8">Kevin Fu and Wenyuan Xu, "Risks of trusting the physics of sensors" (2018), <a href="https://doi.org/10.1145/3176402">doi.org/10.1145/3176402</a>.</li>
+        <li id="fn9">Karl Friston, "Life as we know it" (2013), <a href="https://doi.org/10.1098/rsif.2013.0475">doi.org/10.1098/rsif.2013.0475</a>.</li>
+        <li id="fn10">Henk Birkholz, Antoine Delignat-Lavaud, Cedric Fournet, Yogesh Deshpande, and Steve Lasker, "An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)" (2026), <a href="https://www.rfc-editor.org/rfc/rfc9943">rfc-editor.org/rfc/rfc9943</a>.</li>
+        <li id="fn11">Elinor Ostrom, "Beyond Markets and States: Polycentric Governance of Complex Economic Systems" (2010), <a href="https://doi.org/10.1257/aer.100.3.641">doi.org/10.1257/aer.100.3.641</a>.</li>
+        <li id="fn12">James Stodder, "Complementary credit networks and macroeconomic stability: Switzerland's Wirtschaftsring" (2009), <a href="https://doi.org/10.1016/j.jebo.2009.06.002">doi.org/10.1016/j.jebo.2009.06.002</a>. See also Coalition for Content Provenance and Authenticity, "C2PA Technical Specification v2.1" (2024), <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html</a>; Jack M. Balkin, "Information Fiduciaries and the First Amendment," <em>UC Davis Law Review</em> 49, no. 4 (2016): 1183-1234, <a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment</a>; Jack B. Dennis and Earl C. Van Horn, "Programming Semantics for Multiprogrammed Computations," <em>Communications of the ACM</em> 9, no. 3 (1966): 143-155, <a href="https://doi.org/10.1145/365230.365252">doi.org/10.1145/365230.365252</a>; and Rudolf Meidner, <em>Employee Investment Funds: An Approach to Collective Capital Formation</em> (George Allen &amp; Unwin, 1978), <a href="https://archive.org/details/employeeinvestme0000meid">archive.org/details/employeeinvestme0000meid</a>.</li>
       </ol>
     </section>
   </div>

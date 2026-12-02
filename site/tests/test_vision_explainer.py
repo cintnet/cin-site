@@ -55,28 +55,27 @@ class VisionExplainerTests(unittest.TestCase):
 
         self.assertEqual(root.tag.split("}")[-1], "svg")
         self.assertIn("viewBox", root.attrib)
-        self.assertEqual(root.attrib["viewBox"], "0 0 460 270")
+        self.assertEqual(root.attrib["viewBox"], "0 0 700 370")
 
     def test_accessibility_bindings(self):
-        """SVG must provide role='img' or 'group' and match aria-labelledby to title and desc IDs."""
+        """SVG must provide role='group' and match aria-labelledby to title and desc IDs."""
         body = self.fig_match.group(1)
         svg_m = re.search(r"<svg\b[^>]*>", body, re.DOTALL)
         tag = svg_m.group(0)
 
-        self.assertTrue('role="img"' in tag or 'role="group"' in tag)
+        self.assertIn('role="group"', tag)
         self.assertIn('aria-labelledby="ex-five-proposals-title ex-five-proposals-desc"', tag)
         self.assertIn('<title id="ex-five-proposals-title">', body)
         self.assertIn('<desc id="ex-five-proposals-desc">', body)
 
     def test_spec_05_color_palette(self):
-        """Diagram must use matrix stage structure with warm cream, terracotta, and forest green tokens."""
+        """Diagram must use warm cream, terracotta, and deep forest green palette tokens."""
         body = self.fig_match.group(1)
-        self.assertIn('data-stage="matrix"', body, "Missing planar matrix stage")
+        self.assertIn("#FAF3EA", body, "Missing warm cream #FAF3EA token")
         self.assertIn("#B85C38", body, "Missing terracotta #B85C38 accent token")
         self.assertIn("#0B3F30", body, "Missing deep forest green #0B3F30 token")
-        self.assertIn("#DFD1BE", body, "Missing hairline rule #DFD1BE token")
-        stages_css = (SITE_ROOT / "assets" / "css" / "stages.css").read_text(encoding="utf-8")
-        self.assertIn("#FAF3EA", stages_css, "Missing warm cream #FAF3EA token in stages.css")
+        self.assertIn("#F3E8D8", body, "Missing background beige #F3E8D8 token")
+        self.assertIn("#E1D3C0", body, "Missing border #E1D3C0 token")
 
     def test_five_pillars_represented(self):
         """All five core proposals must have numbered badges and distinct titles in the SVG."""

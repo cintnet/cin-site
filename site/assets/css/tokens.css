@@ -1,6 +1,5 @@
 /* cintnet.org — design tokens (specs/02) and Shared Horizon deck explorer styles. */
 :root {
-  color-scheme: light;
   --canvas: #FAF3EA;
   --card: #F7EFE4;
   --card-alt: #F3EADE;
@@ -54,10 +53,9 @@
 .sh-deck-controls {
   margin: 1.25em 0 1.1em;
   padding: 16px 18px;
-  background: #FFFDF8;
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  box-shadow: none;
+  border-radius: 18px;
   display: grid;
   gap: 12px;
 }
@@ -103,28 +101,27 @@
 }
 
 .sh-sample-card {
-  background: #FFFDF8;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  box-shadow: none;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
   padding: 22px 22px 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: border-color 200ms var(--ease), opacity 200ms var(--ease), background-color 200ms var(--ease);
+  transition: transform 240ms var(--ease), border-color 240ms var(--ease), box-shadow 240ms var(--ease), opacity 240ms var(--ease), background-color 240ms var(--ease);
 }
 
 .sh-sample-card:hover {
-  border-color: var(--forest);
-  background: var(--card);
-  box-shadow: none;
+  border-color: rgba(11, 63, 48, 0.38);
+  box-shadow: 0 10px 24px -8px rgba(19, 16, 20, 0.08);
 }
 
 .sh-sample-card.is-active {
-  background: #F4F9F6;
+  background: var(--canvas);
   border-color: var(--forest);
-  box-shadow: inset 3px 0 0 var(--forest);
-  transform: none;
+  border-width: 2px;
+  box-shadow: 0 14px 30px -10px rgba(11, 63, 48, 0.18), 0 0 0 3px rgba(11, 63, 48, 0.10);
+  transform: translateY(-2px);
 }
 
 .sh-sample-card.is-dimmed {
@@ -149,7 +146,7 @@
   background: var(--surface-sand);
   border: 1px solid var(--border);
   padding: 3px 10px;
-  border-radius: 2px;
+  border-radius: 999px;
 }
 
 .sh-sample-card.is-active .sh-role-tag {
@@ -198,7 +195,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: 18px;
   overflow: hidden;
   background: var(--canvas);
 }

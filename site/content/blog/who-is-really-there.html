@@ -4,13 +4,13 @@ description: Voice clones, deepfake video calls and tampered devices make it eas
 reader: Anyone who has received a call or message that didn't feel quite right, and people responsible for security in organisations.
 takeaway: Detecting impersonation and tampering is possible by combining several weak signals, and every alarm should start a fair check, never a punishment.
 template: article
-date: 2026-11-03
+date: 2026-11-05
 order: 7
 category: Seeing
 minutes: 9
 image: post-who-is-really-there.jpg
 image_alt: A figure standing in an open doorway whose reflection in a hall mirror is subtly different, with a brass meter with a broken seal on a side table.
-lede: Impersonation with AI-generated voices and video is now cheap. It can be caught by combining several weak signals, such as verified credentials, device checks, and a callback on a known number. Every alarm should trigger a fair review, never an automatic punishment.
+lede: Impersonation with AI-generated voices and video is now cheap, and a single physical sensor can be spoofed across the analog gap. Catching fakes takes several independent signals, such as a verified credential, device checks, and a call back on a known number. Every alarm should trigger a fair human check rather than an automatic penalty.
 ---
 <p>In early 2024, a finance employee at the engineering firm Arup joined a video call with what looked like several colleagues, including a senior executive. Every one of them was a deepfake. By the end of it, he had sent about 25 million US dollars to the fraudsters.<sup><a href="#fn1">1</a></sup> He had been suspicious of the original email; the live call with familiar faces convinced him.</p>
 
@@ -37,7 +37,7 @@ lede: Impersonation with AI-generated voices and video is now cheap. It can be c
 <p>Think of two familiar scenes from everyday life:</p>
 <ul>
 <li><strong>The bouncer at the door.</strong> When you walk into a venue that serves alcohol, the bouncer needs to know one narrow fact: are you over 19? You shouldn't have to let them photocopy your home address, medical history, or bank balance. A selective-disclosure credential shows a tamper-proof "Yes, over 19" without letting the venue copy your personal records.</li>
-<li><strong>The town hall hand stamp.</strong> Imagine arriving at a municipal town hall meeting. At the entrance table, a volunteer checks the voter roll once to confirm you live in the district, then stamps the back of your hand. Inside the hall, that stamp proves you are a real resident rather than a paid impersonator, without forcing you to wear a badge listing your street address.</li>
+<li><strong>The town hall hand stamp.</strong> Imagine arriving at a municipal town hall meeting. At the entrance table, a volunteer checks the voter roll once to confirm you live in the district, then stamps the back of your hand. Inside the hall, that stamp proves you are a real resident instead of a paid impersonator, without forcing you to wear a badge listing your street address.</li>
 </ul>
 
 <p>Digital personhood credentials work just like that town hall hand stamp. They let a community forum verify that each account belongs to a distinct human being. They also let your workplace assistant confirm a colleague's active badge, while leaving zero trail of personal documents behind.</p>
@@ -57,7 +57,7 @@ lede: Impersonation with AI-generated voices and video is now cheap. It can be c
       --ex-signal: #0B3F30;
       --ex-accent: #1F6B4E;
       --ex-warn: #9E4726;
-      --ex-amber: #805113;
+      --ex-amber: #9E6820;
       margin: 2.1rem 0;
       padding: 1.35rem 0 1.15rem;
       background: transparent;
@@ -68,6 +68,30 @@ lede: Impersonation with AI-generated voices and video is now cheap. It can be c
       box-shadow: none;
       color: var(--ex-ink);
     }
+    @media (prefers-color-scheme: dark) {
+      #ex-multi-signal-detective {
+        --ex-paper: #18161E;
+        --ex-slip: #221F2A;
+        --ex-ink: #EDE6DC;
+        --ex-muted: #A8A095;
+        --ex-rule: #322E3D;
+        --ex-signal: #8FD4B6;
+        --ex-accent: #8FD4B6;
+        --ex-warn: #F09D82;
+        --ex-amber: #D4963E;
+      }
+    }
+    [data-theme="dark"] #ex-multi-signal-detective {
+      --ex-paper: #18161E;
+      --ex-slip: #221F2A;
+      --ex-ink: #EDE6DC;
+      --ex-muted: #A8A095;
+      --ex-rule: #322E3D;
+      --ex-signal: #8FD4B6;
+      --ex-accent: #8FD4B6;
+      --ex-warn: #F09D82;
+      --ex-amber: #D4963E;
+    }
     #ex-multi-signal-detective svg {
       display: block;
       width: 100%;
@@ -77,52 +101,21 @@ lede: Impersonation with AI-generated voices and video is now cheap. It can be c
     #ex-multi-signal-detective .ex-mono {
       font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
       letter-spacing: 0.05em;
-    }
-    #ex-multi-signal-detective .ex-spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1.4rem;
-      margin-top: 0.95rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-    #ex-multi-signal-detective .ex-spec-col {
-      padding-left: 0.75rem;
-      border-left: 2px solid var(--ex-rule);
-    }
-    #ex-multi-signal-detective .ex-spec-col.is-signal {
-      border-left-color: var(--ex-signal);
-    }
-    #ex-multi-signal-detective .ex-spec-col.is-warn {
-      border-left-color: var(--ex-warn);
-    }
-    #ex-multi-signal-detective .ex-spec-col.is-amber {
-      border-left-color: var(--ex-amber);
-    }
-    #ex-multi-signal-detective .ex-spec-kicker {
-      display: block;
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--ex-muted);
-      margin-bottom: 0.22rem;
     }
-    #ex-multi-signal-detective .ex-spec-body {
-      color: var(--ex-ink);
+    #ex-multi-signal-detective .diagram-desktop {
+      display: block;
+      width: 100%;
+      height: auto;
     }
-    @media (max-width: 680px) {
-      #ex-multi-signal-detective .ex-spec-grid {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
+    #ex-multi-signal-detective .diagram-mobile {
+      display: none;
+      width: 100%;
+      height: auto;
     }
     #ex-multi-signal-detective figcaption {
-      margin-top: 0.9rem;
-      padding-top: 0.7rem;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
       border-top: 1px solid var(--ex-rule);
       font-size: 0.9rem;
       line-height: 1.55;
@@ -130,74 +123,108 @@ lede: Impersonation with AI-generated voices and video is now cheap. It can be c
       text-align: left;
     }
     @media (max-width: 640px) {
-      #ex-multi-signal-detective .ex-canvas {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      #ex-multi-signal-detective .ex-canvas svg {
-        min-width: 540px;
-      }
+      #ex-multi-signal-detective .diagram-desktop { display: none; }
+      #ex-multi-signal-detective .diagram-mobile { display: block; }
+    }
+    @media (max-width: 600px) {
+      #ex-multi-signal-detective .diagram-desktop { display: none; }
+      #ex-multi-signal-detective .diagram-mobile { display: block; }
     }
   </style>
-  <div class="ex-canvas">
-    <svg viewBox="0 0 680 340" role="group" aria-labelledby="ex-multi-signal-title ex-multi-signal-desc">
-      <title id="ex-multi-signal-title">Comparing a single brittle check with patient multi-clue cross-checking</title>
-      <desc id="ex-multi-signal-desc">Two panels showing how relying on a single digital seal or voice tone leads to blind trust and catastrophic failure, whereas cross-checking five independent clues (lineage, anomaly lists, physical common sense, witness agreement, and behavioural fit) triggers a fair, calm verification check.</desc>
-      <line x1="340" y1="14" x2="340" y2="328" stroke="var(--ex-rule)" stroke-width="1"/>
-      <g>
-        <rect x="14" y="18" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="27" y="24" font-size="11" font-weight="700" fill="var(--ex-warn)">SINGLE BRITTLE CHECK</text>
-        <text x="14" y="41" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Relies on voice tone or one seal</text>
-        <line x1="14" y1="50" x2="328" y2="50" stroke="var(--ex-warn)" stroke-width="1.25"/>
-        <line x1="22" y1="64" x2="22" y2="228" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
-        <rect x="19" y="62" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="69" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Sole Signal</text>
-        <text x="34" y="85" font-size="11" fill="var(--ex-muted)">Voice match or single badge</text>
-        <line x1="34" y1="132" x2="328" y2="132" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="19" y="142" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="149" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Easy Spoof</text>
-        <text x="34" y="165" font-size="11" fill="var(--ex-muted)">Cloned voice or stolen key</text>
-        <line x1="34" y1="212" x2="328" y2="212" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="19" y="222" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="229" font-size="12" font-weight="700" fill="var(--ex-ink)">3. False Alarms</text>
-        <text x="34" y="245" font-size="11" fill="var(--ex-muted)">Innocent callers treated badly</text>
-        <line x1="14" y1="303" x2="328" y2="303" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="14" y="311" width="5" height="5" fill="var(--ex-warn)"/>
-        <text x="25" y="316" font-size="11" font-weight="700" fill="var(--ex-warn)">Outcome: Panic fraud or unfair block</text>
-      </g>
-      <g>
-        <rect x="354" y="18" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="367" y="24" font-size="11" font-weight="700" fill="var(--ex-signal)">MULTI-CLUE CROSS-CHECK</text>
-        <text x="354" y="41" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Corroborates independent signals</text>
-        <line x1="354" y1="50" x2="666" y2="50" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <line x1="362" y1="64" x2="362" y2="228" stroke="var(--ex-signal)" stroke-width="1"/>
-        <rect x="359" y="62" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="374" y="69" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Lineage &amp; Lists</text>
-        <text x="374" y="85" font-size="11" fill="var(--ex-muted)">Checks origin &amp; known anomalies</text>
-        <line x1="374" y1="132" x2="666" y2="132" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="359" y="142" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="374" y="149" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Physical Plausibility</text>
-        <text x="374" y="165" font-size="11" fill="var(--ex-muted)">Tests timing &amp; witness fit</text>
-        <line x1="374" y1="212" x2="666" y2="212" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="359" y="222" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="374" y="229" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Calm Second Channel</text>
-        <text x="374" y="245" font-size="11" fill="var(--ex-muted)">Quiet callback confirms intent</text>
-        <line x1="354" y1="303" x2="666" y2="303" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="354" y="311" width="5" height="5" fill="var(--ex-signal)"/>
-        <text x="365" y="316" font-size="11" font-weight="700" fill="var(--ex-signal)">Outcome: Fair check, zero punishment</text>
-      </g>
-    </svg>
-  </div>
-  <div class="ex-spec-grid">
-    <div class="ex-spec-col is-warn">
-      <span class="ex-spec-kicker">Single-signal gate</span>
-      <div class="ex-spec-body">Voice clones and stolen session tokens defeat one-dimensional checks while false positives lock out honest people.</div>
-    </div>
-    <div class="ex-spec-col is-signal">
-      <span class="ex-spec-kicker">Patient multi-clue detective</span>
-      <div class="ex-spec-body">Cross-checks origin lineage, physical plausibility, and a calm out-of-band callback before high-stakes transfers.</div>
-    </div>
-  </div>
+  <svg class="diagram-desktop" viewBox="0 0 680 340" width="100%" height="auto" role="img" aria-labelledby="ex-multi-signal-title ex-multi-signal-desc">
+    <title id="ex-multi-signal-title">Comparing a single brittle check with patient multi-clue cross-checking</title>
+    <desc id="ex-multi-signal-desc">Two panels showing how relying on a single digital seal or voice tone leads to blind trust and catastrophic failure, whereas cross-checking independent clues (lineage, anomaly lists, physical common sense, and witness agreement) triggers a fair, calm verification check.</desc>
+    <line x1="340" y1="14" x2="340" y2="328" stroke="var(--ex-rule)" stroke-width="1"/>
+    <g>
+      <rect x="14" y="18" width="6" height="6" fill="var(--ex-warn)"/>
+      <text class="ex-mono" x="27" y="24" font-size="11" font-weight="700" fill="var(--ex-warn)">SINGLE BRITTLE CHECK</text>
+      <text x="14" y="41" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Voice tone or digital seal trusted alone</text>
+      <line x1="14" y1="50" x2="328" y2="50" stroke="var(--ex-warn)" stroke-width="1.25"/>
+      <line x1="22" y1="64" x2="22" y2="228" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
+      <rect x="19" y="62" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="34" y="69" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Isolated Input Signal</text>
+      <text x="34" y="85" font-size="11" fill="var(--ex-muted)">Single voice sample or hardware stamp</text>
+      <line x1="34" y1="132" x2="328" y2="132" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="19" y="142" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="34" y="149" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Unchecked Blind Spot</text>
+      <text x="34" y="165" font-size="11" fill="var(--ex-muted)">Cloned voice or spoofed sensor passes gate</text>
+      <line x1="34" y1="212" x2="328" y2="212" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="19" y="222" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="34" y="229" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Binary Gate or Panic</text>
+      <text x="34" y="245" font-size="11" fill="var(--ex-muted)">Honest callers flagged; deepfakes slip by</text>
+      <line x1="14" y1="303" x2="328" y2="303" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="14" y="311" width="5" height="5" fill="var(--ex-warn)"/>
+      <text x="25" y="316" font-size="11" font-weight="700" fill="var(--ex-warn)">Outcome: Fraud transfer or false punishment</text>
+    </g>
+    <g>
+      <rect x="354" y="18" width="6" height="6" fill="var(--ex-signal)"/>
+      <text class="ex-mono" x="367" y="24" font-size="11" font-weight="700" fill="var(--ex-signal)">MULTI-CLUE CROSS-CHECK</text>
+      <text x="354" y="41" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Independent signals &amp; calm second channel</text>
+      <line x1="354" y1="50" x2="666" y2="50" stroke="var(--ex-signal)" stroke-width="1.25"/>
+      <line x1="362" y1="64" x2="362" y2="228" stroke="var(--ex-signal)" stroke-width="1"/>
+      <rect x="359" y="62" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="374" y="69" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Origin &amp; Anomaly Trace</text>
+      <text x="374" y="85" font-size="11" fill="var(--ex-muted)">Checks lineage and known bad-batch lists</text>
+      <line x1="374" y1="132" x2="666" y2="132" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="359" y="142" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="374" y="149" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Physical &amp; Witness Agreement</text>
+      <text x="374" y="165" font-size="11" fill="var(--ex-muted)">Compares independent sensors and schedules</text>
+      <line x1="374" y1="212" x2="666" y2="212" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="359" y="222" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="374" y="229" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Second Trusted Channel</text>
+      <text x="374" y="245" font-size="11" fill="var(--ex-muted)">Prompts calm callback on saved number</text>
+      <line x1="354" y1="303" x2="666" y2="303" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="354" y="311" width="5" height="5" fill="var(--ex-signal)"/>
+      <text x="365" y="316" font-size="11" font-weight="700" fill="var(--ex-signal)">Outcome: Starts a fair check, never a penalty</text>
+    </g>
+  </svg>
+  <svg class="diagram-mobile" viewBox="0 0 330 560" width="100%" height="auto" role="img" aria-labelledby="ex-multi-signal-m-title ex-multi-signal-m-desc">
+    <title id="ex-multi-signal-m-title">Comparing a single brittle check with multi-clue cross-checking on mobile</title>
+    <desc id="ex-multi-signal-m-desc">Stacked mobile diagram contrasting a brittle single-signal check with a resilient multi-clue cross-check that triggers a fair out-of-band callback.</desc>
+    <g>
+      <rect x="8" y="14" width="6" height="6" fill="var(--ex-warn)"/>
+      <text class="ex-mono" x="20" y="20" font-size="11" font-weight="700" fill="var(--ex-warn)">SINGLE BRITTLE CHECK</text>
+      <text x="8" y="38" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Voice tone or seal trusted alone</text>
+      <line x1="8" y1="47" x2="318" y2="47" stroke="var(--ex-warn)" stroke-width="1.25"/>
+      <line x1="12" y1="62" x2="12" y2="188" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
+      <rect x="9" y="60" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="24" y="67" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Isolated Input Signal</text>
+      <text x="24" y="84" font-size="11" fill="var(--ex-muted)">Single voice sample or stamp</text>
+      <line x1="24" y1="112" x2="318" y2="112" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="9" y="121" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="24" y="128" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Unchecked Blind Spot</text>
+      <text x="24" y="145" font-size="11" fill="var(--ex-muted)">Cloned voice or spoofed sensor</text>
+      <line x1="24" y1="173" x2="318" y2="173" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="9" y="182" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="24" y="189" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Binary Gate or Panic</text>
+      <text x="24" y="206" font-size="11" fill="var(--ex-muted)">Honest callers flagged as suspects</text>
+      <line x1="8" y1="246" x2="318" y2="246" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="8" y="255" width="5" height="5" fill="var(--ex-warn)"/>
+      <text x="19" y="260" font-size="11" font-weight="700" fill="var(--ex-warn)">Outcome: Fraud or false punishment</text>
+    </g>
+    <line x1="8" y1="280" x2="318" y2="280" stroke="var(--ex-rule)" stroke-width="1.25"/>
+    <g>
+      <rect x="8" y="294" width="6" height="6" fill="var(--ex-signal)"/>
+      <text class="ex-mono" x="20" y="300" font-size="11" font-weight="700" fill="var(--ex-signal)">MULTI-CLUE CROSS-CHECK</text>
+      <text x="8" y="318" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Independent signals &amp; calm check</text>
+      <line x1="8" y1="327" x2="318" y2="327" stroke="var(--ex-signal)" stroke-width="1.25"/>
+      <line x1="12" y1="342" x2="12" y2="470" stroke="var(--ex-signal)" stroke-width="1"/>
+      <rect x="9" y="340" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="24" y="347" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Origin &amp; Anomaly Trace</text>
+      <text x="24" y="364" font-size="11" fill="var(--ex-muted)">Checks lineage and bad-batch lists</text>
+      <line x1="24" y1="393" x2="318" y2="393" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="9" y="402" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="24" y="409" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Witness Agreement</text>
+      <text x="24" y="426" font-size="11" fill="var(--ex-muted)">Compares sensors and schedules</text>
+      <line x1="24" y1="455" x2="318" y2="455" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="9" y="464" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="24" y="471" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Second Trusted Channel</text>
+      <text x="24" y="488" font-size="11" fill="var(--ex-muted)">Prompts callback on saved number</text>
+      <line x1="8" y1="528" x2="318" y2="528" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="8" y="537" width="5" height="5" fill="var(--ex-signal)"/>
+      <text x="19" y="542" font-size="11" font-weight="700" fill="var(--ex-signal)">Outcome: Fair check, never penalty</text>
+    </g>
+  </svg>
   <figcaption>Relying on a single signal (left) creates a brittle gate that attackers can easily spoof. Cross-checking multiple independent clues (right) catches anomalies without treating innocent people as suspects.</figcaption>
 </figure>
 
@@ -210,8 +237,6 @@ lede: Impersonation with AI-generated voices and video is now cheap. It can be c
 </ul>
 
 <p>AI agents are well suited to this kind of patient cross-checking, if they are trained for it. That means practising first in simulated worlds full of honest and dishonest participants, where the right answer is known. Assistants should be rewarded for catching real spoofing and penalised heavily for false alarms.</p>
-
-<div class="callout"><p class="label">What this means</p><p>An assistant that works only for you could spot when a "colleague" on a call doesn't add up. It could also notice when someone has tampered with a device, and warn you before you act.</p></div>
 
 <h2>Walkthrough: how your assistant catches the fake call</h2>
 
@@ -244,9 +269,9 @@ lede: Impersonation with AI-generated voices and video is now cheap. It can be c
 
 <p>For now, the best defence is an old-fashioned one. If a call or message asks for money or access and something feels off, check through a different channel you already trust. Call back on a number you know. Ask a question only the real person could answer.</p>
 
-<p>In time, we hope personal assistants will handle that cross-checking and fairly in the background, working alongside the action receipts we describe in <a href="/blog/who-is-actually-acting/">Who is actually acting?</a> The goal is to let you answer a call or read a message knowing the person on the other end is really there, without treating everyone as a suspect.</p>
+<p>In time, we hope personal assistants will handle that cross-checking patiently and fairly in the background, working alongside the action receipts we describe in <a href="/blog/who-is-actually-acting/">Who is actually acting?</a> The goal is to let you answer a call or read a message knowing the person on the other end is really there, without treating everyone as a suspect.</p>
 
-<aside class="for-researchers"><details><summary>For researchers</summary><div><p>This multi-signal posture operationalizes Zero Trust Architecture (NIST SP 800-207), W3C Verifiable Credentials v2.0 selective disclosure, and out-of-band cryptographic attestation for autonomous agents. Rather than treating identity as a fixed perimeter, the system models integrity as a multi-clue fusion problem. It checks lineage provenance, public incident logs, physical invariants, and witness consensus.<sup><a href="#fn3">3</a></sup> On why real-world deepfake defense must address targeted personal and workplace scams rather than public-figure broadcast fakes, see Raza (2026).<sup><a href="#fn5">5</a></sup> In addition, local credential verifiers avoid dynamic remote schema downloads and recursive graph sorting.<sup><a href="#fn4">4</a></sup> Using self-contained formats like SD-JWT VC or pre-compiled schema loaders prevents server-side request forgery and denial-of-service vulnerabilities.</p><p>Anomaly detections trigger non-punitive verification workflows to prevent denial-of-service and minimize false-positive harm against participants with lower-fidelity hardware.</p></div></details></aside>
+<aside class="for-researchers"><details><summary>For researchers</summary><div><p>This multi-signal posture operationalizes Zero Trust Architecture (NIST SP 800-207), W3C Verifiable Credentials v2.0 selective disclosure, and out-of-band cryptographic attestation for autonomous agents. Within our five-primitive sociotechnical deliverable, wearable and ambient perceptual sensors are fused locally in hardware <code>Device Time</code> with silicon peripheral attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, <code>IETF RATS RFC 9334</code>), optical data diodes, and <code>IEC 61508</code> dead-man relays. Observations enter a local <code>C2PA</code>/Merkle episodic vault governed by transduction realism across the analog hole (<em>Signed Is Not True</em>, Fu &amp; Xu, 2018). A monogamous <code>1:1</code> principal-bound personal cognitive model acts as a statutory information fiduciary (Balkin, 2016) across its Markov blanket boundary (Friston, 2013), partitioning the Private Autobiographical Ledger from the Public Attestation &amp; Escrow Ledger. Rather than treating identity as a fixed perimeter, it evaluates integrity as a multi-clue fusion problem across lineage provenance, <code>IETF SCITT</code> transparency logs, physical invariants, and independent-class witness consensus.<sup><a href="#fn3">3</a></sup> Those signed receipts also couple sovereign dyads to the Wide Network Ledger for Universal Basic Services, Ostrom polycentric self-rule, and statutory Meidner cooperative equity. Inspect these boundaries in the <a href="/labs/protocol-inspector/">Protocol Inspector</a> and the <a href="/labs/sensor-boundary/">Sensor &amp; Ledger Red-Team Sandbox</a>. On why real-world deepfake defense must address targeted personal and workplace scams rather than public-figure broadcast fakes, see Raza (2026).<sup><a href="#fn5">5</a></sup> In addition, local credential verifiers avoid dynamic remote schema downloads and recursive graph sorting.<sup><a href="#fn4">4</a></sup> Using self-contained formats like SD-JWT VC or pre-compiled schema loaders prevents server-side request forgery and denial-of-service vulnerabilities.</p><p>Anomaly detections trigger non-punitive verification workflows to prevent denial-of-service and minimize false-positive harm against participants with lower-fidelity hardware.</p></div></details></aside>
 
 <section class="footnotes">
 <p id="fn1">1. Hong Kong police first reported the 200 million Hong Kong dollar (about 25.6 million US dollar) deepfake video-call fraud in February 2024, and Arup confirmed in May 2024 that its Hong Kong office was the target. See Heather Chen and Kathleen Magramo, <a href="https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk">"Finance worker pays out $25 million after video call with deepfake 'chief financial officer,'"</a> <em>CNN</em> (Feb. 4, 2024); Kathleen Magramo, <a href="https://www.cnn.com/2024/05/16/tech/arup-deepfake-scam-loss-hong-kong-intl-hnk">"Arup revealed as victim of $25 million deepfake scam involving Hong Kong employee,"</a> <em>CNN Business</em> (May 16, 2024); and Dan Milmo, <a href="https://www.theguardian.com/technology/article/2024/may/17/uk-engineering-arup-deepfake-scam-hong-kong-ai-video">"UK engineering firm Arup falls victim to £20m deepfake scam,"</a> <em>The Guardian</em> (May 17, 2024).</p>

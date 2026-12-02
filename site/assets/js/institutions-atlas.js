@@ -1,6 +1,5 @@
 (function () {
   "use strict";
-
   var ROLE_LABELS = {
     alignment_safety: "Safety & Alignment",
     frontier_lab: "Frontier & Open Labs",
@@ -9,7 +8,6 @@
     civil_society: "Civil Society & Co-ops",
     general_public: "Public, Media & Civic"
   };
-
   var ROLE_ORDER = [
     "civil_society",
     "alignment_safety",
@@ -18,7 +16,101 @@
     "public_official",
     "general_public"
   ];
-
+  var VALID_REGIONS = {
+    "all": true,
+    "United States": true,
+    "Global / Multilateral": true,
+    "Canada": true,
+    "European Union": true,
+    "Asia-Pacific": true,
+    "United Kingdom": true
+  };
+  var VALID_SORTS = {
+    "score": true,
+    "name": true,
+    "oversight": true,
+    "voice": true
+  };
+  var VALID_PAPER_FILTERS = {
+    "all": true,
+    "any": true,
+    "lab": true,
+    "sovereign": true
+  };
+  var LAB_PAPER_ROUTES = {
+    "ai2": "/labs/lab-papers/ai2/",
+    "aleph-alpha": "/labs/lab-papers/aleph-alpha/",
+    "alibaba-qwen": "/labs/lab-papers/alibaba-qwen/",
+    "anthropic": "/labs/lab-papers/anthropic/",
+    "apple-mlr": "/labs/lab-papers/apple-mlr/",
+    "cohere": "/labs/lab-papers/cohere/",
+    "contextual-ai": "/labs/lab-papers/contextual-ai/",
+    "databricks-mosaic": "/labs/lab-papers/databricks-mosaic/",
+    "deepseek": "/labs/lab-papers/deepseek/",
+    "google-deepmind": "/labs/lab-papers/google-deepmind/",
+    "hugging-face": "/labs/lab-papers/hugging-face/",
+    "kyutai": "/labs/lab-papers/kyutai/",
+    "magic": "/labs/lab-papers/magic/",
+    "meta-ai": "/labs/lab-papers/meta-ai/",
+    "mistral-ai": "/labs/lab-papers/mistral-ai/",
+    "moonshot-ai": "/labs/lab-papers/moonshot-ai/",
+    "nous-research": "/labs/lab-papers/nous-research/",
+    "openai": "/labs/lab-papers/openai/",
+    "poolside": "/labs/lab-papers/poolside/",
+    "prime-intellect": "/labs/lab-papers/prime-intellect/",
+    "reka-ai": "/labs/lab-papers/reka-ai/",
+    "runway": "/labs/lab-papers/runway/",
+    "sakana-ai": "/labs/lab-papers/sakana-ai/",
+    "writer": "/labs/lab-papers/writer/",
+    "zero-one-ai": "/labs/lab-papers/zero-one-ai/",
+    "zhipu-ai": "/labs/lab-papers/zhipu-ai/"
+  };
+  var SOVEREIGN_PAPER_ROUTES = {
+    "us-nist": "/labs/sovereign-papers/united-states/",
+    "us-aisi": "/labs/sovereign-papers/united-states/",
+    "us-nsf-nairr": "/labs/sovereign-papers/united-states/",
+    "us-ntia": "/labs/sovereign-papers/united-states/",
+    "us-cisa": "/labs/sovereign-papers/united-states/",
+    "us-omb": "/labs/sovereign-papers/united-states/",
+    "us-ftc": "/labs/sovereign-papers/united-states/",
+    "california-cppa": "/labs/sovereign-papers/united-states/",
+    "ec-dg-cnect": "/labs/sovereign-papers/european-union/",
+    "ep-imco-libe": "/labs/sovereign-papers/european-union/",
+    "edpb-eu": "/labs/sovereign-papers/european-union/",
+    "eurohpc-ju": "/labs/sovereign-papers/european-union/",
+    "uk-dsit": "/labs/sovereign-papers/united-kingdom/",
+    "uk-ico": "/labs/sovereign-papers/united-kingdom/",
+    "uk-ncsc": "/labs/sovereign-papers/united-kingdom/",
+    "uk-ofcom": "/labs/sovereign-papers/united-kingdom/",
+    "uk-aisi": "/labs/sovereign-papers/in-aisi-network/",
+    "caisi": "/labs/sovereign-papers/in-aisi-network/",
+    "j-aisi": "/labs/sovereign-papers/in-aisi-network/",
+    "tbs-canada": "/labs/sovereign-papers/canada/",
+    "opc-canada": "/labs/sovereign-papers/canada/",
+    "parliament-canada-ethi": "/labs/sovereign-papers/canada/",
+    "ised-canada": "/labs/sovereign-papers/canada/",
+    "shared-services-canada": "/labs/sovereign-papers/canada/",
+    "cai-quebec": "/labs/sovereign-papers/canada/",
+    "japan-digital-agency": "/labs/sovereign-papers/japan/",
+    "cnil-france": "/labs/sovereign-papers/france/",
+    "australia-esafety-oaic": "/labs/sovereign-papers/australia/",
+    "moda-taiwan": "/labs/sovereign-papers/taiwan/",
+    "tii-falcon": "/labs/sovereign-papers/united-arab-emirates/",
+    "intl-un-hlab-ai": "/labs/sovereign-papers/un-multilateral/",
+    "un-odet": "/labs/sovereign-papers/un-multilateral/",
+    "unesco-ai-ethics": "/labs/sovereign-papers/un-multilateral/",
+    "intl-who-ai-health": "/labs/sovereign-papers/un-multilateral/",
+    "g7-hiroshima-ai-process": "/labs/sovereign-papers/g7-hiroshima/",
+    "oecd-ai": "/labs/sovereign-papers/oecd-aigo/",
+    "coe-cai": "/labs/sovereign-papers/council-of-europe/",
+    "intl-ilo-future-of-work": "/labs/sovereign-papers/ilo-tripartite/",
+    "ituc": "/labs/sovereign-papers/ilo-tripartite/",
+    "ietf-wimse-scitt-quic": "/labs/sovereign-papers/ietf-w3c-c2pa/",
+    "w3c-credentials-privacy": "/labs/sovereign-papers/ietf-w3c-c2pa/",
+    "c2pa": "/labs/sovereign-papers/ietf-w3c-c2pa/",
+    "ieee-sa-p7000": "/labs/sovereign-papers/iso-iec-ieee/",
+    "itu-un": "/labs/sovereign-papers/itu-telecom/"
+  };
   var AXES = [
     { index: 0, label: "Oversight", shortLabel: "Oversight" },
     { index: 1, label: "Action receipts", shortLabel: "Receipts" },
@@ -26,16 +118,13 @@
     { index: 3, label: "Independent safety testing", shortLabel: "Safety" },
     { index: 4, label: "Public voice", shortLabel: "Voice" }
   ];
-
   var PAGE_INITIAL = 18;
   var PAGE_STEP = 24;
-
   function clearChildren(node) {
     while (node.firstChild) {
       node.removeChild(node.firstChild);
     }
   }
-
   function el(tag, props, children) {
     var node = document.createElement(tag);
     if (props) {
@@ -76,7 +165,6 @@
     }
     return node;
   }
-
   function extractHost(url) {
     try {
       var parsed = new URL(url);
@@ -85,28 +173,36 @@
       return "official site";
     }
   }
-
   function parseCatalog() {
     var dataNode = document.getElementById("institutions-atlas-data");
     if (!dataNode) return [];
     try {
-      var raw = JSON.parse(dataNode.textContent || "[]");
+      var rawText = dataNode.getAttribute("data-payload") || dataNode.textContent || "[]";
+      var raw = JSON.parse(rawText);
       if (!Array.isArray(raw)) return [];
       return raw;
     } catch (err) {
       return [];
     }
   }
-
   function initAtlas() {
     var records = parseCatalog();
     if (!records.length) return;
-
     var byId = {};
     for (var i = 0; i < records.length; i++) {
       var rec = records[i];
       var roleText = ROLE_LABELS[rec.role] || rec.role;
       var stepJoined = Array.isArray(rec.steps) ? rec.steps.join(" ") : "";
+      if (LAB_PAPER_ROUTES[rec.id]) {
+        rec.paperUrl = LAB_PAPER_ROUTES[rec.id];
+        rec.paperKind = "lab";
+      } else if (SOVEREIGN_PAPER_ROUTES[rec.id]) {
+        rec.paperUrl = SOVEREIGN_PAPER_ROUTES[rec.id];
+        rec.paperKind = "sovereign";
+      } else {
+        rec.paperUrl = "";
+        rec.paperKind = "";
+      }
       rec._searchBlob = (
         rec.name + " " +
         roleText + " " +
@@ -114,31 +210,32 @@
         rec.region + " " +
         rec.controls + " " +
         rec.bottleneck + " " +
-        stepJoined
+        stepJoined + " " +
+        (rec.paperKind === "lab" ? "technical paper lab dossier" : "") + " " +
+        (rec.paperKind === "sovereign" ? "sovereign paper treaty standards dossier" : "")
       ).toLowerCase();
       byId[rec.id] = rec;
     }
-
     var compSelectA = document.getElementById("ia-comp-a");
     var compSelectB = document.getElementById("ia-comp-b");
     var compSwapBtn = document.getElementById("ia-comp-swap");
+    var copyLinkBtn = document.getElementById("ia-copy-link");
+    var copyStatus = document.getElementById("ia-copy-status");
     var compStage = document.getElementById("ia-comp-stage");
-
     var searchInput = document.getElementById("ia-search");
     var roleBar = document.getElementById("ia-role-pills");
     var regionSelect = document.getElementById("ia-region");
+    var paperFilterSelect = document.getElementById("ia-paper-filter");
     var sortSelect = document.getElementById("ia-sort");
     var resetBtn = document.getElementById("ia-reset");
     var countStatus = document.getElementById("ia-count-status");
     var grid = document.getElementById("ia-grid");
     var loadMoreBtn = document.getElementById("ia-load-more");
     var loadMoreWrap = document.getElementById("ia-load-more-wrap");
-
     var defaultA = byId["openai"] ? "openai" : records[0].id;
     var defaultB = byId["platform-coop-consortium"]
       ? "platform-coop-consortium"
       : (records.length > 1 ? records[1].id : records[0].id);
-
     var state = {
       compA: compSelectA && compSelectA.value && byId[compSelectA.value] ? compSelectA.value : defaultA,
       compB: compSelectB && compSelectB.value && byId[compSelectB.value] ? compSelectB.value : defaultB,
@@ -146,11 +243,74 @@
       query: "",
       role: "all",
       region: "all",
+      paperFilter: "all",
       sort: "score",
       limit: PAGE_INITIAL,
       expandedIds: {}
     };
-
+    function hydrateStateFromUrl() {
+      if (typeof window === "undefined" || !window.location || typeof URLSearchParams === "undefined") return;
+      try {
+        var params = new URLSearchParams(window.location.search || "");
+        var qOrgA = params.get("org");
+        var qOrgB = params.get("compare");
+        var qRole = params.get("role");
+        var qRegion = params.get("region");
+        var qPaper = params.get("paper");
+        var qSort = params.get("sort");
+        var qSearch = params.get("q");
+        if (qOrgA && byId[qOrgA]) {
+          state.compA = qOrgA;
+          state.expandedIds[qOrgA] = true;
+        }
+        if (qOrgB && byId[qOrgB]) {
+          state.compB = qOrgB;
+        }
+        if (qRole && (qRole === "all" || ROLE_LABELS[qRole])) {
+          state.role = qRole;
+        }
+        if (qRegion && VALID_REGIONS[qRegion]) {
+          state.region = qRegion;
+        }
+        if (qPaper && VALID_PAPER_FILTERS[qPaper]) {
+          state.paperFilter = qPaper;
+        }
+        if (qSort && VALID_SORTS[qSort]) {
+          state.sort = qSort;
+        }
+        if (qSearch && qSearch.trim().length > 0) {
+          state.query = qSearch.trim().slice(0, 120);
+        }
+      } catch (err) {
+        /* ignore malformed URL parameters */
+      }
+    }
+    function buildShareSearchString() {
+      if (typeof URLSearchParams === "undefined") return "";
+      var params = new URLSearchParams();
+      if (state.compA && state.compA !== defaultA) params.set("org", state.compA);
+      if (state.compB && state.compB !== defaultB) params.set("compare", state.compB);
+      if (state.role !== "all") params.set("role", state.role);
+      if (state.region !== "all") params.set("region", state.region);
+      if (state.paperFilter !== "all") params.set("paper", state.paperFilter);
+      if (state.sort !== "score") params.set("sort", state.sort);
+      if (state.query.trim().length > 0) params.set("q", state.query.trim());
+      var qs = params.toString();
+      return qs ? "?" + qs : "";
+    }
+    function syncUrlState() {
+      if (typeof window === "undefined" || !window.history || typeof window.history.replaceState !== "function" || !window.location) return;
+      try {
+        var qs = buildShareSearchString();
+        var nextUrl = window.location.pathname + qs + (window.location.hash || "");
+        var currentUrl = window.location.pathname + (window.location.search || "") + (window.location.hash || "");
+        if (nextUrl !== currentUrl) {
+          window.history.replaceState(null, "", nextUrl);
+        }
+      } catch (err) {
+        /* ignore history API restrictions */
+      }
+    }
     function populateComparatorSelects() {
       if (!compSelectA || !compSelectB) return;
       var grouped = {};
@@ -168,7 +328,6 @@
           return a.name.localeCompare(b.name);
         });
       }
-
       function fillOne(selectNode, selectedId) {
         clearChildren(selectNode);
         for (var idx = 0; idx < ROLE_ORDER.length; idx++) {
@@ -178,10 +337,11 @@
           var groupEl = el("optgroup", { label: ROLE_LABELS[roleKey] || roleKey });
           for (var m = 0; m < list.length; m++) {
             var org = list[m];
+            var suffix = org.paperKind ? " · CIN paper" : "";
             var opt = el("option", {
               value: org.id,
               selected: org.id === selectedId,
-              textContent: org.name + " (" + org.region + " · " + org.score + "/100)"
+              textContent: org.name + " (" + org.region + " · " + org.score + "/100" + suffix + ")"
             });
             groupEl.appendChild(opt);
           }
@@ -189,11 +349,9 @@
         }
         selectNode.value = selectedId;
       }
-
       fillOne(compSelectA, state.compA);
       fillOne(compSelectB, state.compB);
     }
-
     function buildSummaryDelta(orgA, orgB) {
       if (orgA.id === orgB.id) {
         return "Both pickers currently point to " + orgA.name + ". Choose a second organisation above to contrast their governance scores and blind spots.";
@@ -216,7 +374,15 @@
       }
       return "Largest governance gap: " + leaderName + " scores " + maxGap + " point" + (maxGap === 1 ? "" : "s") + " higher on " + maxAxis + " (" + orgA.score + "/100 vs " + orgB.score + "/100 overall).";
     }
-
+    function buildPaperActionLink(org) {
+      if (!org.paperUrl) return null;
+      var label = org.paperKind === "lab" ? "Read Technical Paper \u2197" : "Read Sovereign Paper \u2197";
+      return el("a", {
+        className: "ia-paper-link",
+        href: org.paperUrl,
+        textContent: label
+      });
+    }
     function buildComparatorOrgCard(org, slotTag) {
       var stepItems = [];
       var steps = Array.isArray(org.steps) ? org.steps : [];
@@ -224,6 +390,7 @@
         stepItems.push(el("li", { textContent: steps[i] }));
       }
       var host = extractHost(org.url);
+      var paperLink = buildPaperActionLink(org);
       return el("article", { className: "ia-comp-card ia-comp-card-" + slotTag }, [
         el("div", { className: "ia-card-meta" }, [
           el("span", {
@@ -246,7 +413,8 @@
           el("h4", { className: "ia-field-label", textContent: "Recommended next steps" }),
           el("ul", { className: "ia-steps-list" }, stepItems)
         ]),
-        el("p", { className: "ia-link-row" }, [
+        el("div", { className: "ia-links-wrap" }, [
+          paperLink,
           el("a", {
             className: "ia-ext-link",
             href: org.url,
@@ -256,13 +424,11 @@
         ])
       ]);
     }
-
     function renderComparator() {
       if (!compStage) return;
       var orgA = byId[state.compA] || records[0];
       var orgB = byId[state.compB] || records[0];
       clearChildren(compStage);
-
       var axisRows = [];
       for (var i = 0; i < AXES.length; i++) {
         var axis = AXES[i];
@@ -270,15 +436,11 @@
         var valB = (orgB.scores && orgB.scores[i]) || 0;
         var pctA = Math.max(6, Math.min(100, valA * 20)) + "%";
         var pctB = Math.max(6, Math.min(100, valB * 20)) + "%";
-
         axisRows.push(
           el("div", { className: "ia-rubric-row" }, [
             el("div", { className: "ia-rubric-head" }, [
               el("span", { className: "ia-rubric-axis", textContent: axis.label }),
-              el("span", {
-                className: "ia-rubric-nums",
-                textContent: "A: " + valA + "/5 · B: " + valB + "/5"
-              })
+              el("span", { className: "ia-rubric-nums", textContent: "A: " + valA + "/5 · B: " + valB + "/5" })
             ]),
             el("div", { className: "ia-rubric-bars" }, [
               el("div", { className: "ia-bar-line" }, [
@@ -299,7 +461,6 @@
           ])
         );
       }
-
       var rubricBox = el("div", { className: "ia-rubric-panel" }, [
         el("div", { className: "ia-rubric-legend" }, [
           el("span", { className: "ia-legend-item" }, [
@@ -316,28 +477,27 @@
         el("p", { className: "ia-comp-delta", textContent: buildSummaryDelta(orgA, orgB) }),
         el("div", { className: "ia-rubric-grid" }, axisRows)
       ]);
-
       var pairGrid = el("div", { className: "ia-comp-pair" }, [
         buildComparatorOrgCard(orgA, "a"),
         buildComparatorOrgCard(orgB, "b")
       ]);
-
       compStage.appendChild(rubricBox);
       compStage.appendChild(pairGrid);
     }
-
     function filterAndSort() {
       var tokens = state.query
         .toLowerCase()
         .trim()
         .split(/\s+/)
         .filter(Boolean);
-
       var matched = [];
       for (var i = 0; i < records.length; i++) {
         var r = records[i];
         if (state.role !== "all" && r.role !== state.role) continue;
         if (state.region !== "all" && r.region !== state.region) continue;
+        if (state.paperFilter === "any" && !r.paperKind) continue;
+        if (state.paperFilter === "lab" && r.paperKind !== "lab") continue;
+        if (state.paperFilter === "sovereign" && r.paperKind !== "sovereign") continue;
         if (tokens.length) {
           var ok = true;
           for (var t = 0; t < tokens.length; t++) {
@@ -350,7 +510,6 @@
         }
         matched.push(r);
       }
-
       matched.sort(function (a, b) {
         if (state.sort === "name") {
           return a.name.localeCompare(b.name);
@@ -372,14 +531,11 @@
         if (b.score !== a.score) return b.score - a.score;
         return a.name.localeCompare(b.name);
       });
-
       return matched;
     }
-
     function buildDossierCard(org) {
       var isExpanded = Boolean(state.expandedIds[org.id]);
       var dossierId = "ia-dossier-" + org.id;
-
       var miniAxes = [];
       for (var i = 0; i < AXES.length; i++) {
         var sc = (org.scores && org.scores[i]) || 0;
@@ -396,19 +552,26 @@
           ])
         );
       }
-
       var stepNodes = [];
       var steps = Array.isArray(org.steps) ? org.steps : [];
       for (var s = 0; s < steps.length; s++) {
         stepNodes.push(el("li", { textContent: steps[s] }));
       }
-
       var host = extractHost(org.url);
+      var paperBadge = org.paperKind
+        ? el("span", {
+            className: "ia-paper-badge",
+            textContent: org.paperKind === "lab" ? "Lab Paper" : "Sovereign Paper"
+          })
+        : null;
+      var dossierPaperLink = buildPaperActionLink(org);
       var dossierPanel = el(
         "div",
         {
           className: "ia-dossier",
           id: dossierId,
+          role: "region",
+          "aria-label": org.name + " governance dossier",
           hidden: !isExpanded
         },
         [
@@ -424,7 +587,8 @@
             el("h4", { className: "ia-field-label", textContent: "Recommended next steps" }),
             el("ul", { className: "ia-steps-list" }, stepNodes)
           ]),
-          el("p", { className: "ia-link-row" }, [
+          el("div", { className: "ia-links-wrap" }, [
+            dossierPaperLink,
             el("a", {
               className: "ia-ext-link",
               href: org.url,
@@ -434,19 +598,30 @@
           ])
         ]
       );
-
       var hiddenSummary = "3 fields · " + steps.length + " " + (steps.length === 1 ? "step" : "steps");
       var collapsedLabel = "Expand dossier + (" + hiddenSummary + ")";
       var expandedLabel = "Hide dossier −";
-
       var toggleBtn = el("button", {
         type: "button",
         className: "ia-dossier-btn",
+        "data-dossier-toggle": org.id,
         "aria-expanded": isExpanded ? "true" : "false",
         "aria-controls": dossierId,
         textContent: isExpanded ? expandedLabel : collapsedLabel
       });
-
+      function closeDossierOnEscape(ev) {
+        if (ev && ev.key === "Escape" && !dossierPanel.hidden) {
+          ev.preventDefault();
+          if (typeof ev.stopPropagation === "function") ev.stopPropagation();
+          dossierPanel.hidden = true;
+          state.expandedIds[org.id] = false;
+          toggleBtn.setAttribute("aria-expanded", "false");
+          toggleBtn.textContent = collapsedLabel;
+          if (typeof toggleBtn.focus === "function") {
+            toggleBtn.focus();
+          }
+        }
+      }
       toggleBtn.addEventListener("click", function () {
         var nextState = !dossierPanel.hidden ? false : true;
         dossierPanel.hidden = !nextState;
@@ -454,13 +629,9 @@
         toggleBtn.setAttribute("aria-expanded", nextState ? "true" : "false");
         toggleBtn.textContent = nextState ? expandedLabel : collapsedLabel;
       });
-
-      var compareBtn = el("button", {
-        type: "button",
-        className: "ia-compare-btn",
-        textContent: "Compare"
-      });
-
+      toggleBtn.addEventListener("keydown", closeDossierOnEscape);
+      dossierPanel.addEventListener("keydown", closeDossierOnEscape);
+      var compareBtn = el("button", { type: "button", className: "ia-compare-btn", textContent: "Compare" });
       compareBtn.addEventListener("click", function () {
         if (state.nextCompSlot === "A") {
           state.compA = org.id;
@@ -472,25 +643,32 @@
           state.nextCompSlot = "A";
         }
         renderComparator();
+        syncUrlState();
         var compSection = document.getElementById("ia-comparator");
         if (compSection && typeof compSection.scrollIntoView === "function") {
-          compSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          compSection.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
         }
       });
-
+      var cardPaperRow = org.paperUrl
+        ? el("div", { className: "ia-card-paper-row" }, [buildPaperActionLink(org)])
+        : null;
       return el("article", { className: "ia-card" }, [
         el("div", { className: "ia-card-meta" }, [
-          el("span", { className: "ia-pill", textContent: ROLE_LABELS[org.role] || org.role }),
+          el("div", { className: "ia-card-pills" }, [
+            el("span", { className: "ia-pill", textContent: ROLE_LABELS[org.role] || org.role }),
+            paperBadge
+          ]),
           el("span", { className: "ia-score-badge", textContent: org.score + "/100" })
         ]),
         el("h3", { className: "ia-card-title", textContent: org.name }),
         el("p", { className: "ia-submeta", textContent: org.region + " · " + org.subsector }),
         el("div", { className: "ia-mini-grid" }, miniAxes),
+        cardPaperRow,
         el("div", { className: "ia-card-actions" }, [toggleBtn, compareBtn]),
         dossierPanel
       ]);
     }
-
     function renderGrid() {
       if (!grid) return;
       var matched = filterAndSort();
@@ -498,28 +676,20 @@
       var isFiltered =
         state.role !== "all" ||
         state.region !== "all" ||
+        state.paperFilter !== "all" ||
         state.query.trim().length > 0;
-
       if (countStatus) {
         if (!isFiltered) {
-          countStatus.textContent =
-            "Showing " + visible.length + " of " + records.length + " organisations";
+          countStatus.textContent = "Showing " + visible.length + " of " + records.length + " organisations";
         } else {
-          countStatus.textContent =
-            "Showing " + visible.length + " of " + matched.length +
-            " matching organisations (" + records.length + " total)";
+          countStatus.textContent = "Showing " + visible.length + " of " + matched.length + " matching organisations (" + records.length + " total)";
         }
       }
-
       clearChildren(grid);
-
       if (!matched.length) {
         grid.appendChild(
           el("div", { className: "ia-empty-state" }, [
-            el("p", {
-              textContent:
-                "No organisations match those search and filter settings. Reset filters to view all 348 organisations."
-            })
+            el("p", { textContent: "No organisations match those search and filter settings. Reset filters to view all 348 organisations." })
           ])
         );
       } else {
@@ -527,7 +697,6 @@
           grid.appendChild(buildDossierCard(visible[i]));
         }
       }
-
       if (loadMoreBtn && loadMoreWrap) {
         var remaining = matched.length - visible.length;
         if (remaining > 0) {
@@ -540,10 +709,8 @@
         }
       }
     }
-
     var svgNodes = document.querySelectorAll("#ex-institutions-overview .ia-svg-node");
     var directorySection = document.getElementById("ia-directory");
-
     function syncSvgNodes() {
       for (var s = 0; s < svgNodes.length; s++) {
         var node = svgNodes[s];
@@ -559,38 +726,54 @@
         node.classList.toggle("is-active", active);
       }
     }
-
-    function syncRoleButtons() {
+    function stepIndex(idx, total, key) {
+      if (!total) return -1;
+      if (key === "ArrowRight") return (idx + 1) % total;
+      if (key === "ArrowLeft") return (idx - 1 + total) % total;
+      if (key === "Home") return 0;
+      if (key === "End") return total - 1;
+      return -1;
+    }
+    function syncRoleButtons(focusActive) {
       if (!roleBar) return;
       var buttons = roleBar.querySelectorAll("button[data-role]");
       for (var i = 0; i < buttons.length; i++) {
         var btn = buttons[i];
         var active = btn.getAttribute("data-role") === state.role;
         btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.setAttribute("tabindex", active ? "0" : "-1");
         if (active) {
           btn.classList.add("is-active");
+          if (focusActive && typeof btn.focus === "function") {
+            btn.focus();
+          }
         } else {
           btn.classList.remove("is-active");
         }
       }
       syncSvgNodes();
     }
-
+    hydrateStateFromUrl();
     populateComparatorSelects();
+    if (searchInput) searchInput.value = state.query;
+    if (regionSelect) regionSelect.value = state.region;
+    if (paperFilterSelect) paperFilterSelect.value = state.paperFilter;
+    if (sortSelect) sortSelect.value = state.sort;
     renderComparator();
-    syncSvgNodes();
+    syncRoleButtons(false);
     renderGrid();
-
     if (compSelectA) {
       compSelectA.addEventListener("change", function () {
         state.compA = compSelectA.value;
         renderComparator();
+        syncUrlState();
       });
     }
     if (compSelectB) {
       compSelectB.addEventListener("change", function () {
         state.compB = compSelectB.value;
         renderComparator();
+        syncUrlState();
       });
     }
     if (compSwapBtn) {
@@ -601,40 +784,81 @@
         if (compSelectA) compSelectA.value = state.compA;
         if (compSelectB) compSelectB.value = state.compB;
         renderComparator();
+        syncUrlState();
       });
     }
-
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener("click", function () {
+        syncUrlState();
+        var shareHref = window.location ? window.location.href : "";
+        function showCopied(msg) {
+          if (!copyStatus) return;
+          copyStatus.textContent = msg;
+          setTimeout(function () {
+            if (copyStatus.textContent === msg) copyStatus.textContent = "";
+          }, 2600);
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && shareHref) {
+          navigator.clipboard.writeText(shareHref).then(function () {
+            showCopied("Link copied");
+          }, function () {
+            showCopied("URL updated");
+          });
+        } else {
+          showCopied("URL updated");
+        }
+      });
+    }
     if (searchInput) {
       searchInput.addEventListener("input", function () {
         state.query = searchInput.value || "";
         state.limit = PAGE_INITIAL;
         renderGrid();
+        syncUrlState();
       });
     }
-
     if (roleBar) {
       var roleButtons = roleBar.querySelectorAll("button[data-role]");
       for (var b = 0; b < roleButtons.length; b++) {
-        (function (btn) {
+        (function (btn, bIdx) {
           btn.addEventListener("click", function () {
             state.role = btn.getAttribute("data-role") || "all";
             state.limit = PAGE_INITIAL;
-            syncRoleButtons();
+            syncRoleButtons(false);
             renderGrid();
+            syncUrlState();
           });
-        })(roleButtons[b]);
+          btn.addEventListener("keydown", function (ev) {
+            var nextIdx = stepIndex(bIdx, roleButtons.length, ev && ev.key);
+            if (nextIdx >= 0) {
+              ev.preventDefault();
+              state.role = roleButtons[nextIdx].getAttribute("data-role") || "all";
+              state.limit = PAGE_INITIAL;
+              syncRoleButtons(true);
+              renderGrid();
+              syncUrlState();
+            }
+          });
+        })(roleButtons[b], b);
       }
     }
-
     if (regionSelect) {
       regionSelect.addEventListener("change", function () {
         state.region = regionSelect.value || "all";
         state.limit = PAGE_INITIAL;
         syncSvgNodes();
         renderGrid();
+        syncUrlState();
       });
     }
-
+    if (paperFilterSelect) {
+      paperFilterSelect.addEventListener("change", function () {
+        state.paperFilter = paperFilterSelect.value || "all";
+        state.limit = PAGE_INITIAL;
+        renderGrid();
+        syncUrlState();
+      });
+    }
     for (var sn = 0; sn < svgNodes.length; sn++) {
       (function (node) {
         function activateSvgFilter() {
@@ -650,6 +874,7 @@
           }
           state.limit = PAGE_INITIAL;
           renderGrid();
+          syncUrlState();
           if (directorySection && typeof directorySection.scrollIntoView === "function") {
             var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             directorySection.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
@@ -667,34 +892,36 @@
             if (regionSelect) regionSelect.value = "all";
             syncRoleButtons();
             renderGrid();
+            syncUrlState();
           }
         });
       })(svgNodes[sn]);
     }
-
     if (sortSelect) {
       sortSelect.addEventListener("change", function () {
         state.sort = sortSelect.value || "score";
         state.limit = PAGE_INITIAL;
         renderGrid();
+        syncUrlState();
       });
     }
-
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
         state.query = "";
         state.role = "all";
         state.region = "all";
+        state.paperFilter = "all";
         state.sort = "score";
         state.limit = PAGE_INITIAL;
         if (searchInput) searchInput.value = "";
         if (regionSelect) regionSelect.value = "all";
+        if (paperFilterSelect) paperFilterSelect.value = "all";
         if (sortSelect) sortSelect.value = "score";
         syncRoleButtons();
         renderGrid();
+        syncUrlState();
       });
     }
-
     if (loadMoreBtn) {
       loadMoreBtn.addEventListener("click", function () {
         state.limit += PAGE_STEP;
@@ -702,7 +929,6 @@
       });
     }
   }
-
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initAtlas);
   } else {

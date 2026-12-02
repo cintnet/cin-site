@@ -4,14 +4,14 @@ description: Unstructured language model summaries exhibit input order bias and 
 reader: Civic organizers, public officials, and technologists designing public consultations.
 takeaway: Unstructured AI summaries underrepresent minority viewpoints and show sensitivity to input order, while structured argument graphs are designed to preserve dissenting objections.
 template: article
-date: 2025-12-31
+date: 2026-11-10
 category: Governing
 minutes: 8
 image: post-why-civic-deliberation-needs-an-argument-map.jpg
 image_alt: A sunlit community workshop hall with paper motion sheets and structured deliberation cards pinned to a wooden board.
 lede: When software summarizes public consultations, automated summaries exhibit sensitivity to input order and underrepresent minority perspectives. Structuring discussion into premise-conclusion maps is designed to keep overlooked objections visible before votes are cast.
 ---
-<p>When software summarizes a public consultation from a long list of citizen comments, the resulting synthesis can shift based on input ordering. In evaluations of eighteen language models across thousands of participants, automated summaries exhibited persistent input-order bias and underrepresented minority perspectives.</p>
+<p>Unstructured AI summaries underrepresent minority viewpoints and show sensitivity to input order, while structured argument graphs are designed to preserve dissenting objections. When software summarizes a public consultation from a long list of citizen comments, the resulting synthesis can shift based on input ordering. In evaluations of eighteen language models across thousands of participants, automated summaries exhibited persistent input-order bias and underrepresented minority perspectives.</p>
 
 <p>Picture an evening town hall in a crowded municipal hall. Two hundred residents gather to debate a proposed transit corridor. The first three people at the microphone speak in favor of a new bus lane. For the next hour, a dozen parents point out that rerouting the morning bus would remove the only safe crosswalk near an elementary school. Right before the gavel falls, one final speaker endorses the bus lane again.</p>
 
@@ -24,169 +24,269 @@ lede: When software summarizes public consultations, automated summaries exhibit
 <p>Researchers testing large-scale opinion aggregation evaluated eighteen leading language models using DeliberationBank, a benchmark grounded in contributions from thousands of human participants.<sup><a href="#fn1">1</a></sup> Their evaluation revealed persistent weaknesses across all tested models, showing that automated summaries systematically underrepresent minority positions and vary according to input sequence.</p>
 
 <figure class="explainer" id="ex-argument-map">
-  <style>
-    #ex-argument-map {
-      --ex-paper: #FAF3EA;
-      --ex-slip: #F3E8D8;
-      --ex-ink: #131014;
-      --ex-muted: #5E564B;
-      --ex-rule: #D8C8B2;
-      --ex-signal: #0B3F30;
-      --ex-accent: #1F6B4E;
-      --ex-warn: #9E4726;
-      --ex-amber: #805113;
-      margin: 2.1rem 0;
-      padding: 1.35rem 0 1.15rem;
-      background: transparent;
-      border: 0;
-      border-top: 1px solid var(--ex-rule);
-      border-bottom: 1px solid var(--ex-rule);
-      border-radius: 0;
-      box-shadow: none;
-      color: var(--ex-ink);
-    }
-    #ex-argument-map svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-    #ex-argument-map .ex-mono {
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      letter-spacing: 0.05em;
-    }
-    #ex-argument-map .ex-spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1.4rem;
-      margin-top: 0.95rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-    #ex-argument-map .ex-spec-col {
-      padding-left: 0.75rem;
-      border-left: 2px solid var(--ex-rule);
-    }
-    #ex-argument-map .ex-spec-col.is-signal {
-      border-left-color: var(--ex-signal);
-    }
-    #ex-argument-map .ex-spec-col.is-warn {
-      border-left-color: var(--ex-warn);
-    }
-    #ex-argument-map .ex-spec-col.is-amber {
-      border-left-color: var(--ex-amber);
-    }
-    #ex-argument-map .ex-spec-kicker {
-      display: block;
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ex-muted);
-      margin-bottom: 0.22rem;
-    }
-    #ex-argument-map .ex-spec-body {
-      color: var(--ex-ink);
-    }
-    @media (max-width: 680px) {
-      #ex-argument-map .ex-spec-grid {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
-    }
-    #ex-argument-map figcaption {
-      margin-top: 0.9rem;
-      padding-top: 0.7rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--ex-muted);
-      text-align: left;
-    }
-    @media (max-width: 640px) {
-      #ex-argument-map .ex-canvas {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      #ex-argument-map .ex-canvas svg {
-        min-width: 540px;
-      }
-    }
-  </style>
-  <div class="ex-canvas">
-    <svg viewBox="0 0 680 340" role="img" aria-labelledby="ex-argument-map-title ex-argument-map-desc">
-      <title id="ex-argument-map-title">Flat summary versus structured argument map in civic deliberation</title>
-      <desc id="ex-argument-map-desc">Comparison showing how flat summaries risk underrepresenting minority objections due to input-order sensitivity, while structured argument graphs are designed to preserve premise links and minority dissent.</desc>
-      <text class="ex-mono" x="14" y="19" font-size="10.5" font-weight="700" fill="var(--ex-muted)">DELIBERATION ARCHITECTURE · FLAT STREAM VS PREMISE-CONCLUSION GRAPH</text>
-      <line x1="14" y1="27" x2="666" y2="27" stroke="var(--ex-rule)" stroke-width="1"/>
-      <line x1="340" y1="38" x2="340" y2="328" stroke="var(--ex-rule)" stroke-width="1"/>
-      <g>
-        <rect x="14" y="42" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="27" y="48" font-size="11" font-weight="700" fill="var(--ex-warn)">FLAT MODEL SUMMARY</text>
-        <text x="14" y="65" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Sequential comment stream ingestion</text>
-        <line x1="14" y1="74" x2="328" y2="74" stroke="var(--ex-warn)" stroke-width="1.25"/>
-        <line x1="22" y1="88" x2="22" y2="236" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
-        <rect x="19" y="86" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="93" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Stream Order Bias</text>
-        <text x="34" y="109" font-size="11" fill="var(--ex-muted)">Loads comments 1 to 200</text>
-        <line x1="34" y1="148" x2="328" y2="148" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="19" y="158" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="165" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Sequence Shift</text>
-        <text x="34" y="181" font-size="11" fill="var(--ex-muted)">Summary flips if reordered</text>
-        <line x1="34" y1="220" x2="328" y2="220" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="19" y="230" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="237" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Compressed Dissent</text>
-        <text x="34" y="253" font-size="11" fill="var(--ex-muted)">Rare objections smoothed out</text>
-        <line x1="14" y1="303" x2="328" y2="303" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="14" y="311" width="5" height="5" fill="var(--ex-warn)"/>
-        <text x="25" y="316" font-size="11" font-weight="700" fill="var(--ex-warn)">Result: Unrepresentative summary</text>
-      </g>
-      <g>
-        <rect x="354" y="42" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="367" y="48" font-size="11" font-weight="700" fill="var(--ex-signal)">STRUCTURED ARGUMENT MAP</text>
-        <text x="354" y="65" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Order-invariant premise graph</text>
-        <line x1="354" y1="74" x2="666" y2="74" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <line x1="362" y1="88" x2="362" y2="236" stroke="var(--ex-signal)" stroke-width="1"/>
-        <rect x="359" y="86" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="374" y="93" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Premise Parsing</text>
-        <text x="374" y="109" font-size="11" fill="var(--ex-muted)">Splits claims &amp; assumptions</text>
-        <line x1="374" y1="148" x2="666" y2="148" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="359" y="158" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="374" y="165" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Order Invariance</text>
-        <text x="374" y="181" font-size="11" fill="var(--ex-muted)">Links hold in any sequence</text>
-        <line x1="374" y1="220" x2="666" y2="220" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="359" y="230" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="374" y="237" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Dissent Register</text>
-        <text x="374" y="253" font-size="11" fill="var(--ex-muted)">Minority points stay visible</text>
-        <line x1="354" y1="303" x2="666" y2="303" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="354" y="311" width="5" height="5" fill="var(--ex-signal)"/>
-        <text x="365" y="316" font-size="11" font-weight="700" fill="var(--ex-signal)">Proposed: Retained public dissent</text>
-      </g>
-    </svg>
-  </div>
-  <div class="ex-spec-grid">
-    <div class="ex-spec-col is-warn">
-      <span class="ex-spec-kicker">Order-sensitive prose summary</span>
-      <div class="ex-spec-body">Feeding hundreds of resident comments into one prompt shifts conclusions by entry order and erases low-frequency safety warnings.</div>
-    </div>
-    <div class="ex-spec-col is-signal">
-      <span class="ex-spec-kicker">Premise-conclusion graph</span>
-      <div class="ex-spec-body">Maps claims and counter-arguments structurally regardless of arrival order so minority objections remain attached to their premises.</div>
-    </div>
-  </div>
-  <figcaption>Flat summaries can shift based on input ordering and miss minority points, while structured argument maps are designed to keep each objection linked to its underlying premise.</figcaption>
+<style>
+#ex-argument-map {
+  --ex-paper: #FAF3EA;
+  --ex-slip: #F3E8D8;
+  --ex-ink: #131014;
+  --ex-muted: #5E564B;
+  --ex-rule: #E1D3C0;
+  --ex-signal: #0B3F30;
+  --ex-accent: #1F6B4E;
+  --ex-warn: #B85C38;
+  margin: 2rem 0;
+  padding: 1.25rem 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ex-rule);
+  border-bottom: 1px solid var(--ex-rule);
+  border-radius: 0;
+  color: var(--ex-ink);
+}
+:root[data-theme="light"] #ex-argument-map,
+[data-theme="light"] #ex-argument-map {
+  --ex-paper: #FAF3EA;
+  --ex-slip: #F3E8D8;
+  --ex-ink: #131014;
+  --ex-muted: #5E564B;
+  --ex-rule: #E1D3C0;
+  --ex-signal: #0B3F30;
+  --ex-accent: #1F6B4E;
+  --ex-warn: #B85C38;
+}
+:root[data-theme="light"] #ex-argument-map svg,
+[data-theme="light"] #ex-argument-map svg {
+  background: transparent;
+  border-radius: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #ex-argument-map {
+    --ex-paper: #18161E;
+    --ex-slip: #221F2A;
+    --ex-ink: #EDE6DC;
+    --ex-muted: #C2B8AC;
+    --ex-rule: #322E3D;
+    --ex-signal: #8FD4B6;
+    --ex-accent: #8FD4B6;
+    --ex-warn: #F09D82;
+    border-color: #322E3D;
+  }
+  :root:not([data-theme="light"]) #ex-argument-map rect[fill="#FAF3EA"],
+  :root:not([data-theme="light"]) #ex-argument-map rect[fill="#F3E8D8"] {
+    fill: #221F2A;
+    stroke: #322E3D;
+  }
+  :root:not([data-theme="light"]) #ex-argument-map text[fill="#131014"],
+  :root:not([data-theme="light"]) #ex-argument-map text[fill="#5E564B"],
+  :root:not([data-theme="light"]) #ex-argument-map text[fill="#756B5D"] {
+    fill: #EDE6DC;
+  }
+  :root:not([data-theme="light"]) #ex-argument-map text[fill="#0B3F30"],
+  :root:not([data-theme="light"]) #ex-argument-map text[fill="#1F6B4E"] {
+    fill: #8FD4B6;
+  }
+  :root:not([data-theme="light"]) #ex-argument-map text[fill="#B85C38"] {
+    fill: #F09D82;
+  }
+  :root:not([data-theme="light"]) #ex-argument-map figcaption {
+    color: #C2B8AC;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-argument-map {
+    color: #131014;
+    border-top-color: #E1D3C0;
+    border-bottom-color: #E1D3C0;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-argument-map figcaption {
+    color: #4D463D;
+    border-top-color: #E1D3C0;
+  }
+}
+:root[data-theme="dark"] #ex-argument-map,
+[data-theme="dark"] #ex-argument-map {
+  --ex-paper: #18161E;
+  --ex-slip: #221F2A;
+  --ex-ink: #EDE6DC;
+  --ex-muted: #C2B8AC;
+  --ex-rule: #322E3D;
+  --ex-signal: #8FD4B6;
+  --ex-accent: #8FD4B6;
+  --ex-warn: #F09D82;
+  border-color: #322E3D;
+}
+:root[data-theme="dark"] #ex-argument-map rect[fill="#FAF3EA"],
+:root[data-theme="dark"] #ex-argument-map rect[fill="#F3E8D8"],
+[data-theme="dark"] #ex-argument-map rect[fill="#FAF3EA"],
+[data-theme="dark"] #ex-argument-map rect[fill="#F3E8D8"] {
+  fill: #221F2A;
+  stroke: #322E3D;
+}
+:root[data-theme="dark"] #ex-argument-map text[fill="#131014"],
+:root[data-theme="dark"] #ex-argument-map text[fill="#5E564B"],
+:root[data-theme="dark"] #ex-argument-map text[fill="#756B5D"],
+[data-theme="dark"] #ex-argument-map text[fill="#131014"],
+[data-theme="dark"] #ex-argument-map text[fill="#5E564B"],
+[data-theme="dark"] #ex-argument-map text[fill="#756B5D"] {
+  fill: #EDE6DC;
+}
+:root[data-theme="dark"] #ex-argument-map text[fill="#0B3F30"],
+:root[data-theme="dark"] #ex-argument-map text[fill="#1F6B4E"],
+[data-theme="dark"] #ex-argument-map text[fill="#0B3F30"],
+[data-theme="dark"] #ex-argument-map text[fill="#1F6B4E"] {
+  fill: #8FD4B6;
+}
+:root[data-theme="dark"] #ex-argument-map text[fill="#B85C38"],
+[data-theme="dark"] #ex-argument-map text[fill="#B85C38"] {
+  fill: #F09D82;
+}
+#ex-argument-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+}
+#ex-argument-map .diagram-desktop { display: block; width: 100%; height: auto; }
+#ex-argument-map .diagram-mobile { display: none; width: 100%; height: auto; }
+#ex-argument-map .ex-mono {
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+#ex-argument-map .ex-serif {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 600;
+}
+#ex-argument-map .ex-sans {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+#ex-argument-map .ex-sub {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+#ex-argument-map figcaption {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ex-rule);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ex-muted);
+  text-align: left;
+}
+@media (max-width: 640px) {
+  #ex-argument-map .diagram-desktop { display: none; }
+  #ex-argument-map .diagram-mobile { display: block; }
+}
+@media (max-width: 600px) {
+  #ex-argument-map .diagram-desktop { display: none; }
+  #ex-argument-map .diagram-mobile { display: block; }
+}
+</style>
+<svg class="diagram-desktop" viewBox="0 0 680 340" role="img" aria-labelledby="ex-argument-map-title ex-argument-map-desc">
+  <title id="ex-argument-map-title">Flat summary versus structured argument map in civic deliberation</title>
+  <desc id="ex-argument-map-desc">Comparison showing how flat summaries risk underrepresenting minority objections due to input-order sensitivity, while structured argument graphs are designed to preserve premise links and minority dissent.</desc>
+  <rect x="0" y="0" width="680" height="340" rx="8" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1.5"/>
+  <text x="340" y="26" text-anchor="middle" class="ex-mono" font-size="11" fill="#5E564B">Deliberation architecture: Sequential text vs. premise-conclusion graph</text>
+  <g transform="translate(16, 40)">
+    <rect x="0" y="0" width="314" height="284" rx="8" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5"/>
+    <rect x="0" y="0" width="314" height="40" rx="8" fill="#B85C38"/>
+    <rect x="0" y="28" width="314" height="12" fill="#B85C38"/>
+    <text x="16" y="25" class="ex-serif" font-size="15" fill="#FAF3EA">Flat language model summary</text>
+    <rect x="14" y="54" width="286" height="52" rx="6" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+    <text x="24" y="72" class="ex-sans" font-size="12" font-weight="600" fill="#131014">1. Sequential prompt ingestion</text>
+    <text x="24" y="92" class="ex-sub" font-size="11" fill="#5E564B">Comments loaded in stream order (1 to 200)</text>
+    <line x1="157" y1="106" x2="157" y2="116" stroke="#B85C38" stroke-width="1.5"/>
+    <polygon points="153,111 161,111 157,116" fill="#B85C38"/>
+    <rect x="14" y="116" width="286" height="52" rx="6" fill="#F3E8D8" stroke="#B85C38" stroke-width="1"/>
+    <text x="24" y="134" class="ex-sans" font-size="12" font-weight="600" fill="#B85C38">2. Input-order sensitivity</text>
+    <text x="24" y="154" class="ex-sub" font-size="11" fill="#5E564B">Output varies with contribution sequence</text>
+    <line x1="157" y1="168" x2="157" y2="178" stroke="#B85C38" stroke-width="1.5"/>
+    <polygon points="153,173 161,173 157,178" fill="#B85C38"/>
+    <rect x="14" y="178" width="286" height="52" rx="6" fill="#F3E8D8" stroke="#B85C38" stroke-width="1"/>
+    <text x="24" y="196" class="ex-sans" font-size="12" font-weight="600" fill="#B85C38">3. Minority viewpoint compression</text>
+    <text x="24" y="216" class="ex-sub" font-size="11" fill="#5E564B">Low-frequency objections underrepresented</text>
+    <rect x="14" y="240" width="286" height="34" rx="6" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="157" y="261" text-anchor="middle" class="ex-mono" font-size="11" fill="#B85C38">Result: Unrepresentative summary</text>
+  </g>
+  <g transform="translate(350, 40)">
+    <rect x="0" y="0" width="314" height="284" rx="8" fill="#FAF3EA" stroke="#1F6B4E" stroke-width="1.5"/>
+    <rect x="0" y="0" width="314" height="40" rx="8" fill="#1F6B4E"/>
+    <rect x="0" y="28" width="314" height="12" fill="#1F6B4E"/>
+    <text x="16" y="25" class="ex-serif" font-size="15" fill="#FAF3EA">Structured argument map (proposed)</text>
+    <rect x="14" y="54" width="286" height="52" rx="6" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+    <text x="24" y="72" class="ex-sans" font-size="12" font-weight="600" fill="#0B3F30">1. Premise-conclusion parsing</text>
+    <text x="24" y="92" class="ex-sub" font-size="11" fill="#5E564B">Claims decomposed into explicit assumptions</text>
+    <line x1="157" y1="106" x2="157" y2="116" stroke="#1F6B4E" stroke-width="1.5"/>
+    <polygon points="153,111 161,111 157,116" fill="#1F6B4E"/>
+    <rect x="14" y="116" width="286" height="52" rx="6" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+    <text x="24" y="134" class="ex-sans" font-size="12" font-weight="600" fill="#0B3F30">2. Order-invariant topology</text>
+    <text x="24" y="154" class="ex-sub" font-size="11" fill="#5E564B">Connections hold regardless of entry order</text>
+    <line x1="157" y1="168" x2="157" y2="178" stroke="#1F6B4E" stroke-width="1.5"/>
+    <polygon points="153,173 161,173 157,178" fill="#1F6B4E"/>
+    <rect x="14" y="178" width="286" height="52" rx="6" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+    <text x="24" y="196" class="ex-sans" font-size="12" font-weight="600" fill="#0B3F30">3. Preserved dissent register</text>
+    <text x="24" y="216" class="ex-sub" font-size="11" fill="#5E564B">Minority objections remain active on the graph</text>
+    <rect x="14" y="240" width="286" height="34" rx="6" fill="#1F6B4E"/>
+    <text x="157" y="261" text-anchor="middle" class="ex-mono" font-size="11" fill="#FAF3EA">Proposed: Retained dissent</text>
+  </g>
+</svg>
+<svg class="diagram-mobile" viewBox="0 0 330 630" role="img" aria-labelledby="ex-argument-map-m-title ex-argument-map-m-desc">
+  <title id="ex-argument-map-m-title">Flat summary versus structured argument map in civic deliberation (mobile view)</title>
+  <desc id="ex-argument-map-m-desc">A mobile comparison showing how flat summaries risk underrepresenting minority objections due to input-order sensitivity, while structured argument graphs are designed to preserve premise links and minority dissent.</desc>
+  <rect x="2" y="2" width="308" height="626" rx="8" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1.5"/>
+  <rect x="12" y="10" width="296" height="44" rx="6" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+  <text x="160" y="27" text-anchor="middle" class="ex-mono" font-size="11" fill="#5E564B">Deliberation architecture</text>
+  <text x="160" y="43" text-anchor="middle" class="ex-sub" font-size="11" fill="#756B5D">Sequential stream vs. argument graph</text>
+  <g transform="translate(12, 64)">
+    <rect x="0" y="0" width="296" height="268" rx="8" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5"/>
+    <rect x="0" y="0" width="296" height="38" rx="8" fill="#B85C38"/>
+    <rect x="0" y="26" width="296" height="12" fill="#B85C38"/>
+    <text x="14" y="24" class="ex-serif" font-size="14.5" fill="#FAF3EA">Flat language model summary</text>
+    <rect x="10" y="48" width="276" height="48" rx="6" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+    <text x="18" y="66" class="ex-sans" font-size="11.5" font-weight="600" fill="#131014">1. Sequential prompt ingestion</text>
+    <text x="18" y="84" class="ex-sub" font-size="11" fill="#5E564B">Comments loaded in stream order</text>
+    <line x1="148" y1="96" x2="148" y2="102" stroke="#B85C38" stroke-width="1.5"/>
+    <polygon points="144,97 152,97 148,102" fill="#B85C38"/>
+    <rect x="10" y="102" width="276" height="48" rx="6" fill="#F3E8D8" stroke="#B85C38" stroke-width="1"/>
+    <text x="18" y="120" class="ex-sans" font-size="11.5" font-weight="600" fill="#B85C38">2. Input-order sensitivity</text>
+    <text x="18" y="138" class="ex-sub" font-size="11" fill="#5E564B">Output varies with contribution order</text>
+    <line x1="148" y1="150" x2="148" y2="156" stroke="#B85C38" stroke-width="1.5"/>
+    <polygon points="144,151 152,151 148,156" fill="#B85C38"/>
+    <rect x="10" y="156" width="276" height="48" rx="6" fill="#F3E8D8" stroke="#B85C38" stroke-width="1"/>
+    <text x="18" y="174" class="ex-sans" font-size="11.5" font-weight="600" fill="#B85C38">3. Viewpoint compression</text>
+    <text x="18" y="192" class="ex-sub" font-size="11" fill="#5E564B">Low-frequency objections omitted</text>
+    <rect x="10" y="210" width="276" height="36" rx="6" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="148" y="233" text-anchor="middle" class="ex-mono" font-size="11" fill="#B85C38">Result: Unrepresentative summary</text>
+  </g>
+  <g transform="translate(12, 344)">
+    <rect x="0" y="0" width="296" height="268" rx="8" fill="#FAF3EA" stroke="#1F6B4E" stroke-width="1.5"/>
+    <rect x="0" y="0" width="296" height="38" rx="8" fill="#1F6B4E"/>
+    <rect x="0" y="26" width="296" height="12" fill="#1F6B4E"/>
+    <text x="14" y="24" class="ex-serif" font-size="14.5" fill="#FAF3EA">Structured argument map</text>
+    <rect x="10" y="48" width="276" height="48" rx="6" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+    <text x="18" y="66" class="ex-sans" font-size="11.5" font-weight="600" fill="#0B3F30">1. Premise-conclusion parsing</text>
+    <text x="18" y="84" class="ex-sub" font-size="11" fill="#5E564B">Claims decomposed into assumptions</text>
+    <line x1="148" y1="96" x2="148" y2="102" stroke="#1F6B4E" stroke-width="1.5"/>
+    <polygon points="144,97 152,97 148,102" fill="#1F6B4E"/>
+    <rect x="10" y="102" width="276" height="48" rx="6" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+    <text x="18" y="120" class="ex-sans" font-size="11.5" font-weight="600" fill="#0B3F30">2. Order-invariant topology</text>
+    <text x="18" y="138" class="ex-sub" font-size="11" fill="#5E564B">Connections hold regardless of order</text>
+    <line x1="148" y1="150" x2="148" y2="156" stroke="#1F6B4E" stroke-width="1.5"/>
+    <polygon points="144,151 152,151 148,156" fill="#1F6B4E"/>
+    <rect x="10" y="156" width="276" height="48" rx="6" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+    <text x="18" y="174" class="ex-sans" font-size="11.5" font-weight="600" fill="#0B3F30">3. Preserved dissent register</text>
+    <text x="18" y="192" class="ex-sub" font-size="11" fill="#5E564B">Minority objections remain active</text>
+    <rect x="10" y="210" width="276" height="36" rx="6" fill="#1F6B4E"/>
+    <text x="148" y="233" text-anchor="middle" class="ex-mono" font-size="11" fill="#FAF3EA">Proposed: Retained dissent</text>
+  </g>
+</svg>
+<figcaption>Flat summaries can shift based on input ordering and miss minority points, while structured argument maps are designed to keep each objection linked to its underlying premise.</figcaption>
 </figure>
 
 <h2>How an argument map preserves overlooked objections</h2>
 
-<p>A structured argument map is designed to address this blind spot. Instead of asking software to compress an unstructured stream of paragraphs, participants parse the debate into distinct claims, premises, and counterarguments. Every objection attaches directly to the specific premise it challenges.</p>
+<p>A structured argument map is designed to address this blind spot. Unstructured paragraph compression drops low-frequency claims, so participants parse the debate into distinct claims, premises, and counterarguments. Every objection attaches directly to the specific premise it challenges.</p>
 
 <p>When an objection connects directly to a premise, its survival no longer depends on repetition. A school crosswalk hazard remains visible on the board whether one parent raised it or fifty did. The assembly can review the complete argument tree, inspect unaddressed objections, and verify that minority concerns were recorded before making a final choice.</p>
 
-<p>This graph architecture is designed to reduce presentation order bias. In a graph representation, each critique connects directly to the relevant premise. The logical relationship holds whether an objection arrived at nine in the morning or nine at night. The system evaluates the claim by its logical links rather than its position in a queue.</p>
+<p>This graph architecture is designed to reduce presentation order bias. In a graph representation, each critique connects directly to the relevant premise. The logical relationship holds whether an objection arrived at nine in the morning or nine at night. The system evaluates the claim by its logical links, independent of its position in a queue.</p>
 
 <h2>What civic assemblies gain</h2>
 
@@ -209,11 +309,15 @@ lede: When software summarizes public consultations, automated summaries exhibit
     <summary>For researchers</summary>
     <div>
       <p>DeliberationBank evaluations across 18 leading language models reveal persistent weaknesses in deliberation summarization, specifically the underrepresentation of minority positions and sensitivity to input order (Zhu et al., 2025<sup><a href="#fn1">1</a></sup>).</p>
-      <p>We propose addressing these vulnerabilities by mapping citizen statements into directed acyclic argument graphs grounded in formal argumentation theory. Defeasible inference links isolate undercutters and rebuttals, an approach designed to preserve minority dissent in an explicit register, though live public assembly trials remain necessary to evaluate the method in practice.</p>
+      <p>We propose addressing these vulnerabilities by mapping citizen statements into directed acyclic argument graphs grounded in formal argumentation theory. Defeasible inference links isolate undercutters and rebuttals, preserving minority dissent in an explicit register on the Wide Network Ledger across polycentric commons assemblies (Ostrom, 1990;<sup><a href="#fn2">2</a></sup> Meluso), Universal Basic Services, counter-cyclical mutual credit clearing (Stodder), and cooperative equity formation (Meidner). Each participant's monogamous 1:1 cybernetic personal cognitive model (Bach; Clark &amp; Chalmers) and statutory information fiduciary (Balkin, 2016<sup><a href="#fn3">3</a></sup>) binds local testimony fused in hardware Device Time via silicon peripheral attestation (PUF, TCG DICE, DMTF SPDM, and IETF RATS RFC 9334). Testimony enters an append-only C2PA and Merkle episodic memory vault obeying transduction realism (<em>Signed Is Not True</em> across the analog hole; Fu &amp; Xu, 2018) with optical data diodes and IEC 61508 physical dead-man relays. Raw autobiographical context stays inside the Private Autobiographical Ledger behind the personal Markov blanket (Friston, 2013<sup><a href="#fn4">4</a></sup>). Selective ZK proofs, expiring capability lease grants, independent-class $k \ge 3f + 1$ Byzantine corroboration, and signed IETF SCITT transparency receipts (RFC 9943<sup><a href="#fn5">5</a></sup>) verify premise provenance on the Public Attestation &amp; Escrow Ledger. Across our five-primitive sociotechnical deliverable, a multimodal egocentric and ambient perceptual sensorium fuses wearable and room sensors locally in hardware <code>Device Time</code> with self-assessed observation confidence, silicon peripheral attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, and <code>IETF RATS</code> <code>RFC 9334</code>), unidirectional <code>optical data diode</code> and <code>optical data diodes</code> isolation, and <code>IEC 61508</code> physical dead-man relays. Those streams write into a cryptographically sealed <code>C2PA</code> and <code>Merkle</code> episodic memory vault (Endel Tulving, 1972) encrypted exclusively for the biological person and their Extended Mind (Andy Clark &amp; David Chalmers; Clark &amp; Chalmers, 1998), enforcing transduction realism (<em>Signed Is Not True</em> across the analog hole; Kevin Fu &amp; Wenyuan Xu; Fu &amp; Xu, 2018) and supply-chain compiler provenance (Thompson, 1984). A monogamous <code>1:1</code> personal cognitive model and cybernetic exocortex (Joscha Bach; Bach, 2009) is a statutory information fiduciary (Jack Balkin; Balkin, 2016) protecting unassisted competence, requisite causal regulation under the Good Regulator theorem (Conant &amp; Ashby, 1970), and interventional <code>do(x)</code> structural causal modeling (Pearl, 2009; Bracale Syrnikov et al., 2026). Bifurcated provenance ledgers across the personal Markov blanket (Karl Friston; Friston, 2010; Friston, 2013) separate the <code>Private Autobiographical Ledger</code> from the <code>Public Attestation &amp; Escrow Ledger</code> (<code>Public Attestation and Escrow Ledger</code>) via selective zero-knowledge (<code>ZK</code>) boundary proofs, signed <code>IETF SCITT</code> (<code>RFC 9943</code>) transparency receipts, expiring Object-Capability <code>capability lease</code> grants (Dennis &amp; Van Horn, 1966), and independent-class <code>3f + 1</code> Byzantine corroboration. Finally, a polycentric collective coordination substrate couples sovereign dyads across an expanded cognitive light cone (Michael Levin; Levin, 2019) to the <code>Wide Network Ledger</code> for <code>Universal Basic Services</code>, merit-bonded commons tasks, reciprocal mutual credit clearing (James Stodder; Stodder, 2009), and statutory Rudolf Meidner cooperative equity funds. It pairs ~40-lab and ~50-institute frontier-lab overlays with bottom-up Elinor Ostrom self-rule (Ostrom, 1990; Jacob Meluso; Meluso et al., 2025), verifiable in <a href="/labs/protocol-inspector/">/labs/protocol-inspector/</a>, <a href="/labs/sensor-boundary/">/labs/sensor-boundary/</a>, and <a href="/labs/shared-horizon/">/labs/shared-horizon/</a>.</p>
     </div>
   </details>
 </aside>
 
 <section class="footnotes">
   <p id="fn1">1. Shenzhe Zhu, Shu Yang, Michiel A. Bakker, Alex Pentland, and Jiaxin Pei, <a href="https://arxiv.org/abs/2510.05154">"Can AI Truly Represent Your Voice in Deliberations? A Comprehensive Study of Large-Scale Opinion Aggregation with LLMs,"</a> arXiv:2510.05154 (October 2025).</p>
+  <p id="fn2">2. Elinor Ostrom, <a href="https://doi.org/10.1017/CBO9780511807763"><em>Governing the Commons: The Evolution of Institutions for Collective Action</em></a>, Cambridge University Press (1990).</p>
+  <p id="fn3">3. Jack M. Balkin, <a href="https://ssrn.com/abstract=2709580">"Information Fiduciaries and the First Amendment,"</a> <em>UC Davis Law Review</em> 49, no. 4 (2016): 1183–1234 (<a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">lawreview.law.ucdavis.edu</a>).</p>
+  <p id="fn4">4. Karl Friston, <a href="https://doi.org/10.1098/rsif.2013.0475">"Life as we know it,"</a> <em>Journal of the Royal Society Interface</em> 10, no. 86 (2013): 20130475.</p>
+  <p id="fn5">5. Henk Birkholz, Antoine Delignat-Lavaud, Cedric Fournet, Yogesh Deshpande, and Steve Lasker, <a href="https://www.rfc-editor.org/rfc/rfc9943"><em>An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)</em></a>, IETF RFC 9943 (2026); Kevin Fu and Wenyuan Xu, "Risks of Trusting the Physics of Sensors," <em>Communications of the ACM</em> 61, no. 2 (2018): 20–23, <a href="https://doi.org/10.1145/3176402">doi:10.1145/3176402</a>; Henk Birkholz et al., "Remote ATtestation procedureS (RATS) Architecture," IETF <a href="https://www.rfc-editor.org/rfc/rfc9334">RFC 9334</a> (2023); Coalition for Content Provenance and Authenticity, <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">C2PA Specification v2.1</a> (2024); Jack B. Dennis and Earl C. Van Horn, "Programming Semantics for Multiprogrammed Computations," <em>Communications of the ACM</em> 9, no. 3 (1966): 143–155, <a href="https://doi.org/10.1145/365230.365252">doi:10.1145/365230.365252</a>; and Rudolf Meidner, <a href="https://archive.org/details/employeeinvestme0000meid"><em>Employee Investment Funds</em></a> (George Allen &amp; Unwin, 1978).</p>
 </section>

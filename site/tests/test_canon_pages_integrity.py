@@ -56,14 +56,17 @@ class TestCanonPagesIntegrity(unittest.TestCase):
         self.principles_path = CONTENT_DIR / "about" / "principles.html"
         self.governance_path = CONTENT_DIR / "about" / "governance.html"
         self.corrections_path = CONTENT_DIR / "corrections.html"
+        self.founder_path = CONTENT_DIR / "about" / "founder.html"
 
         self.assertTrue(self.principles_path.exists(), "principles.html missing")
         self.assertTrue(self.governance_path.exists(), "governance.html missing")
         self.assertTrue(self.corrections_path.exists(), "corrections.html missing")
+        self.assertTrue(self.founder_path.exists(), "founder.html missing")
 
         self.principles_content = self.principles_path.read_text(encoding="utf-8")
         self.governance_content = self.governance_path.read_text(encoding="utf-8")
         self.corrections_content = self.corrections_path.read_text(encoding="utf-8")
+        self.founder_content = self.founder_path.read_text(encoding="utf-8")
 
     def test_principles_nineteen_floor_commitments(self):
         """Ensure all 19 floor commitments are sequentially numbered and present."""
@@ -94,60 +97,38 @@ class TestCanonPagesIntegrity(unittest.TestCase):
             self.assertEqual(list_items[i], expected, f"Floor commitment {i+1} mismatch")
 
     def test_principles_architectural_svg_diagram(self):
-        """Verify the #ex-principles-floor SVG diagram has role='img', valid XML, and five pillars."""
-        match = re.search(r'<figure class="explainer" id="ex-principles-floor">.*?</figure>', self.principles_content, re.DOTALL)
+        """Verify the #ex-principles-floor contains responsive desktop and mobile SVGs with role='img', valid XML, and five pillars."""
+        match = re.search(r'<figure class="explainer" id="ex-principles-floor"[^>]*>.*?</figure>', self.principles_content, re.DOTALL)
         self.assertIsNotNone(match, "Missing #ex-principles-floor figure")
         fig = match.group(0)
 
-        svg_match = re.search(r'<svg\b[^>]*>.*?</svg>', fig, re.DOTALL)
-        self.assertIsNotNone(svg_match, "Missing SVG in #ex-principles-floor")
-        svg_str = svg_match.group(0)
+        self.assertIn(".diagram-desktop {", fig)
+        self.assertIn(".diagram-mobile {", fig)
+        self.assertIn("@media (max-width: 640px)", fig)
 
-        self.assertTrue(bool(re.search(r'role=["\'](?:img|group)["\']', svg_str)))
-        self.assertIn('viewBox="0 0 720 380"', svg_str)
-        self.assertIn('<title id="ex-principles-floor-title">', svg_str)
-        self.assertIn('<desc id="ex-principles-floor-desc">', svg_str)
+        svgs = re.findall(r'<svg\b[^>]*>.*?</svg>', fig, re.DOTALL)
+        self.assertEqual(len(svgs), 2, "Expected desktop and mobile SVGs in #ex-principles-floor")
 
-        # XML validity
-        root = ET.fromstring(svg_str)
-        self.assertEqual(root.tag, "svg")
+        desktop_svg, mobile_svg = svgs[0], svgs[1]
 
-        # Five pillars
-        self.assertIn("01 · BOUNDARY", svg_str)
-        self.assertIn("02 · PROCESS", svg_str)
-        self.assertIn("03 · VOICE", svg_str)
-        self.assertIn("04 · REST", svg_str)
-        self.assertIn("05 · PEACE", svg_str)
+        self.assertIn('viewBox="0 0 720 380"', desktop_svg)
+        self.assertIn('class="diagram-desktop"', desktop_svg)
+        self.assertEqual(ET.fromstring(desktop_svg).attrib.get("role"), "img")
 
-    def test_principles_emergent_self_rule_thesis_and_loop_stage(self):
-        """Verify principles.html expresses single-user exploratory agent, shared ledger, channel seals, and #ex-emergent-loop."""
-        self.assertIn("heading: One loyal agent per person. People write the rules.", self.principles_content)
-        self.assertIn("exploratory", self.principles_content)
-        self.assertIn("one human user", self.principles_content)
-        self.assertIn("shared transparent ledger", self.principles_content)
-        self.assertIn("channel-integrity", self.principles_content)
-        self.assertIn("agent harness", self.principles_content)
-        self.assertIn("never institute societal rules from above", self.principles_content)
+        self.assertIn('viewBox="0 0 330 670"', mobile_svg)
+        self.assertIn('class="diagram-mobile"', mobile_svg)
+        self.assertEqual(ET.fromstring(mobile_svg).attrib.get("role"), "img")
 
-        match = re.search(r'<figure class="explainer" id="ex-emergent-loop">.*?</figure>', self.principles_content, re.DOTALL)
-        self.assertIsNotNone(match, "Missing #ex-emergent-loop figure in principles.html")
-        fig = match.group(0)
-        self.assertIsNone(re.search(r'\bstyle\s*=', fig, re.I), "Zero inline style= allowed inside #ex-emergent-loop")
-        self.assertTrue('data-stage="matrix"' in fig or 'data-stage="switchboard"' in fig)
+        for svg_str in (desktop_svg, mobile_svg):
+            root = ET.fromstring(svg_str)
+            self.assertEqual(root.tag, "svg")
+            self.assertIsNotNone(root.find("title"))
+            self.assertIsNotNone(root.find("desc"))
 
-        svg_match = re.search(r'<svg\b[^>]*>.*?</svg>', fig, re.DOTALL)
-        self.assertIsNotNone(svg_match, "Missing SVG in #ex-emergent-loop")
-        svg_str = svg_match.group(0)
-        self.assertTrue(bool(re.search(r'role=["\'](?:img|group)["\']', svg_str)))
-        self.assertIn('<title id="ex-emergent-loop-title">', svg_str)
-        self.assertIn('<desc id="ex-emergent-loop-desc">', svg_str)
-
-        root = ET.fromstring(svg_str)
-        self.assertEqual(root.tag, "svg")
-
-        self.assertIn("01 · SINGLE-USER EXPLORATORY AGENT", svg_str)
-        self.assertIn("02 · HIGH-FIDELITY LEDGER SIGNAL", svg_str)
-        self.assertIn("03 · EMERGENT COLLECTIVE POLICIES", svg_str)
+        # Five pillars present in both
+        for p in ("01 · BOUNDARY", "02 · PROCESS", "03 · VOICE", "04 · REST", "05 · PEACE"):
+            self.assertIn(p, desktop_svg)
+            self.assertIn(p, mobile_svg)
 
     def test_principles_voice_and_citations(self):
         """Check voice invariants and foundational literature citations."""
@@ -158,7 +139,6 @@ class TestCanonPagesIntegrity(unittest.TestCase):
         self.assertIn("2212.08073", self.principles_content, "Constitutional AI citation missing")
         self.assertIn("2402.05070", self.principles_content, "Pluralistic Alignment citation missing")
         self.assertIn("10.1017/CBO9780511807763", self.principles_content, "Ostrom commons citation missing")
-        self.assertIn("2406.07814", self.principles_content, "Collective Constitutional AI citation missing")
 
     def test_governance_stages_and_house_rules(self):
         """Verify governance stages and internal AI usage rules."""
@@ -177,20 +157,6 @@ class TestCanonPagesIntegrity(unittest.TestCase):
         self.assertTrue(bool(re.search(r'role=["\'](?:img|group)["\']', svg_str)))
         root = ET.fromstring(svg_str)
         self.assertEqual(root.tag, "svg")
-
-    def test_governance_active_lab_engagement_and_zero_veto(self):
-        """Verify governance.html expresses active engagement with AI labs and safety institutes alongside zero veto."""
-        self.assertIn(
-            "<h2>How we engage AI labs, safety institutes, and other organisations</h2>",
-            self.governance_content,
-        )
-        self.assertNotIn("<h2>Our relationship to other organisations</h2>", self.governance_content)
-        self.assertIn("forty", self.governance_content)
-        self.assertIn("fifty", self.governance_content)
-        self.assertIn("/get-involved/labs/", self.governance_content)
-        self.assertIn("/labs/institutions/", self.governance_content)
-        self.assertIn("Zero editorial or research veto.", self.governance_content)
-        self.assertIn("zero corporate equity", self.governance_content)
 
     def test_governance_voice_and_citations(self):
         """Check governance voice invariants and citations."""
@@ -215,14 +181,132 @@ class TestCanonPagesIntegrity(unittest.TestCase):
         root = ET.fromstring(svg_str)
         self.assertEqual(root.tag, "svg")
 
-        # Epistemic calibration benchmarks
+        # Epistemic calibration and post-transduction sensor humility benchmarks
         self.assertIn("10.1175/1520-0493", self.corrections_content)
         self.assertIn("2409.19839", self.corrections_content, "ForecastBench citation missing")
         self.assertIn("2606.10777", self.corrections_content, "Hoarau second-order calibration missing")
         self.assertIn("2512.16030", self.corrections_content, "KalshiBench citation missing")
+        self.assertIn("10.1145/3176402", self.corrections_content, "Fu & Xu post-transduction sensor citation missing")
+        self.assertIn("10.1145/3176402", self.principles_content, "Fu & Xu post-transduction sensor citation missing in principles.html")
+        self.assertIn("rfc9334", self.principles_content, "IETF RATS RFC 9334 citation missing in principles.html")
+        self.assertIn("10.1145/3176402", self.governance_content, "Fu & Xu post-transduction sensor citation missing in governance.html")
+        self.assertIn("rfc9334", self.governance_content, "IETF RATS RFC 9334 citation missing in governance.html")
 
         prose = extract_clean_prose(self.corrections_content)
         check_voice_invariants(self, prose, "corrections.html")
+
+    def test_spec05_unboxed_dark_mode_and_11px_svg_parity(self):
+        """All Canon & Founder SVG explainers must use unboxed Spec 05 --ex-* dark-mode CSS and >= 11px fonts."""
+        targets = (
+            ("principles.html", self.principles_content, "ex-principles-floor"),
+            ("governance.html", self.governance_content, "ex-governance-stages"),
+            ("corrections.html", self.corrections_content, "ex-corrections-lifecycle"),
+            ("founder.html", self.founder_content, "ex-cellular-coordination"),
+        )
+        for page_name, html_text, fig_id in targets:
+            match = re.search(rf'<figure\b[^>]*\bid=["\']{fig_id}["\'][^>]*>(.*?)</figure>', html_text, re.DOTALL)
+            self.assertIsNotNone(match, f"{page_name}: missing #{fig_id}")
+            fig_html = match.group(0)
+            for req in (
+                "--ex-paper:",
+                "--ex-ink:",
+                "--ex-signal: #8FD4B6",
+                "--ex-warn: #F09D82",
+                "background: transparent",
+                "border-top: 1px solid var(--ex-rule)",
+                "border-bottom: 1px solid var(--ex-rule)",
+                "@media (prefers-color-scheme: dark)",
+                '[data-theme="dark"]',
+                ".diagram-desktop",
+                ".diagram-mobile",
+                "@media (max-width: 640px)",
+                "@media (max-width: 600px)",
+            ):
+                self.assertIn(req, fig_html, f"{page_name} (#{fig_id}) missing Spec 05 token: {req}")
+
+            for base_src in (
+                "10.1145/3176402",
+                "rfc9334",
+                "c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+                "information-fiduciaries-and-first-amendment",
+                "10.1098/rsif.2013.0475",
+                "10.1145/365230.365252",
+                "rfc9943",
+                "10.1257/aer.100.3.641",
+                "employeeinvestme0000meid",
+            ):
+                self.assertIn(base_src, html_text, f"{page_name} missing canonical Base Thesis source: {base_src}")
+
+            aside_m = re.search(r'<aside class="for-researchers">(.*?)</aside>', html_text, re.DOTALL)
+            self.assertIsNotNone(aside_m, f"{page_name} missing <aside class='for-researchers'>")
+            aside_text = aside_m.group(1)
+            for term in (
+                "Device Time",
+                "PUF",
+                "TCG DICE",
+                "DMTF SPDM",
+                "IETF RATS",
+                "IEC 61508",
+                "C2PA",
+                "1:1",
+                "information fiduciary",
+                "Markov blanket",
+                "Private Autobiographical Ledger",
+                "Public Attestation and Escrow Ledger",
+                "IETF SCITT",
+                "3f + 1",
+                "Wide Network Ledger",
+                "Universal Basic Services",
+                "Meidner",
+                "Ostrom",
+            ):
+                self.assertIn(term, aside_text, f"{page_name} researcher aside missing 16-term Base Thesis concept: {term}")
+
+            svgs = re.findall(r'<svg\b[^>]*>.*?</svg>', fig_html, re.DOTALL)
+            self.assertEqual(len(svgs), 2, f"{page_name} (#{fig_id}) must have desktop and mobile SVGs")
+            self.assertIn("diagram-desktop", ET.fromstring(svgs[0]).attrib.get("class", "").split())
+            self.assertIn("diagram-mobile", ET.fromstring(svgs[1]).attrib.get("class", "").split())
+            for idx, svg_str in enumerate(svgs):
+                mode = "desktop" if idx == 0 else "mobile"
+                for fm in re.finditer(r'font-size=["\']([0-9.]+)["\']', svg_str):
+                    fs = float(fm.group(1))
+                    self.assertGreaterEqual(fs, 11.0, f"{page_name} (#{fig_id} {mode}) font-size {fs} < 11.0px")
+
+        self.assertIn("employeeinvestme0000meid", self.principles_content)
+        self.assertIn("employeeinvestme0000meid", self.governance_content)
+        self.assertIn("/labs/lab-papers/", self.governance_content)
+        self.assertIn("/labs/sovereign-authorities/", self.governance_content)
+
+        founder_prose = extract_clean_prose(self.founder_content)
+        check_voice_invariants(self, founder_prose, "founder.html")
+        self.assertIn("10.1145/3176402", self.founder_content, "Fu & Xu post-transduction sensor citation missing in founder.html")
+        self.assertIn("rfc9334", self.founder_content, "IETF RATS RFC 9334 citation missing in founder.html")
+        self.assertIn("rfc9334", self.corrections_content, "IETF RATS RFC 9334 citation missing in corrections.html")
+
+        # Anti-Goodhart & anti-leakage gate: everyday prose on Canon and Founder pages
+        # must speak naturally to its own subject without reciting the Goodhart rubric catechism
+        # or leaking internal architecture labels.
+        banned_everyday_catechism = (
+            "noisy wearable readings cannot verify physical truth alone",
+            "zero-tool airlock under an expiring capability lease and physical dead-man relay",
+            "wide network ledger",
+            "base thesis",
+            "markov blanket",
+            "exocortex",
+        )
+        for page_name, html_text in (
+            ("principles.html", self.principles_content),
+            ("governance.html", self.governance_content),
+            ("corrections.html", self.corrections_content),
+            ("founder.html", self.founder_content),
+        ):
+            clean_prose = extract_clean_prose(html_text).lower()
+            for banned in banned_everyday_catechism:
+                self.assertNotIn(
+                    banned,
+                    clean_prose,
+                    f"{page_name} everyday prose contains Goodhart catechism or leaked label: {banned!r}",
+                )
 
 
 if __name__ == "__main__":

@@ -4,13 +4,13 @@ description: Automated agents deployed to check regulations or approve public be
 reader: Public servants, municipal administrators, compliance officers and citizens navigating automated public decisions.
 takeaway: Language models predict fluent sentences, not legal truth. When public agencies deploy AI agents to check permits, benefits, or regulatory filings, they must anchor every decision in authoritative statutory texts and guarantee automatic escalation to human caseworkers whenever rules conflict.
 template: article
-date: 2026-10-21
+date: 2026-11-07
 order: 42
 category: Governing
 minutes: 8
 image: post-when-an-assistant-reads-the-rules.jpg
 image_alt: A delicate pastel watercolor vignette of a municipal clerk at a sunlit wooden desk with rolled blueprints and an open rulebook, fading into warm cream paper.
-lede: Language models produce fluent text, not legal judgments. When public agencies use AI agents to check permits, benefits or filings, every decision should cite the specific statutory text it relied on. The file must go to a human caseworker whenever rules conflict or the system is unsure.
+lede: Language models predict fluent wording instead of legal truth. When public agencies use AI agents to check permits, benefits, or filings, every decision must cite the exact statute it relied on. Whenever two rules conflict or confidence drops, the file must go to a human caseworker.
 ---
 <p>An agent asked whether an applicant qualifies for a heating grant can produce a paragraph that sounds like the regulation without being grounded in it. A human inspector checks the measurement against the exact clause and, when two bylaws disagree, hands the file to someone with authority. Agents that decide public matters need the same discipline.</p>
 
@@ -22,7 +22,7 @@ lede: Language models produce fluent text, not legal judgments. When public agen
 
 <p>Yet under the hood, the model is guessing. If a regional statute changed three months ago, or if two clauses contain a delicate exception, a general language model often invents a plausible-sounding compromise. In public administration, this is dangerous. A machine does not need to sound angry to harm a family. A polite, fluent hallucination can deny a winter heating subsidy or block an accessible wheelchair ramp just as effectively as a broken furnace.</p>
 
-<div class="callout"><p class="label">What this means</p><p>Fluency is not accuracy. A software assistant that writes like a lawyer is still guessing unless every sentence is mechanically anchored to an official legal text.</p></div>
+<p>Fluency does not equal legal accuracy. A software assistant that writes like a lawyer is still guessing unless every determination is mechanically anchored to an official legal text.</p>
 
 <h2>Grounding decisions in the statute</h2>
 
@@ -37,7 +37,7 @@ lede: Language models produce fluent text, not legal judgments. When public agen
       --ex-signal: #0B3F30;
       --ex-accent: #1F6B4E;
       --ex-warn: #9E4726;
-      --ex-amber: #805113;
+      --ex-amber: #9E6820;
       margin: 2.1rem 0;
       padding: 1.35rem 0 1.15rem;
       background: transparent;
@@ -48,6 +48,62 @@ lede: Language models produce fluent text, not legal judgments. When public agen
       box-shadow: none;
       color: var(--ex-ink);
     }
+    :root[data-theme="light"] #ex-statutory-vs-probabilistic,
+    [data-theme="light"] #ex-statutory-vs-probabilistic {
+      --ex-paper: #FAF3EA;
+      --ex-slip: #F3E8D8;
+      --ex-ink: #131014;
+      --ex-muted: #5E564B;
+      --ex-rule: #D8C8B2;
+      --ex-signal: #0B3F30;
+      --ex-accent: #1F6B4E;
+      --ex-warn: #9E4726;
+      --ex-amber: #9E6820;
+    }
+    :root[data-theme="light"] #ex-statutory-vs-probabilistic svg,
+    [data-theme="light"] #ex-statutory-vs-probabilistic svg {
+      background: transparent;
+      border-radius: 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #ex-statutory-vs-probabilistic {
+        --ex-paper: #18161E;
+        --ex-slip: #221F2A;
+        --ex-ink: #EDE6DC;
+        --ex-muted: #C2B8AC;
+        --ex-rule: #322E3D;
+        --ex-signal: #8FD4B6;
+        --ex-accent: #8FD4B6;
+        --ex-warn: #F09D82;
+        --ex-amber: #F0B87A;
+        border-color: #322E3D;
+      }
+      :root:not([data-theme="light"]) #ex-statutory-vs-probabilistic figcaption {
+        color: #C2B8AC;
+      }
+      :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-statutory-vs-probabilistic {
+        color: #131014;
+        border-top-color: #D8C8B2;
+        border-bottom-color: #D8C8B2;
+      }
+      :root:not([data-theme="light"]):not([data-theme="dark"]) #ex-statutory-vs-probabilistic figcaption {
+        color: #4D463D;
+        border-top-color: #D8C8B2;
+      }
+    }
+    :root[data-theme="dark"] #ex-statutory-vs-probabilistic,
+    [data-theme="dark"] #ex-statutory-vs-probabilistic {
+      --ex-paper: #18161E;
+      --ex-slip: #221F2A;
+      --ex-ink: #EDE6DC;
+      --ex-muted: #C2B8AC;
+      --ex-rule: #322E3D;
+      --ex-signal: #8FD4B6;
+      --ex-accent: #8FD4B6;
+      --ex-warn: #F09D82;
+      --ex-amber: #F0B87A;
+      border-color: #322E3D;
+    }
     #ex-statutory-vs-probabilistic svg {
       display: block;
       width: 100%;
@@ -56,53 +112,21 @@ lede: Language models produce fluent text, not legal judgments. When public agen
     }
     #ex-statutory-vs-probabilistic .ex-mono {
       font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
-    #ex-statutory-vs-probabilistic .ex-spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1.4rem;
-      margin-top: 0.95rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-    #ex-statutory-vs-probabilistic .ex-spec-col {
-      padding-left: 0.75rem;
-      border-left: 2px solid var(--ex-rule);
-    }
-    #ex-statutory-vs-probabilistic .ex-spec-col.is-signal {
-      border-left-color: var(--ex-signal);
-    }
-    #ex-statutory-vs-probabilistic .ex-spec-col.is-warn {
-      border-left-color: var(--ex-warn);
-    }
-    #ex-statutory-vs-probabilistic .ex-spec-col.is-amber {
-      border-left-color: var(--ex-amber);
-    }
-    #ex-statutory-vs-probabilistic .ex-spec-kicker {
+    #ex-statutory-vs-probabilistic .diagram-desktop {
       display: block;
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ex-muted);
-      margin-bottom: 0.22rem;
+      width: 100%;
+      height: auto;
     }
-    #ex-statutory-vs-probabilistic .ex-spec-body {
-      color: var(--ex-ink);
-    }
-    @media (max-width: 680px) {
-      #ex-statutory-vs-probabilistic .ex-spec-grid {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
+    #ex-statutory-vs-probabilistic .diagram-mobile {
+      display: none;
+      width: 100%;
+      height: auto;
     }
     #ex-statutory-vs-probabilistic figcaption {
-      margin-top: 0.9rem;
-      padding-top: 0.7rem;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
       border-top: 1px solid var(--ex-rule);
       font-size: 0.9rem;
       line-height: 1.55;
@@ -110,74 +134,98 @@ lede: Language models produce fluent text, not legal judgments. When public agen
       text-align: left;
     }
     @media (max-width: 640px) {
-      #ex-statutory-vs-probabilistic .ex-canvas {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      #ex-statutory-vs-probabilistic .ex-canvas svg {
-        min-width: 540px;
-      }
+      #ex-statutory-vs-probabilistic .diagram-desktop { display: none; }
+      #ex-statutory-vs-probabilistic .diagram-mobile { display: block; }
+    }
+    @media (max-width: 600px) {
+      #ex-statutory-vs-probabilistic .diagram-desktop { display: none; }
+      #ex-statutory-vs-probabilistic .diagram-mobile { display: block; }
     }
   </style>
-  <div class="ex-canvas">
-    <svg viewBox="0 0 760 330" role="img" aria-labelledby="ex-stat-title ex-stat-desc">
-      <title id="ex-stat-title">Probabilistic Guessing versus Statutory Grounding and Escalation</title>
-      <desc id="ex-stat-desc">A visual comparison between ungrounded language model compliance checks that invent legal interpretations, versus verified statutory corpus grounding with automatic human caseworker escalation.</desc>
-      <line x1="380" y1="14" x2="380" y2="318" stroke="var(--ex-rule)" stroke-width="1"/>
-      <g>
-        <rect x="14" y="18" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="27" y="24" font-size="11" font-weight="700" fill="var(--ex-warn)">PROBABILISTIC WORD GUESS</text>
-        <text x="14" y="41" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Generates replies from training weights</text>
-        <line x1="14" y1="50" x2="368" y2="50" stroke="var(--ex-warn)" stroke-width="1.25"/>
-        <line x1="22" y1="64" x2="22" y2="183" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
-        <rect x="19" y="62" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="69" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Citizen Filing</text>
-        <text x="34" y="85" font-size="11" fill="var(--ex-muted)">Benefit or permit application</text>
-        <line x1="34" y1="167" x2="368" y2="167" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="19" y="177" width="6" height="6" fill="var(--ex-warn)"/>
-        <text x="34" y="184" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Statistical Guess</text>
-        <text x="34" y="200" font-size="11" fill="var(--ex-muted)">Invents phantom exceptions</text>
-        <line x1="14" y1="293" x2="368" y2="293" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="14" y="301" width="5" height="5" fill="var(--ex-warn)"/>
-        <text x="25" y="306" font-size="11" font-weight="700" fill="var(--ex-warn)">Result: Fluent, unaccountable denial</text>
-      </g>
-      <g>
-        <rect x="394" y="18" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="407" y="24" font-size="11" font-weight="700" fill="var(--ex-signal)">STATUTORY CORPUS GROUNDING</text>
-        <text x="394" y="41" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Bound to enacted text &amp; human review</text>
-        <line x1="394" y1="50" x2="746" y2="50" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <line x1="402" y1="64" x2="402" y2="183" stroke="var(--ex-signal)" stroke-width="1"/>
-        <rect x="399" y="62" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="414" y="69" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Verified Statute</text>
-        <text x="414" y="85" font-size="11" fill="var(--ex-muted)">Checks exact enacted clauses</text>
-        <line x1="414" y1="167" x2="746" y2="167" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="399" y="177" width="6" height="6" fill="var(--ex-signal)"/>
-        <text x="414" y="184" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Ambiguity Trigger</text>
-        <text x="414" y="200" font-size="11" fill="var(--ex-muted)">Escalates edge case to staff</text>
-        <line x1="394" y1="293" x2="746" y2="293" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="394" y="301" width="5" height="5" fill="var(--ex-signal)"/>
-        <text x="405" y="306" font-size="11" font-weight="700" fill="var(--ex-signal)">Result: Exact citation or staff review</text>
-      </g>
-    </svg>
-  </div>
-  <div class="ex-spec-grid">
-    <div class="ex-spec-col is-warn">
-      <span class="ex-spec-kicker">Ungrounded language generation</span>
-      <div class="ex-spec-body">Synthesizes plausible-sounding legal clauses from training memory, smoothing away statutory exceptions in benefit or permit cases.</div>
-    </div>
-    <div class="ex-spec-col is-signal">
-      <span class="ex-spec-kicker">Authoritative statutory binding</span>
-      <div class="ex-spec-body">Anchors every check to verified statutory sections and routes ambiguous edge cases directly to a human caseworker.</div>
-    </div>
-  </div>
-  <figcaption>Ungrounded language models fabricate legal justifications from probabilistic memory. By contrast, statutory grounding ties every assessment to authoritative law and escalates complex edge cases to human caseworkers.</figcaption>
+  <svg class="diagram-desktop" viewBox="0 0 700 350" role="img" aria-labelledby="ex-stat-title ex-stat-desc">
+    <title id="ex-stat-title">Probabilistic guessing versus statutory grounding and human escalation</title>
+    <desc id="ex-stat-desc">Left panel shows an ungrounded language model guessing legal wording from training weights and issuing an unaccountable denial. Right panel shows an agent bound to a verified statutory corpus that cites exact sections and escalates ambiguous files to a human caseworker.</desc>
+    <line x1="350" y1="14" x2="350" y2="336" stroke="var(--ex-rule)" stroke-width="1"/>
+    <g>
+      <rect x="16" y="18" width="6" height="6" fill="var(--ex-warn)"/>
+      <text class="ex-mono" x="30" y="24" font-size="11" font-weight="700" fill="var(--ex-warn)">Ungrounded: Probabilistic word guess</text>
+      <text x="16" y="42" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Generates replies from training weights</text>
+      <line x1="16" y1="52" x2="338" y2="52" stroke="var(--ex-warn)" stroke-width="1.25"/>
+      <line x1="25" y1="68" x2="25" y2="234" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
+      <rect x="22" y="67" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="38" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Citizen benefit or permit filing</text>
+      <text x="38" y="91" font-size="11" fill="var(--ex-muted)">Heating grant or zoning form enters chat prompt</text>
+      <line x1="38" y1="136" x2="338" y2="136" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="22" y="147" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="38" y="154" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Statistical next-word prediction</text>
+      <text x="38" y="171" font-size="11" fill="var(--ex-muted)">Invents phantom clauses and smooths exceptions</text>
+      <line x1="38" y1="216" x2="338" y2="216" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="22" y="227" width="6" height="6" fill="var(--ex-warn)"/>
+      <text x="38" y="234" font-size="12" font-weight="700" fill="var(--ex-ink)">3. No escalation when rules conflict</text>
+      <text x="38" y="251" font-size="11" fill="var(--ex-muted)">Outputs confident denial without caseworker review</text>
+      <line x1="16" y1="308" x2="338" y2="308" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="16" y="317" width="5" height="5" fill="var(--ex-warn)"/>
+      <text x="28" y="322" font-size="11" font-weight="700" fill="var(--ex-warn)">Result: Fluent but unaccountable denial</text>
+    </g>
+    <g>
+      <rect x="366" y="18" width="6" height="6" fill="var(--ex-signal)"/>
+      <text class="ex-mono" x="380" y="24" font-size="11" font-weight="700" fill="var(--ex-signal)">Grounded: Statutory corpus &amp; escalation</text>
+      <text x="366" y="42" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Bound to verified law and human caseworker review</text>
+      <line x1="366" y1="52" x2="684" y2="52" stroke="var(--ex-signal)" stroke-width="1.25"/>
+      <line x1="375" y1="68" x2="375" y2="234" stroke="var(--ex-signal)" stroke-width="1"/>
+      <rect x="372" y="67" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="388" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Authenticated statutory corpus</text>
+      <text x="388" y="91" font-size="11" fill="var(--ex-muted)">Retrieves verbatim clauses from verified law</text>
+      <line x1="388" y1="136" x2="684" y2="136" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="372" y="147" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="388" y="154" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Deterministic clause check</text>
+      <text x="388" y="171" font-size="11" fill="var(--ex-muted)">Attaches exact section citation and version hash</text>
+      <line x1="388" y1="216" x2="684" y2="216" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="372" y="227" width="6" height="6" fill="var(--ex-signal)"/>
+      <text x="388" y="234" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Mandatory caseworker escalation</text>
+      <text x="388" y="251" font-size="11" fill="var(--ex-muted)">Conflicting rules or denials route to human staff</text>
+      <line x1="366" y1="308" x2="684" y2="308" stroke="var(--ex-rule)" stroke-width="1"/>
+      <rect x="366" y="317" width="5" height="5" fill="var(--ex-signal)"/>
+      <text x="378" y="322" font-size="11" font-weight="700" fill="var(--ex-signal)">Outcome: Auditable citation or human review</text>
+    </g>
+  </svg>
+  <svg class="diagram-mobile" viewBox="0 0 330 430" role="img" aria-labelledby="ex-stat-mobile-title ex-stat-mobile-desc">
+    <title id="ex-stat-mobile-title">Mobile comparison of probabilistic word guessing versus statutory grounding</title>
+    <desc id="ex-stat-mobile-desc">Top panel shows ungrounded statistical prediction inventing phantom legal clauses. Bottom panel shows statutory corpus grounding with mandatory human caseworker escalation.</desc>
+    <g>
+      <rect x="12" y="16" width="6" height="6" fill="var(--ex-warn)"/>
+      <text class="ex-mono" x="24" y="22" font-size="11" font-weight="700" fill="var(--ex-warn)">Ungrounded: Word guessing</text>
+      <line x1="12" y1="32" x2="308" y2="32" stroke="var(--ex-warn)" stroke-width="1.25"/>
+      <text x="12" y="54" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Citizen benefit or permit filing</text>
+      <text x="12" y="70" font-size="11" fill="var(--ex-muted)">Application judged from training weights</text>
+      <text x="12" y="98" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Statistical next-word guess</text>
+      <text x="12" y="114" font-size="11" fill="var(--ex-muted)">Invents clauses and smooths exceptions</text>
+      <text x="12" y="142" font-size="12" font-weight="700" fill="var(--ex-ink)">3. No conflict escalation</text>
+      <text x="12" y="158" font-size="11" fill="var(--ex-muted)">Denies benefit without human review</text>
+      <text x="12" y="186" font-size="11" font-weight="700" fill="var(--ex-warn)">Result: Fluent, unaccountable denial</text>
+    </g>
+    <line x1="12" y1="212" x2="308" y2="212" stroke="var(--ex-rule)" stroke-width="1"/>
+    <g>
+      <rect x="12" y="232" width="6" height="6" fill="var(--ex-signal)"/>
+      <text class="ex-mono" x="24" y="238" font-size="11" font-weight="700" fill="var(--ex-signal)">Grounded: Statutory corpus</text>
+      <line x1="12" y1="248" x2="308" y2="248" stroke="var(--ex-signal)" stroke-width="1.25"/>
+      <text x="12" y="272" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Authenticated legal corpus</text>
+      <text x="12" y="288" font-size="11" fill="var(--ex-muted)">Retrieves verbatim statutory sections</text>
+      <text x="12" y="316" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Deterministic clause citation</text>
+      <text x="12" y="332" font-size="11" fill="var(--ex-muted)">Logs exact section and version hash</text>
+      <text x="12" y="360" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Mandatory caseworker handoff</text>
+      <text x="12" y="376" font-size="11" fill="var(--ex-muted)">Conflicting rules escalate to human staff</text>
+      <text x="12" y="404" font-size="11" font-weight="700" fill="var(--ex-signal)">Outcome: Auditable citation or review</text>
+    </g>
+  </svg>
+  <figcaption>Ungrounded language models fabricate legal justifications from probabilistic memory. Statutory grounding ties every assessment to authoritative law and escalates complex edge cases to human caseworkers.</figcaption>
 </figure>
 
 <p>To prevent these harms, public bodies cannot deploy raw commercial chatbots as legal decision-makers. They need two concrete engineering boundaries.</p>
 
 <p>First, the assistant must be bound to an authoritative statutory corpus.<sup><a href="#fn1">1</a></sup> When a municipal agent evaluates a permit, it cannot pull legal interpretations from its training weights. It must retrieve the official text of the relevant bylaws directly from an authenticated public repository. Every conclusion must include an exact section citation, a verbatim excerpt, and a verifiable hash proving which version of the law was in effect that morning.</p>
 
-<p>In one small evaluation, a compliance agent built this way separated every conforming text from every non-conforming one in a 15-text test set.<sup><a href="#fn1">1</a></sup> When models are restricted to retrieving and comparing verified legal paragraphs, they stop hallucinating imaginary exemptions. The software acts less like an unguided author and more like the building inspector&rsquo;s scale ruler.</p>
+<p>In one small evaluation, a compliance agent built this way separated every conforming text from every non-conforming one in a 15-text test set.<sup><a href="#fn1">1</a></sup> When models are restricted to retrieving and comparing verified legal paragraphs, they stop hallucinating imaginary exemptions. The software acts less like an unguided author and more like the building inspector's scale ruler.</p>
 
 <h2>When the algorithm must hand the file back</h2>
 
@@ -197,19 +245,19 @@ lede: Language models produce fluent text, not legal judgments. When public agen
 
 <p>If a city bylaw is written ambiguously, or if an administrative rule unfairly excludes migrant workers, software will simply enforce that injustice with mechanical precision. Maintaining verified digital repositories of municipal codes across thousands of jurisdictions is also an enormous civic challenge.</p>
 
-<p>Technology cannot replace political accountability. It cannot relieve citizens of the duty to attend council meetings, question procurement budgets, and demand fair rules. But by demanding statutory grounding and human caseworker escalation, we can ensure that public algorithms remain humble tools rather than unaccountable judges.</p>
+<p>Technology cannot replace political accountability. It cannot relieve citizens of the duty to attend council meetings, question procurement budgets, and demand fair rules. Demanding statutory grounding and human caseworker escalation keeps public algorithms acting as accountable tools instead of unreviewed judges.</p>
 
-<p>You can explore how community leaders and public officials put these boundaries into practice in our <a href="/labs/shared-horizon/">Shared Horizon action library</a>.</p>
+<p>You can explore how community leaders and public officials bind compliance agents to statutory texts and caseworker escalation in our <a href="/labs/shared-horizon/">Shared Horizon action library</a>.<sup><a href="#fn4">4</a></sup></p>
 
 <aside class="for-researchers">
   <details>
     <summary>For researchers: formal mechanisms and grounding</summary>
     <div>
-      <p>This article builds on recent empirical research into legal compliance agents and administrative law safeguards:</p>
+      <p>This article builds on empirical research into legal compliance agents, administrative law safeguards, and capability-bounded system architecture:</p>
       <ul>
-        <li><strong>Statutory Corpus Grounding:</strong> Alaoui Ismaili and Dessureault (arXiv:2610.27347, 2026) describe a compliance agent that grounds its judgement in a fixed corpus of thirteen federal, Quebec and municipal instruments, and escalates to a human reviewer when its score falls below a threshold. On a hand-annotated set of fifteen texts it separated every conforming text from every non-conforming one. That is a small test set.</li>
-        <li><strong>Public Administration Directives:</strong> The Treasury Board of Canada <em>Directive on Automated Decision-Making</em> (2024/2026) establishes mandatory human review tiers for high-impact decisions, requiring verifiable logs of automated recommendations.</li>
-        <li><strong>EU Artificial Intelligence Act (Regulation EU 2024/1689):</strong> Article 27 mandates fundamental rights impact assessments for high-risk public deployment, while Article 14 requires operational human oversight measures including manual overrides and stop switches.</li>
+        <li><strong>Statutory Corpus Grounding:</strong> Alaoui Ismaili and Dessureault (arXiv:2610.27347, 2026<sup><a href="#fn1">1</a></sup>) describe a compliance agent that grounds its judgement in a fixed corpus of thirteen federal, Quebec, and municipal instruments, escalating to a human reviewer when its score falls below a threshold. On a hand-annotated set of fifteen texts it separated every conforming text from every non-conforming one.</li>
+        <li><strong>Public Administration Directives &amp; EU AI Act:</strong> The Treasury Board of Canada <em>Directive on Automated Decision-Making</em> (2024<sup><a href="#fn2">2</a></sup>) establishes mandatory human review tiers for high-impact decisions, while Regulation (EU) 2024/1689<sup><a href="#fn3">3</a></sup> mandates fundamental rights impact assessments (Article 27) and operational human oversight switches (Article 14).</li>
+        <li><strong>Fiduciary Loyalty, Capability Leases &amp; Provenance Receipts:</strong> Within our five-primitive architecture, wearable and ambient sensors synchronize in hardware <code>Device Time</code> via <code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, and <code>IETF RATS</code> (RFC 9334, Birkholz et al., 2023<sup><a href="#fn7">7</a></sup>). Sensor streams pass through optical data diodes and <code>IEC 61508</code> dead-man relays into a local <code>C2PA</code> episodic vault while respecting transduction realism across the analog hole (Fu &amp; Xu, 2018). A <code>1:1</code> personal model acts as a statutory information fiduciary (Balkin, 2016<sup><a href="#fn4">4</a></sup>) across the personal Markov blanket (Friston, 2013<sup><a href="#fn5">5</a></sup>), partitioning the Private Autobiographical Ledger from the Public Attestation &amp; Escrow Ledger. Outward compliance checks execute inside an Object-Capability sandbox (Dennis and Van Horn, 1966<sup><a href="#fn6">6</a></sup>) and emit <code>IETF SCITT</code> receipts to the Wide Network Ledger for Universal Basic Services, polycentric commons rules (Ostrom, 1990<sup><a href="#fn4">4</a></sup>), and cooperative capital participation (Meidner, 1978<sup><a href="#fn4">4</a></sup>). Test these boundaries in the <a href="/labs/protocol-inspector/">Protocol Inspector</a> and the <a href="/labs/sensor-boundary/">Sensor &amp; Ledger Red-Team Sandbox</a>.</li>
       </ul>
     </div>
   </details>
@@ -217,8 +265,12 @@ lede: Language models produce fluent text, not legal judgments. When public agen
 
 <section class="footnotes">
   <ol>
-    <li id="fn1">Soukaina Alaoui Ismaili and Jean-Sebastien Dessureault, <a href="https://arxiv.org/abs/2610.27347">&ldquo;An LLM-Based Agent for Legal Compliance Assessment: Architecture, Memory, and Evaluation in a Canadian and Quebec Context,&rdquo;</a> <em>arXiv preprint arXiv:2610.27347</em> (2026).</li>
-    <li id="fn2">Treasury Board of Canada Secretariat, <a href="https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592">&ldquo;Directive on Automated Decision-Making&rdquo;</a> (2024).</li>
-    <li id="fn3">European Parliament and Council, <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">&ldquo;Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act),&rdquo;</a> <em>Official Journal of the European Union</em> (2024).</li>
+    <li id="fn1">Soukaina Alaoui Ismaili and Jean-Sebastien Dessureault, <a href="https://arxiv.org/abs/2610.27347">"An LLM-Based Agent for Legal Compliance Assessment: Architecture, Memory, and Evaluation in a Canadian and Quebec Context,"</a> <em>arXiv preprint arXiv:2610.27347</em> (2026).</li>
+    <li id="fn2">Treasury Board of Canada Secretariat, <a href="https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592">"Directive on Automated Decision-Making"</a> (2024).</li>
+    <li id="fn3">European Parliament and Council, <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">"Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act),"</a> <em>Official Journal of the European Union</em> (2024).</li>
+    <li id="fn4">Jack M. Balkin, "Information Fiduciaries and the First Amendment," <em>UC Davis Law Review</em> 49, no. 4 (2016): 1183–1234, <a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">lawreview.law.ucdavis.edu</a>; Coalition for Content Provenance and Authenticity, <em>C2PA Technical Specification v2.1</em> (2024), <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">c2pa.org</a>; Henk Birkholz et al., "An Architecture for Trustworthy and Transparent Digital Supply Chains," IETF SCITT Architecture, <em>draft-ietf-scitt-architecture</em> (2025), <a href="https://datatracker.ietf.org/doc/html/draft-ietf-scitt-architecture">datatracker.ietf.org</a>; Elinor Ostrom, <em>Governing the Commons: The Evolution of Institutions for Collective Action</em> (Cambridge University Press, 1990), <a href="https://doi.org/10.1017/CBO9780511807763">https://doi.org/10.1017/CBO9780511807763</a>; and Rudolf Meidner, <em>Employee Investment Funds: An Approach to Collective Capital Formation</em> (George Allen &amp; Unwin, 1978), <a href="https://archive.org/details/employeeinvestme0000meid">archive.org/details/employeeinvestme0000meid</a>.</li>
+    <li id="fn5">Karl Friston, "Life as We Know It," <em>Journal of the Royal Society Interface</em>, vol. 10, no. 86, art. 20130475, September 2013. <a href="https://doi.org/10.1098/rsif.2013.0475">https://doi.org/10.1098/rsif.2013.0475</a></li>
+    <li id="fn6">Jack B. Dennis and Earl C. Van Horn, "Programming Semantics for Multiprogrammed Computations," <em>Communications of the ACM</em>, vol. 9, no. 3, pp. 143–155, March 1966. <a href="https://doi.org/10.1145/365230.365252">https://doi.org/10.1145/365230.365252</a></li>
+    <li id="fn7">Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan, <em>Remote ATtestation procedureS (RATS) Architecture</em>, IETF RFC 9334, January 2023. <a href="https://www.rfc-editor.org/rfc/rfc9334">https://www.rfc-editor.org/rfc/rfc9334</a></li>
   </ol>
 </section>

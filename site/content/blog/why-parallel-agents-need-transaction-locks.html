@@ -4,7 +4,7 @@ description: When multiple automated assistants act at once on shared public rec
 reader: Software engineers, public-sector procurement leads, and agency teams deploying concurrent automated workflows.
 takeaway: Stateless prompt guards inspect each agent action in a vacuum; preventing race conditions and budget overruns across parallel agents requires external stateful transaction locks.
 template: article
-date: 2026-08-30
+date: 2026-10-26
 category: Governing
 minutes: 6
 image: post-why-parallel-agents-need-transaction-locks.jpg
@@ -12,9 +12,9 @@ image_alt: Watercolour of two clerks at a wooden counter reviewing a shared ledg
 lede: When dozens of automated assistants act at once on shared databases or agency funds, checking each one in isolation creates a dangerous illusion of control. Real safety requires external transaction locks that serialize state changes before actions take effect.
 ---
 <div class="prose wrap-narrow">
-<p class="big">When an automated assistant operates on its own, testing whether it follows instructions looks straightforward. You test whether the prompt denies unauthorized commands, check the outgoing message against safety filters, and inspect the response before sending it. In a demo with one user and one task, this setup often works well.</p>
+<p class="big">When dozens of automated assistants update shared databases or municipal budgets at the same time, checking each prompt in isolation causes race conditions and budget overruns. Preventing double allocations requires external stateful transaction locks that serialize changes before any tool call takes effect.</p>
 
-<p>That simple picture breaks down as soon as multiple assistants run at the same time. In public agencies, hospitals, and municipal offices, dozens of automated workflows read and update the same databases simultaneously. When each assistant checks only its own prompt rules, the system develops race conditions, double allocations, and budget overruns.</p>
+<p>In a demo with one user and one task, testing whether a prompt denies unauthorized commands or passes an output filter looks straightforward. In public agencies, hospitals, and municipal offices, however, many automated workflows read and write the same records simultaneously.</p>
 
 <p>Safety cannot live inside the language model alone. If the underlying data store lacks transactional locks and external state governance, valid individual decisions can combine into an administrative disaster.</p>
 
@@ -36,156 +36,311 @@ lede: When dozens of automated assistants act at once on shared databases or age
 
 <p>No prompt engineering fixes this failure mode. The failure happened in the gap between reading the shared state and committing the external effect.</p>
 
-<figure class="explainer" id="ex-transaction-locks">
+<figure class="explainer" id="ex-transaction-locks" role="group">
   <style>
     #ex-transaction-locks {
       --ex-paper: #FAF3EA;
       --ex-slip: #F3E8D8;
       --ex-ink: #131014;
       --ex-muted: #5E564B;
-      --ex-rule: #D8C8B2;
+      --ex-rule: #E1D3C0;
       --ex-signal: #0B3F30;
       --ex-accent: #1F6B4E;
-      --ex-warn: #9E4726;
-      --ex-amber: #805113;
-      margin: 2.1rem 0;
-      padding: 1.35rem 0 1.15rem;
+      --ex-warn: #B85C38;
+      margin: 1.8em 0 2.2em;
+      padding: 20px 0 16px;
       background: transparent;
       border: 0;
       border-top: 1px solid var(--ex-rule);
       border-bottom: 1px solid var(--ex-rule);
       border-radius: 0;
-      box-shadow: none;
       color: var(--ex-ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    :root[data-theme="light"] #ex-transaction-locks,
+    [data-theme="light"] #ex-transaction-locks {
+      --ex-paper: #FAF3EA;
+      --ex-slip: #F3E8D8;
+      --ex-ink: #131014;
+      --ex-muted: #5E564B;
+      --ex-rule: #E1D3C0;
+      --ex-signal: #0B3F30;
+      --ex-accent: #1F6B4E;
+      --ex-warn: #B85C38;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #ex-transaction-locks {
+        --ex-paper: #18161E;
+        --ex-slip: #221F2A;
+        --ex-ink: #EDE6DC;
+        --ex-muted: #A8A095;
+        --ex-rule: #322E3D;
+        --ex-signal: #8FD4B6;
+        --ex-accent: #8FD4B6;
+        --ex-warn: #F09D82;
+      }
+      :root:not([data-theme="light"]) #ex-transaction-locks rect[fill="#FAF3EA"],
+      :root:not([data-theme="light"]) #ex-transaction-locks rect[fill="#F3E8D8"] {
+        fill: #18161E;
+        stroke: #322E3D;
+      }
+      :root:not([data-theme="light"]) #ex-transaction-locks text[fill="#131014"],
+      :root:not([data-theme="light"]) #ex-transaction-locks text[fill="#5E564B"] {
+        fill: #EDE6DC;
+      }
+      :root:not([data-theme="light"]) #ex-transaction-locks text[fill="#0B3F30"],
+      :root:not([data-theme="light"]) #ex-transaction-locks text[fill="#1F6B4E"],
+      :root:not([data-theme="light"]) #ex-transaction-locks polygon[fill="#0B3F30"] {
+        fill: #8FD4B6;
+      }
+      :root:not([data-theme="light"]) #ex-transaction-locks line[stroke="#0B3F30"] {
+        stroke: #8FD4B6;
+      }
+      :root:not([data-theme="light"]) #ex-transaction-locks text[fill="#B85C38"],
+      :root:not([data-theme="light"]) #ex-transaction-locks polygon[fill="#B85C38"] {
+        fill: #F09D82;
+      }
+      :root:not([data-theme="light"]) #ex-transaction-locks line[stroke="#B85C38"] {
+        stroke: #F09D82;
+      }
+      :root:not([data-theme="light"]) #ex-transaction-locks figcaption {
+        color: #A8A095;
+      }
+    }
+    :root[data-theme="dark"] #ex-transaction-locks,
+    [data-theme="dark"] #ex-transaction-locks {
+      --ex-paper: #18161E;
+      --ex-slip: #221F2A;
+      --ex-ink: #EDE6DC;
+      --ex-muted: #A8A095;
+      --ex-rule: #322E3D;
+      --ex-signal: #8FD4B6;
+      --ex-accent: #8FD4B6;
+      --ex-warn: #F09D82;
+    }
+    [data-theme="dark"] #ex-transaction-locks rect[fill="#FAF3EA"],
+    [data-theme="dark"] #ex-transaction-locks rect[fill="#F3E8D8"] {
+      fill: #18161E;
+      stroke: #322E3D;
+    }
+    [data-theme="dark"] #ex-transaction-locks text[fill="#131014"],
+    [data-theme="dark"] #ex-transaction-locks text[fill="#5E564B"] {
+      fill: #EDE6DC;
+    }
+    [data-theme="dark"] #ex-transaction-locks text[fill="#0B3F30"],
+    [data-theme="dark"] #ex-transaction-locks text[fill="#1F6B4E"],
+    [data-theme="dark"] #ex-transaction-locks polygon[fill="#0B3F30"] {
+      fill: #8FD4B6;
+    }
+    [data-theme="dark"] #ex-transaction-locks line[stroke="#0B3F30"] {
+      stroke: #8FD4B6;
+    }
+    [data-theme="dark"] #ex-transaction-locks text[fill="#B85C38"],
+    [data-theme="dark"] #ex-transaction-locks polygon[fill="#B85C38"] {
+      fill: #F09D82;
+    }
+    [data-theme="dark"] #ex-transaction-locks line[stroke="#B85C38"] {
+      stroke: #F09D82;
+    }
+    [data-theme="dark"] #ex-transaction-locks figcaption {
+      color: #A8A095;
     }
     #ex-transaction-locks svg {
       display: block;
       width: 100%;
       height: auto;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-    #ex-transaction-locks .ex-mono {
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      letter-spacing: 0.05em;
     }
     #ex-transaction-locks .diagram-desktop {
       display: block;
-      width: 100%;
-      height: auto;
     }
     #ex-transaction-locks .diagram-mobile {
       display: none;
-      width: 100%;
-      height: auto;
+    }
+    #ex-transaction-locks .ex-mono {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
     }
     #ex-transaction-locks figcaption {
-      margin-top: 1rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--ex-muted);
-      text-align: left;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #5E564B;
+      text-align: center;
     }
     @media (max-width: 640px) {
-      #ex-transaction-locks .diagram-desktop { display: none; }
-      #ex-transaction-locks .diagram-mobile { display: block; }
+      #ex-transaction-locks {
+        padding: 14px 0 12px;
+      }
+      #ex-transaction-locks .diagram-desktop {
+        display: none;
+      }
+      #ex-transaction-locks .diagram-mobile {
+        display: block;
+      }
     }
   </style>
-  <svg class="diagram-desktop" viewBox="0 0 680 340" role="group" aria-labelledby="ex-tl-desk-title ex-tl-desk-desc">
+
+  <svg class="diagram-desktop" viewBox="0 0 680 340" width="100%" role="img" aria-labelledby="ex-tl-desk-title ex-tl-desk-desc">
     <title id="ex-tl-desk-title">Stateless prompt guards versus stateful transactional governance</title>
     <desc id="ex-tl-desk-desc">Diagram showing how stateless prompt guards permit concurrent race conditions and budget overdraws, while an external stateful governance proxy uses locks and validation to serialize operations safely.</desc>
-    <line x1="340" y1="14" x2="340" y2="326" stroke="var(--ex-rule)" stroke-width="1"/>
+
+    <!-- Left Card: Stateless Prompt Guards -->
     <g>
-      <rect x="16" y="18" width="6" height="6" fill="var(--ex-warn)"/>
-      <text class="ex-mono" x="30" y="24" font-size="11" font-weight="700" fill="var(--ex-warn)">STATELESS PROMPT GUARDS</text>
-      <text x="16" y="42" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Race hazard under concurrent runs</text>
-      <line x1="16" y1="52" x2="328" y2="52" stroke="var(--ex-warn)" stroke-width="1.25"/>
-      <line x1="25" y1="68" x2="25" y2="228" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
-      <rect x="22" y="67" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="38" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Isolated Ingestion</text>
-      <text x="38" y="91" font-size="11" fill="var(--ex-muted)">Requests evaluated in separate contexts</text>
-      <line x1="38" y1="133" x2="328" y2="133" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="22" y="144" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="38" y="151" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Blind Preconditions</text>
-      <text x="38" y="168" font-size="11" fill="var(--ex-muted)">Checks prompt text without locking state</text>
-      <line x1="38" y1="210" x2="328" y2="210" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="22" y="221" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="38" y="228" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Concurrent Writes</text>
-      <text x="38" y="245" font-size="11" fill="var(--ex-muted)">Simultaneous updates commit in parallel</text>
-      <line x1="16" y1="298" x2="328" y2="298" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="16" y="307" width="5" height="5" fill="var(--ex-warn)"/>
-      <text x="28" y="312" font-size="11" font-weight="700" fill="var(--ex-warn)">No locks: double spend &amp; corrupted ledger</text>
+      <rect x="12" y="12" width="318" height="316" rx="16" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5"/>
+      <rect x="28" y="26" width="180" height="24" rx="12" fill="#B85C38"/>
+      <text class="ex-mono" x="118" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#FAF3EA">STATELESS PROMPT GUARDS</text>
+      <rect x="216" y="26" width="98" height="24" rx="12" fill="#FAF3EA" stroke="#B85C38" stroke-width="1"/>
+      <text x="265" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#131014">Race hazard</text>
+      <line x1="28" y1="62" x2="314" y2="62" stroke="#E1D3C0" stroke-width="1"/>
+
+      <!-- Step 1 -->
+      <rect x="28" y="72" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="88" font-size="11" font-weight="600" fill="#5E564B">1. Isolated Ingestion</text>
+      <text x="40" y="106" font-size="12" fill="#131014">Requests evaluated in separate contexts</text>
+
+      <!-- Step 2 -->
+      <rect x="28" y="122" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="138" font-size="11" font-weight="600" fill="#5E564B">2. Blind Preconditions</text>
+      <text x="40" y="156" font-size="12" fill="#131014">Checks prompt rules without locking state</text>
+
+      <!-- Step 3 -->
+      <rect x="28" y="172" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="188" font-size="11" font-weight="600" fill="#5E564B">3. Concurrent Execution</text>
+      <text x="40" y="206" font-size="12" fill="#131014">Simultaneous writes commit in parallel</text>
+
+      <!-- Step 4 -->
+      <rect x="28" y="222" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="238" font-size="11" font-weight="600" fill="#5E564B">4. Failure Mode</text>
+      <text x="40" y="256" font-size="12" font-weight="600" fill="#B85C38">Double allocations and budget overdrafts</text>
+
+      <!-- Left Status -->
+      <rect x="28" y="278" width="286" height="34" rx="17" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="171" y="299" text-anchor="middle" font-size="11.5" font-weight="600" fill="#131014">No locks · Corrupted agency ledger</text>
     </g>
+
+    <!-- Right Card: Stateful Governance Proxy -->
     <g>
-      <rect x="356" y="18" width="6" height="6" fill="var(--ex-signal)"/>
-      <text class="ex-mono" x="370" y="24" font-size="11" font-weight="700" fill="var(--ex-signal)">STATEFUL GOVERNANCE PROXY</text>
-      <text x="356" y="42" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Serialized locks &amp; atomic commits</text>
-      <line x1="356" y1="52" x2="664" y2="52" stroke="var(--ex-signal)" stroke-width="1.25"/>
-      <line x1="365" y1="68" x2="365" y2="228" stroke="var(--ex-signal)" stroke-width="1"/>
-      <rect x="362" y="67" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="378" y="74" font-size="12" font-weight="700" fill="var(--ex-ink)">1. Brokered Interception</text>
-      <text x="378" y="91" font-size="11" fill="var(--ex-muted)">External proxy intercepts all tool calls</text>
-      <line x1="378" y1="133" x2="664" y2="133" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="362" y="144" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="378" y="151" font-size="12" font-weight="700" fill="var(--ex-ink)">2. Exclusive Record Lock</text>
-      <text x="378" y="168" font-size="11" fill="var(--ex-muted)">Acquires lock &amp; checks live state preconditions</text>
-      <line x1="378" y1="210" x2="664" y2="210" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="362" y="221" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="378" y="228" font-size="12" font-weight="700" fill="var(--ex-ink)">3. Atomic Commit or Rollback</text>
-      <text x="378" y="245" font-size="11" fill="var(--ex-muted)">Writes cleanly in order with signed receipt</text>
-      <line x1="356" y1="298" x2="664" y2="298" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="356" y="307" width="5" height="5" fill="var(--ex-signal)"/>
-      <text x="368" y="312" font-size="11" font-weight="700" fill="var(--ex-signal)">Locks active: auditable agency ledger</text>
+      <rect x="350" y="12" width="318" height="316" rx="16" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.75"/>
+      <rect x="366" y="26" width="190" height="24" rx="12" fill="#0B3F30"/>
+      <text class="ex-mono" x="461" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#FAF3EA">STATEFUL GOVERNANCE PROXY</text>
+      <rect x="566" y="26" width="86" height="24" rx="12" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text x="609" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#0B3F30">Protected</text>
+      <line x1="366" y1="62" x2="652" y2="62" stroke="#E1D3C0" stroke-width="1"/>
+
+      <!-- Step 1 -->
+      <rect x="366" y="72" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="88" font-size="11" font-weight="600" fill="#1F6B4E">1. Brokered Execution</text>
+      <text x="378" y="106" font-size="12" font-weight="600" fill="#131014">External proxy intercepts tool actions</text>
+      <line x1="509" y1="116" x2="509" y2="120" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="509,122 505,117 513,117" fill="#0B3F30"/>
+
+      <!-- Step 2 -->
+      <rect x="366" y="122" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="138" font-size="11" font-weight="600" fill="#1F6B4E">2. Transactional Lock</text>
+      <text x="378" y="156" font-size="12" fill="#131014">Acquires exclusive lock on shared records</text>
+      <line x1="509" y1="166" x2="509" y2="170" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="509,172 505,167 513,167" fill="#0B3F30"/>
+
+      <!-- Step 3 -->
+      <rect x="366" y="172" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="188" font-size="11" font-weight="600" fill="#1F6B4E">3. Serialized Validation</text>
+      <text x="378" y="206" font-size="12" fill="#131014">Verifies preconditions against live state</text>
+      <line x1="509" y1="216" x2="509" y2="220" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="509,222 505,217 513,217" fill="#0B3F30"/>
+
+      <!-- Step 4 -->
+      <rect x="366" y="222" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="238" font-size="11" font-weight="600" fill="#1F6B4E">4. Atomic Commit &amp; Receipt</text>
+      <text x="378" y="256" font-size="12" font-weight="600" fill="#0B3F30">Safe commit or automatic clean rollback</text>
+      <line x1="509" y1="266" x2="509" y2="274" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="509,278 505,272 513,272" fill="#0B3F30"/>
+
+      <!-- Right Status -->
+      <rect x="366" y="278" width="286" height="34" rx="17" fill="#0B3F30"/>
+      <text x="509" y="299" text-anchor="middle" font-size="12" font-weight="600" fill="#FAF3EA">Locks active · Auditable receipts</text>
     </g>
   </svg>
-  <svg class="diagram-mobile" viewBox="0 0 330 676" role="group" aria-labelledby="ex-tl-mob-title ex-tl-mob-desc">
+
+  <svg class="diagram-mobile" viewBox="0 0 330 676" width="100%" role="img" aria-labelledby="ex-tl-mob-title ex-tl-mob-desc">
     <title id="ex-tl-mob-title">Stateless prompt guards versus stateful transactional governance (Mobile view)</title>
     <desc id="ex-tl-mob-desc">Stacked mobile diagram showing how stateless prompt guards cause race conditions on top, while stateful governance proxies serialize actions below.</desc>
+
+    <!-- Top Card: Stateless Prompt Guards -->
     <g>
-      <rect x="8" y="14" width="6" height="6" fill="var(--ex-warn)"/>
-      <text class="ex-mono" x="20" y="20" font-size="11" font-weight="700" fill="var(--ex-warn)">STATELESS PROMPT GUARDS</text>
-      <text x="8" y="38" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Race hazard under concurrent runs</text>
-      <line x1="8" y1="47" x2="318" y2="47" stroke="var(--ex-warn)" stroke-width="1.25"/>
-      <line x1="12" y1="62" x2="12" y2="226" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
-      <rect x="9" y="60" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="24" y="67" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Isolated Ingestion</text>
-      <text x="24" y="84" font-size="11" fill="var(--ex-muted)">Evaluated in separate contexts</text>
-      <line x1="24" y1="131" x2="318" y2="131" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="9" y="140" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="24" y="147" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Blind Preconditions</text>
-      <text x="24" y="164" font-size="11" fill="var(--ex-muted)">Checks rules without locking state</text>
-      <line x1="24" y1="211" x2="318" y2="211" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="9" y="220" width="6" height="6" fill="var(--ex-warn)"/>
-      <text x="24" y="227" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Concurrent Writes</text>
-      <text x="24" y="244" font-size="11" fill="var(--ex-muted)">Parallel writes collide on ledger</text>
-      <line x1="8" y1="304" x2="318" y2="304" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="8" y="313" width="5" height="5" fill="var(--ex-warn)"/>
-      <text x="19" y="318" font-size="11" font-weight="700" fill="var(--ex-warn)">No locks: double spend &amp; corrupted ledger</text>
+      <rect x="8" y="10" width="298" height="320" rx="14" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5"/>
+      <rect x="16" y="22" width="184" height="24" rx="12" fill="#B85C38"/>
+      <text class="ex-mono" x="108" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#FAF3EA">STATELESS PROMPT GUARDS</text>
+      <rect x="206" y="22" width="90" height="24" rx="12" fill="#FAF3EA" stroke="#B85C38" stroke-width="1"/>
+      <text x="251" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#131014">Race hazard</text>
+      <line x1="16" y1="56" x2="296" y2="56" stroke="#E1D3C0" stroke-width="1"/>
+
+      <!-- Step 1 -->
+      <rect x="16" y="66" width="280" height="46" rx="8" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="24" y="82" font-size="11" font-weight="600" fill="#5E564B">1. Isolated Ingestion</text>
+      <text x="24" y="101" font-size="11" fill="#131014">Requests evaluated in separate contexts</text>
+
+      <!-- Step 2 -->
+      <rect x="16" y="120" width="280" height="46" rx="8" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="24" y="136" font-size="11" font-weight="600" fill="#5E564B">2. Blind Preconditions</text>
+      <text x="24" y="155" font-size="11" fill="#131014">Checks prompt rules without locking state</text>
+
+      <!-- Step 3 -->
+      <rect x="16" y="174" width="280" height="46" rx="8" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="24" y="190" font-size="11" font-weight="600" fill="#5E564B">3. Concurrent Execution</text>
+      <text x="24" y="209" font-size="11" fill="#131014">Simultaneous writes commit in parallel</text>
+
+      <!-- Step 4 -->
+      <rect x="16" y="228" width="280" height="46" rx="8" fill="#F3E8D8" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="24" y="244" font-size="11" font-weight="600" fill="#5E564B">4. Failure Mode</text>
+      <text x="24" y="263" font-size="11" font-weight="600" fill="#B85C38">Double allocations and budget overdrafts</text>
+
+      <!-- Status -->
+      <rect x="16" y="282" width="280" height="36" rx="18" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="156" y="304" text-anchor="middle" font-size="11" font-weight="600" fill="#131014">No locks · Corrupted agency ledger</text>
     </g>
-    <line x1="8" y1="338" x2="318" y2="338" stroke="var(--ex-rule)" stroke-width="1.25"/>
-    <g>
-      <rect x="8" y="352" width="6" height="6" fill="var(--ex-signal)"/>
-      <text class="ex-mono" x="20" y="358" font-size="11" font-weight="700" fill="var(--ex-signal)">STATEFUL GOVERNANCE PROXY</text>
-      <text x="8" y="376" font-size="11.5" font-weight="600" fill="var(--ex-muted)">Serialized locks &amp; atomic commits</text>
-      <line x1="8" y1="385" x2="318" y2="385" stroke="var(--ex-signal)" stroke-width="1.25"/>
-      <line x1="12" y1="400" x2="12" y2="566" stroke="var(--ex-signal)" stroke-width="1"/>
-      <rect x="9" y="398" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="24" y="405" font-size="11.5" font-weight="700" fill="var(--ex-ink)">1. Brokered Interception</text>
-      <text x="24" y="422" font-size="11" fill="var(--ex-muted)">External proxy catches tool calls</text>
-      <line x1="24" y1="470" x2="318" y2="470" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="9" y="479" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="24" y="486" font-size="11.5" font-weight="700" fill="var(--ex-ink)">2. Exclusive Record Lock</text>
-      <text x="24" y="503" font-size="11" fill="var(--ex-muted)">Locks shared state &amp; verifies rules</text>
-      <line x1="24" y1="551" x2="318" y2="551" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="9" y="560" width="6" height="6" fill="var(--ex-signal)"/>
-      <text x="24" y="567" font-size="11.5" font-weight="700" fill="var(--ex-ink)">3. Atomic Commit</text>
-      <text x="24" y="584" font-size="11" fill="var(--ex-muted)">Clean commit or automatic rollback</text>
-      <line x1="8" y1="644" x2="318" y2="644" stroke="var(--ex-rule)" stroke-width="1"/>
-      <rect x="8" y="653" width="5" height="5" fill="var(--ex-signal)"/>
-      <text x="19" y="658" font-size="11" font-weight="700" fill="var(--ex-signal)">Locks active: auditable agency ledger</text>
+
+    <!-- Bottom Card: Stateful Governance Proxy -->
+    <g transform="translate(0, 340)">
+      <rect x="8" y="10" width="298" height="320" rx="14" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.75"/>
+      <rect x="16" y="22" width="194" height="24" rx="12" fill="#0B3F30"/>
+      <text class="ex-mono" x="113" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#FAF3EA">STATEFUL GOVERNANCE PROXY</text>
+      <rect x="216" y="22" width="80" height="24" rx="12" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text x="256" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#0B3F30">Protected</text>
+      <line x1="16" y1="56" x2="296" y2="56" stroke="#E1D3C0" stroke-width="1"/>
+
+      <!-- Step 1 -->
+      <rect x="16" y="66" width="280" height="46" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="24" y="82" font-size="11" font-weight="600" fill="#1F6B4E">1. Brokered Execution</text>
+      <text x="24" y="101" font-size="11" font-weight="600" fill="#131014">External proxy intercepts tool actions</text>
+      <line x1="156" y1="112" x2="156" y2="117" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="156,120 152,115 160,115" fill="#0B3F30"/>
+
+      <!-- Step 2 -->
+      <rect x="16" y="120" width="280" height="46" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="24" y="136" font-size="11" font-weight="600" fill="#1F6B4E">2. Transactional Lock</text>
+      <text x="24" y="155" font-size="11" fill="#131014">Acquires exclusive lock on shared records</text>
+      <line x1="156" y1="166" x2="156" y2="171" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="156,174 152,169 160,169" fill="#0B3F30"/>
+
+      <!-- Step 3 -->
+      <rect x="16" y="174" width="280" height="46" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="24" y="190" font-size="11" font-weight="600" fill="#1F6B4E">3. Serialized Validation</text>
+      <text x="24" y="209" font-size="11" fill="#131014">Verifies preconditions against live state</text>
+      <line x1="156" y1="220" x2="156" y2="225" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="156,228 152,223 160,223" fill="#0B3F30"/>
+
+      <!-- Step 4 -->
+      <rect x="16" y="228" width="280" height="46" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="24" y="244" font-size="11" font-weight="600" fill="#1F6B4E">4. Atomic Commit &amp; Receipt</text>
+      <text x="24" y="263" font-size="11" font-weight="600" fill="#0B3F30">Safe commit or automatic clean rollback</text>
+      <line x1="156" y1="274" x2="156" y2="279" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="156,282 152,277 160,277" fill="#0B3F30"/>
+
+      <!-- Status -->
+      <rect x="16" y="282" width="280" height="36" rx="18" fill="#0B3F30"/>
+      <text x="156" y="304" text-anchor="middle" font-size="11" font-weight="600" fill="#FAF3EA">Locks active · Auditable receipts</text>
     </g>
   </svg>
+
   <figcaption>Stateless prompt guards examine requests in isolation and cause race conditions when parallel agents read stale state. A stateful governance proxy locks shared records, verifies preconditions, and serializes updates before tool calls take effect.</figcaption>
 </figure>
 
@@ -211,6 +366,7 @@ lede: When dozens of automated assistants act at once on shared databases or age
 
 <aside class="for-researchers"><details><summary>For researchers</summary><div>
 <p>In distributed database theory, concurrent execution is correct if and only if it is equivalent to some serial execution (serializability), the standard correctness condition for databases; Berenson et al. show how the common isolation levels fall short of it.<sup><a href="#fn1">1</a></sup> Peng and Wu carry the idea to agents as policy-state serializability: each committed effect must be explainable as authorized against the policy state immediately before it happens. Their MasuGate prototype prevented stale authorizations that baselines passing policy state as request context missed.<sup><a href="#fn2">2</a></sup></p>
+<p>Within our five-primitive architecture, wearable and ambient sensors form a multimodal egocentric and ambient perceptual sensorium fused locally in hardware <code>Device Time</code> with self-assessed observation confidence and silicon peripheral attestation (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, and <a href="https://www.rfc-editor.org/rfc/rfc9334">IETF RATS RFC 9334</a>). Physical actuators stay isolated by an optical data diode and <code>IEC 61508</code> dead-man relays because under transduction realism, <em>Signed Is Not True</em> across the analog hole (Kevin Fu and Wenyuan Xu, <a href="https://doi.org/10.1145/3176402">Fu &amp; Xu, 2018</a>; <a href="/labs/sensor-boundary/">/labs/sensor-boundary/</a>). Across the personal Markov blanket (Karl Friston; Friston, 2010; <a href="https://doi.org/10.1098/rsif.2013.0475">Friston, 2013</a>) and multiscale cognitive light cone (Michael Levin), a local append-only <a href="https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html">C2PA</a> and Merkle episodic memory vault (Endel Tulving, 1972) encrypted strictly for the biological person on the Private Autobiographical Ledger serves a monogamous <code>1:1</code> personal cognitive model and cybernetic exocortex (Joscha Bach, 2009; Extended Mind, Andy Clark and David Chalmers, Clark &amp; Chalmers, 1998). Grounded in the Good Regulator theorem (Conant &amp; Ashby, 1970), interventional causal inference <code>do(x)</code> (Pearl, 2009), and compiler-trust reflection proofs (Thompson, 1984), that personal model acts as a statutory information fiduciary (Jack Balkin; <a href="https://ssrn.com/abstract=2709580">Balkin, 2016</a>; <a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">lawreview.law.ucdavis.edu</a>) protecting unassisted competence. External stateful proxies mediate actions onto the Public Attestation &amp; Escrow Ledger (Public Attestation and Escrow Ledger) using Object-Capability capability lease bounds (Jack B. Dennis and Earl C. Van Horn, <a href="https://doi.org/10.1145/365230.365252">Dennis &amp; Van Horn, 1966</a>), selective zero-knowledge (<code>ZK</code>) proofs, signed <a href="https://www.rfc-editor.org/rfc/rfc9943">IETF SCITT RFC 9943</a> transparency receipts (<a href="/labs/protocol-inspector/">/labs/protocol-inspector/</a>), and independent-class <code>k &gt;= 3f + 1</code> Byzantine corroboration. Sovereign dyads coordinate on the Wide Network Ledger through polycentric commons rules (Elinor Ostrom, <a href="https://doi.org/10.1017/CBO9780511807763">Ostrom, 1990</a>) and frontier-lab overlays (Bracale Syrnikov et al., 2026) for Universal Basic Services, merit-bonded upkeep (Jacob Meluso), statutory <a href="https://archive.org/details/employeeinvestme0000meid">Rudolf Meidner</a> cooperative equity, and reciprocal mutual credit clearing (James Stodder, 2009) across <a href="/labs/shared-horizon/">/labs/shared-horizon/</a>.</p>
 </div></details></aside>
 
 <section class="footnotes">

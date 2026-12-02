@@ -2,9 +2,9 @@
 title: Hearing how much people care, not just how loud they shout
 description: Polls and comment boxes record who showed up and how loudly. A consultation can also find what most people agree on and how strongly each person cares, if it is designed to.
 reader: Civic organisers, public officials, and residents taking part in public consultations.
-takeaway: Public consultations can measure real community priorities by giving every verified resident a fixed budget of voice credits. Summaries can then represent every sizeable perspective fairly rather than flattening everyone into a single average.
+takeaway: Giving every verified resident the same fixed budget of votes measures both breadth and depth of care. Summarising views into a proportional slate represents every sizeable group rather than one average.
 template: article
-date: 2025-09-18
+date: 2026-11-06
 order: 26
 category: Governing
 minutes: 6
@@ -12,7 +12,6 @@ lede: Most public consultations count how many people said yes, and let the most
 image: post-hearing-care-not-just-volume.jpg
 image_alt: Warm book-plate illustration of a sunlit courtyard table where neighbours place wooden pebbles into bowls to weigh shared priorities.
 ---
-<div class="prose wrap-narrow">
 <h2>What goes wrong with polls and comment boxes</h2>
 
 <p><strong>A yes-or-no checklist treats every vote the same.</strong> A neighbour who mildly wants a repainted lobby counts the same as a resident who needs a step-free entrance to reach the street. The cosmetic project wins because more people walk past it.</p>
@@ -25,7 +24,7 @@ image_alt: Warm book-plate illustration of a sunlit courtyard table where neighb
 
 <h2>Measuring how much people care</h2>
 
-<p>Give every verified resident the same budget of votes to spread across the items on the agenda. Make each extra vote on the same item cost more: one vote costs one credit, two cost four, three cost nine. This is quadratic voting.<sup><a href="#fn1">1</a></sup> Everyone starts equal, so money can't buy more voice. A small group whose daily lives depend on one item can concentrate their budget and be seen. And because piling votes on a single item gets expensive quickly, no organised faction can sweep every item at once.</p>
+<p>Give every verified resident the same budget of votes to spread across the items on the agenda. Make each extra vote on the same item cost more: one vote costs one credit, two cost four, three cost nine.<sup><a href="#fn1">1</a></sup> Everyone starts equal, so money can't buy more voice. A small group whose daily lives depend on one item can concentrate their budget and be seen. And because piling votes on a single item gets expensive quickly, no organised faction can sweep every item at once.</p>
 
 <figure class="explainer" id="ex-care-vs-volume">
   <style>
@@ -38,9 +37,9 @@ image_alt: Warm book-plate illustration of a sunlit courtyard table where neighb
       --ex-signal: #0B3F30;
       --ex-accent: #1F6B4E;
       --ex-warn: #9E4726;
-      --ex-amber: #805113;
-      margin: 2.1rem 0;
-      padding: 1.35rem 0 1.15rem;
+      --ex-amber: #9E6820;
+      margin: 2rem 0;
+      padding: 1.25rem 0 1.1rem;
       background: transparent;
       border: 0;
       border-top: 1px solid var(--ex-rule);
@@ -49,57 +48,75 @@ image_alt: Warm book-plate illustration of a sunlit courtyard table where neighb
       box-shadow: none;
       color: var(--ex-ink);
     }
+    @media (prefers-color-scheme: dark) {
+      #ex-care-vs-volume {
+        --ex-paper: #18161E;
+        --ex-slip: #221F2A;
+        --ex-ink: #EDE6DC;
+        --ex-muted: #A8A095;
+        --ex-rule: #322E3D;
+        --ex-signal: #8FD4B6;
+        --ex-accent: #8FD4B6;
+        --ex-warn: #F09D82;
+        --ex-amber: #D4963E;
+      }
+      #ex-care-vs-volume rect[fill="#FAF3EA"],
+      #ex-care-vs-volume rect[fill="#F3E8D8"] {
+        fill: #221F2A;
+        stroke: #322E3D;
+      }
+      #ex-care-vs-volume text[fill="#131014"],
+      #ex-care-vs-volume text[fill="#5E564B"] {
+        fill: #EDE6DC;
+      }
+      #ex-care-vs-volume text[fill="#0B3F30"] {
+        fill: #8FD4B6;
+      }
+      #ex-care-vs-volume text[fill="#B85C38"] {
+        fill: #F09D82;
+      }
+    }
+    [data-theme="dark"] #ex-care-vs-volume {
+      --ex-paper: #18161E;
+      --ex-slip: #221F2A;
+      --ex-ink: #EDE6DC;
+      --ex-muted: #A8A095;
+      --ex-rule: #322E3D;
+      --ex-signal: #8FD4B6;
+      --ex-accent: #8FD4B6;
+      --ex-warn: #F09D82;
+      --ex-amber: #D4963E;
+    }
+    [data-theme="dark"] #ex-care-vs-volume rect[fill="#FAF3EA"],
+    [data-theme="dark"] #ex-care-vs-volume rect[fill="#F3E8D8"] {
+      fill: #221F2A;
+      stroke: #322E3D;
+    }
+    [data-theme="dark"] #ex-care-vs-volume text[fill="#131014"],
+    [data-theme="dark"] #ex-care-vs-volume text[fill="#5E564B"] {
+      fill: #EDE6DC;
+    }
+    [data-theme="dark"] #ex-care-vs-volume text[fill="#0B3F30"] {
+      fill: #8FD4B6;
+    }
+    [data-theme="dark"] #ex-care-vs-volume text[fill="#B85C38"] {
+      fill: #F09D82;
+    }
     #ex-care-vs-volume svg {
       display: block;
       width: 100%;
       height: auto;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    #ex-care-vs-volume .ex-mono {
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      letter-spacing: 0.05em;
-    }
-    #ex-care-vs-volume .ex-spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1.4rem;
-      margin-top: 0.95rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-    #ex-care-vs-volume .ex-spec-col {
-      padding-left: 0.75rem;
-      border-left: 2px solid var(--ex-rule);
-    }
-    #ex-care-vs-volume .ex-spec-col.is-signal {
-      border-left-color: var(--ex-signal);
-    }
-    #ex-care-vs-volume .ex-spec-col.is-warn {
-      border-left-color: var(--ex-warn);
-    }
-    #ex-care-vs-volume .ex-spec-col.is-amber {
-      border-left-color: var(--ex-amber);
-    }
-    #ex-care-vs-volume .ex-spec-kicker {
+    #ex-care-vs-volume .diagram-desktop {
       display: block;
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ex-muted);
-      margin-bottom: 0.22rem;
+      width: 100%;
+      height: auto;
     }
-    #ex-care-vs-volume .ex-spec-body {
-      color: var(--ex-ink);
-    }
-    @media (max-width: 680px) {
-      #ex-care-vs-volume .ex-spec-grid {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
+    #ex-care-vs-volume .diagram-mobile {
+      display: none;
+      width: 100%;
+      height: auto;
     }
     #ex-care-vs-volume figcaption {
       margin-top: 0.9rem;
@@ -108,82 +125,133 @@ image_alt: Warm book-plate illustration of a sunlit courtyard table where neighb
       font-size: 0.9rem;
       line-height: 1.55;
       color: var(--ex-muted);
-      text-align: left;
     }
     @media (max-width: 640px) {
-      #ex-care-vs-volume .ex-canvas {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      #ex-care-vs-volume .ex-canvas svg {
-        min-width: 540px;
-      }
+      #ex-care-vs-volume .diagram-desktop { display: none; }
+      #ex-care-vs-volume .diagram-mobile { display: block; }
+    }
+    @media (max-width: 600px) {
+      #ex-care-vs-volume .diagram-desktop { display: none; }
+      #ex-care-vs-volume .diagram-mobile { display: block; }
     }
   </style>
-  <div class="ex-canvas">
-    <svg viewBox="0 0 680 360" role="img" aria-labelledby="ex-care-title ex-care-desc">
-      <title id="ex-care-title">Comparing a Volume-Wins Poll to Bounded River-Pebble Care Allocation</title>
-      <desc id="ex-care-desc">Two-panel diagram comparing a flat yes-or-no poll where nineteen casual shrugs outvote an urgent wheelchair ramp against a bounded river-pebble budget in ceramic bowls.</desc>
-      <g>
-        <rect x="16" y="16" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="29" y="22" font-size="11" font-weight="700" fill="var(--ex-warn)">VOLUME &amp; FLAT CHECKLIST</text>
-        <text x="29" y="38" font-size="11.5" fill="var(--ex-muted)">Casual shrugs and loud feeds flatten urgent human needs</text>
-        <line x1="22" y1="62" x2="640" y2="62" stroke="var(--ex-warn)" stroke-width="1.25" stroke-dasharray="4 3"/>
-        <rect x="16" y="59" width="6" height="6" fill="var(--ex-warn)"/>
-        <line x1="19" y1="65" x2="19" y2="77" stroke="var(--ex-warn)" stroke-width="1"/>
-        <text x="16" y="92" font-size="12" font-weight="700" fill="var(--ex-ink)">19 Mild Checkboxes</text>
-        <text x="16" y="108" font-size="11" fill="var(--ex-muted)">Lawn grass looks nice</text>
-        <rect x="232" y="59" width="6" height="6" fill="var(--ex-warn)"/>
-        <line x1="235" y1="65" x2="235" y2="77" stroke="var(--ex-warn)" stroke-width="1"/>
-        <text x="232" y="92" font-size="12" font-weight="700" fill="var(--ex-ink)">19 to 1 Flat Tally</text>
-        <text x="232" y="108" font-size="11" fill="var(--ex-muted)">Whim equals daily need</text>
-        <rect x="448" y="59" width="6" height="6" fill="var(--ex-warn)"/>
-        <line x1="451" y1="65" x2="451" y2="77" stroke="var(--ex-warn)" stroke-width="1"/>
-        <text x="448" y="92" font-size="12" font-weight="700" fill="var(--ex-ink)">Urgent Path Missed</text>
-        <text x="448" y="108" font-size="11" fill="var(--ex-muted)">Wheelchair access blocked</text>
-      </g>
-      <line x1="16" y1="180" x2="664" y2="180" stroke="var(--ex-rule)" stroke-width="1"/>
-      <g>
-        <rect x="16" y="194" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="29" y="200" font-size="11" font-weight="700" fill="var(--ex-signal)">BOUNDED PEBBLE BUDGET</text>
-        <text x="29" y="216" font-size="11.5" fill="var(--ex-muted)">10 river pebbles per household; stronger weight costs 1, 4, 9</text>
-        <line x1="22" y1="240" x2="640" y2="240" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <rect x="16" y="237" width="6" height="6" fill="var(--ex-signal)"/>
-        <line x1="19" y1="243" x2="19" y2="255" stroke="var(--ex-signal)" stroke-width="1"/>
-        <text x="16" y="270" font-size="12" font-weight="700" fill="var(--ex-ink)">Equal Handful (10)</text>
-        <text x="16" y="286" font-size="11" fill="var(--ex-muted)">Zero extra voice for cash</text>
-        <rect x="232" y="237" width="6" height="6" fill="var(--ex-signal)"/>
-        <line x1="235" y1="243" x2="235" y2="255" stroke="var(--ex-signal)" stroke-width="1"/>
-        <text x="232" y="270" font-size="12" font-weight="700" fill="var(--ex-ink)">Ceramic Project Bowls</text>
-        <text x="232" y="286" font-size="11" fill="var(--ex-muted)">Deep care concentrates pebbles</text>
-        <rect x="448" y="237" width="6" height="6" fill="var(--ex-signal)"/>
-        <line x1="451" y1="243" x2="451" y2="255" stroke="var(--ex-signal)" stroke-width="1"/>
-        <text x="448" y="270" font-size="12" font-weight="700" fill="var(--ex-ink)">Stone Path Built First</text>
-        <text x="448" y="286" font-size="11" fill="var(--ex-muted)">Urgency &amp; breadth heard</text>
-      </g>
-    </svg>
-  </div>
-  <div class="ex-spec-grid">
-    <div class="ex-spec-col is-warn">
-      <span class="ex-spec-kicker">Flat volume poll</span>
-      <div class="ex-spec-body">Treats nineteen casual shrugs as heavier than one neighbour's daily mobility need and rewards repetitive posting.</div>
-    </div>
-    <div class="ex-spec-col is-signal">
-      <span class="ex-spec-kicker">Bounded pebble bowls</span>
-      <div class="ex-spec-body">Gives every household an equal budget of ten pebbles where extra weight costs quadratically more, surfacing genuine urgency fairly.</div>
-    </div>
-  </div>
+  <svg class="diagram-desktop" viewBox="0 0 680 360" width="100%" role="img" aria-labelledby="ex-care-title ex-care-desc">
+    <title id="ex-care-title">Comparing a Volume-Wins Poll to Bounded River-Pebble Care Allocation</title>
+    <desc id="ex-care-desc">Two-panel diagram comparing a flat yes-or-no poll where nineteen casual shrugs outvote an urgent wheelchair ramp against a bounded river-pebble budget in ceramic bowls.</desc>
+
+    <!-- TOP PANEL: Volume-Wins Shouting Match & Flat Poll -->
+    <rect x="14" y="14" width="652" height="150" rx="8" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5"/>
+    <rect x="26" y="24" width="196" height="22" rx="11" fill="#B85C38"/>
+    <text x="124" y="39" text-anchor="middle" fill="#FAF3EA" font-size="11" font-weight="700" letter-spacing="0.04em">VOLUME &amp; FLAT CHECKLIST</text>
+    <text x="232" y="39" fill="#B85C38" font-size="12" font-weight="600">Megaphones &amp; shrugs flatten urgent human needs</text>
+
+    <!-- Left Box: Loud Megaphone & 19 Mild Shrugs -->
+    <rect x="26" y="56" width="290" height="94" rx="6" fill="#F3E8D8" stroke="#5E564B" stroke-width="1"/>
+    <text x="38" y="76" fill="#131014" font-size="12" font-weight="700">19 Mild Preferences + Online Megaphones</text>
+    <text x="38" y="96" fill="#5E564B" font-size="11">&#8226; &#8220;Lawn grass looks nice&#8221; (19 checkboxes &amp; 50 posts)</text>
+    <text x="38" y="116" fill="#B85C38" font-size="11" font-weight="600">&#8226; Casual whim counts the same as daily survival</text>
+
+    <!-- Arrow -->
+    <line x1="324" y1="103" x2="386" y2="103" stroke="#B85C38" stroke-width="2" stroke-dasharray="5 3"/>
+    <polygon points="386,99 394,103 386,107" fill="#B85C38"/>
+    <text x="358" y="93" text-anchor="middle" fill="#B85C38" font-size="11" font-weight="600">19 to 1</text>
+
+    <!-- Right Box: Urgent Need Ignored -->
+    <rect x="402" y="56" width="250" height="94" rx="6" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5"/>
+    <text x="414" y="76" fill="#131014" font-size="12" font-weight="700">Flat Poll Result: Care Missed</text>
+    <text x="414" y="96" fill="#B85C38" font-size="11" font-weight="600">Wheelchair stone path voted down</text>
+    <text x="414" y="116" fill="#5E564B" font-size="11">20th neighbour cannot reach the street</text>
+
+    <!-- BOTTOM PANEL: Bounded Voice Budget with Ceramic Bowls & Pebbles -->
+    <rect x="14" y="178" width="652" height="168" rx="8" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.6"/>
+    <rect x="26" y="188" width="206" height="22" rx="11" fill="#0B3F30"/>
+    <text x="129" y="203" text-anchor="middle" fill="#FAF3EA" font-size="11" font-weight="700" letter-spacing="0.04em">BOUNDED PEBBLE BUDGET</text>
+    <text x="242" y="203" fill="#0B3F30" font-size="12" font-weight="600">10 smooth river pebbles per household; extra weight costs more</text>
+
+    <!-- Left Box: Equal Handful -->
+    <rect x="26" y="220" width="194" height="112" rx="6" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.4"/>
+    <text x="38" y="242" fill="#0B3F30" font-size="12" font-weight="700">Equal Starting Handful</text>
+    <text x="38" y="264" fill="#131014" font-size="11">10 pebbles per household</text>
+    <text x="38" y="284" fill="#5E564B" font-size="11">1 unit = 1; 2 = 4; 3 = 9 pebbles</text>
+
+    <!-- Middle Box: Ceramic Bowls -->
+    <rect x="234" y="220" width="212" height="112" rx="6" fill="#FAF3EA" stroke="#1F6B4E" stroke-width="1.2"/>
+    <text x="246" y="240" fill="#131014" font-size="12" font-weight="700">Ceramic Project Bowls</text>
+    <!-- Bowl 1 -->
+    <path d="M250,275 Q285,302 320,275 Z" fill="#0B3F30"/>
+    <circle cx="272" cy="270" r="4" fill="#D5E1DD"/>
+    <circle cx="282" cy="268" r="4" fill="#D5E1DD"/>
+    <circle cx="292" cy="270" r="4" fill="#D5E1DD"/>
+    <circle cx="278" cy="261" r="4" fill="#D5E1DD"/>
+    <circle cx="288" cy="261" r="4" fill="#D5E1DD"/>
+    <text x="285" y="308" text-anchor="middle" fill="#0B3F30" font-size="11" font-weight="700">Stone Path Bowl</text>
+    <text x="285" y="322" text-anchor="middle" fill="#5E564B" font-size="11">Deep care + ally pebbles</text>
+    <!-- Bowl 2 -->
+    <path d="M352,275 Q387,302 422,275 Z" fill="#5E564B"/>
+    <circle cx="378" cy="270" r="4" fill="#F3E8D8"/>
+    <circle cx="390" cy="270" r="4" fill="#F3E8D8"/>
+    <text x="387" y="308" text-anchor="middle" fill="#5E564B" font-size="11" font-weight="600">Lawn Grass Bowl</text>
+    <text x="387" y="322" text-anchor="middle" fill="#5E564B" font-size="11">Spare single pebbles</text>
+
+    <!-- Right Box: Balanced Outcome -->
+    <rect x="460" y="220" width="192" height="112" rx="6" fill="#0B3F30"/>
+    <text x="472" y="242" fill="#FAF3EA" font-size="12" font-weight="700">Care &amp; Breadth Heard</text>
+    <text x="472" y="264" fill="#D5E1DD" font-size="11">&#8226; Stone path built first</text>
+    <text x="472" y="284" fill="#D5E1DD" font-size="11">&#8226; Equal standing protected</text>
+    <text x="472" y="304" fill="#D5E1DD" font-size="11">&#8226; Money buys zero extra voice</text>
+  </svg>
+  <svg class="diagram-mobile" viewBox="0 0 330 460" role="img" aria-labelledby="ex-care-m-title ex-care-m-desc">
+    <title id="ex-care-m-title">Volume-wins poll versus bounded pebble budget on mobile</title>
+    <desc id="ex-care-m-desc">Stacked mobile diagram comparing a flat yes-or-no checklist where nineteen mild shrugs outvote a wheelchair path against an equal river-pebble budget in ceramic bowls.</desc>
+
+    <!-- Top Card: Volume & Flat Checklist -->
+    <g>
+      <rect x="10" y="10" width="310" height="194" rx="10" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5"/>
+      <rect x="20" y="20" width="184" height="22" rx="11" fill="#B85C38"/>
+      <text x="112" y="35" text-anchor="middle" fill="#FAF3EA" font-size="11" font-weight="700">VOLUME &amp; FLAT POLL</text>
+      <text x="20" y="58" fill="#B85C38" font-size="11.5" font-weight="600">Shrugs flatten urgent human needs</text>
+      <rect x="20" y="68" width="290" height="56" rx="6" fill="#F3E8D8" stroke="#5E564B" stroke-width="1"/>
+      <text x="30" y="88" fill="#131014" font-size="11.5" font-weight="700">19 Mild Shrugs + Megaphones</text>
+      <text x="30" y="106" fill="#5E564B" font-size="11">Casual whim counts the same as need</text>
+      <line x1="165" y1="124" x2="165" y2="134" stroke="#B85C38" stroke-width="1.5"/>
+      <polygon points="161,132 165,137 169,132" fill="#B85C38"/>
+      <rect x="20" y="138" width="290" height="54" rx="6" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.2"/>
+      <text x="30" y="156" fill="#B85C38" font-size="11.5" font-weight="700">Result: Wheelchair Path Voted Down</text>
+      <text x="30" y="174" fill="#5E564B" font-size="11">20th neighbour cannot reach the street</text>
+    </g>
+
+    <!-- Bottom Card: Bounded Pebble Budget -->
+    <g>
+      <rect x="10" y="218" width="310" height="232" rx="10" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.5"/>
+      <rect x="20" y="228" width="194" height="22" rx="11" fill="#0B3F30"/>
+      <text x="117" y="243" text-anchor="middle" fill="#FAF3EA" font-size="11" font-weight="700">BOUNDED PEBBLE BUDGET</text>
+      <text x="20" y="266" fill="#0B3F30" font-size="11.5" font-weight="600">10 river pebbles per household</text>
+      <rect x="20" y="276" width="290" height="50" rx="6" fill="#F3E8D8" stroke="#0B3F30" stroke-width="1.2"/>
+      <text x="30" y="295" fill="#0B3F30" font-size="11.5" font-weight="700">Equal Starting Handful</text>
+      <text x="30" y="313" fill="#5E564B" font-size="11">1 unit = 1 pebble; 2 = 4; 3 = 9 pebbles</text>
+      <line x1="165" y1="326" x2="165" y2="334" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="161,332 165,337 169,332" fill="#0B3F30"/>
+      <rect x="20" y="338" width="290" height="46" rx="6" fill="#FAF3EA" stroke="#1F6B4E" stroke-width="1.2"/>
+      <text x="30" y="357" fill="#131014" font-size="11.5" font-weight="700">Ceramic Project Bowls</text>
+      <text x="30" y="373" fill="#5E564B" font-size="11">Stone path gathers deep care + allies</text>
+      <line x1="165" y1="384" x2="165" y2="392" stroke="#0B3F30" stroke-width="1.5"/>
+      <polygon points="161,390 165,395 169,390" fill="#0B3F30"/>
+      <rect x="20" y="396" width="290" height="44" rx="6" fill="#0B3F30"/>
+      <text x="30" y="415" fill="#FAF3EA" font-size="11.5" font-weight="700">Outcome: Stone Path Built First</text>
+      <text x="30" y="431" fill="#D5E1DD" font-size="11">Equal standing protected; money buys zero</text>
+    </g>
+  </svg>
   <figcaption>A flat checklist treats nineteen mild shrugs for lawn grass as weightier than one neighbour's urgent need for a wheelchair path. Giving every household an equal handful of river pebbles to place in ceramic bowls lets neighbours express both how widely a project is supported and how deeply it matters.</figcaption>
 </figure>
 
 <h2>Finding what people agree on</h2>
 
-<p>Instead of one summary, produce a short slate of statements chosen so that every sizeable group of participants sees its view represented. Researchers have shown how to do this with language models while keeping mathematical guarantees of proportional representation, and have tested it on opinions about city improvement measures.<sup><a href="#fn2">2</a>,<a href="#fn3">3</a></sup> Bridging tools such as Polis add statements that people from opposing clusters both endorse, which is where common ground actually is.<sup><a href="#fn4">4</a></sup></p>
+<p>Single average summaries flatten dissent, so consultations should produce a short slate of statements chosen so that every sizeable group of participants sees its view represented. Researchers have shown how to do this with language models while keeping mathematical guarantees of proportional representation, and have tested it on opinions about city improvement measures.<sup><a href="#fn2">2</a>,<a href="#fn3">3</a></sup> Bridging tools such as Polis add statements that people from opposing clusters both endorse, which is where common ground actually is.<sup><a href="#fn4">4</a></sup></p>
 
 <h2>What a consultation would look like</h2>
 
 <ol>
-<li>Residents prove they live in the area without handing over ID, using a credential that shows only that one fact (see <a href="/blog/proving-one-fact-without-handing-over-the-rest/">proving one fact without handing over the rest</a>). A flood of bot submissions then counts for nothing.</li>
+<li>Residents prove they live in the area without handing over ID. They use a credential that shows only that single fact (see <a href="/blog/proving-one-fact-without-handing-over-the-rest/">proving one fact without handing over the rest</a>). A flood of bot submissions then counts for nothing.</li>
 <li>Participants discuss the options first, with facts presented separately from opinions. Deliberation before counting is the core of the citizens' assemblies and mini-publics many governments now run.<sup><a href="#fn5">5</a></sup></li>
 <li>Each resident spreads a fixed budget of votes across the items.</li>
 <li>Officials receive the vote totals, the intensity behind them, and a proportional slate of the arguments made, including the minority ones.</li>
@@ -191,7 +259,7 @@ image_alt: Warm book-plate illustration of a sunlit courtyard table where neighb
 
 <h2>The objection</h2>
 
-<p>Quadratic voting is easy to game if one person can vote under several identities, or if people pool their budgets. That is why it only works together with reliable one-person-one-budget checks, and why results should be published so collusion can be spotted. No voting rule escapes trade-offs altogether: Arrow showed that no ranking method satisfies every fairness condition at once.<sup><a href="#fn6">6</a></sup></p>
+<p>A rising-cost voice budget is easy to game if one person can vote under several identities, or if people pool their budgets. That is why it only works together with reliable one-person-one-budget checks, and why results should be published so collusion can be spotted. No voting rule escapes trade-offs altogether: Arrow showed that no ranking method satisfies every fairness condition at once.<sup><a href="#fn6">6</a></sup></p>
 
 <h2>What's unsolved</h2>
 
@@ -201,7 +269,7 @@ image_alt: Warm book-plate illustration of a sunlit courtyard table where neighb
 <li>Checking that a language model's slate of statements represents people faithfully, not just according to its own estimates.</li>
 </ul>
 
-<aside class="for-researchers"><details><summary>For researchers</summary><div><p>Bounded quadratic voice allocation (Lalley and Weyl) for intensity; generative social choice (Fish et al.; Boehmer, Fish and Procaccia) for proportional statement slates; bridging-based ranking (Polis) for cross-cluster agreement. Open problems: privacy-preserving proof of personhood, collusion resistance under concave voice pricing, and auditing LLM-implemented utility queries against real participants.</p></div></details></aside>
+<aside class="for-researchers"><details><summary>For researchers</summary><div><p>Bounded quadratic voice allocation (Lalley and Weyl, 2018<sup><a href="#fn1">1</a></sup>) measures preference intensity within a fixed civic budget; generative social choice (Fish et al., 2023<sup><a href="#fn2">2</a></sup>; Boehmer, Fish and Procaccia, 2025<sup><a href="#fn3">3</a></sup>) constructs proportional statement slates; and bridging-based ranking (Small et al., 2023<sup><a href="#fn4">4</a></sup>) surfaces cross-cluster agreement in deliberative mini-publics (OECD, 2020<sup><a href="#fn5">5</a></sup>) subject to classic social-choice trade-offs (Arrow, 1950<sup><a href="#fn6">6</a></sup>). In our polycentric governance substrate (Ostrom, 1990, 2010<sup><a href="#fn7">7</a>, <a href="#fn11">11</a></sup>; Meluso et al., 2025), local deliberative assemblies expand collective cognitive light cones (Levin, 2019<sup><a href="#fn8">8</a></sup>) alongside <code>Universal Basic Services</code>, reciprocal <code>mutual credit</code> clearing (Stodder, 2009), and cooperative equity (<code>Meidner</code>, 1978) on the <strong>Wide Network Ledger</strong>. Each participant's monogamous <code>1:1</code> personal cognitive model (Bach; Clark &amp; Chalmers, 1998) and statutory <code>information fiduciary</code> assistant (Balkin, 2016<sup><a href="#fn10">10</a></sup>) operates over a local <code>C2PA</code>/Merkle episodic vault synchronized in hardware <code>Device Time</code>. Zero-knowledge (<code>ZK</code>) residency credentials partition the <strong>Private Autobiographical Ledger</strong> from the <strong>Public Attestation and Escrow Ledger</strong> (the <strong>Public Attestation &amp; Escrow Ledger</strong>) across the personal <code>Markov blanket</code> (Friston, 2013<sup><a href="#fn9">9</a></sup>). Expiring Object-Capability leases (<code>capability lease</code>; Dennis and Van Horn, 1966<sup><a href="#fn12">12</a></sup>), public <code>IETF SCITT</code> (<code>RFC 9943</code>) transparency receipts, independent-class <code>k &gt;= 3f + 1</code> Byzantine corroboration, and hardware-attested sensor proofs (<code>PUF</code>, <code>TCG DICE</code>, <code>DMTF SPDM</code>, <code>IETF RATS</code> <code>RFC 9334</code>;<sup><a href="#fn13">13</a></sup> obeying transduction realism where <em>Signed Is Not True</em> across the analog hole, Fu &amp; Xu, 2018<sup><a href="#fn14">14</a></sup>, and isolated from physical actuators via optical data diodes and <code>IEC 61508</code> dead-man relays) prevent Sybil flooding without building a surveillance registry. Explore live verification in the <a href="/labs/protocol-inspector/">Protocol Inspector</a>, the <a href="/labs/sensor-boundary/">Sensor &amp; Diary Wind Tunnel</a>, and <a href="/labs/shared-horizon/">Shared Horizon</a>.</p></div></details></aside>
 
 <section class="footnotes">
 <h2>Sources</h2>
@@ -211,5 +279,12 @@ image_alt: Warm book-plate illustration of a sunlit courtyard table where neighb
 <p id="fn4">4. Christopher T. Small, Ivan Vendrov, Esin Durmus et al., "Opportunities and Risks of LLMs for Scalable Deliberation with Polis" (2023), <a href="https://arxiv.org/abs/2306.11932">arXiv:2306.11932</a>.</p>
 <p id="fn5">5. OECD, <em>Innovative Citizen Participation and New Democratic Institutions: Catching the Deliberative Wave</em> (OECD Publishing, 2020), <a href="https://doi.org/10.1787/339306da-en">doi:10.1787/339306da-en</a>.</p>
 <p id="fn6">6. Kenneth J. Arrow, "A Difficulty in the Concept of Social Welfare," <em>Journal of Political Economy</em> 58, no. 4 (1950): 328–346, <a href="https://doi.org/10.1086/256963">doi:10.1086/256963</a>.</p>
+<p id="fn7">7. Elinor Ostrom, <em>Governing the Commons: The Evolution of Institutions for Collective Action</em>, Cambridge University Press, 1990. <a href="https://doi.org/10.1017/CBO9780511807763">doi.org/10.1017/CBO9780511807763</a></p>
+<p id="fn8">8. Michael Levin, "The Computational Boundary of a 'Self': Developmental Bioelectricity Drives Multicellularity and Scale-Free Cognition," <em>Frontiers in Psychology</em>, vol. 10, art. 2688, December 2019. <a href="https://doi.org/10.3389/fpsyg.2019.02688">doi.org/10.3389/fpsyg.2019.02688</a></p>
+<p id="fn9">9. Karl Friston, "Life as We Know It," <em>Journal of the Royal Society Interface</em>, vol. 10, no. 86, art. 20130475, September 2013. <a href="https://doi.org/10.1098/rsif.2013.0475">doi.org/10.1098/rsif.2013.0475</a></p>
+<p id="fn10">10. Jack M. Balkin, "Information Fiduciaries and the First Amendment," <em>UC Davis Law Review</em>, vol. 49, no. 4, pp. 1183–1234, April 2016. <a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">lawreview.law.ucdavis.edu</a></p>
+<p id="fn11">11. Elinor Ostrom, "Beyond Markets and States: Polycentric Governance of Complex Economic Systems," <em>American Economic Review</em>, vol. 100, no. 3, pp. 641–672, June 2010. <a href="https://doi.org/10.1257/aer.100.3.641">doi.org/10.1257/aer.100.3.641</a></p>
+<p id="fn12">12. Jack B. Dennis and Earl C. Van Horn, "Programming Semantics for Multiprogrammed Computations," <em>Communications of the ACM</em>, vol. 9, no. 3, pp. 143–155, March 1966. <a href="https://doi.org/10.1145/365230.365252">doi.org/10.1145/365230.365252</a></p>
+<p id="fn13">13. Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan, "Remote ATtestation procedureS (RATS) Architecture," IETF RFC 9334, January 2023. <a href="https://www.rfc-editor.org/rfc/rfc9334">rfc-editor.org/rfc/rfc9334</a></p>
+<p id="fn14">14. Kevin Fu and Wenyuan Xu, "Risks of Trusting the Physics of Sensors," <em>Communications of the ACM</em>, vol. 61, no. 2, pp. 20–23, February 2018. <a href="https://doi.org/10.1145/3176402">doi.org/10.1145/3176402</a></p>
 </section>
-</div>

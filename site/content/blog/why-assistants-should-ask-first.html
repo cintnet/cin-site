@@ -4,7 +4,7 @@ description: Loading an AI assistant with dozens of tools makes it clumsy and pr
 reader: Anyone who uses, builds, or procures AI assistants to manage errands, work tasks, or public services.
 takeaway: More tools do not make software smarter. Giving an assistant clear decision waypoints and the habit of asking focused questions beats stuffing it with endless APIs.
 template: article
-date: 2026-11-05
+date: 2026-11-06
 order: 22
 category: Seeing
 minutes: 8
@@ -29,24 +29,62 @@ lede: Giving an AI assistant more tools doesn't make it more competent. Assistan
 <figure class="explainer" id="ex-ask-dont-equip">
   <style>
     #ex-ask-dont-equip {
-      --ex-paper: #FAF3EA;
-      --ex-slip: #F3E8D8;
-      --ex-ink: #131014;
-      --ex-muted: #5E564B;
-      --ex-rule: #D8C8B2;
-      --ex-signal: #0B3F30;
-      --ex-accent: #1F6B4E;
-      --ex-warn: #9E4726;
-      --ex-amber: #805113;
-      margin: 2.1rem 0;
+      margin: 1.8em 0 2em;
       padding: 1.35rem 0 1.15rem;
       background: transparent;
       border: 0;
-      border-top: 1px solid var(--ex-rule);
-      border-bottom: 1px solid var(--ex-rule);
+      border-top: 1px solid #E1D3C0;
+      border-bottom: 1px solid #E1D3C0;
       border-radius: 0;
       box-shadow: none;
-      color: var(--ex-ink);
+    }
+    @media (prefers-color-scheme: dark) {
+      #ex-ask-dont-equip {
+        background: transparent;
+        border-color: #322E3D;
+      }
+      #ex-ask-dont-equip rect[fill="#FAF3EA"],
+      #ex-ask-dont-equip rect[fill="#F3E8D8"] {
+        fill: #18161E;
+        stroke: #322E3D;
+      }
+      #ex-ask-dont-equip text[fill="#131014"],
+      #ex-ask-dont-equip text[fill="#5E564B"] {
+        fill: #EDE6DC;
+      }
+      #ex-ask-dont-equip text[fill="#0B3F30"],
+      #ex-ask-dont-equip text[fill="#1F6B4E"] {
+        fill: #8FD4B6;
+      }
+      #ex-ask-dont-equip text[fill="#B85C38"] {
+        fill: #F09D82;
+      }
+      #ex-ask-dont-equip figcaption {
+        color: #A8A095;
+      }
+    }
+    [data-theme="dark"] #ex-ask-dont-equip {
+      background: transparent;
+      border-color: #322E3D;
+    }
+    [data-theme="dark"] #ex-ask-dont-equip rect[fill="#FAF3EA"],
+    [data-theme="dark"] #ex-ask-dont-equip rect[fill="#F3E8D8"] {
+      fill: #18161E;
+      stroke: #322E3D;
+    }
+    [data-theme="dark"] #ex-ask-dont-equip text[fill="#131014"],
+    [data-theme="dark"] #ex-ask-dont-equip text[fill="#5E564B"] {
+      fill: #EDE6DC;
+    }
+    [data-theme="dark"] #ex-ask-dont-equip text[fill="#0B3F30"],
+    [data-theme="dark"] #ex-ask-dont-equip text[fill="#1F6B4E"] {
+      fill: #8FD4B6;
+    }
+    [data-theme="dark"] #ex-ask-dont-equip text[fill="#B85C38"] {
+      fill: #F09D82;
+    }
+    [data-theme="dark"] #ex-ask-dont-equip figcaption {
+      color: #A8A095;
     }
     #ex-ask-dont-equip svg {
       display: block;
@@ -57,141 +95,190 @@ lede: Giving an AI assistant more tools doesn't make it more competent. Assistan
     #ex-ask-dont-equip .ex-mono {
       font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
       letter-spacing: 0.05em;
-      text-transform: uppercase;
     }
-    #ex-ask-dont-equip [role="button"] {
+    #ex-ask-dont-equip #ex-toggle-mode {
       cursor: pointer;
-      transition: opacity 160ms ease;
+      transition: opacity 180ms ease;
     }
-    #ex-ask-dont-equip [role="button"]:hover,
-    #ex-ask-dont-equip [role="button"]:focus-visible {
-      opacity: 0.88;
-      outline: 2px solid var(--ex-accent);
-      outline-offset: 2px;
+    #ex-ask-dont-equip #ex-toggle-mode:hover rect,
+    #ex-ask-dont-equip #ex-toggle-mode:focus-visible rect {
+      fill: #0B3F30;
     }
-    #ex-ask-dont-equip .ex-spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1.5rem;
-      margin-top: 0.95rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-    #ex-ask-dont-equip .ex-spec-col {
-      padding-left: 0.75rem;
-      border-left: 2px solid var(--ex-rule);
-    }
-    #ex-ask-dont-equip .ex-spec-col.is-signal {
-      border-left-color: var(--ex-signal);
-    }
-    #ex-ask-dont-equip .ex-spec-col.is-warn {
-      border-left-color: var(--ex-warn);
-    }
-    #ex-ask-dont-equip .ex-spec-kicker {
+    #ex-ask-dont-equip .diagram-desktop {
       display: block;
-      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ex-muted);
-      margin-bottom: 0.25rem;
+      width: 100%;
+      height: auto;
     }
-    #ex-ask-dont-equip .ex-spec-body {
-      color: var(--ex-ink);
+    #ex-ask-dont-equip .diagram-mobile {
+      display: none;
+      width: 100%;
+      height: auto;
     }
     @media (max-width: 640px) {
-      #ex-ask-dont-equip .ex-spec-grid {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
+      #ex-ask-dont-equip .diagram-desktop {
+        display: none;
       }
-      #ex-ask-dont-equip .ex-canvas {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      #ex-ask-dont-equip .ex-canvas svg {
-        min-width: 540px;
+      #ex-ask-dont-equip .diagram-mobile {
+        display: block;
       }
     }
     #ex-ask-dont-equip figcaption {
-      margin-top: 0.9rem;
-      padding-top: 0.7rem;
-      border-top: 1px solid var(--ex-rule);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--ex-muted);
-      text-align: left;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #5E564B;
+      text-align: center;
     }
   </style>
-  <div class="ex-canvas">
-    <svg viewBox="0 0 680 320" role="group" aria-labelledby="ex-ask-title ex-ask-desc">
-      <title id="ex-ask-title">Comparison of tool-stuffed agent versus question-driven decision waypoints</title>
-      <desc id="ex-ask-desc">Side-by-side comparison showing an overloaded assistant drowning in fifty competing tools on the left versus a question-driven assistant using focused decision checkpoints on the right.</desc>
-      <line x1="340" y1="14" x2="340" y2="306" stroke="var(--ex-rule)" stroke-width="1"/>
-      <g>
-        <rect x="16" y="18" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="30" y="24" font-size="11" font-weight="700" fill="var(--ex-warn)">OVERLOADED TOOLBELT</text>
-        <line x1="16" y1="34" x2="328" y2="34" stroke="var(--ex-warn)" stroke-width="1.25"/>
-        <line x1="23" y1="52" x2="23" y2="225" stroke="var(--ex-warn)" stroke-width="1" stroke-dasharray="3 3"/>
-        <rect x="20" y="48" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="34" y="54" font-size="10.5" font-weight="600" fill="var(--ex-muted)">1. Approach</text>
-        <text x="34" y="70" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Equips 50+ competing tool endpoints</text>
-        <line x1="34" y1="95" x2="328" y2="95" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="20" y="105" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="34" y="111" font-size="10.5" font-weight="600" fill="var(--ex-muted)">2. Working memory</text>
-        <text x="34" y="127" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Attention diluted across rival schemas</text>
-        <line x1="34" y1="152" x2="328" y2="152" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="20" y="162" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="34" y="168" font-size="10.5" font-weight="600" fill="var(--ex-muted)">3. When uncertain</text>
-        <text x="34" y="184" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Guesses parameters &amp; retries blindly</text>
-        <line x1="34" y1="209" x2="328" y2="209" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="20" y="219" width="6" height="6" fill="var(--ex-warn)"/>
-        <text class="ex-mono" x="34" y="225" font-size="10.5" font-weight="600" fill="var(--ex-muted)">4. Failure mode</text>
-        <text x="34" y="241" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Spirals into unintended state mutations</text>
-        <line x1="16" y1="282" x2="328" y2="282" stroke="var(--ex-rule)" stroke-width="1"/>
-        <text x="16" y="298" font-size="11" font-weight="700" fill="var(--ex-warn)">Outcome: Brittle execution plateau</text>
+  <svg class="diagram-desktop" viewBox="0 0 680 340" width="100%" height="auto" role="img" aria-labelledby="ex-ask-title ex-ask-desc">
+    <title id="ex-ask-title">Comparison of tool-stuffed agent versus question-driven decision waypoints</title>
+    <desc id="ex-ask-desc">Side-by-side comparison showing an overloaded assistant drowning in fifty competing tools on the left versus a question-driven assistant using focused decision checkpoints on the right.</desc>
+
+    <!-- Left Card: Tool Bloat & Attention Rot -->
+    <g>
+      <rect x="12" y="12" width="318" height="316" rx="16" fill="#F3E8D8" stroke="#B85C38" stroke-width="1.5"/>
+      <rect x="28" y="26" width="170" height="24" rx="12" fill="#B85C38"/>
+      <text class="ex-mono" x="113" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#FAF3EA">OVERLOADED TOOLBELT</text>
+      <rect x="234" y="26" width="80" height="24" rx="12" fill="#FAF3EA" stroke="#B85C38" stroke-width="1"/>
+      <text x="274" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#131014">Tool bloat</text>
+      <line x1="28" y1="62" x2="314" y2="62" stroke="#E1D3C0" stroke-width="1"/>
+
+      <!-- Left Row 1 -->
+      <rect x="28" y="72" width="286" height="44" rx="8" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="88" font-size="11" font-weight="600" fill="#5E564B">1. Approach</text>
+      <text x="40" y="106" font-size="12" font-weight="600" fill="#131014">Equip 50+ tool endpoints</text>
+
+      <!-- Left Row 2 -->
+      <rect x="28" y="122" width="286" height="44" rx="8" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="138" font-size="11" font-weight="600" fill="#5E564B">2. Working Memory</text>
+      <text x="40" y="156" font-size="12" fill="#131014">Attention diluted across rival schemas</text>
+
+      <!-- Left Row 3 -->
+      <rect x="28" y="172" width="286" height="44" rx="8" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="188" font-size="11" font-weight="600" fill="#5E564B">3. When Uncertain</text>
+      <text x="40" y="206" font-size="12" fill="#131014">Guesses and runs repeated retries</text>
+
+      <!-- Left Row 4 -->
+      <rect x="28" y="222" width="286" height="44" rx="8" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="40" y="238" font-size="11" font-weight="600" fill="#5E564B">4. Failure Mode</text>
+      <text x="40" y="256" font-size="12" font-weight="600" fill="#131014">Spirals into trial-and-error mutations</text>
+
+      <!-- Left Footer Status -->
+      <rect x="28" y="278" width="286" height="34" rx="17" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="171" y="299" text-anchor="middle" font-size="11.5" font-weight="600" fill="#131014">Outcome: Brittle execution plateau</text>
+    </g>
+
+    <!-- Right Card: Question-Driven Decision Waypoints -->
+    <g>
+      <rect x="350" y="12" width="318" height="316" rx="16" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.75"/>
+      <rect x="366" y="26" width="194" height="24" rx="12" fill="#0B3F30"/>
+      <text class="ex-mono" x="463" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#FAF3EA">DECISION WAYPOINTS</text>
+      <rect x="570" y="26" width="82" height="24" rx="12" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text x="611" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#0B3F30">Targeted</text>
+      <line x1="366" y1="62" x2="652" y2="62" stroke="#E1D3C0" stroke-width="1"/>
+
+      <!-- Right Row 1 -->
+      <rect x="366" y="72" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="88" font-size="11" font-weight="600" fill="#1F6B4E">1. Approach</text>
+      <text x="378" y="106" font-size="12" font-weight="600" fill="#131014">Ask key tradeoff questions first</text>
+
+      <!-- Right Row 2 -->
+      <rect x="366" y="122" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="138" font-size="11" font-weight="600" fill="#1F6B4E">2. Working Memory</text>
+      <text x="378" y="156" font-size="12" fill="#131014">Lean context focused on task bounds</text>
+
+      <!-- Right Row 3 -->
+      <rect x="366" y="172" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="188" font-size="11" font-weight="600" fill="#1F6B4E">3. When Uncertain</text>
+      <text x="378" y="206" font-size="12" fill="#131014">Pauses at forks to clarify intent</text>
+
+      <!-- Right Row 4 -->
+      <rect x="366" y="222" width="286" height="44" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="378" y="238" font-size="11" font-weight="600" fill="#1F6B4E">4. Failure Mode</text>
+      <text x="378" y="256" font-size="12" font-weight="600" fill="#0B3F30">Fails early and asks for direction</text>
+
+      <!-- Right Footer Status Badge & Interactive Toggle -->
+      <rect x="366" y="278" width="184" height="34" rx="17" fill="#0B3F30"/>
+      <text id="ex-waypoint-status" x="458" y="299" text-anchor="middle" font-size="12" font-weight="600" fill="#FAF3EA">Status: Guided execution</text>
+
+      <g id="ex-toggle-mode" role="button" tabindex="0" aria-pressed="false" aria-controls="ex-waypoint-status" aria-label="Inspect question waypoint">
+        <rect x="558" y="278" width="94" height="34" rx="17" fill="#1F6B4E" stroke="#0B3F30" stroke-width="1.5"/>
+        <text x="605" y="299" text-anchor="middle" font-size="12" font-weight="600" fill="#FAF3EA">Inspect</text>
       </g>
-      <g>
-        <rect x="356" y="18" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="370" y="24" font-size="11" font-weight="700" fill="var(--ex-signal)">DECISION WAYPOINTS</text>
-        <line x1="356" y1="34" x2="664" y2="34" stroke="var(--ex-signal)" stroke-width="1.25"/>
-        <line x1="363" y1="52" x2="363" y2="225" stroke="var(--ex-signal)" stroke-width="1"/>
-        <rect x="360" y="48" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="374" y="54" font-size="10.5" font-weight="600" fill="var(--ex-accent)">1. Approach</text>
-        <text x="374" y="70" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Asks key trade-off questions up front</text>
-        <line x1="374" y1="95" x2="664" y2="95" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="360" y="105" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="374" y="111" font-size="10.5" font-weight="600" fill="var(--ex-accent)">2. Working memory</text>
-        <text x="374" y="127" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Lean context focused on task bounds</text>
-        <line x1="374" y1="152" x2="664" y2="152" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="360" y="162" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="374" y="168" font-size="10.5" font-weight="600" fill="var(--ex-accent)">3. When uncertain</text>
-        <text x="374" y="184" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Pauses at forks to clarify human intent</text>
-        <line x1="374" y1="209" x2="664" y2="209" stroke="var(--ex-rule)" stroke-width="1"/>
-        <rect x="360" y="219" width="6" height="6" fill="var(--ex-signal)"/>
-        <text class="ex-mono" x="374" y="225" font-size="10.5" font-weight="600" fill="var(--ex-accent)">4. Failure mode</text>
-        <text x="374" y="241" font-size="11.5" font-weight="600" fill="var(--ex-ink)">Fails early and asks for direction</text>
-        <line x1="356" y1="282" x2="664" y2="282" stroke="var(--ex-rule)" stroke-width="1"/>
-        <text id="ex-waypoint-status" x="356" y="298" font-size="11.5" font-weight="700" fill="var(--ex-signal)">Status: Guided execution</text>
-        <g id="ex-toggle-mode" role="button" tabindex="0" aria-pressed="false" aria-controls="ex-waypoint-status" aria-label="Inspect question waypoint">
-          <rect x="580" y="285" width="84" height="22" rx="2" fill="#1F6B4E" stroke="var(--ex-signal)" stroke-width="1"/>
-          <text x="622" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF3EA">Inspect</text>
-        </g>
-      </g>
-    </svg>
-  </div>
-  <div class="ex-spec-grid">
-    <div class="ex-spec-col is-warn">
-      <span class="ex-spec-kicker">Schema overload</span>
-      <div class="ex-spec-body">Stuffing dozens of API definitions into context degrades tool selection and triggers silent guesswork.</div>
-    </div>
-    <div class="ex-spec-col is-signal">
-      <span class="ex-spec-kicker">Clarify before equipping</span>
-      <div class="ex-spec-body">Brief clarifying questions resolve ambiguity before any write-capable tool lease is opened.</div>
-    </div>
-  </div>
+    </g>
+  </svg>
+  <svg class="diagram-mobile" viewBox="0 0 330 640" width="100%" height="auto" role="img" aria-labelledby="ex-ask-mob-title ex-ask-mob-desc">
+    <title id="ex-ask-mob-title">Comparison of tool-stuffed agent versus question-driven decision waypoints</title>
+    <desc id="ex-ask-mob-desc">Stacked mobile comparison showing an overloaded assistant drowning in fifty competing tools on top versus a question-driven assistant using focused decision checkpoints on the bottom.</desc>
+
+    <!-- Top Card: Tool Bloat & Attention Rot -->
+    <g>
+      <rect x="10" y="10" width="310" height="295" rx="14" fill="#F3E8D8" stroke="#B85C38" stroke-width="1.5"/>
+      <rect x="20" y="22" width="180" height="24" rx="12" fill="#B85C38"/>
+      <text class="ex-mono" x="110" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#FAF3EA">OVERLOADED TOOLBELT</text>
+      <rect x="210" y="22" width="100" height="24" rx="12" fill="#FAF3EA" stroke="#B85C38" stroke-width="1"/>
+      <text x="260" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#131014">Tool bloat</text>
+      <line x1="20" y1="56" x2="310" y2="56" stroke="#E1D3C0" stroke-width="1"/>
+
+      <!-- Top Row 1 -->
+      <rect x="20" y="66" width="290" height="46" rx="8" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="32" y="82" font-size="11" font-weight="600" fill="#5E564B">1. Approach</text>
+      <text x="32" y="101" font-size="11.5" font-weight="600" fill="#131014">Equip 50+ tool endpoints</text>
+
+      <!-- Top Row 2 -->
+      <rect x="20" y="120" width="290" height="46" rx="8" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="32" y="136" font-size="11" font-weight="600" fill="#5E564B">2. Working Memory</text>
+      <text x="32" y="155" font-size="11.5" fill="#131014">Attention diluted across schemas</text>
+
+      <!-- Top Row 3 -->
+      <rect x="20" y="174" width="290" height="46" rx="8" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="32" y="190" font-size="11" font-weight="600" fill="#5E564B">3. When Uncertain</text>
+      <text x="32" y="209" font-size="11.5" fill="#131014">Guesses and runs blind retries</text>
+
+      <!-- Top Row 4 -->
+      <rect x="20" y="228" width="290" height="46" rx="8" fill="#FAF3EA" stroke="#E1D3C0" stroke-width="1"/>
+      <text class="ex-mono" x="32" y="244" font-size="11" font-weight="600" fill="#5E564B">4. Failure Mode</text>
+      <text x="32" y="263" font-size="11.5" font-weight="600" fill="#131014">Spirals into trial-and-error loops</text>
+
+      <!-- Top Footer Status -->
+      <rect x="20" y="282" width="290" height="32" rx="16" fill="#FAF3EA" stroke="#B85C38" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="165" y="303" text-anchor="middle" font-size="11.5" font-weight="600" fill="#131014">Outcome: Brittle execution plateau</text>
+    </g>
+
+    <!-- Bottom Card: Question-Driven Decision Waypoints -->
+    <g>
+      <rect x="10" y="325" width="310" height="295" rx="14" fill="#FAF3EA" stroke="#0B3F30" stroke-width="1.75"/>
+      <rect x="20" y="337" width="180" height="24" rx="12" fill="#0B3F30"/>
+      <text class="ex-mono" x="110" y="353" text-anchor="middle" font-size="11" font-weight="600" fill="#FAF3EA">DECISION WAYPOINTS</text>
+      <rect x="210" y="337" width="100" height="24" rx="12" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text x="260" y="353" text-anchor="middle" font-size="11" font-weight="600" fill="#0B3F30">Targeted</text>
+      <line x1="20" y1="371" x2="310" y2="371" stroke="#E1D3C0" stroke-width="1"/>
+
+      <!-- Bottom Row 1 -->
+      <rect x="20" y="381" width="290" height="46" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="32" y="397" font-size="11" font-weight="600" fill="#1F6B4E">1. Approach</text>
+      <text x="32" y="416" font-size="11.5" font-weight="600" fill="#131014">Ask key tradeoff questions first</text>
+
+      <!-- Bottom Row 2 -->
+      <rect x="20" y="435" width="290" height="46" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="32" y="451" font-size="11" font-weight="600" fill="#1F6B4E">2. Working Memory</text>
+      <text x="32" y="470" font-size="11.5" fill="#131014">Lean context focused on task bounds</text>
+
+      <!-- Bottom Row 3 -->
+      <rect x="20" y="489" width="290" height="46" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="32" y="505" font-size="11" font-weight="600" fill="#1F6B4E">3. When Uncertain</text>
+      <text x="32" y="524" font-size="11.5" fill="#131014">Pauses at forks to clarify intent</text>
+
+      <!-- Bottom Row 4 -->
+      <rect x="20" y="543" width="290" height="46" rx="8" fill="#F3E8D8" stroke="#1F6B4E" stroke-width="1"/>
+      <text class="ex-mono" x="32" y="559" font-size="11" font-weight="600" fill="#1F6B4E">4. Failure Mode</text>
+      <text x="32" y="578" font-size="11.5" font-weight="600" fill="#0B3F30">Fails early and asks for direction</text>
+
+      <!-- Bottom Footer Status -->
+      <rect x="20" y="597" width="290" height="32" rx="16" fill="#0B3F30"/>
+      <text x="165" y="618" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FAF3EA">Status: Guided execution</text>
+    </g>
+  </svg>
   <figcaption>Equipping software with dozens of tools dilutes its attention and leads to guesswork; asking focused questions at critical decision forks gives the assistant direction and keeps you in control.</figcaption>
 </figure>
 
@@ -221,11 +308,11 @@ lede: Giving an AI assistant more tools doesn't make it more competent. Assistan
 
 <p>Instead of guessing whether you would rather save money or get clean laundry sooner, the assistant sends a two-choice poll to your phone. You tap your answer while standing in line at the grocery store. The errand moves forward without surprises.</p>
 
-<div class="callout"><p class="label">What this means</p><p>A helpful assistant does not pretend to read your mind. By asking the right question at the right moment, it saves you time while leaving every important judgment in your hands.</p></div>
+<p>A helpful assistant does not pretend to read your mind. Asking the right question at the right moment saves time while leaving every important judgment in your hands.</p>
 
 <h2>What to ask before you buy or build</h2>
 
-<p>If you are looking at an AI assistant for your team or household, you do not need to inspect its source code to know if it is well-designed. You can ask four simple questions:</p>
+<p>You do not need to inspect source code to know if an assistant is well-designed. You can ask four simple questions:</p>
 
 <p><strong>Does it have a way to say "I don't know"?</strong> If an assistant always produces an answer, even when given incomplete or conflicting facts, it is guessing. A trustworthy assistant has a built-in brake pedal.</p>
 
@@ -233,7 +320,7 @@ lede: Giving an AI assistant more tools doesn't make it more competent. Assistan
 
 <p><strong>Does it show its reasoning receipt?</strong> When the assistant asks you a question, does it show which two options it considered and why? You should always be able to inspect the question waypoint.</p>
 
-<p><strong>Can you turn off tools it does not need?</strong> If an assistant only needs to read appointment dates, it should never have access to your email contacts or master payment login.</p>
+<p><strong>Can you turn off tools it does not need?</strong> If an assistant only needs to read appointment dates, it should never have access to your email contacts or master payment login. In our Shared Horizon action guide, <a href="/labs/shared-horizon/">limiting tool permissions to the task at hand</a> keeps sensitive data out of reach before an errand starts.</p>
 
 <p>Helpful technology should make our lives simpler, not noisier. By replacing bloated toolbelts with thoughtful questions, we can build assistants that feel less like clattering machinery and more like reliable human partners.</p>
 
@@ -242,7 +329,8 @@ lede: Giving an AI assistant more tools doesn't make it more competent. Assistan
     <summary>For researchers</summary>
     <div>
       <p>This analysis synthesizes empirical results from question-driven agent synthesis (Oliaro et al., arXiv:2611.03517, 2026) and attention competition dynamics in long-context retrieval (Liu, arXiv:2611.04169, 2026).</p>
-      <p>Rather than expanding agent action spaces via ambient tool registration, question-driven architectures introduce structured decision waypoints that isolate causal uncertainty before tool actuation. This mirrors Dennis and Van Horn's (1966) principle of least authority and Necula's (1997) proof-carrying invariants: each action is preceded by an explicit verification receipt and state invariant check rather than unconstrained parameter exploration.</p>
+      <p>Rather than expanding agent action spaces via ambient tool registration, question-driven architectures introduce structured decision waypoints that isolate causal uncertainty before tool actuation. Within CIN's five-primitive functional deliverable, decision waypoints anchor to a perceptual sensorium synchronized in hardware Device Time via TCG DICE, DMTF SPDM, IETF RATS (RFC 9334<sup><a href="#fn7">7</a></sup>), and IEC 61508 interlocks while respecting transduction limits across the analog hole (Fu and Xu, 2018<sup><a href="#fn8">8</a></sup>).</p>
+      <p>Context is sealed in a C2PA episodic memory vault and governed by a 1:1 personal model acting as a statutory information fiduciary (Balkin, 2016<sup><a href="#fn4">4</a></sup>) across the personal Markov blanket (Friston, 2013<sup><a href="#fn3">3</a></sup>). Dennis and Van Horn's (1966<sup><a href="#fn5">5</a></sup>) principle of least authority, Necula's (1997<sup><a href="#fn6">6</a></sup>) proof-carrying invariants, and IETF SCITT receipts separate the Private Autobiographical Ledger from the Public Attestation and Escrow Ledger. That boundary coordinates on the Wide Network Ledger for Universal Basic Services, reciprocal mutual credit, Meidner cooperative equity, and polycentric commons governance (Ostrom, 1990<sup><a href="#fn9">9</a></sup>).</p>
     </div>
   </details>
 </aside>
@@ -250,4 +338,11 @@ lede: Giving an AI assistant more tools doesn't make it more competent. Assistan
 <section class="footnotes">
   <p id="fn1">1. Gabriele Oliaro, Jaeseong Lee, Zhaoyuan Su, Sreeram Vennam, Zhihao Jia, and Samyam Rajbhandari, <a href="https://arxiv.org/abs/2611.03517">Ask, Don't Equip: Question-Driven Coding Agents for Deep Kernel Optimization</a>, arXiv:2611.03517 (November 2026).</p>
   <p id="fn2">2. Yinuo Liu, <a href="https://arxiv.org/abs/2611.04169">Length Is Cheap, Competition Is Not: Attention Predicts Context Rot in Retrieval</a>, arXiv:2611.04169 (November 2026).</p>
+  <p id="fn3">3. Karl Friston, <a href="https://doi.org/10.1098/rsif.2013.0475">Life as We Know It</a>, <em>Journal of the Royal Society Interface</em>, 10(86), 20130475 (2013).</p>
+  <p id="fn4">4. Jack M. Balkin, <a href="https://lawreview.law.ucdavis.edu/archives/49/4/information-fiduciaries-and-first-amendment">Information Fiduciaries and the First Amendment</a>, <em>UC Davis Law Review</em>, 49(4), 1183&ndash;1234 (2016).</p>
+  <p id="fn5">5. Jack B. Dennis and Earl C. Van Horn, <a href="https://doi.org/10.1145/365230.365252">Programming Semantics for Multiprogrammed Computations</a>, <em>Communications of the ACM</em>, 9(3), 143&ndash;155 (March 1966).</p>
+  <p id="fn6">6. George C. Necula, <a href="https://doi.org/10.1145/263699.263712">Proof-Carrying Code</a>, <em>Proceedings of POPL '97</em>, 106&ndash;119 (1997).</p>
+  <p id="fn7">7. Henk Birkholz, Dave Thaler, Michael Richardson, Ned Smith, and Wei Pan, <a href="https://www.rfc-editor.org/rfc/rfc9334">Remote ATtestation procedureS (RATS) Architecture</a>, IETF RFC 9334 (January 2023).</p>
+  <p id="fn8">8. Kevin Fu and Wenyuan Xu, <a href="https://doi.org/10.1145/3176402">Risks of Trusting the Physics of Sensors</a>, <em>Communications of the ACM</em>, 61(2), 20&ndash;23 (February 2018).</p>
+  <p id="fn9">9. Elinor Ostrom, <a href="https://doi.org/10.1017/CBO9780511807763">Governing the Commons: The Evolution of Institutions for Collective Action</a>, Cambridge University Press (1990).</p>
 </section>
