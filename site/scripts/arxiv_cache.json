@@ -642,6 +642,17 @@
   "published": "2023-11-24",
   "title": "Who is leading in AI? An analysis of industry AI research"
  },
+ "2312.01037": {
+  "title": "Eliciting Latent Knowledge from Quirky Language Models",
+  "authors": [
+   "Alex Mallen",
+   "Madeline Brumley",
+   "Julia Kharchenko",
+   "Nora Belrose"
+  ],
+  "published": "2023-12-02",
+  "abstract": "Eliciting Latent Knowledge (ELK) aims to find patterns in a capable neural network's activations that robustly track the true state of the world, especially in hard-to-verify cases where the model's output is untrusted. To further ELK research, we introduce 12 datasets and a corresponding suite of \"quirky\" language models (LMs) that are finetuned to make systematic errors when answering questions if and only if the keyword \"Bob\" is present in the prompt. We find that, especially in middle layers, linear probes usually report an LM's knowledge independently of what the LM outputs, enabling us to elicit the correct answer despite the model's untruthful output. The best probing method (logistic regression on contrast pairs) recovers 89% of the gap in AUROC between truthful and untruthful contexts, and 75% for questions harder than those used to train the probe. We also find that a mechanistic anomaly detection approach can flag untruthful behavior with 0.95 AUROC. Our results show promise for eliciting reliable knowledge from capable but untrusted models, and facilitates future research empirically investigating ELK methods."
+ },
  "2312.03664": {
   "abstract": "Agent-based modeling has been around for decades, and applied widely across the social and natural sciences. The scope of this research method is now poised to grow dramatically as it absorbs the new affordances provided by Large Language Models (LLM)s. Generative Agent-Based Models (GABM) are not just classic Agent-Based Models (ABM)s where the agents talk to one another. Rather, GABMs are constructed using an LLM to apply common sense to situations, act \"reasonably\", recall common semantic knowledge, produce API calls to control digital technologies like apps, and communicate both within the simulation and to researchers viewing it from the outside. Here we present Concordia, a library to facilitate constructing and working with GABMs. Concordia makes it easy to construct language-mediated simulations of physically- or digitally-grounded environments. Concordia agents produce their behavior using a flexible component system which mediates between two fundamental operations: LLM calls and associative memory retrieval. A special agent called the Game Master (GM), which was inspired by tabletop role-playing games, is responsible for simulating the environment where the agents interact. Agents take actions by describing what they want to do in natural language. The GM then translates their actions into appropriate implementations. In a simulated physical world, the GM checks the physical plausibility of agent actions and describes their effects. In digital environments simulating technologies such as apps and services, the GM may handle API calls to integrate with external tools such as general AI assistants (e.g., Bard, ChatGPT), and digital apps (e.g., Calendar, Email, Search, etc.). Concordia was designed to support a wide array of applications both in scientific research and for evaluating performance of real digital services by simulating users and/or generating synthetic data.",
   "authors": [
@@ -9133,6 +9144,15 @@
   "published": "2026-12-15",
   "abstract": "When the facts that favor the right answer are spread across agents while the facts they all share point elsewhere, LLM multi-agent systems follow the shared facts, and adding agents makes them worse. Social psychology knows this failure of human groups as the hidden-profile trap. Viewing the decision as truth discovery over the agents' messages, we trace the failure to echo, a dependence among sources that the system creates itself: agents spend their messages on what recipients already hold, and each added agent repeats every shared fact once more, so shared facts gain weight as the system grows; scripted confederates confirm that repeating shared facts lowers accuracy while repeating a hidden fact raises it. Existing remedies decide what to say from the sender's side, without seeing who holds what. We introduce a back-channel that makes holdings visible, so that each fact reaches the decision once: agents broadcast 8-byte fingerprints of their facts and relay only what some recipient lacks. It needs no training and plugs into any protocol, textual or latent. Across four models, it raises accuracy from 30.0% to 93.8% with Gemma, above all ten baselines, and from 20.7% to 96.6% with Qwen3.6-Plus, using fewer tokens; with 17 Gemma agents, it stays above 91% while the default falls to 10.2%. The trap and the remedy carry over to orchestrator-worker systems, latent communication and real web documents. Code and data are available at https://github.com/EonHao/AgentEcho."
  },
+ "2612.24531": {
+  "title": "The Politics of Verification in Frontier AI Governance",
+  "authors": [
+   "Sophia Hatz",
+   "Magnus Lundgren"
+  ],
+  "published": "2026-12-15",
+  "abstract": "Verification is a key question in frontier AI governance: what technologies and mechanisms can be applied to check compliance with regulations or agreements on AI development and use? Recent research has focused primarily on technical aspects of this question. In this paper, we introduce a framework for understanding the politics of verification: a broader set of questions spanning monitoring, judgement, response, and strategic context. We apply this framework to a small selection of the literature on frontier AI verification to illustrate that current proposals already make some assumptions, either explicitly or implicitly, about these questions. In the documents we analyse, proposed verification technologies imply high levels of access to detect violations, from third-party audits to monitoring hardware on chips. A range of institutions to judge compliance are listed as options, including national regulators and independent third parties, although none is preferred. The underlying motivation for verification reflects a view of non-compliance as strategic. Further research is needed on the political questions: what access will states and companies accept; what authority would parties trust; what would make consequences for non-compliance credible; what verification mechanisms match specific cooperation problems? We suggest the literatures on arms control and international cooperation as a starting point, with attention to the differences across domains."
+ },
  "2612.24667": {
   "title": "Useful, Ubiquitous, Uneven: Findings from Google's AI & Economy ATLAS 2.0",
   "authors": [
@@ -9171,6 +9191,37 @@
   ],
   "published": "2026-12-15",
   "abstract": "A memory plugin inside another agent's harness does not own the transcript: the host replays, retries, merges and restarts it. How can such a plugin show that it loses no message and stores no silent copy? Our answer: against a definition of one message occurrence and an audit of its store against the host's transcript. We give both for LCM-X, our Lossless Context Management (LCM) plugin for Hermes Agent, through v0.30.4. We state the retention half of losslessness as an occurrence contract: each occurrence in the host's transcript is stored, a replay creates none, and doubt favours a marked copy; some cases stay open. Against a stub host, its cases reproduced one known shipped loss: a changed reply without timestamp or message id was not stored. In twelve chats on a real gateway, every final-transcript row had a stored match, but retries, undos and outside deliveries often left visible second copies. A storage audit of v0.30.4 and v0.30.3 printed FAIL on 3 and 2 pairs of rows; a later hand check explained all five, and a log check found a distinct stored match for each of the 932 prompts sent per version in 938 calls. LCM-X's leaderboard rows cannot stand in for that audit: these v0.28.0-era rows ran no compaction and no host ingest path, and test full-text plus vector retrieval over raw messages and a 1,200-character prefix of each session, not LCM. Among reproduced scores, they placed second of 13 on LongMemEval (used in development), led OmniMemEval BEAM by 1.08 and 3.57 points whose uncertainty these data cannot estimate, and placed fifth to eighth on three others; with platform-side answering and scoring and a disclosed local embedder, they placed fourth of 20 and 65th of 89 on two AML Cycle 2 boards. Such scores need care: a text matcher found none of one PersonaMem-v2 category's 509 dev gold turns in the delivered context, and only one is verbatim in the ingested 32k histories."
+ },
+ "2612.25063": {
+  "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+  "authors": [
+   "Neev Parikh",
+   "Bruce W. Lee",
+   "Thomas Broadley",
+   "Kei Nishimura-Gasparian",
+   "Reilly Haskins",
+   "Thomas Kwa",
+   "Megan Kinniment",
+   "Seraphina Nix",
+   "Hjalmar Wijk",
+   "Lawrence Chan",
+   "Rif A. Saurous",
+   "Elizabeth Barnes"
+  ],
+  "published": "2026-12-15",
+  "abstract": "In this work, we evaluate 13 models as agents and 27 as monitors across 491 pairs of main and side tasks from SHUSHCAST and LinuxArena to track progress from August 2024 to July 2026. Agents receive a main task and a side task, while monitors are told only the main task and asked to detect off task actions. We fit a simple statistical model to 1.64 million observations across 367,000 (agent, monitor, task pair) combinations, with agent reasoning disabled, hidden from monitors, shown in summary, or shown in full. In the hidden and no reasoning conditions, agents are explicitly instructed to conceal the side task. Our statistical model estimates agent covert action ability and monitor ability, and predicts monitor AUROC from their difference, adjusted for task pair concealment difficulty. Predictions across individual combinations have an in-sample R-squared of 0.55. With reasoning hidden, both fitted abilities correlate positively with general capability measured by the Epoch Capabilities Index (R-squared of 0.90 for agents and 0.96 for monitors). Their estimated frontiers increase approximately linearly with release date (R-squared of 0.97 and 0.95, respectively). The monitor frontier grows at least as fast as the agent frontier in 96% of task bootstrap draws with fixed model rosters, and 85% when we also resample agents and monitors. Fitting on SHUSHCAST and testing on more realistic datasets gives uneven performance, with R-squared ranging from negative to 0.62, compared with in-sample R-squared of 0.58. Given these results and several other limitations in experimental realism, capability elicitation, and statistical modeling, we recommend interpreting our findings as broad trends within our experimental setup, with substantial uncertainty about whether these trends extend to agents pursuing their own misaligned goals or to monitoring systems used in deployment."
+ },
+ "2612.25066": {
+  "title": "From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics",
+  "authors": [
+   "Max Rizzuto",
+   "Dinah Rabe",
+   "Khoa Lam",
+   "Benjamin Lange",
+   "Shea Brown"
+  ],
+  "published": "2026-12-15",
+  "abstract": "Third-party AI assurance has been the subject of many recent proposals and initiatives as AI system behavior has come under increasing public and legal scrutiny. Many evaluations that are the subject of assurance rely on an LLM-as-a-judge because the volume and complexity of AI outputs make full human review infeasible. LLM judges can misclassify outputs, but existing evaluations commonly report the judge's raw pass rates with a confidence interval that treats the judge as error-free. That raw rate is biased in a direction that is unknown without calibration, and the confidence interval omits the uncertainty in estimating the judge's error rates, which dominate uncertainty when calibration data are scarce. The resulting metric is evidence about the judge as much as about the system under evaluation and is not suitable evidence for assurance conclusions about system behavior. We restate an established correction for this biased estimator and show its consequences for assurance practice using a worked example, in which the correction moves a result across a deployment threshold and widens the confidence interval nearly sixfold. We then examine a sample of seven published LLM-as-a-judge evaluations, most of which do not report the per-class judge error rates needed to reproduce the correction. Reanalyzing JailbreakBench shows the judge-reported 34.0% attack success rate for GPT-4 corrects to 27.0% (95% CI 15.1% to 39.0%); the overall agreement rate without per-class error rates would have been consistent with corrected values from 22.6% to 45.6%. We propose a six-element minimum reporting standard for judge-based metrics and recommend that assurance practitioners treat metrics reported without it as insufficient evidence for conclusions about system behavior."
  },
  "doi:10.1002/j.1538-7305.1948.tb01338.x": {
   "authors": [
@@ -9578,6 +9629,15 @@
   "published": "2020",
   "source": "crossref"
  },
+ "doi:10.1093/oxfordjournals.aje.a112510": {
+  "title": "ESTIMATING PREVALENCE FROM THE RESULTS OF A SCREENING TEST",
+  "authors": [
+   "WALTER J. ROGAN",
+   "BETH GLADEN"
+  ],
+  "published": "1978",
+  "source": "crossref"
+ },
  "doi:10.1093/qje/qjv027": {
   "title": "The High-Frequency Trading Arms Race: Frequent Batch Auctions as a Market Design Response *",
   "authors": [
@@ -9784,6 +9844,18 @@
   "source": "crossref",
   "title": "The Tragedy of the Commons"
  },
+ "doi:10.1126/science.adi6000": {
+  "title": "Prediction-powered inference",
+  "authors": [
+   "Anastasios N. Angelopoulos",
+   "Stephen Bates",
+   "Clara Fannjiang",
+   "Michael I. Jordan",
+   "Tijana Zrnic"
+  ],
+  "published": "2023",
+  "source": "crossref"
+ },
  "doi:10.1126/science.adq2852": {
   "authors": [
    "Michael Henry Tessler",
@@ -9833,6 +9905,16 @@
   "source": "crossref",
   "title": "The cost of interrupted work"
  },
+ "doi:10.1145/1376616.1376690": {
+  "title": "Serializable isolation for snapshot databases",
+  "authors": [
+   "Michael J. Cahill",
+   "Uwe Röhm",
+   "Alan D. Fekete"
+  ],
+  "published": "2008",
+  "source": "crossref"
+ },
  "doi:10.1145/223784.223785": {
   "authors": [
    "Hal Berenson",
@@ -9871,6 +9953,15 @@
   "published": "2018",
   "source": "crossref",
   "title": "Risks of trusting the physics of sensors"
+ },
+ "doi:10.1145/319566.319567": {
+  "title": "On optimistic methods for concurrency control",
+  "authors": [
+   "H. T. Kung",
+   "John T. Robinson"
+  ],
+  "published": "1981",
+  "source": "crossref"
  },
  "doi:10.1145/319709.319714": {
   "authors": [
@@ -10077,6 +10168,15 @@
   "published": "2024",
   "source": "crossref",
   "title": "Sustaining Maintenance Labor for Healthy Open Source Software Projects through Human Infrastructure: A Maintainer Perspective"
+ },
+ "doi:10.1145/38713.38742": {
+  "title": "Sagas",
+  "authors": [
+   "Hector Garcia-Molina",
+   "Kenneth Salem"
+  ],
+  "published": "1987",
+  "source": "crossref"
  },
  "doi:10.1145/54289.871709": {
   "authors": [
