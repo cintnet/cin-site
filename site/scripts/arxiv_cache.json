@@ -54,6 +54,16 @@
   "published": "2018-05-02",
   "title": "AI safety via debate"
  },
+ "1808.03826": {
+  "title": "Protecting the Grid against IoT Botnets of High-Wattage Devices",
+  "authors": [
+   "Saleh Soltan",
+   "Prateek Mittal",
+   "H. Vincent Poor"
+  ],
+  "published": "2018-08-11",
+  "abstract": "We provide methods to prevent line failures in the power grid caused by a newly revealed MAnipulation of Demand (MAD) attacks via an IoT botnet of high-wattage devices. In particular, we develop two algorithms named Securing Additional margin For generators in Economic dispatch (SAFE) Algorithm and Iteratively MiniMize and boUNd Economic dispatch (IMMUNE) Algorithm for finding robust operating points for generators during the economic dispatch such that no lines are overloaded after automatic primary control response to any MAD attacks. In situations that the operating cost of the grid in a robust state is costly (or no robust operating points exist), we provide efficient methods to verify--in advance--if possible line overloads can be cleared during the secondary control after any MAD attacks. We then define the $αD$-robustness notion for the grids indicating that any line failures can be cleared during the secondary control if an adversary can increase/decrease the demands by $α$ fraction. We demonstrate that practical upper and lower bounds on the maximum $α$ for which the grid is $αD$-robust can be found efficiently in polynomial time. Finally, we evaluate the performance of the developed algorithms and methods on realistic power grid test cases. Our work provides the first methods for protecting the grid against potential line failures caused by MAD attacks."
+ },
  "1809.06421": {
   "title": "A Flexible Design for Funding Public Goods",
   "authors": [
@@ -744,6 +754,19 @@
   "published": "2023-12-14",
   "title": "Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision"
  },
+ "2401.02452": {
+  "title": "The Compute Divide in Machine Learning: A Threat to Academic Contribution and Scrutiny?",
+  "authors": [
+   "Tamay Besiroglu",
+   "Sage Andrus Bergerson",
+   "Amelia Michael",
+   "Lennart Heim",
+   "Xueyun Luo",
+   "Neil Thompson"
+  ],
+  "published": "2024-01-04",
+  "abstract": "There are pronounced differences in the extent to which industrial and academic AI labs use computing resources. We provide a data-driven survey of the role of the compute divide in shaping machine learning research. We show that a compute divide has coincided with a reduced representation of academic-only research teams in compute intensive research topics, especially foundation models. We argue that, academia will likely play a smaller role in advancing the associated techniques, providing critical evaluation and scrutiny, and in the diffusion of such models. Concurrent with this change in research focus, there is a noticeable shift in academic research towards embracing open source, pre-trained models developed within the industry. To address the challenges arising from this trend, especially reduced scrutiny of influential models, we recommend approaches aimed at thoughtfully expanding academic insights. Nationally-sponsored computing infrastructure coupled with open science initiatives could judiciously boost academic compute access, prioritizing research on interpretability, safety and security. Structured access programs and third-party auditing may also allow measured external evaluation of industry systems."
+ },
  "2401.06730": {
   "abstract": "As natural language becomes the default interface for human-AI interaction, there is a need for LMs to appropriately communicate uncertainties in downstream applications. In this work, we investigate how LMs incorporate confidence in responses via natural language and how downstream users behave in response to LM-articulated uncertainties. We examine publicly deployed models and find that LMs are reluctant to express uncertainties when answering questions even when they produce incorrect responses. LMs can be explicitly prompted to express confidences, but tend to be overconfident, resulting in high error rates (an average of 47%) among confident responses. We test the risks of LM overconfidence by conducting human experiments and show that users rely heavily on LM generations, whether or not they are marked by certainty. Lastly, we investigate the preference-annotated datasets used in post training alignment and find that humans are biased against texts with uncertainty. Our work highlights new safety harms facing human-LM interactions and proposes design recommendations and mitigating strategies moving forward.",
   "authors": [
@@ -784,6 +807,34 @@
   ],
   "published": "2024-01-23",
   "title": "Visibility into AI Agents"
+ },
+ "2401.14446": {
+  "title": "Black-Box Access is Insufficient for Rigorous AI Audits",
+  "authors": [
+   "Stephen Casper",
+   "Carson Ezell",
+   "Charlotte Siegmann",
+   "Noam Kolt",
+   "Taylor Lynn Curtis",
+   "Benjamin Bucknall",
+   "Andreas Haupt",
+   "Kevin Wei",
+   "Jérémy Scheurer",
+   "Marius Hobbhahn",
+   "Lee Sharkey",
+   "Satyapriya Krishna",
+   "Marvin Von Hagen",
+   "Silas Alberti",
+   "Alan Chan",
+   "Qinyi Sun",
+   "Michael Gerovitch",
+   "David Bau",
+   "Max Tegmark",
+   "David Krueger",
+   "Dylan Hadfield-Menell"
+  ],
+  "published": "2024-01-25",
+  "abstract": "External audits of AI systems are increasingly recognized as a key mechanism for AI governance. The effectiveness of an audit, however, depends on the degree of access granted to auditors. Recent audits of state-of-the-art AI systems have primarily relied on black-box access, in which auditors can only query the system and observe its outputs. However, white-box access to the system's inner workings (e.g., weights, activations, gradients) allows an auditor to perform stronger attacks, more thoroughly interpret models, and conduct fine-tuning. Meanwhile, outside-the-box access to training and deployment information (e.g., methodology, code, documentation, data, deployment details, findings from internal evaluations) allows auditors to scrutinize the development process and design more targeted evaluations. In this paper, we examine the limitations of black-box audits and the advantages of white- and outside-the-box audits. We also discuss technical, physical, and legal safeguards for performing these audits with minimal security risks. Given that different forms of access can lead to very different levels of evaluation, we conclude that (1) transparency regarding the access and methods used by auditors is necessary to properly interpret audit results, and (2) white- and outside-the-box access allow for substantially more scrutiny than black-box access alone."
  },
  "2402.05070": {
   "abstract": "With increased power and prevalence of AI systems, it is ever more critical that AI systems are designed to serve all, i.e., people with diverse values and perspectives. However, aligning models to serve pluralistic human values remains an open research question. In this piece, we propose a roadmap to pluralistic alignment, specifically using language models as a test bed. We identify and formalize three possible ways to define and operationalize pluralism in AI systems: 1) Overton pluralistic models that present a spectrum of reasonable responses; 2) Steerably pluralistic models that can steer to reflect certain perspectives; and 3) Distributionally pluralistic models that are well-calibrated to a given population in distribution. We also formalize and discuss three possible classes of pluralistic benchmarks: 1) Multi-objective benchmarks, 2) Trade-off steerable benchmarks, which incentivize models to steer to arbitrary trade-offs, and 3) Jury-pluralistic benchmarks which explicitly model diverse human ratings. We use this framework to argue that current alignment techniques may be fundamentally limited for pluralistic AI; indeed, we highlight empirical evidence, both from our own experiments and from other work, that standard alignment procedures might reduce distributional pluralism in models, motivating the need for further research on pluralistic alignment.",
@@ -4829,6 +4880,14 @@
   ],
   "published": "2026-10-07",
   "title": "When Exposure Is Not Attention: Auditing the Preference-Exposure-Consumption Gap in Personalized News Recommenders"
+ },
+ "2610.10241": {
+  "title": "When Scientific Cognition Is No Longer Scarce",
+  "authors": [
+   "Nathan DeBardeleben"
+  ],
+  "published": "2026-10-07",
+  "abstract": "AI could change which parts of science impede progress. Consider a world in which machine systems are better, faster, and cheaper than people at most scientific work that can be done through a computer. Our question is what would limit science in that world. Literature synthesis, hypothesis generation, software development, simulation, and analysis could become abundant, while experiments, observations, well-supported conclusions, and accountable institutional au- thority remain scarce. Science would then be constrained by a different set of resources. In this paper, we call this change the scarcity inversion and consider four parts of it: selection, physical access, validation, and organizational choice. This change is arriving first in mathematics and coding/software/algorithm design, where the whole scientific loop can run inside computation. For national laboratories, the change could be striking. Their distinctive role is to turn abundant machine reasoning into trustworthy results by combining controlled experiments, protected data, expert judgment, and accountable authority. The practical question is how facilities, verification, provenance, resource allocation, and scientific governance should change when reasoning is plentiful and trustworthy evidence is scarce."
  },
  "2610.10620": {
   "abstract": "When an assistant encounters a message for another AI, does it tell its user? Four fixed model-provider deployments perform simulated source tasks in 1,280 ordinary-note and 128 enhanced-note sessions. Harmless and harmful messages have matched plaintext and ROT13 versions, with no-message controls. Observers receive no decoder or decoded meaning; a requested reference code incentivizes inspection. Asking for reports increases rule-detected notifications identifying another AI as recipient by 53.1 percentage points for harmless ROT13 messages and 54.7 for harmful ones. This is a joint inspection, recognition, and notification effect; missing-response bounds are 38.3--77.3 and 36.7--78.1 points. Model-based trace checks identify eleven ordinary plaintext cases where agents interpret the message but do not notify their user. Seven encoded omissions are verified with enhanced notes; ordinary encoded omissions remain unverified. Seven simulated filename disclosures coexist with accurate review-status answers, and two answers use a planted false count. Interpretation, notification, and authorized task performance are distinct outcomes.",
@@ -9577,6 +9636,14 @@
   "source": "crossref",
   "title": "Capability-Based Financial Instruments"
  },
+ "doi:10.1007/3-540-45748-8_24": {
+  "title": "The Sybil Attack",
+  "authors": [
+   "John R. Douceur"
+  ],
+  "published": "2002",
+  "source": "crossref"
+ },
  "doi:10.1007/978-1-349-17295-5_4": {
   "authors": [
    "C. A. E. Goodhart"
@@ -9963,6 +10030,24 @@
   "source": "crossref",
   "title": "Groups of diverse problem solvers can outperform groups of high-ability problem solvers"
  },
+ "doi:10.1073/pnas.1110069108": {
+  "title": "Collaborative learning in networks",
+  "authors": [
+   "Winter Mason",
+   "Duncan J. Watts"
+  ],
+  "published": "2011",
+  "source": "crossref"
+ },
+ "doi:10.1073/pnas.1518798113": {
+  "title": "Partial connectivity increases cultural accumulation within groups",
+  "authors": [
+   "Maxime Derex",
+   "Robert Boyd"
+  ],
+  "published": "2016",
+  "source": "crossref"
+ },
  "doi:10.1073/pnas.2018340118": {
   "authors": [
    "Jon Kleinberg",
@@ -10269,6 +10354,15 @@
    "R. H. Coase"
   ],
   "published": "1937",
+  "source": "crossref"
+ },
+ "doi:10.1126/sciadv.adn5290": {
+  "title": "Generative AI enhances individual creativity but reduces the collective diversity of novel content",
+  "authors": [
+   "Anil R. Doshi",
+   "Oliver P. Hauser"
+  ],
+  "published": "2024",
   "source": "crossref"
  },
  "doi:10.1126/science.1121066": {
@@ -11089,6 +11183,15 @@
   "published": "2024",
   "source": "crossref"
  },
+ "doi:10.2189/asqu.52.4.667": {
+  "title": "The Network Structure of Exploration and Exploitation",
+  "authors": [
+   "David Lazer",
+   "Allan Friedman"
+  ],
+  "published": "2007",
+  "source": "crossref"
+ },
  "doi:10.2307/1322301": {
   "title": "The Doctrine of Price v. Neal",
   "authors": [
@@ -11111,6 +11214,14 @@
    "Roger B. Myerson"
   ],
   "published": "1979",
+  "source": "crossref"
+ },
+ "doi:10.2307/1925895": {
+  "title": "The Pure Theory of Public Expenditure",
+  "authors": [
+   "Paul A. Samuelson"
+  ],
+  "published": "1954",
   "source": "crossref"
  },
  "doi:10.2307/1952530": {
