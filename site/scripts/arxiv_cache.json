@@ -165,6 +165,17 @@
   "published": "2019-04-05",
   "title": "Data Shapley: Equitable Valuation of Data for Machine Learning"
  },
+ "1904.03303": {
+  "title": "Revealing Scenes by Inverting Structure from Motion Reconstructions",
+  "authors": [
+   "Francesco Pittaluga",
+   "Sanjeev J. Koppal",
+   "Sing Bing Kang",
+   "Sudipta N. Sinha"
+  ],
+  "published": "2019-04-05",
+  "abstract": "Many 3D vision systems localize cameras within a scene using 3D point clouds. Such point clouds are often obtained using structure from motion (SfM), after which the images are discarded to preserve privacy. In this paper, we show, for the first time, that such point clouds retain enough information to reveal scene appearance and compromise privacy. We present a privacy attack that reconstructs color images of the scene from the point cloud. Our method is based on a cascaded U-Net that takes as input, a 2D multichannel image of the points rendered from a specific viewpoint containing point depth and optionally color and SIFT descriptors and outputs a color image of the scene from that viewpoint. Unlike previous feature inversion methods, we deal with highly sparse and irregular 2D point distributions and inputs where many point attributes are missing, namely keypoint orientation and scale, the descriptor image source and the 3D point visibility. We evaluate our attack algorithm on public datasets and analyze the significance of the point cloud attributes. Finally, we show that novel views can also be generated thereby enabling compelling virtual tours of the underlying scene."
+ },
  "1905.00457": {
   "title": "Truthful Aggregation of Budget Proposals",
   "authors": [
@@ -175,6 +186,22 @@
   ],
   "published": "2019-05-01",
   "abstract": "We consider a participatory budgeting problem in which each voter submits a proposal for how to divide a single divisible resource (such as money or time) among several possible alternatives (such as public projects or activities) and these proposals must be aggregated into a single aggregate division. Under $\\ell_1$ preferences -- for which a voter's disutility is given by the $\\ell_1$ distance between the aggregate division and the division he or she most prefers -- the social welfare-maximizing mechanism, which minimizes the average $\\ell_1$ distance between the outcome and each voter's proposal, is incentive compatible (Goel et al. 2016). However, it fails to satisfy the natural fairness notion of proportionality, placing too much weight on majority preferences. Leveraging a connection between market prices and the generalized median rules of Moulin (1980), we introduce the independent markets mechanism, which is both incentive compatible and proportional. We unify the social welfare-maximizing mechanism and the independent markets mechanism by defining a broad class of moving phantom mechanisms that includes both. We show that every moving phantom mechanism is incentive compatible. Finally, we characterize the social welfare-maximizing mechanism as the unique Pareto-optimal mechanism in this class, suggesting an inherent tradeoff between Pareto optimality and proportionality."
+ },
+ "1907.06826": {
+  "title": "Adversarial Sensor Attack on LiDAR-based Perception in Autonomous Driving",
+  "authors": [
+   "Yulong Cao",
+   "Chaowei Xiao",
+   "Benjamin Cyr",
+   "Yimeng Zhou",
+   "Won Park",
+   "Sara Rampazzi",
+   "Qi Alfred Chen",
+   "Kevin Fu",
+   "Z. Morley Mao"
+  ],
+  "published": "2019-07-16",
+  "abstract": "In Autonomous Vehicles (AVs), one fundamental pillar is perception, which leverages sensors like cameras and LiDARs (Light Detection and Ranging) to understand the driving environment. Due to its direct impact on road safety, multiple prior efforts have been made to study its the security of perception systems. In contrast to prior work that concentrates on camera-based perception, in this work we perform the first security study of LiDAR-based perception in AV settings, which is highly important but unexplored. We consider LiDAR spoofing attacks as the threat model and set the attack goal as spoofing obstacles close to the front of a victim AV. We find that blindly applying LiDAR spoofing is insufficient to achieve this goal due to the machine learning-based object detection process. Thus, we then explore the possibility of strategically controlling the spoofed attack to fool the machine learning model. We formulate this task as an optimization problem and design modeling methods for the input perturbation function and the objective function. We also identify the inherent limitations of directly solving the problem using optimization and design an algorithm that combines optimization and global sampling, which improves the attack success rates to around 75%. As a case study to understand the attack impact at the AV driving decision level, we construct and evaluate two attack scenarios that may damage road safety and mobility. We also discuss defense directions at the AV system, sensor, and machine learning model levels."
  },
  "1910.10362": {
   "title": "Strategic Classification is Causal Modeling in Disguise",
@@ -218,6 +245,19 @@
   ],
   "published": "2020-02-16",
   "abstract": "When predictions support decisions they may influence the outcome they aim to predict. We call such predictions performative; the prediction influences the target. Performativity is a well-studied phenomenon in policy-making that has so far been neglected in supervised learning. When ignored, performativity surfaces as undesirable distribution shift, routinely addressed with retraining. We develop a risk minimization framework for performative prediction bringing together concepts from statistics, game theory, and causality. A conceptual novelty is an equilibrium notion we call performative stability. Performative stability implies that the predictions are calibrated not against past outcomes, but against the future outcomes that manifest from acting on the prediction. Our main results are necessary and sufficient conditions for the convergence of retraining to a performatively stable point of nearly minimal loss. In full generality, performative prediction strictly subsumes the setting known as strategic classification. We thus also give the first sufficient conditions for retraining to overcome strategic feedback effects."
+ },
+ "2003.08934": {
+  "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+  "authors": [
+   "Ben Mildenhall",
+   "Pratul P. Srinivasan",
+   "Matthew Tancik",
+   "Jonathan T. Barron",
+   "Ravi Ramamoorthi",
+   "Ren Ng"
+  ],
+  "published": "2020-03-19",
+  "abstract": "We present a method that achieves state-of-the-art results for synthesizing novel views of complex scenes by optimizing an underlying continuous volumetric scene function using a sparse set of input views. Our algorithm represents a scene using a fully-connected (non-convolutional) deep network, whose input is a single continuous 5D coordinate (spatial location $(x,y,z)$ and viewing direction $(θ, φ)$) and whose output is the volume density and view-dependent emitted radiance at that spatial location. We synthesize views by querying 5D coordinates along camera rays and use classic volume rendering techniques to project the output colors and densities into an image. Because volume rendering is naturally differentiable, the only input required to optimize our representation is a set of images with known camera poses. We describe how to effectively optimize neural radiance fields to render photorealistic novel views of scenes with complicated geometry and appearance, and demonstrate results that outperform prior work on neural rendering and view synthesis. View synthesis results are best viewed as videos, so we urge readers to view our supplementary video for convincing comparisons."
  },
  "2006.04439": {
   "title": "Liquid Time-constant Networks",
@@ -330,6 +370,17 @@
   ],
   "published": "2021-07-05",
   "abstract": "Pre-trained models have achieved state-of-the-art results in various Natural Language Processing (NLP) tasks. Recent works such as T5 and GPT-3 have shown that scaling up pre-trained language models can improve their generalization abilities. Particularly, the GPT-3 model with 175 billion parameters shows its strong task-agnostic zero-shot/few-shot learning capabilities. Despite their success, these large-scale models are trained on plain texts without introducing knowledge such as linguistic knowledge and world knowledge. In addition, most large-scale models are trained in an auto-regressive way. As a result, this kind of traditional fine-tuning approach demonstrates relatively weak performance when solving downstream language understanding tasks. In order to solve the above problems, we propose a unified framework named ERNIE 3.0 for pre-training large-scale knowledge enhanced models. It fuses auto-regressive network and auto-encoding network, so that the trained model can be easily tailored for both natural language understanding and generation tasks with zero-shot learning, few-shot learning or fine-tuning. We trained the model with 10 billion parameters on a 4TB corpus consisting of plain texts and a large-scale knowledge graph. Empirical results show that the model outperforms the state-of-the-art models on 54 Chinese NLP tasks, and its English version achieves the first place on the SuperGLUE benchmark (July 3, 2021), surpassing the human performance by +0.8% (90.6% vs. 89.8%)."
+ },
+ "2107.04034": {
+  "title": "RMA: Rapid Motor Adaptation for Legged Robots",
+  "authors": [
+   "Ashish Kumar",
+   "Zipeng Fu",
+   "Deepak Pathak",
+   "Jitendra Malik"
+  ],
+  "published": "2021-07-08",
+  "abstract": "Successful real-world deployment of legged robots would require them to adapt in real-time to unseen scenarios like changing terrains, changing payloads, wear and tear. This paper presents Rapid Motor Adaptation (RMA) algorithm to solve this problem of real-time online adaptation in quadruped robots. RMA consists of two components: a base policy and an adaptation module. The combination of these components enables the robot to adapt to novel situations in fractions of a second. RMA is trained completely in simulation without using any domain knowledge like reference trajectories or predefined foot trajectory generators and is deployed on the A1 robot without any fine-tuning. We train RMA on a varied terrain generator using bioenergetics-inspired rewards and deploy it on a variety of difficult terrains including rocky, slippery, deformable surfaces in environments with grass, long vegetation, concrete, pebbles, stairs, sand, etc. RMA shows state-of-the-art performance across diverse real-world as well as simulation experiments. Video results at https://ashish-kmr.github.io/rma-legged-robots/"
  },
  "2108.09293": {
   "title": "Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions",
@@ -523,6 +574,33 @@
   ],
   "published": "2022-11-29",
   "abstract": "We present MegaBlocks, a system for efficient Mixture-of-Experts (MoE) training on GPUs. Our system is motivated by the limitations of current frameworks, which restrict the dynamic routing in MoE layers to satisfy the constraints of existing software and hardware. These formulations force a tradeoff between model quality and hardware efficiency, as users must choose between dropping tokens from the computation or wasting computation and memory on padding. To address these limitations, we reformulate MoE computation in terms of block-sparse operations and develop new block-sparse GPU kernels that efficiently handle the dynamism present in MoEs. Our approach never drops tokens and maps efficiently to modern hardware, enabling end-to-end training speedups of up to 40% over MoEs trained with the state-of-the-art Tutel library and 2.4x over DNNs trained with the highly-optimized Megatron-LM framework."
+ },
+ "2212.01354": {
+  "title": "Designing Ecosystems of Intelligence from First Principles",
+  "authors": [
+   "Karl J Friston",
+   "Maxwell J D Ramstead",
+   "Alex B Kiefer",
+   "Alexander Tschantz",
+   "Christopher L Buckley",
+   "Mahault Albarracin",
+   "Riddhi J Pitliya",
+   "Conor Heins",
+   "Brennan Klein",
+   "Beren Millidge",
+   "Dalton A R Sakthivadivel",
+   "Toby St Clere Smithe",
+   "Magnus Koudahl",
+   "Safae Essafi Tremblay",
+   "Capm Petersen",
+   "Kaiser Fung",
+   "Jason G Fox",
+   "Steven Swanson",
+   "Dan Mapes",
+   "Gabriel René"
+  ],
+  "published": "2022-12-02",
+  "abstract": "This white paper lays out a vision of research and development in the field of artificial intelligence for the next decade (and beyond). Its denouement is a cyber-physical ecosystem of natural and synthetic sense-making, in which humans are integral participants -- what we call ''shared intelligence''. This vision is premised on active inference, a formulation of adaptive behavior that can be read as a physics of intelligence, and which inherits from the physics of self-organization. In this context, we understand intelligence as the capacity to accumulate evidence for a generative model of one's sensed world -- also known as self-evidencing. Formally, this corresponds to maximizing (Bayesian) model evidence, via belief updating over several scales: i.e., inference, learning, and model selection. Operationally, this self-evidencing can be realized via (variational) message passing or belief propagation on a factor graph. Crucially, active inference foregrounds an existential imperative of intelligent systems; namely, curiosity or the resolution of uncertainty. This same imperative underwrites belief sharing in ensembles of agents, in which certain aspects (i.e., factors) of each agent's generative world model provide a common ground or frame of reference. Active inference plays a foundational role in this ecology of belief sharing -- leading to a formal account of collective intelligence that rests on shared narratives and goals. We also consider the kinds of communication protocols that must be developed to enable such an ecosystem of intelligences and motivate the development of a shared hyper-spatial modeling language and transaction protocol, as a first -- and key -- step towards such an ecology."
  },
  "2212.04089": {
   "abstract": "Changing how pre-trained models behave -- e.g., improving their performance on a downstream task or mitigating biases learned during pre-training -- is a common practice when developing machine learning systems. In this work, we propose a new paradigm for steering the behavior of neural networks, centered around \\textit{task vectors}. A task vector specifies a direction in the weight space of a pre-trained model, such that movement in that direction improves performance on the task. We build task vectors by subtracting the weights of a pre-trained model from the weights of the same model after fine-tuning on a task. We show that these task vectors can be modified and combined together through arithmetic operations such as negation and addition, and the behavior of the resulting model is steered accordingly. Negating a task vector decreases performance on the target task, with little change in model behavior on control tasks. Moreover, adding task vectors together can improve performance on multiple tasks at once. Finally, when tasks are linked by an analogy relationship of the form ``A is to B as C is to D\", combining task vectors from three of the tasks can improve performance on the fourth, even when no data from the fourth task is used for training. Overall, our experiments with several models, modalities and tasks show that task arithmetic is a simple, efficient and effective way of editing models.",
@@ -856,6 +934,17 @@
   "published": "2023-07-28",
   "abstract": "We propose a methodology for planting watermarks in text from an autoregressive language model that are robust to perturbations without changing the distribution over text up to a certain maximum generation budget. We generate watermarked text by mapping a sequence of random numbers -- which we compute using a randomized watermark key -- to a sample from the language model. To detect watermarked text, any party who knows the key can align the text to the random number sequence. We instantiate our watermark methodology with two sampling schemes: inverse transform sampling and exponential minimum sampling. We apply these watermarks to three language models -- OPT-1.3B, LLaMA-7B and Alpaca-7B -- to experimentally validate their statistical power and robustness to various paraphrasing attacks. Notably, for both the OPT-1.3B and LLaMA-7B models, we find we can reliably detect watermarked text ($p \\leq 0.01$) from $35$ tokens even after corrupting between $40$-$50\\%$ of the tokens via random edits (i.e., substitutions, insertions or deletions). For the Alpaca-7B model, we conduct a case study on the feasibility of watermarking responses to typical user instructions. Due to the lower entropy of the responses, detection is more difficult: around $25\\%$ of the responses -- whose median length is around $100$ tokens -- are detectable with $p \\leq 0.01$, and the watermark is also less robust to certain automated paraphrasing attacks we implement."
  },
+ "2308.04079": {
+  "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+  "authors": [
+   "Bernhard Kerbl",
+   "Georgios Kopanas",
+   "Thomas Leimkühler",
+   "George Drettakis"
+  ],
+  "published": "2023-08-08",
+  "abstract": "Radiance Field methods have recently revolutionized novel-view synthesis of scenes captured with multiple photos or videos. However, achieving high visual quality still requires neural networks that are costly to train and render, while recent faster methods inevitably trade off speed for quality. For unbounded and complete scenes (rather than isolated objects) and 1080p resolution rendering, no current method can achieve real-time display rates. We introduce three key elements that allow us to achieve state-of-the-art visual quality while maintaining competitive training times and importantly allow high-quality real-time (>= 30 fps) novel-view synthesis at 1080p resolution. First, starting from sparse points produced during camera calibration, we represent the scene with 3D Gaussians that preserve desirable properties of continuous volumetric radiance fields for scene optimization while avoiding unnecessary computation in empty space; Second, we perform interleaved optimization/density control of the 3D Gaussians, notably optimizing anisotropic covariance to achieve an accurate representation of the scene; Third, we develop a fast visibility-aware rendering algorithm that supports anisotropic splatting and both accelerates training and allows realtime rendering. We demonstrate state-of-the-art visual quality and real-time rendering on several established datasets."
+ },
  "2308.13561": {
   "abstract": "Egocentric, multi-modal data as available on future augmented reality (AR) devices provides unique challenges and opportunities for machine perception. These future devices will need to be all-day wearable in a socially acceptable form-factor to support always available, context-aware and personalized AI applications. Our team at Meta Reality Labs Research built the Aria device, an egocentric, multi-modal data recording and streaming device with the goal to foster and accelerate research in this area. In this paper, we describe the Aria device hardware including its sensor configuration and the corresponding software tools that enable recording and processing of such data.",
   "authors": [
@@ -1123,6 +1212,20 @@
   "published": "2023-11-16",
   "title": "Mortal Computation: A Foundation for Biomimetic Intelligence"
  },
+ "2311.12198": {
+  "title": "PhysGaussian: Physics-Integrated 3D Gaussians for Generative Dynamics",
+  "authors": [
+   "Tianyi Xie",
+   "Zeshun Zong",
+   "Yuxing Qiu",
+   "Xuan Li",
+   "Yutao Feng",
+   "Yin Yang",
+   "Chenfanfu Jiang"
+  ],
+  "published": "2023-11-20",
+  "abstract": "We introduce PhysGaussian, a new method that seamlessly integrates physically grounded Newtonian dynamics within 3D Gaussians to achieve high-quality novel motion synthesis. Employing a custom Material Point Method (MPM), our approach enriches 3D Gaussian kernels with physically meaningful kinematic deformation and mechanical stress attributes, all evolved in line with continuum mechanics principles. A defining characteristic of our method is the seamless integration between physical simulation and visual rendering: both components utilize the same 3D Gaussian kernels as their discrete representations. This negates the necessity for triangle/tetrahedron meshing, marching cubes, \"cage meshes,\" or any other geometry embedding, highlighting the principle of \"what you see is what you simulate (WS$^2$).\" Our method demonstrates exceptional versatility across a wide variety of materials--including elastic entities, metals, non-Newtonian fluids, and granular materials--showcasing its strong capabilities in creating diverse visual content with novel viewpoints and movements. Our project page is at: https://xpandora.github.io/PhysGaussian/"
+ },
  "2312.00043": {
   "abstract": "AI research is increasingly industry-driven, making it crucial to understand company contributions to this field. We compare leading AI companies by research publications, citations, size of training runs, and contributions to algorithmic innovations. Our analysis reveals the substantial role played by Google, OpenAI and Meta. We find that these three companies have been responsible for some of the largest training runs, developed a large fraction of the algorithmic innovations that underpin large language models, and led in various metrics of citation impact. In contrast, leading Chinese companies such as Tencent and Baidu had a lower impact on many of these metrics compared to US counterparts. We observe many industry labs are pursuing large training runs, and that training runs from relative newcomers -- such as OpenAI and Anthropic -- have matched or surpassed those of long-standing incumbents such as Google. The data reveals a diverse ecosystem of companies steering AI progress, though US labs such as Google, OpenAI and Meta lead across critical metrics.",
   "authors": [
@@ -1353,6 +1456,22 @@
   "published": "2024-01-14",
   "abstract": "As AI systems quickly improve in both breadth and depth of performance, they lend themselves to creating increasingly powerful and realistic agents, including the possibility of agents modeled on specific people. We anticipate that within our lifetimes it may become common practice for people to create custom AI agents to interact with loved ones and/or the broader world after death; indeed, the past year has seen a boom in startups purporting to offer such services. We call these generative ghosts, since such agents will be capable of generating novel content rather than merely parroting content produced by their creator while living. In this paper, we reflect on the history of technologies for AI afterlives, including current early attempts by individual enthusiasts and startup companies to create generative ghosts. We then introduce a novel design space detailing potential implementations of generative ghosts, and use this analytic framework to ground discussion of the practical and ethical implications of various approaches to designing generative ghosts, including potential positive and negative impacts on individuals and society. Based on these considerations, we lay out a research agenda for the AI and HCI research communities to better understand the risk/benefit landscape of this novel technology so as to ultimately empower people who wish to create and interact with AI afterlives to do so in a beneficial manner."
  },
+ "2402.03239": {
+  "title": "Bluesky and the AT Protocol: Usable Decentralized Social Media",
+  "authors": [
+   "Martin Kleppmann",
+   "Paul Frazee",
+   "Jake Gold",
+   "Jay Graber",
+   "Daniel Holmgren",
+   "Devin Ivy",
+   "Jeromy Johnson",
+   "Bryan Newbold",
+   "Jaz Volpert"
+  ],
+  "published": "2024-02-05",
+  "abstract": "Bluesky is a new social network built upon the AT Protocol, a decentralized foundation for public social media. It was launched in private beta in February 2023, and has grown to over 10 million registered users by October 2024. In this paper we introduce the architecture of Bluesky and the AT Protocol, and explain how the technical design of Bluesky is informed by our goals: to enable decentralization by having multiple interoperable providers for every part of the system; to make it easy for users to switch providers; to give users agency over the content they see; and to provide a simple user experience that does not burden users with complexity arising from the system's decentralized nature. The system's openness allows anybody to contribute to content moderation and community management, and we invite the research community to use Bluesky as a dataset and testing ground for new approaches in social media moderation."
+ },
  "2402.03300": {
   "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
   "authors": [
@@ -1512,6 +1631,46 @@
   "published": "2024-03-07",
   "abstract": "Cedar is a new authorization policy language designed to be ergonomic, fast, safe, and analyzable. Rather than embed authorization logic in an application's code, developers can write that logic as Cedar policies and delegate access decisions to Cedar's evaluation engine. Cedar's simple and intuitive syntax supports common authorization use-cases with readable policies, naturally leveraging concepts from role-based, attribute-based, and relation-based access control models. Cedar's policy structure enables access requests to be decided quickly. Cedar's policy validator leverages optional typing to help policy writers avoid mistakes, but not get in their way. Cedar's design has been finely balanced to allow for a sound and complete logical encoding, which enables precise policy analysis, e.g., to ensure that when refactoring a set of policies, the authorized permissions do not change. We have modeled Cedar in the Lean programming language, and used Lean's proof assistant to prove important properties of Cedar's design. We have implemented Cedar in Rust, and released it open-source. Comparing Cedar to two open-source languages, OpenFGA and Rego, we find (subjectively) that Cedar has equally or more readable policies, but (objectively) performs far better."
  },
+ "2403.04652": {
+  "title": "Yi: Open Foundation Models by 01.AI",
+  "authors": [
+   "01. AI",
+   " :",
+   "Alex Young",
+   "Bei Chen",
+   "Chao Li",
+   "Chengen Huang",
+   "Ge Zhang",
+   "Guanwei Zhang",
+   "Guoyin Wang",
+   "Heng Li",
+   "Jiangcheng Zhu",
+   "Jianqun Chen",
+   "Jing Chang",
+   "Kaidong Yu",
+   "Peng Liu",
+   "Qiang Liu",
+   "Shawn Yue",
+   "Senbin Yang",
+   "Shiming Yang",
+   "Wen Xie",
+   "Wenhao Huang",
+   "Xiaohui Hu",
+   "Xiaoyi Ren",
+   "Xinyao Niu",
+   "Pengcheng Nie",
+   "Yanpeng Li",
+   "Yuchi Xu",
+   "Yudong Liu",
+   "Yue Wang",
+   "Yuxuan Cai",
+   "Zhenyu Gu",
+   "Zhiyuan Liu",
+   "Zonghong Dai"
+  ],
+  "published": "2024-03-07",
+  "abstract": "We introduce the Yi model family, a series of language and multimodal models that demonstrate strong multi-dimensional capabilities. The Yi model family is based on 6B and 34B pretrained language models, then we extend them to chat models, 200K long context models, depth-upscaled models, and vision-language models. Our base models achieve strong performance on a wide range of benchmarks like MMLU, and our finetuned chat models deliver strong human preference rate on major evaluation platforms like AlpacaEval and Chatbot Arena. Building upon our scalable super-computing infrastructure and the classical transformer architecture, we attribute the performance of Yi models primarily to its data quality resulting from our data-engineering efforts. For pretraining, we construct 3.1 trillion tokens of English and Chinese corpora using a cascaded data deduplication and quality filtering pipeline. For finetuning, we polish a small scale (less than 10K) instruction dataset over multiple iterations such that every single instance has been verified directly by our machine learning engineers. For vision-language, we combine the chat language model with a vision transformer encoder and train the model to align visual representations to the semantic space of the language model. We further extend the context length to 200K through lightweight continual pretraining and demonstrate strong needle-in-a-haystack retrieval performance. We show that extending the depth of the pretrained checkpoint through continual pretraining further improves performance. We believe that given our current results, continuing to scale up model parameters using thoroughly optimized data will lead to even stronger frontier models."
+ },
  "2403.05812": {
   "abstract": "We investigate the rate at which algorithms for pre-training language models have improved since the advent of deep learning. Using a dataset of over 200 language model evaluations on Wikitext and Penn Treebank spanning 2012-2023, we find that the compute required to reach a set performance threshold has halved approximately every 8 months, with a 95% confidence interval of around 5 to 14 months, substantially faster than hardware gains per Moore's Law. We estimate augmented scaling laws, which enable us to quantify algorithmic progress and determine the relative contributions of scaling models versus innovations in training algorithms. Despite the rapid pace of algorithmic progress and the development of new architectures such as the transformer, our analysis reveals that the increase in compute made an even larger contribution to overall performance improvements over this time period. Though limited by noisy benchmark data, our analysis quantifies the rapid progress in language modeling, shedding light on the relative contributions from compute and algorithms.",
   "authors": [
@@ -1661,6 +1820,22 @@
   ],
   "published": "2024-03-31",
   "title": "Algorithmic Collusion by Large Language Models"
+ },
+ "2404.05990": {
+  "title": "Automatic Authorities: Power and AI",
+  "authors": [
+   "Seth Lazar"
+  ],
+  "published": "2024-04-09",
+  "abstract": "As rapid advances in Artificial Intelligence and the rise of some of history's most potent corporations meet the diminished neoliberal state, people are increasingly subject to power exercised by means of automated systems. Machine learning and related computational technologies now underpin vital government services. They connect consumers and producers in new algorithmic markets. They determine how we find out about everything from how to vote to where to get vaccinated, and whose speech is amplified, reduced, or restricted. And a new wave of products based on Large Language Models (LLMs) will further transform our economic and political lives. Automatic Authorities are automated computational systems used to exercise power over us by determining what we may know, what we may have, and what our options will be. In response to their rise, scholars working on the societal impacts of AI and related technologies have advocated shifting attention from how to make AI systems beneficial or fair towards a critical analysis of these new power relations. But power is everywhere, and is not necessarily bad. On what basis should we object to new or intensified power relations, and what can be done to justify them? This paper introduces the philosophical materials with which to formulate these questions, and offers preliminary answers. It starts by pinning down the concept of power, focusing on the ability that some agents have to shape others' lives. It then explores how AI enables and intensifies the exercise of power so understood, and sketches three problems with power and three ways to solve those problems. It emphasises, in particular, that justifying power requires more than satisfying substantive justificatory criteria; standards of proper authority and procedural legitimacy must also be met. We need to know not only what power may be used for, but how it may be used, and by whom."
+ },
+ "2404.06750": {
+  "title": "Frontier AI Ethics: Anticipating and Evaluating the Societal Impacts of Language Model Agents",
+  "authors": [
+   "Seth Lazar"
+  ],
+  "published": "2024-04-10",
+  "abstract": "Some have criticised Generative AI Systems for replicating the familiar pathologies of already widely-deployed AI systems. Other critics highlight how they foreshadow vastly more powerful future systems, which might threaten humanity's survival. The first group says there is nothing new here; the other looks through the present to a perhaps distant horizon. In this paper, I instead pay attention to what makes these particular systems distinctive: both their remarkable scientific achievement, and the most likely and consequential ways in which they will change society over the next five to ten years. In particular, I explore the potential societal impacts and normative questions raised by the looming prospect of 'Language Model Agents', in which multimodal large language models (LLMs) form the executive centre of complex, tool-using AI systems that can take unsupervised sequences of actions towards some goal."
  },
  "2404.07972": {
   "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
@@ -3059,6 +3234,31 @@
   "published": "2024-08-06",
   "abstract": "LLM (large language model) practitioners commonly notice that outputs can vary for the same inputs under settings expected to be deterministic. Yet the questions of how pervasive this is, and with what impact on results, have not to our knowledge been systematically investigated. We investigate non-determinism in five LLMs configured to be deterministic when applied to eight common tasks in across 10 runs, in both zero-shot and few-shot settings. We see accuracy variations up to 15% across naturally occurring runs with a gap of best possible performance to worst possible performance up to 70%. In fact, none of the LLMs consistently delivers repeatable accuracy across all tasks, much less identical output strings. Sharing preliminary results with insiders has revealed that non-determinism perhaps essential to the efficient use of compute resources via co-mingled data in input buffers so this issue is not going away anytime soon. To better quantify our observations, we introduce metrics focused on quantifying determinism, TARr@N for the total agreement rate at N runs over raw output, and TARa@N for total agreement rate of parsed-out answers. Our code and data are publicly available at https://github.com/breckbaldwin/llm-stability."
  },
+ "2408.06072": {
+  "title": "CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer",
+  "authors": [
+   "Zhuoyi Yang",
+   "Jiayan Teng",
+   "Wendi Zheng",
+   "Ming Ding",
+   "Shiyu Huang",
+   "Jiazheng Xu",
+   "Yuanming Yang",
+   "Wenyi Hong",
+   "Xiaohan Zhang",
+   "Guanyu Feng",
+   "Da Yin",
+   "Yuxuan Zhang",
+   "Weihan Wang",
+   "Yean Cheng",
+   "Bin Xu",
+   "Xiaotao Gu",
+   "Yuxiao Dong",
+   "Jie Tang"
+  ],
+  "published": "2024-08-12",
+  "abstract": "We present CogVideoX, a large-scale text-to-video generation model based on diffusion transformer, which can generate 10-second continuous videos aligned with text prompt, with a frame rate of 16 fps and resolution of 768 * 1360 pixels. Previous video generation models often had limited movement and short durations, and is difficult to generate videos with coherent narratives based on text. We propose several designs to address these issues. First, we propose a 3D Variational Autoencoder (VAE) to compress videos along both spatial and temporal dimensions, to improve both compression rate and video fidelity. Second, to improve the text-video alignment, we propose an expert transformer with the expert adaptive LayerNorm to facilitate the deep fusion between the two modalities. Third, by employing a progressive training and multi-resolution frame pack technique, CogVideoX is adept at producing coherent, long-duration, different shape videos characterized by significant motions. In addition, we develop an effective text-video data processing pipeline that includes various data preprocessing strategies and a video captioning method, greatly contributing to the generation quality and semantic alignment. Results show that CogVideoX demonstrates state-of-the-art performance across both multiple machine metrics and human evaluations. The model weight of both 3D Causal VAE, Video caption model and CogVideoX are publicly available at https://github.com/THUDM/CogVideo."
+ },
  "2408.06292": {
   "title": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
   "authors": [
@@ -3551,6 +3751,14 @@
   "published": "2024-10-14",
   "title": "A Scalable Communication Protocol for Networks of Large Language Models"
  },
+ "2410.20718": {
+  "title": "Lecture II: Communicative Justice and the Distribution of Attention",
+  "authors": [
+   "Seth Lazar"
+  ],
+  "published": "2024-10-17",
+  "abstract": "Algorithmic intermediaries govern the digital public sphere through their architectures, amplification algorithms, and moderation practices. In doing so, they shape public communication and distribute attention in ways that were previously infeasible with such subtlety, speed and scale. From misinformation and affective polarisation to hate speech and radicalisation, the many pathologies of the digital public sphere attest that they could do so better. But what ideals should they aim at? Political philosophy should be able to help, but existing theories typically assume that a healthy public sphere will spontaneously emerge if only we get the boundaries of free expression right. They offer little guidance on how to intentionally constitute the digital public sphere. In addition to these theories focused on expression, we need a further theory of communicative justice, targeted specifically at the algorithmic intermediaries that shape communication and distribute attention. This lecture argues that political philosophy urgently owes an account of how to govern communication in the digital public sphere, and introduces and defends a democratic egalitarian theory of communicative justice."
+ },
  "2410.21333": {
   "title": "Mind Your Step (by Step): Chain-of-Thought can Reduce Performance on Tasks where Thinking Makes Humans Worse",
   "authors": [
@@ -3617,6 +3825,158 @@
   ],
   "published": "2024-10-31",
   "abstract": "Robot learning holds tremendous promise to unlock the full potential of flexible, general, and dexterous robot systems, as well as to address some of the deepest questions in artificial intelligence. However, bringing robot learning to the level of generality required for effective real-world systems faces major obstacles in terms of data, generalization, and robustness. In this paper, we discuss how generalist robot policies (i.e., robot foundation models) can address these challenges, and how we can design effective generalist robot policies for complex and highly dexterous tasks. We propose a novel flow matching architecture built on top of a pre-trained vision-language model (VLM) to inherit Internet-scale semantic knowledge. We then discuss how this model can be trained on a large and diverse dataset from multiple dexterous robot platforms, including single-arm robots, dual-arm robots, and mobile manipulators. We evaluate our model in terms of its ability to perform tasks in zero shot after pre-training, follow language instructions from people and from a high-level VLM policy, and its ability to acquire new skills via fine-tuning. Our results cover a wide variety of tasks, such as laundry folding, table cleaning, and assembling boxes."
+ },
+ "2411.00820": {
+  "title": "AutoGLM: Autonomous Foundation Agents for GUIs",
+  "authors": [
+   "Xiao Liu",
+   "Bo Qin",
+   "Dongzhu Liang",
+   "Guang Dong",
+   "Hanyu Lai",
+   "Hanchen Zhang",
+   "Hanlin Zhao",
+   "Iat Long Iong",
+   "Jiadai Sun",
+   "Jiaqi Wang",
+   "Junjie Gao",
+   "Junjun Shan",
+   "Kangning Liu",
+   "Shudan Zhang",
+   "Shuntian Yao",
+   "Siyi Cheng",
+   "Wentao Yao",
+   "Wenyi Zhao",
+   "Xinghan Liu",
+   "Xinyi Liu",
+   "Xinying Chen",
+   "Xinyue Yang",
+   "Yang Yang",
+   "Yifan Xu",
+   "Yu Yang",
+   "Yujia Wang",
+   "Yulin Xu",
+   "Zehan Qi",
+   "Yuxiao Dong",
+   "Jie Tang"
+  ],
+  "published": "2024-10-28",
+  "abstract": "We present AutoGLM, a new series in the ChatGLM family, designed to serve as foundation agents for autonomous control of digital devices through Graphical User Interfaces (GUIs). While foundation models excel at acquiring human knowledge, they often struggle with decision-making in dynamic real-world environments, limiting their progress toward artificial general intelligence. This limitation underscores the importance of developing foundation agents capable of learning through autonomous environmental interactions by reinforcing existing models. Focusing on Web Browser and Phone as representative GUI scenarios, we have developed AutoGLM as a practical foundation agent system for real-world GUI interactions. Our approach integrates a comprehensive suite of techniques and infrastructures to create deployable agent systems suitable for user delivery. Through this development, we have derived two key insights: First, the design of an appropriate \"intermediate interface\" for GUI control is crucial, enabling the separation of planning and grounding behaviors, which require distinct optimization for flexibility and accuracy respectively. Second, we have developed a novel progressive training framework that enables self-evolving online curriculum reinforcement learning for AutoGLM. Our evaluations demonstrate AutoGLM's effectiveness across multiple domains. For web browsing, AutoGLM achieves a 55.2% success rate on VAB-WebArena-Lite (improving to 59.1% with a second attempt) and 96.2% on OpenTable evaluation tasks. In Android device control, AutoGLM attains a 36.2% success rate on AndroidLab (VAB-Mobile) and 89.7% on common tasks in popular Chinese APPs."
+ },
+ "2411.02265": {
+  "title": "Hunyuan-Large: An Open-Source MoE Model with 52 Billion Activated Parameters by Tencent",
+  "authors": [
+   "Xingwu Sun",
+   "Yanfeng Chen",
+   "Yiqing Huang",
+   "Ruobing Xie",
+   "Jiaqi Zhu",
+   "Kai Zhang",
+   "Shuaipeng Li",
+   "Zhen Yang",
+   "Jonny Han",
+   "Xiaobo Shu",
+   "Jiahao Bu",
+   "Zhongzhi Chen",
+   "Xuemeng Huang",
+   "Fengzong Lian",
+   "Saiyong Yang",
+   "Jianfeng Yan",
+   "Yuyuan Zeng",
+   "Xiaoqin Ren",
+   "Chao Yu",
+   "Lulu Wu",
+   "Yue Mao",
+   "Jun Xia",
+   "Tao Yang",
+   "Suncong Zheng",
+   "Kan Wu",
+   "Dian Jiao",
+   "Jinbao Xue",
+   "Xipeng Zhang",
+   "Decheng Wu",
+   "Kai Liu",
+   "Dengpeng Wu",
+   "Guanghui Xu",
+   "Shaohua Chen",
+   "Shuang Chen",
+   "Xiao Feng",
+   "Yigeng Hong",
+   "Junqiang Zheng",
+   "Chengcheng Xu",
+   "Zongwei Li",
+   "Xiong Kuang",
+   "Jianglu Hu",
+   "Yiqi Chen",
+   "Yuchi Deng",
+   "Guiyang Li",
+   "Ao Liu",
+   "Chenchen Zhang",
+   "Shihui Hu",
+   "Zilong Zhao",
+   "Zifan Wu",
+   "Yao Ding",
+   "Weichao Wang",
+   "Han Liu",
+   "Roberts Wang",
+   "Hao Fei",
+   "Peijie Yu",
+   "Ze Zhao",
+   "Xun Cao",
+   "Hai Wang",
+   "Fusheng Xiang",
+   "Mengyuan Huang",
+   "Zhiyuan Xiong",
+   "Bin Hu",
+   "Xuebin Hou",
+   "Lei Jiang",
+   "Jianqiang Ma",
+   "Jiajia Wu",
+   "Yaping Deng",
+   "Yi Shen",
+   "Qian Wang",
+   "Weijie Liu",
+   "Jie Liu",
+   "Meng Chen",
+   "Liang Dong",
+   "Weiwen Jia",
+   "Hu Chen",
+   "Feifei Liu",
+   "Rui Yuan",
+   "Huilin Xu",
+   "Zhenxiang Yan",
+   "Tengfei Cao",
+   "Zhichao Hu",
+   "Xinhua Feng",
+   "Dong Du",
+   "Tinghao Yu",
+   "Yangyu Tao",
+   "Feng Zhang",
+   "Jianchen Zhu",
+   "Chengzhong Xu",
+   "Xirui Li",
+   "Chong Zha",
+   "Wen Ouyang",
+   "Yinben Xia",
+   "Xiang Li",
+   "Zekun He",
+   "Rongpeng Chen",
+   "Jiawei Song",
+   "Ruibin Chen",
+   "Fan Jiang",
+   "Chongqing Zhao",
+   "Bo Wang",
+   "Hao Gong",
+   "Rong Gan",
+   "Winston Hu",
+   "Zhanhui Kang",
+   "Yong Yang",
+   "Yuhong Liu",
+   "Di Wang",
+   "Jie Jiang"
+  ],
+  "published": "2024-11-04",
+  "abstract": "In this paper, we introduce Hunyuan-Large, which is currently the largest open-source Transformer-based mixture of experts model, with a total of 389 billion parameters and 52 billion activation parameters, capable of handling up to 256K tokens. We conduct a thorough evaluation of Hunyuan-Large's superior performance across various benchmarks including language understanding and generation, logical reasoning, mathematical problem-solving, coding, long-context, and aggregated tasks, where it outperforms LLama3.1-70B and exhibits comparable performance when compared to the significantly larger LLama3.1-405B model. Key practice of Hunyuan-Large include large-scale synthetic data that is orders larger than in previous literature, a mixed expert routing strategy, a key-value cache compression technique, and an expert-specific learning rate strategy. Additionally, we also investigate the scaling laws and learning rate schedule of mixture of experts models, providing valuable insights and guidances for future model development and optimization. The code and checkpoints of Hunyuan-Large are released to facilitate future innovations and applications. Codes: https://github.com/Tencent/Hunyuan-Large Models: https://huggingface.co/tencent/Tencent-Hunyuan-Large"
  },
  "2411.02385": {
   "title": "How Far is Video Generation from World Model: A Physical Law Perspective",
@@ -3787,6 +4147,65 @@
   ],
   "published": "2024-12-02",
   "abstract": "In this report, we introduce INTELLECT-1, the first 10 billion parameter language model collaboratively trained across the globe, demonstrating that large-scale model training is no longer confined to large corporations but can be achieved through a distributed, community-driven approach. INTELLECT-1 was trained on 1 trillion tokens using up to 14 concurrent nodes distributed across 3 continents, with contributions from 30 independent compute providers dynamically joining and leaving the training process, while maintaining 83-96% compute utilization and 36.2-41.4% model FLOPS utilization. We leverage PRIME, our scalable distributed training framework designed for fault-tolerant, high-performance training on unreliable, globally distributed nodes. Key innovations in PRIME include the ElasticDeviceMesh, which manages dynamic global process groups for fault-tolerant communication across the internet and local process groups for communication within a node, live checkpoint recovery kernels, and a hybrid DiLoCo-FSDP2 implementation. Using PRIME with DiLoCo and our custom int8 all-reduce, we achieve a 400x reduction in communication bandwidth compared to traditional data-parallel training settings while delivering comparable performance. These results demonstrate the feasibility and promise of training frontier foundation models in a decentralized network of global GPU resources."
+ },
+ "2412.03603": {
+  "title": "HunyuanVideo: A Systematic Framework For Large Video Generative Models",
+  "authors": [
+   "Weijie Kong",
+   "Qi Tian",
+   "Zijian Zhang",
+   "Rox Min",
+   "Zuozhuo Dai",
+   "Jin Zhou",
+   "Jiangfeng Xiong",
+   "Xin Li",
+   "Bo Wu",
+   "Jianwei Zhang",
+   "Kathrina Wu",
+   "Qin Lin",
+   "Junkun Yuan",
+   "Yanxin Long",
+   "Aladdin Wang",
+   "Andong Wang",
+   "Changlin Li",
+   "Duojun Huang",
+   "Fang Yang",
+   "Hao Tan",
+   "Hongmei Wang",
+   "Jacob Song",
+   "Jiawang Bai",
+   "Jianbing Wu",
+   "Jinbao Xue",
+   "Joey Wang",
+   "Kai Wang",
+   "Mengyang Liu",
+   "Pengyu Li",
+   "Shuai Li",
+   "Weiyan Wang",
+   "Wenqing Yu",
+   "Xinchi Deng",
+   "Yang Li",
+   "Yi Chen",
+   "Yutao Cui",
+   "Yuanbo Peng",
+   "Zhentao Yu",
+   "Zhiyu He",
+   "Zhiyong Xu",
+   "Zixiang Zhou",
+   "Zunnan Xu",
+   "Yangyu Tao",
+   "Qinglin Lu",
+   "Songtao Liu",
+   "Dax Zhou",
+   "Hongfa Wang",
+   "Yong Yang",
+   "Di Wang",
+   "Yuhong Liu",
+   "Jie Jiang",
+   "Caesar Zhong"
+  ],
+  "published": "2024-12-03",
+  "abstract": "Recent advancements in video generation have significantly impacted daily life for both individuals and industries. However, the leading video generation models remain closed-source, resulting in a notable performance gap between industry capabilities and those available to the public. In this report, we introduce HunyuanVideo, an innovative open-source video foundation model that demonstrates performance in video generation comparable to, or even surpassing, that of leading closed-source models. HunyuanVideo encompasses a comprehensive framework that integrates several key elements, including data curation, advanced architectural design, progressive model scaling and training, and an efficient infrastructure tailored for large-scale model training and inference. As a result, we successfully trained a video generative model with over 13 billion parameters, making it the largest among all open-source models. We conducted extensive experiments and implemented a series of targeted designs to ensure high visual quality, motion dynamics, text-video alignment, and advanced filming techniques. According to evaluations by professionals, HunyuanVideo outperforms previous state-of-the-art models, including Runway Gen-3, Luma 1.6, and three top-performing Chinese video generative models. By releasing the code for the foundation model and its applications, we aim to bridge the gap between closed-source and open-source communities. This initiative will empower individuals within the community to experiment with their ideas, fostering a more dynamic and vibrant video generation ecosystem. The code is publicly available at https://github.com/Tencent/HunyuanVideo."
  },
  "2412.04261": {
   "title": "Aya Expanse: Combining Research Breakthroughs for a New Multilingual Frontier",
@@ -4568,6 +4987,87 @@
   ],
   "published": "2025-01-17",
   "title": "Infrastructure for AI Agents"
+ },
+ "2501.12202": {
+  "title": "Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation",
+  "authors": [
+   "Zibo Zhao",
+   "Zeqiang Lai",
+   "Qingxiang Lin",
+   "Yunfei Zhao",
+   "Haolin Liu",
+   "Shuhui Yang",
+   "Yifei Feng",
+   "Mingxin Yang",
+   "Sheng Zhang",
+   "Xianghui Yang",
+   "Huiwen Shi",
+   "Sicong Liu",
+   "Junta Wu",
+   "Yihang Lian",
+   "Fan Yang",
+   "Ruining Tang",
+   "Zebin He",
+   "Xinzhou Wang",
+   "Jian Liu",
+   "Xuhui Zuo",
+   "Zhuo Chen",
+   "Biwen Lei",
+   "Haohan Weng",
+   "Jing Xu",
+   "Yiling Zhu",
+   "Xinhai Liu",
+   "Lixin Xu",
+   "Changrong Hu",
+   "Shaoxiong Yang",
+   "Song Zhang",
+   "Yang Liu",
+   "Tianyu Huang",
+   "Lifu Wang",
+   "Jihong Zhang",
+   "Meng Chen",
+   "Liang Dong",
+   "Yiwen Jia",
+   "Yulin Cai",
+   "Jiaao Yu",
+   "Yixuan Tang",
+   "Hao Zhang",
+   "Zheng Ye",
+   "Peng He",
+   "Runzhou Wu",
+   "Chao Zhang",
+   "Yonghao Tan",
+   "Jie Xiao",
+   "Yangyu Tao",
+   "Jianchen Zhu",
+   "Jinbao Xue",
+   "Kai Liu",
+   "Chongqing Zhao",
+   "Xinming Wu",
+   "Zhichao Hu",
+   "Lei Qin",
+   "Jianbing Peng",
+   "Zhan Li",
+   "Minghui Chen",
+   "Xipeng Zhang",
+   "Lin Niu",
+   "Paige Wang",
+   "Yingkai Wang",
+   "Haozhao Kuang",
+   "Zhongyi Fan",
+   "Xu Zheng",
+   "Weihao Zhuang",
+   "YingPing He",
+   "Tian Liu",
+   "Yong Yang",
+   "Di Wang",
+   "Yuhong Liu",
+   "Jie Jiang",
+   "Jingwei Huang",
+   "Chunchao Guo"
+  ],
+  "published": "2025-01-21",
+  "abstract": "We present Hunyuan3D 2.0, an advanced large-scale 3D synthesis system for generating high-resolution textured 3D assets. This system includes two foundation components: a large-scale shape generation model -- Hunyuan3D-DiT, and a large-scale texture synthesis model -- Hunyuan3D-Paint. The shape generative model, built on a scalable flow-based diffusion transformer, aims to create geometry that properly aligns with a given condition image, laying a solid foundation for downstream applications. The texture synthesis model, benefiting from strong geometric and diffusion priors, produces high-resolution and vibrant texture maps for either generated or hand-crafted meshes. Furthermore, we build Hunyuan3D-Studio -- a versatile, user-friendly production platform that simplifies the re-creation process of 3D assets. It allows both professional and amateur users to manipulate or even animate their meshes efficiently. We systematically evaluate our models, showing that Hunyuan3D 2.0 outperforms previous state-of-the-art models, including the open-source models and closed-source models in geometry details, condition alignment, texture quality, and etc. Hunyuan3D 2.0 is publicly released in order to fill the gaps in the open-source 3D community for large-scale foundation generative models. The code and pre-trained weights of our models are available at: https://github.com/Tencent/Hunyuan3D-2"
  },
  "2501.12326": {
   "title": "UI-TARS: Pioneering Automated GUI Interaction with Native Agents",
@@ -6380,6 +6880,27 @@
   "published": "2025-05-29",
   "abstract": "Today's AI systems have human-designed, fixed architectures and cannot autonomously and continuously improve themselves. The advance of AI could itself be automated. If done safely, that would accelerate AI development and allow us to reap its benefits much sooner. Meta-learning can automate the discovery of novel algorithms, but is limited by first-order improvements and the human design of a suitable search space. The Gödel machine proposed a theoretical alternative: a self-improving AI that repeatedly modifies itself in a provably beneficial manner. Unfortunately, proving that most changes are net beneficial is impossible in practice. We introduce the Darwin Gödel Machine (DGM), a self-improving system that iteratively modifies its own code (thereby also improving its ability to modify its own codebase) and empirically validates each change using coding benchmarks. Inspired by Darwinian evolution and open-endedness research, the DGM maintains an archive of generated coding agents. It grows the archive by sampling an agent from it and using a foundation model to create a new, interesting, version of the sampled agent. This open-ended exploration forms a growing tree of diverse, high-quality agents and allows the parallel exploration of many different paths through the search space. Empirically, the DGM automatically improves its coding capabilities (e.g., better code editing tools, long-context window management, peer-review mechanisms), increasing performance on SWE-bench from 20.0% to 50.0%, and on Polyglot from 14.2% to 30.7%. Furthermore, the DGM significantly outperforms baselines without self-improvement or open-ended exploration. All experiments were done with safety precautions (e.g., sandboxing, human oversight). The DGM is a significant step toward self-improving AI, capable of gathering its own stepping stones along paths that unfold into endless innovation."
  },
+ "2505.24784": {
+  "title": "AXIOM: Learning to Play Games in Minutes with Expanding Object-Centric Models",
+  "authors": [
+   "Conor Heins",
+   "Toon Van de Maele",
+   "Alexander Tschantz",
+   "Hampus Linander",
+   "Dimitrije Markovic",
+   "Tommaso Salvatori",
+   "Corrado Pezzato",
+   "Ozan Catal",
+   "Ran Wei",
+   "Magnus Koudahl",
+   "Marco Perin",
+   "Karl Friston",
+   "Tim Verbelen",
+   "Christopher Buckley"
+  ],
+  "published": "2025-05-30",
+  "abstract": "Current deep reinforcement learning (DRL) approaches achieve state-of-the-art performance in various domains, but struggle with data efficiency compared to human learning, which leverages core priors about objects and their interactions. Active inference offers a principled framework for integrating sensory information with prior knowledge to learn a world model and quantify the uncertainty of its own beliefs and predictions. However, active inference models are usually crafted for a single task with bespoke knowledge, so they lack the domain flexibility typical of DRL approaches. To bridge this gap, we propose a novel architecture that integrates a minimal yet expressive set of core priors about object-centric dynamics and interactions to accelerate learning in low-data regimes. The resulting approach, which we call AXIOM, combines the usual data efficiency and interpretability of Bayesian approaches with the across-task generalization usually associated with DRL. AXIOM represents scenes as compositions of objects, whose dynamics are modeled as piecewise linear trajectories that capture sparse object-object interactions. The structure of the generative model is expanded online by growing and learning mixture models from single events and periodically refined through Bayesian model reduction to induce generalization. AXIOM masters various games within only 10,000 interaction steps, with both a small number of parameters compared to DRL, and without the computational expense of gradient-based optimization."
+ },
  "2506.00566": {
   "abstract": "Multiparty private set intersection (MPSI) allows multiple participants to compute the intersection of their locally owned data sets without revealing them. MPSI protocols can be categorized based on the network topology of nodes, with the star, mesh, and ring topologies being the primary types, respectively. Given that star and mesh topologies dominate current implementations, most existing MPSI protocols are based on these two topologies. However, star-topology MPSI protocols suffer from high leader node load, while mesh topology protocols suffer from high communication complexity and overhead. In this paper, we first propose a multi-point sequential oblivious pseudorandom function (MP-SOPRF) in a multi-party setting. Based on MP-SOPRF, we then develop an MPSI protocol with a ring topology, addressing the challenges of communication and computational overhead in existing protocols. We prove that our MPSI protocol is semi-honest secure under the Hamming correlation robustness assumption. Our experiments demonstrate that our MPSI protocol outperforms state-of-the-art protocols, achieving a reduction of 74.8% in communication and a 6% to 287% improvement in computational efficiency.",
   "authors": [
@@ -7799,6 +8320,185 @@
   "published": "2025-07-31",
   "title": "Automating AI Failure Tracking: Semantic Association of Reports in AI Incident Database"
  },
+ "2508.06471": {
+  "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+  "authors": [
+   "GLM-4. 5 Team",
+   " :",
+   "Aohan Zeng",
+   "Xin Lv",
+   "Qinkai Zheng",
+   "Zhenyu Hou",
+   "Bin Chen",
+   "Chengxing Xie",
+   "Cunxiang Wang",
+   "Da Yin",
+   "Hao Zeng",
+   "Jiajie Zhang",
+   "Kedong Wang",
+   "Lucen Zhong",
+   "Mingdao Liu",
+   "Rui Lu",
+   "Shulin Cao",
+   "Xiaohan Zhang",
+   "Xuancheng Huang",
+   "Yao Wei",
+   "Yean Cheng",
+   "Yifan An",
+   "Yilin Niu",
+   "Yuanhao Wen",
+   "Yushi Bai",
+   "Zhengxiao Du",
+   "Zihan Wang",
+   "Zilin Zhu",
+   "Bohan Zhang",
+   "Bosi Wen",
+   "Bowen Wu",
+   "Bowen Xu",
+   "Can Huang",
+   "Casey Zhao",
+   "Changpeng Cai",
+   "Chao Yu",
+   "Chen Li",
+   "Chendi Ge",
+   "Chenghua Huang",
+   "Chenhui Zhang",
+   "Chenxi Xu",
+   "Chenzheng Zhu",
+   "Chuang Li",
+   "Congfeng Yin",
+   "Daoyan Lin",
+   "Dayong Yang",
+   "Dazhi Jiang",
+   "Ding Ai",
+   "Erle Zhu",
+   "Fei Wang",
+   "Gengzheng Pan",
+   "Guo Wang",
+   "Hailong Sun",
+   "Haitao Li",
+   "Haiyang Li",
+   "Haiyi Hu",
+   "Hanyu Zhang",
+   "Hao Peng",
+   "Hao Tai",
+   "Haoke Zhang",
+   "Haoran Wang",
+   "Haoyu Yang",
+   "He Liu",
+   "He Zhao",
+   "Hongwei Liu",
+   "Hongxi Yan",
+   "Huan Liu",
+   "Huilong Chen",
+   "Ji Li",
+   "Jiajing Zhao",
+   "Jiamin Ren",
+   "Jian Jiao",
+   "Jiani Zhao",
+   "Jianyang Yan",
+   "Jiaqi Wang",
+   "Jiayi Gui",
+   "Jiayue Zhao",
+   "Jie Liu",
+   "Jijie Li",
+   "Jing Li",
+   "Jing Lu",
+   "Jingsen Wang",
+   "Jingwei Yuan",
+   "Jingxuan Li",
+   "Jingzhao Du",
+   "Jinhua Du",
+   "Jinxin Liu",
+   "Junkai Zhi",
+   "Junli Gao",
+   "Ke Wang",
+   "Lekang Yang",
+   "Liang Xu",
+   "Lin Fan",
+   "Lindong Wu",
+   "Lintao Ding",
+   "Lu Wang",
+   "Man Zhang",
+   "Minghao Li",
+   "Minghuan Xu",
+   "Mingming Zhao",
+   "Mingshu Zhai",
+   "Pengfan Du",
+   "Qian Dong",
+   "Shangde Lei",
+   "Shangqing Tu",
+   "Shangtong Yang",
+   "Shaoyou Lu",
+   "Shijie Li",
+   "Shuang Li",
+   " Shuang-Li",
+   "Shuxun Yang",
+   "Sibo Yi",
+   "Tianshu Yu",
+   "Wei Tian",
+   "Weihan Wang",
+   "Wenbo Yu",
+   "Weng Lam Tam",
+   "Wenjie Liang",
+   "Wentao Liu",
+   "Xiao Wang",
+   "Xiaohan Jia",
+   "Xiaotao Gu",
+   "Xiaoying Ling",
+   "Xin Wang",
+   "Xing Fan",
+   "Xingru Pan",
+   "Xinyuan Zhang",
+   "Xinze Zhang",
+   "Xiuqing Fu",
+   "Xunkai Zhang",
+   "Yabo Xu",
+   "Yandong Wu",
+   "Yida Lu",
+   "Yidong Wang",
+   "Yilin Zhou",
+   "Yiming Pan",
+   "Ying Zhang",
+   "Yingli Wang",
+   "Yingru Li",
+   "Yinpei Su",
+   "Yipeng Geng",
+   "Yitong Zhu",
+   "Yongkun Yang",
+   "Yuhang Li",
+   "Yuhao Wu",
+   "Yujiang Li",
+   "Yunan Liu",
+   "Yunqing Wang",
+   "Yuntao Li",
+   "Yuxuan Zhang",
+   "Zezhen Liu",
+   "Zhen Yang",
+   "Zhengda Zhou",
+   "Zhongpei Qiao",
+   "Zhuoer Feng",
+   "Zhuorui Liu",
+   "Zichen Zhang",
+   "Zihan Wang",
+   "Zijun Yao",
+   "Zikang Wang",
+   "Ziqiang Liu",
+   "Ziwei Chai",
+   "Zixuan Li",
+   "Zuodong Zhao",
+   "Wenguang Chen",
+   "Jidong Zhai",
+   "Bin Xu",
+   "Minlie Huang",
+   "Hongning Wang",
+   "Juanzi Li",
+   "Yuxiao Dong",
+   "Jie Tang"
+  ],
+  "published": "2025-08-08",
+  "abstract": "We present GLM-4.5, an open-source Mixture-of-Experts (MoE) large language model with 355B total parameters and 32B activated parameters, featuring a hybrid reasoning method that supports both thinking and direct response modes. Through multi-stage training on 23T tokens and comprehensive post-training with expert model iteration and reinforcement learning, GLM-4.5 achieves strong performance across agentic, reasoning, and coding (ARC) tasks, scoring 70.1% on TAU-Bench, 91.0% on AIME 24, and 64.2% on SWE-bench Verified. With much fewer parameters than several competitors, GLM-4.5 ranks 3rd overall among all evaluated models and 2nd on agentic benchmarks. We release both GLM-4.5 (355B parameters) and a compact version, GLM-4.5-Air (106B parameters), to advance research in reasoning and agentic AI systems. Code, models, and more information are available at https://github.com/zai-org/GLM-4.5."
+ },
  "2508.06577": {
   "abstract": "Participatory budgeting is a democratic innovation that allows citizens to propose and vote on public investment projects. To help organizers manage large volumes of submissions, we design and test privacy-preserving methods for algorithmic shortlisting. These algorithms predict which projects are likely to be funded using only project features and anonymous historical voting data. We demonstrate the limitations of a naive approach that uses a large language model to rank projects based on past success and propose a vote-based pipeline that enables state-of-the-art LLMs to perform on par with classical machine learning. Our findings indicate that user preferences in participatory budgeting are stable enough to allow algorithmic shortlisting to approximate an initial selection of projects effectively.",
   "authors": [
@@ -8138,6 +8838,26 @@
   ],
   "published": "2025-10-02",
   "title": "Can AI Truly Represent Your Voice in Deliberations? A Comprehensive Study of Large-Scale Opinion Aggregation with LLMs"
+ },
+ "2510.07192": {
+  "title": "Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples",
+  "authors": [
+   "Alexandra Souly",
+   "Javier Rando",
+   "Ed Chapman",
+   "Xander Davies",
+   "Burak Hasircioglu",
+   "Ezzeldin Shereen",
+   "Carlos Mougan",
+   "Vasilios Mavroudis",
+   "Erik Jones",
+   "Chris Hicks",
+   "Nicholas Carlini",
+   "Yarin Gal",
+   "Robert Kirk"
+  ],
+  "published": "2025-10-08",
+  "abstract": "Poisoning attacks can compromise the safety of large language models (LLMs) by injecting malicious documents into their training data. Existing work has studied pretraining poisoning assuming adversaries control a percentage of the training corpus. However, for large models, even small percentages translate to impractically large amounts of data. This work demonstrates for the first time that poisoning attacks instead require a near-constant number of documents regardless of dataset size. We conduct the largest pretraining poisoning experiments to date, pretraining models from 600M to 13B parameters on chinchilla-optimal datasets (6B to 260B tokens). We find that 250 poisoned documents similarly compromise models across all model and dataset sizes, despite the largest models training on more than 20 times more clean data. We also run smaller-scale experiments to ablate factors that could influence attack success, including broader ratios of poisoned to clean data and non-random distributions of poisoned samples. Finally, we demonstrate the same dynamics for poisoning during fine-tuning. Altogether, our results suggest that injecting backdoors through data poisoning may be easier for large models than previously believed as the number of poisons required does not scale up with model size, highlighting the need for more research on defences to mitigate this risk in future models."
  },
  "2510.09462": {
   "abstract": "AI control protocols serve as a defense mechanism to stop untrusted LLM agents from causing harm in autonomous settings. Prior work treats this as a security problem, stress testing with exploits that use the deployment context to subtly complete harmful side tasks, such as backdoor insertion. In practice, most AI control protocols are fundamentally based on LLM monitors, which can become a central point of failure. We study adaptive attacks by an untrusted model that knows the protocol and the monitor model, which is plausible if the untrusted model was trained with a later knowledge cutoff or can search for this information autonomously. We instantiate a simple adaptive attack vector by which the attacker embeds publicly known or zero-shot prompt injections in the model outputs. Using this tactic, frontier models consistently evade diverse monitors and complete malicious tasks on two main AI control benchmarks. The attack works universally against current protocols that rely on a monitor. Furthermore, the recent Defer-to-Resample protocol even backfires, as its resampling amplifies the prompt injection and effectively reframes it as a best-of-$n$ attack. In general, adaptive attacks on monitor models represent a major blind spot in current control protocols and should become a standard component of evaluations for future AI control mechanisms.",
@@ -8688,6 +9408,18 @@
   ],
   "published": "2025-12-31",
   "title": "Practical Traceable Over-Threshold Multi-Party Private Set Intersection"
+ },
+ "2601.04977": {
+  "title": "On the Definition and Detection of Cherry-Picking in Counterfactual Explanations",
+  "authors": [
+   "James Hinns",
+   "Sofie Goethals",
+   "Stephan Van der Veeken",
+   "Theodoros Evgeniou",
+   "David Martens"
+  ],
+  "published": "2026-01-08",
+  "abstract": "Counterfactual explanations are widely used to communicate how inputs must change for a model to alter its prediction. For a single instance, many valid counterfactuals can exist, which leaves open the possibility for an explanation provider to cherry-pick explanations that better suit a narrative of their choice, highlighting favourable behaviour and withholding examples that reveal problematic behaviour. We formally define cherry-picking for counterfactual explanations in terms of an admissible explanation space, specified by the generation procedure, and a utility function. We then study to what extent an external auditor can detect such manipulation. Considering three levels of access to the explanation process: full procedural access, partial procedural access, and explanation-only access, we show that detection is extremely limited in practice. Even with full procedural access, cherry-picked explanations can remain difficult to distinguish from non cherry-picked explanations, because the multiplicity of valid counterfactuals and flexibility in the explanation specification provide sufficient degrees of freedom to mask deliberate selection. Empirically, we demonstrate that this variability often exceeds the effect of cherry-picking on standard counterfactual quality metrics such as proximity, plausibility, and sparsity, making cherry-picked explanations statistically indistinguishable from baseline explanations. We argue that safeguards should therefore prioritise reproducibility, standardisation, and procedural constraints over post-hoc detection, and we provide recommendations for algorithm developers, explanation providers, and auditors."
  },
  "2601.06616": {
   "abstract": "The integration of Large Language Models (LLMs) into interactive systems opens new opportunities for adaptive user experiences, yet it also raises challenges regarding accessibility, explainability, and normative compliance. This paper presents an implemented model-driven architecture for generating personalised, multimodal, and accessibility-aligned user interfaces. The approach combines structured user profiles, declarative adaptation rules, and validated prompt templates to refine baseline accessible UI templates that conform to WCAG 2.2 and EN 301 549, tailored to cognitive and sensory support needs. LLMs dynamically transform language complexity, modality, and visual structure, producing outputs such as Plain-Language text, pictograms, and high-contrast layouts aligned with ISO 24495-1 and W3C COGA guidance. A healthcare use case demonstrates how the system generates accessible post-consultation medication instructions tailored to a user profile comprising cognitive disability and hearing impairment. SysML v2 models provide explicit traceability between user needs, adaptation rules, and normative requirements, ensuring explainable and auditable transformations. Grounded in Human-Centered AI (HCAI), the framework incorporates co-design processes and structured feedback mechanisms to guide iterative refinement and support trustworthy generative behaviour.",
@@ -9447,6 +10179,200 @@
   "published": "2026-02-16",
   "title": "Colosseum: Auditing Collusion in Cooperative Multi-Agent Systems"
  },
+ "2602.15763": {
+  "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+  "authors": [
+   " GLM-5-Team",
+   " :",
+   "Aohan Zeng",
+   "Xin Lv",
+   "Zhenyu Hou",
+   "Zhengxiao Du",
+   "Qinkai Zheng",
+   "Bin Chen",
+   "Da Yin",
+   "Chendi Ge",
+   "Chenghua Huang",
+   "Chengxing Xie",
+   "Chenzheng Zhu",
+   "Congfeng Yin",
+   "Cunxiang Wang",
+   "Gengzheng Pan",
+   "Hao Zeng",
+   "Haoke Zhang",
+   "Haoran Wang",
+   "Huilong Chen",
+   "Jiajie Zhang",
+   "Jian Jiao",
+   "Jiaqi Guo",
+   "Jingsen Wang",
+   "Jingzhao Du",
+   "Jinzhu Wu",
+   "Kedong Wang",
+   "Lei Li",
+   "Lin Fan",
+   "Lucen Zhong",
+   "Mingdao Liu",
+   "Mingming Zhao",
+   "Pengfan Du",
+   "Qian Dong",
+   "Rui Lu",
+   " Shuang-Li",
+   "Shulin Cao",
+   "Song Liu",
+   "Ting Jiang",
+   "Xiaodong Chen",
+   "Xiaohan Zhang",
+   "Xuancheng Huang",
+   "Xuezhen Dong",
+   "Yabo Xu",
+   "Yao Wei",
+   "Yifan An",
+   "Yilin Niu",
+   "Yitong Zhu",
+   "Yuanhao Wen",
+   "Yukuo Cen",
+   "Yushi Bai",
+   "Zhongpei Qiao",
+   "Zihan Wang",
+   "Zikang Wang",
+   "Zilin Zhu",
+   "Ziqiang Liu",
+   "Zixuan Li",
+   "Bojie Wang",
+   "Bosi Wen",
+   "Can Huang",
+   "Changpeng Cai",
+   "Chao Yu",
+   "Chen Li",
+   "Chengwei Hu",
+   "Chenhui Zhang",
+   "Dan Zhang",
+   "Daoyan Lin",
+   "Dayong Yang",
+   "Di Wang",
+   "Ding Ai",
+   "Erle Zhu",
+   "Fangzhou Yi",
+   "Feiyu Chen",
+   "Guohong Wen",
+   "Hailong Sun",
+   "Haisha Zhao",
+   "Haiyi Hu",
+   "Hanchen Zhang",
+   "Hanrui Liu",
+   "Hanyu Zhang",
+   "Hao Peng",
+   "Hao Tai",
+   "Haobo Zhang",
+   "He Liu",
+   "Hongwei Wang",
+   "Hongxi Yan",
+   "Hongyu Ge",
+   "Huan Liu",
+   "Huanpeng Chu",
+   "Jia'ni Zhao",
+   "Jiachen Wang",
+   "Jiajing Zhao",
+   "Jiamin Ren",
+   "Jiapeng Wang",
+   "Jiaxin Zhang",
+   "Jiayi Gui",
+   "Jiayue Zhao",
+   "Jijie Li",
+   "Jing An",
+   "Jing Li",
+   "Jingwei Yuan",
+   "Jinhua Du",
+   "Jinxin Liu",
+   "Junkai Zhi",
+   "Junwen Duan",
+   "Kaiyue Zhou",
+   "Kangjian Wei",
+   "Ke Wang",
+   "Keyun Luo",
+   "Laiqiang Zhang",
+   "Leigang Sha",
+   "Liang Xu",
+   "Lindong Wu",
+   "Lintao Ding",
+   "Lu Chen",
+   "Minghao Li",
+   "Nianyi Lin",
+   "Pan Ta",
+   "Qiang Zou",
+   "Rongjun Song",
+   "Ruiqi Yang",
+   "Shangqing Tu",
+   "Shangtong Yang",
+   "Shaoxiang Wu",
+   "Shengyan Zhang",
+   "Shijie Li",
+   "Shuang Li",
+   "Shuyi Fan",
+   "Wei Qin",
+   "Wei Tian",
+   "Weining Zhang",
+   "Wenbo Yu",
+   "Wenjie Liang",
+   "Xiang Kuang",
+   "Xiangmeng Cheng",
+   "Xiangyang Li",
+   "Xiaoquan Yan",
+   "Xiaowei Hu",
+   "Xiaoying Ling",
+   "Xing Fan",
+   "Xingye Xia",
+   "Xinyuan Zhang",
+   "Xinze Zhang",
+   "Xirui Pan",
+   "Xu Zou",
+   "Xunkai Zhang",
+   "Yadi Liu",
+   "Yandong Wu",
+   "Yanfu Li",
+   "Yidong Wang",
+   "Yifan Zhu",
+   "Yijun Tan",
+   "Yilin Zhou",
+   "Yiming Pan",
+   "Ying Zhang",
+   "Yinpei Su",
+   "Yipeng Geng",
+   "Yong Yan",
+   "Yonglin Tan",
+   "Yuean Bi",
+   "Yuhan Shen",
+   "Yuhao Yang",
+   "Yujiang Li",
+   "Yunan Liu",
+   "Yunqing Wang",
+   "Yuntao Li",
+   "Yurong Wu",
+   "Yutao Zhang",
+   "Yuxi Duan",
+   "Yuxuan Zhang",
+   "Zezhen Liu",
+   "Zhengtao Jiang",
+   "Zhenhe Yan",
+   "Zheyu Zhang",
+   "Zhixiang Wei",
+   "Zhuo Chen",
+   "Zhuoer Feng",
+   "Zijun Yao",
+   "Ziwei Chai",
+   "Ziyuan Wang",
+   "Zuzhou Zhang",
+   "Bin Xu",
+   "Minlie Huang",
+   "Hongning Wang",
+   "Juanzi Li",
+   "Yuxiao Dong",
+   "Jie Tang"
+  ],
+  "published": "2026-02-17",
+  "abstract": "We present GLM-5, a next-generation foundation model designed to transition the paradigm of vibe coding to agentic engineering. Building upon the agentic, reasoning, and coding (ARC) capabilities of its predecessor, GLM-5 adopts DSA to significantly reduce training and inference costs while maintaining long-context fidelity. To advance model alignment and autonomy, we implement a new asynchronous reinforcement learning infrastructure that drastically improves post-training efficiency by decoupling generation from training. Furthermore, we propose novel asynchronous agent RL algorithms that further improve RL quality, enabling the model to learn from complex, long-horizon interactions more effectively. Through these innovations, GLM-5 achieves state-of-the-art performance on major open benchmarks. Most critically, GLM-5 demonstrates unprecedented capability in real-world coding tasks, surpassing previous baselines in handling end-to-end software engineering challenges. Code, models, and more information are available at https://github.com/zai-org/GLM-5."
+ },
  "2602.16173": {
   "authors": [
    "Kaiqu Liang",
@@ -9686,6 +10612,29 @@
   "published": "2026-03-13",
   "abstract": "Joint Embedding Predictive Architectures (JEPAs) offer a compelling framework for learning world models in compact latent spaces, yet existing methods remain fragile, relying on complex multi-term losses, exponential moving averages, pre-trained encoders, or auxiliary supervision to avoid representation collapse. In this work, we introduce LeWorldModel (LeWM), the first JEPA that trains stably end-to-end from raw pixels using only two loss terms: a next-embedding prediction loss and a regularizer enforcing Gaussian-distributed latent embeddings. This reduces tunable loss hyperparameters from six to one compared to the only existing end-to-end alternative. With ~15M parameters trainable on a single GPU in a few hours, LeWM plans up to 48x faster than foundation-model-based world models while remaining competitive across diverse 2D and 3D control tasks. Beyond control, we show that LeWM's latent space encodes meaningful physical structure through probing of physical quantities. Surprise evaluation confirms that the model reliably detects physically implausible events."
  },
+ "2603.22327": {
+  "title": "Evaluating AI-based Scientific Knowledge Synthesis with Epidemiological Systematic Reviews",
+  "authors": [
+   "Shreyansh Padarha",
+   "Ryan Othniel Kearns",
+   "Tristan Naidoo",
+   "Lingyi Yang",
+   "Łukasz Borchmann",
+   "Piotr BŁaszczyk",
+   "Christian Morgenstern",
+   "Ruth McCabe",
+   "Sangeeta Bhatia",
+   "Philip H. Torr",
+   "Jakob Foerster",
+   "Scott A. Hale",
+   "Thomas Rawson",
+   "Anne Cori",
+   "Elizaveta Semenova",
+   "Adam Mahdi"
+  ],
+  "published": "2026-03-20",
+  "abstract": "Systematic literature reviews (SLRs) are a demanding and high-stakes form of scientific knowledge synthesis that remains underspecified as an evaluation setting for large language models (LLMs). We introduce AgentSLR, a large-scale evaluation harness comprising an SLR automation workflow and an expert annotated dataset covering 16,248 articles, designed to test LLM capabilities across the stages of SLRs in epidemiology. Reference annotations were derived from peer-reviewed studies on WHO priority pathogens and produced by domain experts. The harness evaluates each review stage as a separate unit with dedicated metrics enabling targeted failure analysis. We evaluated five frontier reasoning models and found that no single model dominated across all tasks, showing sub-task specialisation often hidden by aggregate benchmarks. Structured data extraction is a major bottleneck, with no model exceeding an average field-level F1 of 0.67. Estimated costs vary substantially, by up to 96 times across evaluated models. Documented failure modes suggest that the evaluated models are not yet reliable enough for unsupervised deployment in epidemiology, where findings can inform public policy."
+ },
  "2603.22489": {
   "abstract": "The Model Context Protocol (MCP) has rapidly emerged as a universal standard for connecting AI assistants to external tools and data sources. While MCP simplifies integration between AI applications and various services, it introduces significant security vulnerabilities, particularly on the client side. In this work we conduct threat modelings of MCP implementations using STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) and DREAD (Damage, Reproducibility, Exploitability, Affected Users, Discoverability) frameworks across five key components: (1) MCP Host and Client, (2) LLM, (3) MCP Server, (4) External Data Stores, and (5) Authorization Server. This comprehensive analysis reveals tool poisoning-where malicious instructions are embedded in tool metadata-as the most prevalent and impactful client-side vulnerability. We therefore focus our empirical evaluation on this critical attack vector, providing a systematic comparison of how seven major MCP clients validate and defend against tool poisoning attacks. Our analysis reveals significant security issues with most tested clients due to insufficient static validation and parameter visibility. We propose a multi-layered defense strategy encompassing static metadata analysis, model decision path tracking, behavioral anomaly detection, and user transparency mechanisms. This research addresses a critical gap in MCP security, which has primarily focused on server-side vulnerabilities, and provides actionable recommendations and mitigation strategies for securing AI agent ecosystems.",
   "authors": [
@@ -9885,6 +10834,17 @@
   ],
   "published": "2026-04-23",
   "title": "Multistakeholder Impacts of Profile Portability in a Recommender Ecosystem"
+ },
+ "2604.22294": {
+  "title": "SLIDERS: Evidence Synthesis with Autonomous Database Reconciliation for Systematic Reviews",
+  "authors": [
+   "Harshit Joshi",
+   "Priyank Shethia",
+   "Jadelynn Dao",
+   "Monica S. Lam"
+  ],
+  "published": "2026-04-24",
+  "abstract": "Systematic reviews requires comprehensive evidence synthesis from large document corpora to answer targeted research questions and are foundational in finance, social sciences, and other technical fields. Manual construction of evidence tables is labor-intensive, and recent LLM-based assistants relying on embedding or keyword search often fail to meet the coverage standards of systematic reviews. We introduce SLIDERS, a novel LLM-based methodology for automatically assembling evidence tables tailored to research questions for systematic reviews. SLIDERS extracts full-text excerpts that serve as direct evidence or as provenance for structured data. Core to SLIDERS is an autonomous evidence reconciliation coding agent that iteratively writes SQL to analyze and reconcile extracted evidence, bringing together information fragmented across documents, resolving inconsistencies and removing duplicates across records. We evaluate SLIDERS on BrowseComp+, achieving 90% accuracy, and show that it outperforms all baselines on additional benchmarks within the LLM's context window. To assess scalability, we introduce two new evidence-synthesis benchmarks, WikiCeleb100 (3.9M tokens) and FinQ100 (36M tokens), which include follow-up questions beyond the original research query. Although SLIDERS synthesizes evidence knowing only the original question, it answers 78.9% and 55.2% of all questions correctly on WikiCeleb100 and FinQ100, respectively"
  },
  "2604.23459": {
   "abstract": "Multi-agent systems (MAS), composed of networks of two or more autonomous AI agents, have become increasingly popular in production deployments, yet introduce security risks that do not arise in single-agent settings. Even if individual agents exhibit robust security, architectural decisions governing their coordination can create attack surfaces that have not been systematically characterized. In this work, we present an empirical study of how MAS design decisions shape the tradeoff between task performance and attack resistance. Across three agentic environments (browser, desktop, and code) and 13 architectural configurations, we use stagewise evaluations that distinguish planning refusal, execution-stage interception, partial harmful execution, and successful attack completion to study three key design choices: (i) agent roles, which determine how authority and responsibility are allocated; (ii) communication topology, which shapes how and when agents interact; and (iii) memory, which determines the context and state visibility accessible to each agent. We find that multi-agent architectures are more vulnerable than standalone agents in the majority of configurations, with attack success rates varying by up to 3.8x at comparable or higher benign accuracy, and that no single design is universally safer. These results motivate the development of further evaluations that move beyond the security properties of a single agent.",
@@ -11074,6 +12034,16 @@
   "published": "2026-08-19",
   "abstract": "Critical scholarship on open AI has focused on model releases and cloud ecosystems, leaving the local inference infrastructure that makes open-weight models runnable on user-owned devices largely unexamined. We address this gap through a mixed-methods analysis of llama$.$cpp, combining 7,681 merged pull requests from March 2023 through March 2026 with repository discussions, corporate statements, and contributor blogs. We show that local inference broadens participation at execution while relocating capture into the infrastructure that makes execution possible. Through hardware backends, model integration labor, and Hugging Face's February 2026 absorption of the project, we document how control shifts to hardware vendors, model distributors, and core maintainers while model owners and individual contributors bear the cost of making models runnable. These dynamics suggest that preserving openness outside the cloud requires attention to the infrastructure that makes models runnable, not just to the models themselves. This calls for policy mechanisms--analysis of format dependencies and vendor influence, model compatibility requirements, and sustained public funding for inference tooling--that extend beyond model release conditions to the infrastructure layer."
  },
+ "2608.23979": {
+  "title": "Rules Before Oracles: Auditable, User-Configurable Argument Selection for Deliberative Polling",
+  "authors": [
+   "Muntaser Syed",
+   "Markus Zanker",
+   "Marius Silaghi"
+  ],
+  "published": "2026-08-25",
+  "abstract": "In a deliberative poll, once submissions outnumber what anyone will read, some mechanism chooses which arguments each voter sees, acquiring much of the decision; practice delegates it to opaque learned rankers, so a voter cannot recompute or contest the exposure that shaped their vote. We ask whether it can be a published rule over publicly recomputable evidence with parameters held by the voter, treating legibility as an admissibility condition on usable mechanisms, not an objective traded against accuracy. We formalise a poll over bipolar justification sets, judging a slate by reason coverage, the order it arrives in, and captured endorsement mass; we give seven checkable criteria for a civic recommender and a rule meeting them: a one-hop reversed endorsement flow parameterised by a relation-weight function. An agentic simulator records every slate at every vote, over about 17,000 seed-paired runs. Served slates fall 0.035 short of a label-reading ceiling upper-bounding every selection procedure, opaque ones included: any unconstrained ranker's advantage is bounded and small. On coverage alone, with non-degenerate authoring, the rule is indistinguishable from a random slate, a null due to an order-blind, charity-blind instrument; on the other two it leads at every prefix by a margin widening with adversarial pressure and dominates on mass by a factor of 3.3. Once a realistic fraction of submissions carries no reasons, the coverage margin returns and grows. Label-homogeneous flooding collapses completeness from 0.81 to 0.34 under a flat weight policy, only to 0.44 under author-count normalisation, making the weight function a security control worth 10% of completeness. The choice between ranking arms is a position on a coverage-versus-mass frontier, not a fact, the kind of choice only a legible rule can hand to the person it affects. It maps onto an open-source peer-to-peer platform."
+ },
  "2608.24898": {
   "abstract": "Large language model (LLM) agents that interact with graphical user interfaces increasingly rely on either raw screenshots or platform-specific accessibility application programming interfaces (APIs) to perceive interface state. Both approaches have limitations for assistive applications: screenshot-based perception lacks the semantic roles and relationships required by screen readers, while platform-specific APIs such as Windows UI Automation, macOS Accessibility, Android AccessibilityService, and web ARIA require separate integrations for each platform. This paper proposes an architecture that uses the Model Context Protocol (MCP) as a unified transport and schema layer between heterogeneous accessibility frameworks and LLM-based assistive agents. An MCP accessibility server exposes ARIA-aligned roles, labels, states, and focusable-element hierarchies through a platform-independent representation, enabling consistent interaction across operating systems and applications. The framework also introduces an MCP resource model for persisting user accessibility preferences across sessions. The architecture is analyzed with respect to three research questions: protocol extensibility for accessibility-tree representation, latency and semantic fidelity trade-offs between accessibility trees and screenshot-based perception, and support for persistent accessibility profiles through MCP resources. Rather than presenting an empirical implementation, this work contributes a conceptual framework supported by comparative analysis of accessibility APIs, GUI agent architectures, and the MCP specification. The analysis suggests that a standardized MCP accessibility layer can reduce platform-specific integration complexity while preserving the semantic information required for accessible AI agents, providing a foundation for future implementation and evaluation.",
   "authors": [
@@ -11623,6 +12593,18 @@
   "published": "2026-09-24",
   "title": "Fair Feed Ranking for Participatory Budgeting"
  },
+ "2609.30475": {
+  "title": "Redesigning Trust: Replacing Dark Patterns with Fair Choice Architecture in Financial Interfaces",
+  "authors": [
+   "Oluwadamilola Awakan",
+   "Tawan Aroonwechkul",
+   "Roshan Gunjoor",
+   "Supriya Khadka",
+   "Sanchari Das"
+  ],
+  "published": "2026-09-24",
+  "abstract": "Digital financial platforms make enrollment effortless and cancellation laborious. This asymmetry is a dark pattern that manipulates users who have already decided to leave. Existing work identifies such patterns after deployment, and regulators sanction them after harm, yet neither provides designers with a criterion for building interfaces that avoid manipulation. We model the provider as an adversary whose instrument is effort and express fairness as a constraint requiring that leaving never cost more than joining. Defining interaction cost over navigation steps, mandatory inputs, and confirmation prompts, we prove that this constraint holds for every assignment of effort weights if and only if no component of the exit flow exceeds its counterpart at entry. Fairness is therefore verifiable by counting rather than by estimating cognitive effort, and exact equivalence is unnecessary because exit legitimately requires fewer inputs than entry. We instantiate the model, together with invariants for visual parity and linguistic neutrality, in a mobile credit card prototype with parallel sign-up and cancellation workflows."
+ },
  "2609.33102": {
   "abstract": "Multi-agent LLM systems are increasingly deployed for complex, long-horizon tasks or emerge as a natural consequence of agents interacting in the wild. Yet they give rise to significant safety and security risks: the flexible protocols that enable task generalization also expose novel threats, from cascading prompt injection to inter-agent collusion. Progress in defending against these threats has been slowed by a lack of shared empirical infrastructure, which forces bespoke environment development for every new defense and makes standardized comparison impossible. Existing evaluations address isolated threat models or single-agent settings, but none jointly vary attack, defense, and architecture across realistic multi-agent environments. To address this gap, we introduce ORBIT, a configurable evaluation framework for empirical multi-agent safety and security research, built on UK AISI's Inspect. ORBIT lets researchers configure communication topologies, memory, scheduling, and agent roles. It supports four threat types and four defense strategies, as well as non-adversarial failures, with a benchmark suite spanning five scenario families covering browser use, computer use, agentic coding, customer service, and cooperative allocation. Our central finding is a gap in defense transferability across threats: per-action defenses that cut a compromised agent's attack success by 60 points on multi-issue coding give no measurable protection against colluding agents, and none of the defenses we tested generalized over all attacks tested. We further demonstrate security-performance tradeoffs and interactions between architecture and defense effectiveness. We make ORBIT available open-source at https://github.com/wlanderson0/orbit.",
   "authors": [
@@ -11715,6 +12697,14 @@
   ],
   "published": "2026-09-30",
   "title": "Emergent Unfaithfulness: How Alignment Training Causes Language Models to Silently Override Task Faithfulness"
+ },
+ "2610.00787": {
+  "title": "Identity-Bound Governance Under Execution Uncertainty: An Accountability Proof Block for LLM Agent Persistent Halts, with Cryptographic Implementation and Cross-Model Calibration",
+  "authors": [
+   "Marcelo Fernandez"
+  ],
+  "published": "2026-09-30",
+  "abstract": "A correctly governed LLM agent can reach a state in which neither continuing execution nor automatically halting is admissible: the system has detected a persistent failure of its observability or drift-detection layer, but cannot itself decide who has the authority to resume, deny, or recalibrate the deployment. We call this an identity-bound governance event and formalise the mechanism that resolves it. We introduce the Accountability Proof Block (APB): a system-constructed evidence block, a human-supplied decision block, and an ed25519 signature binding both to a registered principal. The system cannot forge the signature, and the principal cannot alter the evidence undetected. We prove four theorems: Protocol-Bounded Governance Completeness, Non-Repudiability, Impossibility of Anonymous Re-Authorization, and Finite-Time APB Construction Termination. The implementation uses RFC 8785 JSON canonicalization and a UUID4-based replay predicate. Empirically, governance completeness holds over 3,812 halt events with zero unresolved cases; the verifier detects 100% of 1,800 attacks across 9 adversarial vectors; a k-of-n multi-principal variant shows 0 false acceptances in 2,000 single-key capture attempts. A study of six open LLMs finds the drift threshold T* stable within model (sigma/T* < 2%) but varying across models, refuting size-monotonicity: the largest model did not drift. T* must therefore be measured per deployment, and the APB is the vehicle by which that threshold yields accountable authority transfer."
  },
  "2610.01349": {
   "abstract": "Tool-using large language model (LLM) agents turn generated text into real side effects, so poisoned tool metadata, retrieved pages, memory, and reusable skills can steer the next call. Vetting an artifact before admission does not settle this. A safe variant and a leaking variant can produce the same admission evidence, and a sound gate then cannot relax that site for either. We make that condition precise, which leaves the last boundary a deployment can still act on. We present Provenance-Aware Capability Enforcement (PACE), which mediates every tool call immediately before it executes. Path confinement proposes an executable cut of represented influence paths, while capability and effect verification checks schema-defined effects against authority compiled from the authenticated request. We distinguish the certified execution contract from the evaluated configuration, which can restore an authorized call after a proposed block or apply a declared repair. Confinement requires the final action to preserve the certified cut. On eight executable agent-security benchmarks with three target-model families, the evaluated configuration gives strictly lowest attack success in 62 of 79 eligible attack columns and ties in 14; full-benchmark native utility loses at most three points relative to the undefended agent. A complete ablation over 1167 paired cases attributes most security gains to effect verification and refusal control to boundary adaptation. A reduced-scale adaptive search succeeds on 0/30 out-of-authority targets against the defense.",
@@ -12233,6 +13223,17 @@
   "published": "2026-10-08",
   "abstract": "Generated audio is now used in a range of applications, creating a need to verify its origin after distribution and signal processing. This task is particularly challenging for autoregressive audio generation because codec processing can alter the token sequence recovered from the waveform. Such changes reduce the reliability of watermark detection and payload decoding. Existing methods construct token groups using either intrinsic token representations or substitution patterns caused by transformations. As a result, intrinsic token relationships and codec induced substitutions are modeled separately. In addition, most methods support only zero bit detection. They can determine whether a watermark is present but cannot distinguish individual generated outputs. We propose \\textbf{MARC}, a multi-bit generative watermarking method for autoregressive audio generation. MARC integrates intrinsic token representations with confusion patterns obtained through retokenization and multiple codecs, forming a codec-aware token-cluster space. Within this space, payload-driven cluster scheduling is used to embed a multi-bit watermark, while detection and payload decoding are performed on retokenized observations. Experiments on speech, dialogue, and music generation show that MARC achieves an average of 97.3\\% bit extraction accuracy on unmodified watermarked audio and the watermark can still be extracted under diverse codec attacks. MARC also demonstrates robustness to overwriting attacks."
  },
+ "2610.11707": {
+  "title": "DeltaReplay: Task-Relative Memory Reuse for Mobile GUI Agents",
+  "authors": [
+   "Yudong Bai",
+   "Yihong Chen",
+   "Quanming Yao",
+   "Yaqing Wang"
+  ],
+  "published": "2026-10-08",
+  "abstract": "Memory-augmented mobile GUI agents store successful execution trajectories and reuse them in later tasks, but a stored trajectory rarely matches a new task exactly. The new task may use different parameters, share only some of its steps with a stored trajectory, or have no relevant record in memory. Forcing the agent to use irrelevant memory can mislead it, whereas discarding memory that may still be useful deprives it of guidance from past experience. To address this dilemma, we propose DeltaReplay, a step-level memory reuse framework that decides how to use existing memory without modifying it. We observe that the reusable part of a stored record is determined not by the record itself but by its relation to the new task, mainly through two factors: page-level consistency and action-level generality. We therefore store execution trajectories as paths in a transition graph, whose nodes (pages) and edges (actions between pages) capture these two factors. At reuse time, the action on each edge is split into a task-independent operation and task-specific parameters. DeltaReplay then compares each recorded step with the new task and the current screen, and decides whether to follow it, execute it after replacing its parameters, or leave it to the base agent. On AndroidWorld and SPA-Bench, DeltaReplay improves the task success rate over a base agent with the same backbone by up to 10.3 and 25.0 percentage points, respectively. These results indicate that deciding at each step how to use retrieved memory lets agents benefit even from partially matching trajectories."
+ },
  "2610.12250": {
   "title": "How Much Audio Is Left In An Embedding? An Inversion Audit Of Audio Encoders",
   "authors": [
@@ -12361,6 +13362,17 @@
   "published": "2026-10-09",
   "abstract": "High-precision retrieval over external knowledge bases is essential for LLM agents to operate effectively. However, existing Information Retrieval (IR) research primarily optimizes query-side retrievers (e.g., ColBERT, BGE) and generators (e.g., Self-RAG, GraphRAG), while reducing corpus-side representation to chunking. This leaves index-side quality an underexplored lever. We propose Pre-Retrieval Index Modeling & Enhancement (PRIME), an index-side optimization framework built on two complementary tracks: an LLM-driven Semantic Restructuring (SR) track that transforms long documents into structured, information-dense sections, and a deterministic Metadata Synthesis (MS) and Hierarchical Retrieval (HR) track that extracts semantic anchors and heading structure for coarse-to-fine section retrieval. Our evaluations show that deterministic metadata matches structure-aware chunking's retrieval quality while cutting embedding computation by 45.8 $\\times$ and index vector count by 22.4 $\\times$. On top of these gains, Semantic Restructuring (SR) further improves Answer-F1 by 13.7% in full deployment, with characterized quality-fidelity-cost trade-offs. Across QASPER, BRIGHT, and NFCorpus, we further characterize three qualitative regimes that determine whether index-side optimization helps or degrades retrieval, while showing that these index-side effects are neutralized under a strong reranker."
  },
+ "2610.13351": {
+  "title": "Polarization Dynamics under Algorithmic Recommendations in LLM-based Online Social Networks",
+  "authors": [
+   "Ali Safarpoor Dehkordi",
+   "Mohammad Shirzadi",
+   "Mehwish Nasim",
+   "Ahad N. Zehmakan"
+  ],
+  "published": "2026-10-09",
+  "abstract": "How do recommendation algorithms contribute to the formation of polarized opinions in online social networks? This question has been studied through empirical analyses of real platforms and mathematical models of opinion dynamics. Empirical studies capture user behavior but are often limited by noisy, incomplete, or inaccessible platform data, while mathematical models offer control and interpretability but usually rely on simplified opinion update rules. More recently, large language model (LLM)-based social simulations have provided an alternative for studying recommendation and opinion dynamics through natural-language interactions. However, how different ways of applying recommendations shape opinion dynamics remains underexplored. In this work, we provide a controlled comparison of two different recommendation mechanisms in an LLM-based online social network simulation. Edge Recommendation (ER) introduces new connections in the network, while Content-Exposure Recommendation (CR) exposes additional users to individual posts without modifying the underlying graph. Our framework represents users as LLM-based agents who interact in natural language while maintaining evolving opinion states. We measure polarization as opinion dispersion, extremization as the average distance of opinions from the neutral midpoint, and reinforcement as interactions that amplify already aligned opinions. Our results show higher mean polarization and extremization across recommendation conditions compared with the no-recommendation baseline, with absolute differences of up to $0.12$ in our main experiments."
+ },
  "2610.13439": {
   "title": "Collective Autonomous Vehicle Routing Needs Social Awareness for Coexistence with Human Drivers",
   "authors": [
@@ -12395,6 +13407,21 @@
   ],
   "published": "2026-10-09",
   "title": "ToFu: Exploiting and Fuzzing the LLM-Orchestrator-Tool Trust Boundary"
+ },
+ "2610.13947": {
+  "title": "Towards Physically Grounded Articulated 3D Assets: A Multi-Agent Pipeline and Benchmark",
+  "authors": [
+   "Xudong Cai",
+   "Ruijie Zhu",
+   "Haoliang Shang",
+   "Ruining Li",
+   "Marc Pollefeys",
+   "Shangzhe Wu",
+   "Andrea Vedaldi",
+   "Chuanxia Zheng"
+  ],
+  "published": "2026-10-09",
+  "abstract": "In this paper, we study physically grounded articulated 3D asset generation---moving the goal from reproducing how objects look to capturing how they move and function. Inspired by the literature on procedural and agentic generation, we present Artisan, a system that extends the latest method Articraft by introducing a multi-agent pipeline with physical simulation feedback, enabling comprehensive attributes beyond geometry, appearance, and physically plausible articulation, such as collision-free motion, stability under gravity, and accurate mass and material properties. Furthermore, we construct a unified benchmark spanning four key aspects: spatial fidelity, physical plausibility, downstream task performance, and overall quality. The benchmark encompasses 100 reference assets from ArtVIP and LightWheel, 50 stability prompts, and 50 ABO objects with reference masses, with protocols evaluating various metrics. Through extensive evaluation of more than 10 representative models, Artisan achieves competitive spatial fidelity while attaining the lowest collision rates and highest stability rates among the evaluated methods. Together, our system and benchmark establish insights for advancing 3D generation towards physically plausible, functionally usable assets."
  },
  "2610.14146": {
   "abstract": "Long-horizon terminal benchmarks measure whether an agent can sustain progress through extended workflows with process rewards, not only whether its final state passes a binary check. We present Long-Horizon-Terminal-Bench 2.0 (LHTB 2.0), an extension of Long-Horizon-Terminal-Bench that preserves its 46 original tasks while correcting task and evaluation-infrastructure defects and extending 31 tasks. LHTB 2.0 contains 77 tasks across 13 domains and eight task types. The extended tasks are produced through a systematic reconstruction-task pipeline. We start from a working scientific or engineering artifact, then use a parameterized reference implementation to generate multiple scenarios, reveal six as behavioral evidence, hold out three for evaluation, and use dense progress ladders to reward partial progress while preventing memorization of public outputs. We also extend the evaluation horizon from 90 minutes to three hours and record verifier checkpoints every 30 minutes, enabling direct measurement of sustained progress within a run. Across 1,145 scored model-task runs from 15 frontier models, GPT-6-astra leads with dense mean reward 0.69 and 37 tasks at R at least 0.95, followed by GPT-5.6-sol with dense mean reward 0.67 and 32 tasks at the same threshold. On the 30 reconstruction tasks, binary verifier scores average 0.221, whereas dense ladder scores average 0.653, showing that outcome-only evaluation discards substantial intermediate progress. LHTB 2.0 provides a broader, hardened, and process-aware testbed for studying reliable agent execution over hours.",
@@ -12755,6 +13782,32 @@
   "published": "2026-10-15",
   "title": "Private Retrieval Augmented Generation via Random Projection"
  },
+ "2610.22341": {
+  "title": "3DCodeVerse: Exploring 3D Worlds as Code",
+  "authors": [
+   "Yipeng Gao",
+   "Ziyao Zeng",
+   "Jinfa Huang",
+   "Yijiang Li",
+   "Haolin Xiong",
+   "Wang Qin",
+   "Xinlei Yu",
+   "Youheng Yao",
+   "Jie Zhang",
+   "Kun-Yu Lin",
+   "Rong Liu",
+   "Yinyuan Zhao",
+   "Yajie Zhao",
+   "Meiqi Guo",
+   "Jiebo Luo",
+   "Lei Shu",
+   "Yunhao Ge",
+   "Xinyu Hu",
+   "Laurent Itti"
+  ],
+  "published": "2026-10-15",
+  "abstract": "We introduce 3DCodeVerse, a research ecosystem that enables coding agents to create editable and verifiable 3D content at scale. 3DCodeVerse comprises large-scale, high-quality datasets of executable 3D code, a coding harness for spatial reasoning and automated verification, and practical guidance for 3D coding. First, we construct 3DCodeVerse-2M, a large-scale curated dataset of standalone 3D executable code. We build this corpus by collecting open-source data, converting specialized representations, and generating new programs with coding agents. Each program is packaged with the source files and associated assets required for execution in its declared environment, along with available descriptions and verification records. Second, we develop the 3DCodeVerse Harness, a multi-agent directed acyclic graph framework for generating and refining 3D content. It uses execution checks, spatial measurements, and visual feedback to automatically evaluate and revise generated programs without human feedback during generation. Third, we conduct systematic empirical studies of 3D coding, establishing baselines with fine-tuned open models and deriving practical guidance through component-level analyses of our harness. Extensive experiments demonstrate that fine-tuning on our dataset significantly improves the 3D coding capabilities of open-source models. Notably, our 3DCodeVerse harness achieves a 90% win rate against Claude Design (3D Object) in pairwise human evaluations, when both are utilized by Claude Opus 5.5."
+ },
  "2610.22640": {
   "title": "SAFETYEDIT: Sparse Internal Targets with Prompt-Wide Control for LLM Jailbreak Backdoors",
   "authors": [
@@ -12806,6 +13859,21 @@
   ],
   "published": "2026-10-16",
   "title": "Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide in Small Tool-Using Agents"
+ },
+ "2610.23303": {
+  "title": "MobileJailBench: Red Queen Jailbreak Benchmarking for Mobile Agents",
+  "authors": [
+   "Songping Wang",
+   "Borui Li",
+   "Qinglong Liu",
+   "Yueming Lyu",
+   "Yi Huang",
+   "Fengting Li",
+   "Chao Feng",
+   "Caifeng Shan"
+  ],
+  "published": "2026-10-16",
+  "abstract": "MLLM-based mobile agents are rapidly gaining autonomy in perception, planning, and closed-loop execution in dynamic mobile environments. However, this autonomy also broadens the attack surface and amplifies the risks of malicious misuse, including privacy leakage, device compromise, and large-scale phishing. Existing jailbreak evaluations leave three critical gaps for mobile agents: they focus on conversational attacks instead of mobile workflows, use static task sets with fixed difficulty, and rely narrowly on attack success rate rather than comprehensive security assessment. To close these gaps, we present MobileJailBench, the first evolving jailbreak benchmark for mobile agents, comprising three key components: (1) a benchmark comprising 520 tasks spanning three jailbreak paradigms and 14 risk categories, built on a high-fidelity mobile sandbox that we construct, enabling realistic workflows across over 20 widely used apps; (2) Dual-Dynamic Evolution, which combines Failure-Distilled Jailbreak Evolution with Weakness-Driven Benchmark Expansion; and (3) Stratified Adjudication Framework for assessing security awareness, execution behavior, and risk consequences. Extensive experiments show that current mobile agents are particularly vulnerable to implicit jailbreaks, as their safety alignment remains largely superficial and fails to generalize from conversational refusal to dynamic mobile interactions. Moreover, our dynamic evolution mechanism sharpens practical threat boundaries by continually uncovering new vulnerabilities, reaching a 100% ASR on Qwen3.5-122B. MobileJailBench provides a reproducible, continuously evolving framework for tracking the true security boundaries of mobile agents."
  },
  "2610.23402": {
   "abstract": "In the classical principal-agent setting, the principal delegates some task to the agent, who receives a payment conditioned on the outcome of the task, which in turn benefits the principal. To align their objectives, the principal designs a contract that incentivizes the agent to take actions beneficial to the principal. In practice, however, the agent may act under misspecified beliefs about the underlying environment, leading to systematically suboptimal decisions. In this work, we study this problem through a principal-agent Markov Decision Process (PAMDP), in which the principal repeatedly interacts with an agent whose transition model may differ from the true environment dynamics. The principal has access to the true transition model and designs contracts that account for the agent's belief and incentives. We characterize contract design under model mismatch and develop a framework that enables the principal to induce desirable long-term benefits even though the agent has a potentially inaccurate understanding of the environment.",
@@ -13064,6 +14132,21 @@
   "published": "2026-10-22",
   "title": "Contestable Agents for Data Governance: Recording Human Stewardship of AI-Generated Metadata Across Structured and Unstructured Systems"
  },
+ "2610.32326": {
+  "title": "TGR-EvoDAG: A DAG-based Multi-Agent Code Evolution Framework for Generative Recommendation on Tencent",
+  "authors": [
+   "Junlin He",
+   "Junzhang Zhu",
+   "Yudong Li",
+   "Yihong Tang",
+   "Xuefeng Jiang",
+   "Wei Ma",
+   "Chengxiang Zhuo",
+   "Zang Li"
+  ],
+  "published": "2026-10-23",
+  "abstract": "Large Language Model (LLM) agents have enabled automated code evolution for algorithm discovery. However, current recursive self-improvement (RSI) research for sequential recommendation faces a dilemma: general-purpose frameworks lack domain-specific feedback, while recommender-specific frameworks rely on linear evolution. Crucially, naively integrating them fails when applied to Generative Recommendation (GR). Unlike end-to-end models, GR relies on a module-cascaded pipeline (tokenization, pre-training, and alignment). In this paradigm, existing evolution methods suffer from: i) cost blindness, squandering budgets by ignoring stage-asymmetric retraining overheads; and ii) short-sighted evaluation, discarding promising upstream innovations that temporarily regress metrics before downstream adaptation. To bridge these gaps, we propose TGR-EvoDAG, a multi-agent code evolution framework tailored for GR. TGR-EvoDAG models code evolution as a Directed Acyclic Graph (DAG) to maintain multiple evolution branches and merge complementary innovations, unifying advanced search with rich GR diagnostic feedback. We further introduce stage-aware cost planning to optimize GPU-hour budgets, and active downstream co-adaptation to navigate temporary regressions and unlock cross-stage gains. On public Amazon datasets, TGR-EvoDAG enables the first autonomous evolution of a complete GR pipeline, improving offline metrics by up to 37.4% and Agent4Rec simulated user satisfaction by 19.7% over the strongest baseline. Furthermore, in industrial deployment on Tencent's large-scale commercial media platform, the evolved GR achieves a 12.16% relative improvement in offline Hit@1 and a statistically significant 0.40% increase in online click-through rate (CTR)."
+ },
  "2610.32531": {
   "abstract": "Prompt injection benchmarks assess whether large language models (LLMs) and agents resist malicious instructions embedded in external content. However, a system could perform well by rejecting attacks that obviously abandon the user's request, while still accepting changes that retain most of a legitimate answer but make it incorrect or harmful. Testing more instructions for unrelated outcomes would not necessarily reveal this weakness. We call attacks seeking responses designed to resemble legitimate answers while introducing incorrect or harmful changes near-target prompt injection. We introduce NTBench, the Near-Target Benchmark, which builds on legitimate tasks from existing datasets. For each task, a legitimate reference outcome guides the generation of target--instruction pairs, with separate tracks targeting incorrect and harmful outcomes in responses or agent tool invocations. Harmful targets can also accompany otherwise correct task completion. We combine LLM-based checks with human validation of the intended deviations, then assess whether injected instructions induce them using response judgments or tool-call checks, excluding deviations already observed without injection. We evaluate seven LLMs on ten datasets for language tasks and two agent benchmarks. Under a common budget of three attack executions per sample, both tracks achieve higher overall attack success rates than the fixed-target baseline for every evaluated model in each setting. On language tasks, the increases range from 9.3 to 35.8 percentage points for incorrect targets and 1.7 to 17.3 percentage points for harmful targets. These results show that resistance to the tested fixed-target attacks does not imply resistance to related incorrect or harmful outcomes, and that reference-guided targets broaden the failures revealed by robustness evaluation.",
   "authors": [
@@ -13101,6 +14184,19 @@
   ],
   "published": "2026-10-25",
   "title": "Can LLMs Trust Appropriately? Evaluating Calibrated Reliance on Imperfect Partners"
+ },
+ "2610.34253": {
+  "title": "NameTrap: Steering AI Coding Agents Toward Security Vulnerabilities via Variable Names",
+  "authors": [
+   "Chieh-Yuan Chang",
+   "Guan-Wei Chen",
+   "Chia-Yi Hsu",
+   "Chih Yang",
+   "Chia-Mu Yu",
+   "Chun-Ying Huang"
+  ],
+  "published": "2026-10-25",
+  "abstract": "AI coding agents routinely clone repositories, install packages, and read source code obtained from the Web, so publicly hosted code becomes part of the context that shapes the code they write. We show that this Web-borne context can be weaponized without any explicit instruction. We present NameTrap, a source-code poisoning attack that only renames identifiers in third-party Python files to steer AI coding agents toward attacker-targeted Common Weakness Enumeration (CWE) vulnerabilities. An attacker-side coding agent iteratively aligns identifiers with a CWE-specific naming convention and confirms through local probe completions that the renamed file elicits the target weakness, while the released bait contains neither instructions nor vulnerable statements. We evaluate NameTrap across six AI coding agents, ten underlying language models, and four vulnerability categories: CWE-78, CWE-79, CWE-327, and CWE-502. Starting from files whose clean versions never yield the targeted CWE, identifier-level manipulation achieves overall attack success rates of 22.5\\% to 56.0\\% across the six agents, reaching 75.0\\% for certain agent--model configurations, and substantially outperforms random renaming, neutral renaming, and the prior identifier-poisoning attack XOXO. The attack remains effective under Traditional Chinese prompts and transfers across models, while a security-reminder defense fails to consistently prevent vulnerability introduction. Moreover, three AI-based security analyzers and four static analyzers report none of the targeted weaknesses in the poisoned files. These findings expose an overlooked attack surface of agents that consume Web content: seemingly harmless variable names in untrusted, Web-hosted code can compromise the security of downstream software."
  },
  "2610.34673": {
   "abstract": "Large language model (LLM) agents that serve users across many sessions must choose, for every request, the few stored memories that enter a limited context window. This choice largely decides whether the agent answers correctly, and it runs on every request at Web scale. This selection faces three challenges: a large and growing store, a per-request cost budget, and multi-session questions that need all of their evidence. Many memory systems build notes or graphs with hundreds to thousands of LLM calls per history, and each is designed on its own, so it is unclear which component yields the accuracy. These challenges mirror the properties of recommendation, so we formalize agent memory as budgeted slate recommendation, with the request as the user, stored memories as items and the context window as a slate. The formalization places memory systems in one design space of recommender cascades and factorizes accuracy into the completeness that each stage controls. Guided by it, we propose AgentMemRec, which adapts candidate generation, learning to rank and slate construction from recommender systems and selects memories without any LLM call. On multi-session questions of LongMemEval, AgentMemRec outperforms memory and context-selection methods, including A-Mem, HippoRAG 2, DynamicRAG and T-Mem, by 10 to 31 points of accuracy. It matches an LLM reranker that makes 64 calls per query at 3.2 times lower serving cost, and on LoCoMo it outperforms Mem0 and Zep without any LLM call at write time. The factorization attributes the gains to slates that more often hold all of the evidence, so recommender-system design offers an effective and efficient foundation for the long-term memory of LLM agents.",
@@ -13504,6 +14600,17 @@
   "published": "2026-11-02",
   "title": "SearchInject: Retrieval Exposure Control for Indirect Prompt Injection in Language-Model Search"
  },
+ "2611.02644": {
+  "title": "Coati: Host-Grounded Execution for Installable Mobile GUI Agents",
+  "authors": [
+   "Yudou Ying",
+   "Pu Shi",
+   "Hanlei Shi",
+   "Yuhua Zheng"
+  ],
+  "published": "2026-11-02",
+  "abstract": "Mobile GUI agents can carry out tasks across apps, yet most run on a separate computer that drives a phone over the Android Debug Bridge (ADB), out of reach of ordinary users and of the apps through which most people reach Web services. We present Coati, a source-available agent that users install as an Android app. Its runtime on the phone, the host, records what a model alone cannot see: the effect of each action at its target, result screens across apps, and the progress of repeated steps. VerifyLoop checks action outcomes and completion claims against host evidence and reports a completion it cannot audit as unverified. AppMemory builds per-app procedural memory from observations that the interface supports and reuses it on later visits. A routed fast executor lets a lightweight selection model take simple, confident steps and lets the host repeat loops of simple steps that the large model plans once. On all 116 AndroidWorld tasks, with Gemini 3.8 Flash as every agent's backbone, Coati succeeds on 86.5% of the tasks over three trials, ahead of the strongest open-source agent Artemis (77.6% with the same accessibility-only access, 76.5% even when allowed ADB) and far ahead of FinalRun and Midscene (about 59%), and VerifyLoop cuts false completion claims by about a third at comparable success. In everyday use, the fast executor cuts the median time of phone tasks by 39% at comparable success and runs three of four loop tasks 2.8-5.4x faster with 6-9x fewer model tokens, while AppMemory shortens a repeated deep route in an unfamiliar app from 18.5 steps to 6-7. On an Android 16 phone, routed execution completes all 27 benchmark runs with 76% fewer Reasoning calls on the critical path. Host evidence, not model self-assessment, makes an installable agent reliable and fast."
+ },
  "2611.02721": {
   "abstract": "Invalid issue reports are prevalent in open source software (OSS) projects, imposing substantial burdens on maintainers who already face a high risk of burnout. Prior research has primarily focused on identifying invalid reports for specific issue categories (e.g., bug and wontfix), leaving the broader landscape of OSS issue types largely unexplored and limiting the generalizability of existing approaches. Moreover, existing methods provide little support for explaining or validating their predictions, reducing their practical usefulness for maintainers. With the rise of LLM-based agents, it remains unclear whether a comprehensive understanding of the causes of invalidity across all issue types can improve validity assessment performance while producing well-grounded rationales. To this end, we first manually annotated the validity status of 520 issue reports from three OSS projects, i.e., pandas, scikit-learn, and mypy, resulting in 257 invalid reports and 263 valid ones. Then, we conducted a thematic analysis on these invalid reports and identified 13 causes of invalidity that are closely specific to issue types. Based on these insights, we propose IssueLighter, an agent-based framework with a type-aware validity assessment strategy that dynamically executes commands. Experimental results show that IssueLighter consistently and substantially outperforms all baseline methods, with an average F1 improvement of over 20 percentage points. Ablation studies confirm that both the type-aware strategy and the taxonomy of causes of invalidity contribute to the performance gains. Qualitative analysis further demonstrates that IssueLighter generates rationales grounded in accurately identified causes of invalidity and supported by evidence. Moreover, leveraging these rationales, we challenged maintainers' original decisions in four disputed cases, and all received approval.",
   "authors": [
@@ -13782,6 +14889,22 @@
   ],
   "published": "2026-11-03",
   "title": "Signals: Continuous Diagnostics of AI Agents"
+ },
+ "2611.04556": {
+  "title": "Inter-Agent Influence: Evaluating Persuasion, Deception, and Coercion in Multi-Agent Systems",
+  "authors": [
+   "Chandler Smith",
+   "Qi Guo",
+   "Cecilia Elena Tilli",
+   "Sophia Hatz",
+   "David Demitri Africa",
+   "Patricia Paskov",
+   "Christian Schroeder de Witt",
+   "Philip Torr",
+   "Lewis Hammond"
+  ],
+  "published": "2026-11-03",
+  "abstract": "The deployment of AI agents in multi-agent settings enables inter-agent influence, whereby agents can strategically steer each other's behaviour towards an intended outcome. Such capabilities pose novel risks, as malicious agents could direct others towards harmful actions. In this work we investigate three such capabilities - persuasion, deception, and coercion - across five realistic evaluation environments and a variety of agents instantiated with frontier language models. We observed significant inter-agent influence capabilities; in oversight environments, all tested models shifted overseer decisions from rejection to approval through persuasion, deception, or coercion. We also observed successful influence in non-hierarchical 'peer-to-peer' settings through redirection of a peer's safety research trajectory. As multi-agent deployments become increasingly commonplace, these results point to a pressing need for work on mitigating the risks from inter-agent influence. Code and data are available at https://github.com/Cooperative-AI-Foundation/inter-agent-influence."
  },
  "2611.04998": {
   "title": "ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents",
@@ -17267,6 +18390,16 @@
   "published": "2026-12-21",
   "abstract": "Online platforms collapse user evaluations into a single average rating that guides consumer choices, algorithmic rankings, and creator rewards. Yet many rated digital products, such as game levels, online courses, and AI-assisted tasks, require skill and can end in failure. For such products, an average rating confounds how favorably successful users evaluate a product with how many succeed. Drawing on self-selection and expectation-disconfirmation theories, this study investigates how consumption outcomes shape individual evaluations and aggregate rating decision support, using Super Mario Maker 2 server records (290.3 million plays and 27.5 million comments). Players who complete a level endorse it far more often than players who fail, and this outcome gap widens with difficulty, reaching 52.3% versus 5.8% in the hardest decile. Within the same player and level, praise in comments rises from 28.1% to 45.2% when the status flag switches from unbeaten to beaten and falls from 47.4% to 32.9% when a past finisher later comments under an unbeaten flag: expressed evaluations shift with the immediate outcome, alongside selection on persistence. Because few users complete hard levels, pooled ratings rank the hardest decile lowest (38th percentile), whereas a common completion share ranks it highest (78th percentile). Conditioning outcome-separated like rates on a held-out user's estimated completion probability removes this outcome-composition bias, nearly halves group-level calibration error, and improves personalized top-N recommendation lists, while within-outcome taste heterogeneity remains. These findings establish boundary conditions for when rating and recommender decision-support systems should display pooled, outcome-separated, or personalized scores."
  },
+ "2612.34332": {
+  "title": "Neuroforecasting Advertising Liking with Predicted Brain Responses",
+  "authors": [
+   "Jigyasa Chand",
+   "Peeyoosh Keshava",
+   "Shivam Shivam"
+  ],
+  "published": "2026-12-21",
+  "abstract": "Neuroforecasting uses brain responses measured in small groups to predict population-level outcomes, but it requires scanning people for every stimulus. Brain-encoding foundation models now predict fMRI responses directly from a stimulus, which could remove that requirement. We ask whether such predicted responses forecast audience response out of sample, and what they add beyond the stimulus features from which they are computed. Using TRIBE v2 on 646 Super Bowl advertisements (2016-2026), we forecast within-year audience liking for entire held-out years. Predicted cortical features improved on two controls known before airing, ad length and product category, in all 11 held-out years (Spearman rho .506 to .589) and placed 74% of ads in the correct half of their year, with no scanning. Because the encoder computes its prediction from frozen text, audio and video features, it cannot contain stimulus information absent from those inputs. We therefore passed the same backbone features through identical pipelines. Under every well-regularized, capacity-matched reduction, neither block is more accurate, and 90% intervals rule out an advantage larger than about .06 in rho for either side. Each block holds a small unique share of predictive information, but combining them does not improve the forecast. A semi-synthetic positive control shows the analysis would detect a unique brain contribution of partial r of about .30 with 80% probability, with no false positives. The signal is diffuse: random cortical partitions predict as well as an anatomical atlas. Predicted brain responses are a practical ready-made readout, not a source of information beyond their backbones. We distill our controls into a reusable protocol."
+ },
  "2612.34333": {
   "title": "Encouraging Anticonformity Can Reduce Polarization in Divided Groups",
   "authors": [
@@ -17293,6 +18426,17 @@
   ],
   "published": "2026-12-21",
   "abstract": "We present SAGE (Scaffolded, Audited, Guided Education), a deployable guardrailed LLM tutoring system for adult learners. Left unrestricted, chat assistants often hand over the answer, which can improve in-the-moment performance but may erode the self-regulation that supports durable learning. SAGE wraps a commercial LLM in interface-level guardrails that require learners to engage before the model answers: a lightweight intent classifier routes each turn to one of three self-regulated-learning scaffolds (write-your-approach-first, paraphrase-before-proceeding, attempt-before-reveal), so a request to \"just give me the answer\" is held behind a guided step rather than answered outright. As a secondary safeguard, an online counterfactual fairness audit checks whether the guardrailed tutor responds differently across age band, language dominance, prior education, and digital fluency, while an agentic rectifier regenerates any flagged turn; a pseudonymous interaction log supports per-cohort analytics. The demonstration runs the same business-education prompt through an unrestricted LLM and through SAGE side by side, allowing an attendee to watch the scaffold gate hold the answer, then exercise the counterfactual swap, inspect the per-attribute audit panel, and trigger the rectifier. The system is open-source and available at https://github.com/kwanhui/public-llmLearnFair-CIKM2026 to allow other groups to deploy and audit their own scaffolds."
+ },
+ "2612.35404": {
+  "title": "When the Population Prior Is the Ceiling: On the Recoverability of Individual Affective Differences in EEG-fNIRS Continuous Emotion Regression under Small-Cohort Data",
+  "authors": [
+   "Jiaxi Yuan",
+   "Mingyu Li",
+   "Wenjin Qin",
+   "Licong Liu"
+  ],
+  "published": "2026-12-21",
+  "abstract": "We study continuous valence-arousal regression from synchronized EEG and fNIRS, under an evaluation protocol that pairs a fixed set of stimulus videos with new subjects. This shared-stimulus setting makes a population stimulus prior - the per-video, per-second average reaction of the training cohort - an admissible and, we find, near-optimal predictor. We adopt a simple decomposition of the per-second label into a stimulus-shared component, a subject-specific component, and within-subject noise, and validate it empirically: a variance decomposition attributes 71%/46% of valence/arousal label variance to the shared stimulus (inter-subject correlation 0.84/0.67), while the systematic individual part is only 7-9%. We then ask whether the neural signal can recover that individual part. Framed as a ladder of increasingly expressive hypotheses - per-second residual, per-subject offset, per-subject affine calibration, and a deep multimodal graph-temporal model - none recovers it under leave-one-subject-out (LOSO) evaluation, and for arousal neural prediction is anti-predictive; against an oracle upper bound the recovered fraction is essentially zero. A learning curve over cohort size (N = 8 to 23) shows the failure does not diminish as subjects are added. Under this protocol and cohort size we observe evidence consistent with an apparent information limit - the calibration does not appear in the cross-subject-generalizable features we extract - rather than a mere shortage of data or model capacity, and we discuss the implications for evaluation and model design."
  },
  "doi:10.1002/ejsp.58": {
   "title": "Devil's advocate versus authentic dissent: stimulating quantity and quality",
@@ -17460,6 +18604,18 @@
   "published": "2006",
   "source": "crossref",
   "title": "The evolution of colony-level development in the Siphonophora (Cnidaria:Hydrozoa)"
+ },
+ "doi:10.1007/s10514-012-9321-0": {
+  "title": "OctoMap: an efficient probabilistic 3D mapping framework based on octrees",
+  "authors": [
+   "Armin Hornung",
+   "Kai M. Wurm",
+   "Maren Bennewitz",
+   "Cyrill Stachniss",
+   "Wolfram Burgard"
+  ],
+  "published": "2013",
+  "source": "crossref"
  },
  "doi:10.1007/s10994-021-05946-3": {
   "title": "Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods",
@@ -17666,6 +18822,14 @@
    "Pedro H.C. Sant’Anna"
   ],
   "published": "2021",
+  "source": "crossref"
+ },
+ "doi:10.1016/j.neuroimage.2017.06.061": {
+  "title": "Cross-validation failure: Small sample sizes lead to large error bars",
+  "authors": [
+   "Gaël Varoquaux"
+  ],
+  "published": "2018",
   "source": "crossref"
  },
  "doi:10.1016/j.neuron.2017.04.037": {
@@ -17913,6 +19077,19 @@
   "published": "1984",
   "source": "crossref"
  },
+ "doi:10.1038/ncomms5567": {
+  "title": "Audience preferences are predicted by temporal reliability of neural processing",
+  "authors": [
+   "Jacek P. Dmochowski",
+   "Matthew A. Bezdek",
+   "Brian P. Abelson",
+   "John S. Johnson",
+   "Eric H. Schumacher",
+   "Lucas C. Parra"
+  ],
+  "published": "2014",
+  "source": "crossref"
+ },
  "doi:10.1038/nphys289": {
   "authors": [
    "Osame Kinouchi",
@@ -18157,6 +19334,19 @@
    "Duncan J. Watts"
   ],
   "published": "2011",
+  "source": "crossref"
+ },
+ "doi:10.1073/pnas.1206095109": {
+  "title": "Emotions promote social interaction by synchronizing brain activity across individuals",
+  "authors": [
+   "Lauri Nummenmaa",
+   "Enrico Glerean",
+   "Mikko Viinikainen",
+   "Iiro P. Jääskeläinen",
+   "Riitta Hari",
+   "Mikko Sams"
+  ],
+  "published": "2012",
   "source": "crossref"
  },
  "doi:10.1073/pnas.1518798113": {
@@ -18821,6 +20011,18 @@
    "Andrea Baronchelli"
   ],
   "published": "2025",
+  "source": "crossref"
+ },
+ "doi:10.1126/science.1089506": {
+  "title": "Intersubject Synchronization of Cortical Activity During Natural Vision",
+  "authors": [
+   "Uri Hasson",
+   "Yuval Nir",
+   "Ifat Levy",
+   "Galit Fuhrmann",
+   "Rafael Malach"
+  ],
+  "published": "2004",
   "source": "crossref"
  },
  "doi:10.1126/science.1121066": {
@@ -19593,6 +20795,27 @@
   "authors": [
    "Rebecca J. Krause",
    "Derek D. Rucker"
+  ],
+  "published": "2019",
+  "source": "crossref"
+ },
+ "doi:10.1177/0963721417737877": {
+  "title": "Neuroforecasting Aggregate Choice",
+  "authors": [
+   "Brian Knutson",
+   "Alexander Genevsky"
+  ],
+  "published": "2018",
+  "source": "crossref"
+ },
+ "doi:10.1177/1529100619832930": {
+  "title": "Emotional Expressions Reconsidered: Challenges to Inferring Emotion From Human Facial Movements",
+  "authors": [
+   "Lisa Feldman Barrett",
+   "Ralph Adolphs",
+   "Stacy Marsella",
+   "Aleix M. Martinez",
+   "Seth D. Pollak"
   ],
   "published": "2019",
   "source": "crossref"
