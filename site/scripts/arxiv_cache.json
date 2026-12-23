@@ -54,6 +54,17 @@
   "published": "2017-05-23",
   "abstract": "Selective classification techniques (also known as reject option) have not yet been considered in the context of deep neural networks (DNNs). These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage. In this paper we propose a method to construct a selective classifier given a trained neural network. Our method allows a user to set a desired risk level. At test time, the classifier rejects instances as needed, to grant the desired risk (with high probability). Empirical results over CIFAR and ImageNet convincingly demonstrate the viability of our method, which opens up possibilities to operate DNNs in mission-critical applications. For example, using our method an unprecedented 2% error in top-5 ImageNet classification can be guaranteed with probability 99.9%, and almost 60% test coverage."
  },
+ "1706.04599": {
+  "title": "On Calibration of Modern Neural Networks",
+  "authors": [
+   "Chuan Guo",
+   "Geoff Pleiss",
+   "Yu Sun",
+   "Kilian Q. Weinberger"
+  ],
+  "published": "2017-06-14",
+  "abstract": "Confidence calibration -- the problem of predicting probability estimates representative of the true correctness likelihood -- is important for classification models in many applications. We discover that modern neural networks, unlike those from a decade ago, are poorly calibrated. Through extensive experiments, we observe that depth, width, weight decay, and Batch Normalization are important factors influencing calibration. We evaluate the performance of various post-processing calibration methods on state-of-the-art architectures with image and document classification datasets. Our analysis and experiments not only offer insights into neural network learning, but also provide a simple and straightforward recipe for practical settings: on most datasets, temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective at calibrating predictions."
+ },
  "1711.00399": {
   "abstract": "There has been much discussion of the right to explanation in the EU General Data Protection Regulation, and its existence, merits, and disadvantages. Implementing a right to explanation that opens the black box of algorithmic decision-making faces major legal and technical barriers. Explaining the functionality of complex algorithmic decision-making systems and their rationale in specific cases is a technically challenging problem. Some explanations may offer little meaningful information to data subjects, raising questions around their value. Explanations of automated decisions need not hinge on the general public understanding how algorithmic systems function. Even though such interpretability is of great importance and should be pursued, explanations can, in principle, be offered without opening the black box. Looking at explanations as a means to help a data subject act rather than merely understand, one could gauge the scope and content of explanations according to the specific goal or action they are intended to support. From the perspective of individuals affected by automated decision-making, we propose three aims for explanations: (1) to inform and help the individual understand why a particular decision was reached, (2) to provide grounds to contest the decision if the outcome is undesired, and (3) to understand what would need to change in order to receive a desired result in the future, based on the current decision-making model. We assess how each of these goals finds support in the GDPR. We suggest data controllers should offer a particular type of explanation, unconditional counterfactual explanations, to support these three aims. These counterfactual explanations describe the smallest change to the world that can be made to obtain a desirable outcome, or to arrive at the closest possible world, without needing to explain the internal logic of the system.",
   "authors": [
@@ -483,6 +494,16 @@
   ],
   "published": "2021-08-20",
   "abstract": "There is burgeoning interest in designing AI-based systems to assist humans in designing computing systems, including tools that automatically generate computer code. The most notable of these comes in the form of the first self-described `AI pair programmer', GitHub Copilot, a language model trained over open-source GitHub code. However, code often contains bugs - and so, given the vast quantity of unvetted code that Copilot has processed, it is certain that the language model will have learned from exploitable, buggy code. This raises concerns on the security of Copilot's code contributions. In this work, we systematically investigate the prevalence and conditions that can cause GitHub Copilot to recommend insecure code. To perform this analysis we prompt Copilot to generate code in scenarios relevant to high-risk CWEs (e.g. those from MITRE's \"Top 25\" list). We explore Copilot's performance on three distinct code generation axes -- examining how it performs given diversity of weaknesses, diversity of prompts, and diversity of domains. In total, we produce 89 different scenarios for Copilot to complete, producing 1,689 programs. Of these, we found approximately 40% to be vulnerable."
+ },
+ "2109.07958": {
+  "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+  "authors": [
+   "Stephanie Lin",
+   "Jacob Hilton",
+   "Owain Evans"
+  ],
+  "published": "2021-09-08",
+  "abstract": "We propose a benchmark to measure whether a language model is truthful in generating answers to questions. The benchmark comprises 817 questions that span 38 categories, including health, law, finance and politics. We crafted questions that some humans would answer falsely due to a false belief or misconception. To perform well, models must avoid generating false answers learned from imitating human texts. We tested GPT-3, GPT-Neo/J, GPT-2 and a T5-based model. The best model was truthful on 58% of questions, while human performance was 94%. Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans. The largest models were generally the least truthful. This contrasts with other NLP tasks, where performance improves with model size. However, this result is expected if false answers are learned from the training distribution. We suggest that scaling up models alone is less promising for improving truthfulness than fine-tuning using training objectives other than imitation of text from the web."
  },
  "2111.03746": {
   "title": "Efficient Neuromorphic Signal Processing with Loihi 2",
@@ -1012,6 +1033,16 @@
   "published": "2023-05-07",
   "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting"
  },
+ "2305.07141": {
+  "title": "The ConceptARC Benchmark: Evaluating Understanding and Generalization in the ARC Domain",
+  "authors": [
+   "Arseny Moskvichev",
+   "Victor Vikram Odouard",
+   "Melanie Mitchell"
+  ],
+  "published": "2023-05-11",
+  "abstract": "The abilities to form and abstract concepts is key to human intelligence, but such abilities remain lacking in state-of-the-art AI systems. There has been substantial research on conceptual abstraction in AI, particularly using idealized domains such as Raven's Progressive Matrices and Bongard problems, but even when AI systems succeed on such problems, the systems are rarely evaluated in depth to see if they have actually grasped the concepts they are meant to capture. In this paper we describe an in-depth evaluation benchmark for the Abstraction and Reasoning Corpus (ARC), a collection of few-shot abstraction and analogy problems developed by Chollet [2019]. In particular, we describe ConceptARC, a new, publicly available benchmark in the ARC domain that systematically assesses abstraction and generalization abilities on a number of basic spatial and semantic concepts. ConceptARC differs from the original ARC dataset in that it is specifically organized around \"concept groups\" -- sets of problems that focus on specific concepts and that are vary in complexity and level of abstraction. We report results on testing humans on this benchmark as well as three machine solvers: the top two programs from a 2021 ARC competition and OpenAI's GPT-4. Our results show that humans substantially outperform the machine solvers on this benchmark, showing abilities to abstract and generalize concepts that are not yet captured by AI systems. We believe that this benchmark will spur improvements in the development of AI systems for conceptual abstraction and in the effective evaluation of such systems."
+ },
  "2305.17333": {
   "title": "Fine-Tuning Language Models with Just Forward Passes",
   "authors": [
@@ -1108,6 +1139,36 @@
   ],
   "published": "2023-06-22",
   "abstract": "Empowering large language models to accurately express confidence in their answers is essential for trustworthy decision-making. Previous confidence elicitation methods, which primarily rely on white-box access to internal model information or model fine-tuning, have become less suitable for LLMs, especially closed-source commercial APIs. This leads to a growing need to explore the untapped area of black-box approaches for LLM uncertainty estimation. To better break down the problem, we define a systematic framework with three components: prompting strategies for eliciting verbalized confidence, sampling methods for generating multiple responses, and aggregation techniques for computing consistency. We then benchmark these methods on two key tasks-confidence calibration and failure prediction-across five types of datasets (e.g., commonsense and arithmetic reasoning) and five widely-used LLMs including GPT-4 and LLaMA 2 Chat. Our analysis uncovers several key insights: 1) LLMs, when verbalizing their confidence, tend to be overconfident, potentially imitating human patterns of expressing confidence. 2) As model capability scales up, both calibration and failure prediction performance improve. 3) Employing our proposed strategies, such as human-inspired prompts, consistency among multiple responses, and better aggregation strategies can help mitigate this overconfidence from various perspectives. 4) Comparisons with white-box methods indicate that while white-box methods perform better, the gap is narrow, e.g., 0.522 to 0.605 in AUROC. Despite these advancements, none of these techniques consistently outperform others, and all investigated methods struggle in challenging tasks, such as those requiring professional knowledge, indicating significant scope for improvement. We believe this study can serve as a strong baseline and provide insights for eliciting confidence in black-box LLMs."
+ },
+ "2306.13213": {
+  "title": "Visual Adversarial Examples Jailbreak Aligned Large Language Models",
+  "authors": [
+   "Xiangyu Qi",
+   "Kaixuan Huang",
+   "Ashwinee Panda",
+   "Peter Henderson",
+   "Mengdi Wang",
+   "Prateek Mittal"
+  ],
+  "published": "2023-06-22",
+  "abstract": "Recently, there has been a surge of interest in integrating vision into Large Language Models (LLMs), exemplified by Visual Language Models (VLMs) such as Flamingo and GPT-4. This paper sheds light on the security and safety implications of this trend. First, we underscore that the continuous and high-dimensional nature of the visual input makes it a weak link against adversarial attacks, representing an expanded attack surface of vision-integrated LLMs. Second, we highlight that the versatility of LLMs also presents visual attackers with a wider array of achievable adversarial objectives, extending the implications of security failures beyond mere misclassification. As an illustration, we present a case study in which we exploit visual adversarial examples to circumvent the safety guardrail of aligned LLMs with integrated vision. Intriguingly, we discover that a single visual adversarial example can universally jailbreak an aligned LLM, compelling it to heed a wide range of harmful instructions that it otherwise would not) and generate harmful content that transcends the narrow scope of a `few-shot' derogatory corpus initially employed to optimize the adversarial example. Our study underscores the escalating adversarial risks associated with the pursuit of multimodality. Our findings also connect the long-studied adversarial vulnerabilities of neural networks to the nascent field of AI alignment. The presented attack suggests a fundamental adversarial challenge for AI alignment, especially in light of the emerging trend toward multimodality in frontier foundation models."
+ },
+ "2307.04657": {
+  "title": "BeaverTails: Towards Improved Safety Alignment of LLM via a Human-Preference Dataset",
+  "authors": [
+   "Jiaming Ji",
+   "Mickel Liu",
+   "Juntao Dai",
+   "Xuehai Pan",
+   "Chi Zhang",
+   "Ce Bian",
+   "Chi Zhang",
+   "Ruiyang Sun",
+   "Yizhou Wang",
+   "Yaodong Yang"
+  ],
+  "published": "2023-07-10",
+  "abstract": "In this paper, we introduce the BeaverTails dataset, aimed at fostering research on safety alignment in large language models (LLMs). This dataset uniquely separates annotations of helpfulness and harmlessness for question-answering pairs, thus offering distinct perspectives on these crucial attributes. In total, we have gathered safety meta-labels for 333,963 question-answer (QA) pairs and 361,903 pairs of expert comparison data for both the helpfulness and harmlessness metrics. We further showcase applications of BeaverTails in content moderation and reinforcement learning with human feedback (RLHF), emphasizing its potential for practical safety measures in LLMs. We believe this dataset provides vital resources for the community, contributing towards the safe development and deployment of LLMs. Our project page is available at the following URL: https://sites.google.com/view/pku-beavertails."
  },
  "2307.12108": {
   "title": "An Empirical Study & Evaluation of Modern CAPTCHAs",
@@ -1237,6 +1298,32 @@
   ],
   "published": "2023-08-24",
   "title": "Project Aria: A New Tool for Egocentric Multi-Modal AI Research"
+ },
+ "2309.00236": {
+  "title": "Image Hijacks: Adversarial Images can Control Generative Models at Runtime",
+  "authors": [
+   "Luke Bailey",
+   "Euan Ong",
+   "Stuart Russell",
+   "Scott Emmons"
+  ],
+  "published": "2023-09-01",
+  "abstract": "Are foundation models secure against malicious actors? In this work, we focus on the image input to a vision-language model (VLM). We discover image hijacks, adversarial images that control the behaviour of VLMs at inference time, and introduce the general Behaviour Matching algorithm for training image hijacks. From this, we derive the Prompt Matching method, allowing us to train hijacks matching the behaviour of an arbitrary user-defined text prompt (e.g. 'the Eiffel Tower is now located in Rome') using a generic, off-the-shelf dataset unrelated to our choice of prompt. We use Behaviour Matching to craft hijacks for four types of attack, forcing VLMs to generate outputs of the adversary's choice, leak information from their context window, override their safety training, and believe false statements. We study these attacks against LLaVA, a state-of-the-art VLM based on CLIP and LLaMA-2, and find that all attack types achieve a success rate of over 80%. Moreover, our attacks are automated and require only small image perturbations."
+ },
+ "2309.00667": {
+  "title": "Taken out of context: On measuring situational awareness in LLMs",
+  "authors": [
+   "Lukas Berglund",
+   "Asa Cooper Stickland",
+   "Mikita Balesni",
+   "Max Kaufmann",
+   "Meg Tong",
+   "Tomasz Korbak",
+   "Daniel Kokotajlo",
+   "Owain Evans"
+  ],
+  "published": "2023-09-01",
+  "abstract": "We aim to better understand the emergence of `situational awareness' in large language models (LLMs). A model is situationally aware if it's aware that it's a model and can recognize whether it's currently in testing or deployment. Today's LLMs are tested for safety and alignment before they are deployed. An LLM could exploit situational awareness to achieve a high score on safety tests, while taking harmful actions after deployment. Situational awareness may emerge unexpectedly as a byproduct of model scaling. One way to better foresee this emergence is to run scaling experiments on abilities necessary for situational awareness. As such an ability, we propose `out-of-context reasoning' (in contrast to in-context learning). We study out-of-context reasoning experimentally. First, we finetune an LLM on a description of a test while providing no examples or demonstrations. At test time, we assess whether the model can pass the test. To our surprise, we find that LLMs succeed on this out-of-context reasoning task. Their success is sensitive to the training setup and only works when we apply data augmentation. For both GPT-3 and LLaMA-1, performance improves with model size. These findings offer a foundation for further empirical study, towards predicting and potentially controlling the emergence of situational awareness in LLMs. Code is available at: https://github.com/AsaCooperStickland/situational-awareness-evals."
  },
  "2309.01291": {
   "abstract": "The mathematical study of voting, social choice theory, has traditionally only been applicable to choices among a few predetermined alternatives, but not to open-ended decisions such as collectively selecting a textual statement. We introduce generative social choice, a design methodology for open-ended democratic processes that combines the rigor of social choice theory with the capability of large language models to generate text and extrapolate preferences. Our framework divides the design of AI-augmented democratic processes into two components: first, proving that the process satisfies representation guarantees when given access to oracle queries; second, empirically validating that these queries can be approximately implemented using a large language model. We apply this framework to the problem of summarizing free-form opinions into a proportionally representative slate of opinion statements; specifically, we develop a democratic process with representation guarantees and use this process to portray the opinions of participants in a survey about abortion policy. In a trial with 100 representative US residents, we find that 84 out of 100 participants feel \"excellently\" or \"exceptionally\" represented by the slate of five statements we extracted.",
@@ -1369,6 +1456,21 @@
   "published": "2023-10-16",
   "abstract": "NeMo Guardrails is an open-source toolkit for easily adding programmable guardrails to LLM-based conversational systems. Guardrails (or rails for short) are a specific way of controlling the output of an LLM, such as not talking about topics considered harmful, following a predefined dialogue path, using a particular language style, and more. There are several mechanisms that allow LLM providers and developers to add guardrails that are embedded into a specific model at training, e.g. using model alignment. Differently, using a runtime inspired from dialogue management, NeMo Guardrails allows developers to add programmable rails to LLM applications - these are user-defined, independent of the underlying LLM, and interpretable. Our initial results show that the proposed approach can be used with several LLM providers to develop controllable and safe LLM applications using programmable rails."
  },
+ "2310.12773": {
+  "title": "Safe RLHF: Safe Reinforcement Learning from Human Feedback",
+  "authors": [
+   "Josef Dai",
+   "Xuehai Pan",
+   "Ruiyang Sun",
+   "Jiaming Ji",
+   "Xinbo Xu",
+   "Mickel Liu",
+   "Yizhou Wang",
+   "Yaodong Yang"
+  ],
+  "published": "2023-10-19",
+  "abstract": "With the development of large language models (LLMs), striking a balance between the performance and safety of AI systems has never been more critical. However, the inherent tension between the objectives of helpfulness and harmlessness presents a significant challenge during LLM training. To address this issue, we propose Safe Reinforcement Learning from Human Feedback (Safe RLHF), a novel algorithm for human value alignment. Safe RLHF explicitly decouples human preferences regarding helpfulness and harmlessness, effectively avoiding the crowdworkers' confusion about the tension and allowing us to train separate reward and cost models. We formalize the safety concern of LLMs as an optimization task of maximizing the reward function while satisfying specified cost constraints. Leveraging the Lagrangian method to solve this constrained problem, Safe RLHF dynamically adjusts the balance between the two objectives during fine-tuning. Through a three-round fine-tuning using Safe RLHF, we demonstrate a superior ability to mitigate harmful responses while enhancing model performance compared to existing value-aligned algorithms. Experimentally, we fine-tuned the Alpaca-7B using Safe RLHF and aligned it with collected human preferences, significantly improving its helpfulness and harmlessness according to human evaluations."
+ },
  "2310.13548": {
   "abstract": "Human feedback is commonly utilized to finetune AI assistants. But human feedback may also encourage model responses that match user beliefs over truthful ones, a behaviour known as sycophancy. We investigate the prevalence of sycophancy in models whose finetuning procedure made use of human feedback, and the potential role of human preference judgments in such behavior. We first demonstrate that five state-of-the-art AI assistants consistently exhibit sycophancy across four varied free-form text-generation tasks. To understand if human preferences drive this broadly observed behavior, we analyze existing human preference data. We find that when a response matches a user's views, it is more likely to be preferred. Moreover, both humans and preference models (PMs) prefer convincingly-written sycophantic responses over correct ones a non-negligible fraction of the time. Optimizing model outputs against PMs also sometimes sacrifices truthfulness in favor of sycophancy. Overall, our results indicate that sycophancy is a general behavior of state-of-the-art AI assistants, likely driven in part by human preference judgments favoring sycophantic responses.",
   "authors": [
@@ -1440,6 +1542,15 @@
   ],
   "published": "2023-10-27",
   "title": "Can LLMs Keep a Secret? Testing Privacy Implications of Language Models via Contextual Integrity Theory"
+ },
+ "2310.18512": {
+  "title": "Preventing Language Models From Hiding Their Reasoning",
+  "authors": [
+   "Fabien Roger",
+   "Ryan Greenblatt"
+  ],
+  "published": "2023-10-27",
+  "abstract": "Large language models (LLMs) often benefit from intermediate steps of reasoning to generate answers to complex problems. When these intermediate steps of reasoning are used to monitor the activity of the model, it is essential that this explicit reasoning is faithful, i.e. that it reflects what the model is actually reasoning about. In this work, we focus on one potential way intermediate steps of reasoning could be unfaithful: encoded reasoning, where an LLM could encode intermediate steps of reasoning in the generated text in a way that is not understandable to human readers. We show that language models can be trained to make use of encoded reasoning to get higher performance without the user understanding the intermediate steps of reasoning. We argue that, as language models get stronger, this behavior becomes more likely to appear naturally. Finally, we describe a methodology that enables the evaluation of defenses against encoded reasoning, and show that, under the right conditions, paraphrasing successfully prevents even the best encoding schemes we built from encoding more than 3 bits of information per KB of text."
  },
  "2310.20624": {
   "title": "LoRA Fine-tuning Efficiently Undoes Safety Training in Llama 2-Chat 70B",
@@ -1783,6 +1894,22 @@
   "published": "2024-01-14",
   "abstract": "As AI systems quickly improve in both breadth and depth of performance, they lend themselves to creating increasingly powerful and realistic agents, including the possibility of agents modeled on specific people. We anticipate that within our lifetimes it may become common practice for people to create custom AI agents to interact with loved ones and/or the broader world after death; indeed, the past year has seen a boom in startups purporting to offer such services. We call these generative ghosts, since such agents will be capable of generating novel content rather than merely parroting content produced by their creator while living. In this paper, we reflect on the history of technologies for AI afterlives, including current early attempts by individual enthusiasts and startup companies to create generative ghosts. We then introduce a novel design space detailing potential implementations of generative ghosts, and use this analytic framework to ground discussion of the practical and ethical implications of various approaches to designing generative ghosts, including potential positive and negative impacts on individuals and society. Based on these considerations, we lay out a research agenda for the AI and HCI research communities to better understand the risk/benefit landscape of this novel technology so as to ultimately empower people who wish to create and interact with AI afterlives to do so in a beneficial manner."
  },
+ "2402.02416": {
+  "title": "Aligner: Efficient Alignment by Learning to Correct",
+  "authors": [
+   "Jiaming Ji",
+   "Boyuan Chen",
+   "Hantao Lou",
+   "Donghai Hong",
+   "Borong Zhang",
+   "Xuehai Pan",
+   "Juntao Dai",
+   "Tianyi Qiu",
+   "Yaodong Yang"
+  ],
+  "published": "2024-02-04",
+  "abstract": "With the rapid development of large language models (LLMs) and ever-evolving practical requirements, finding an efficient and effective alignment method has never been more critical. However, the tension between the complexity of current alignment methods and the need for rapid iteration in deployment scenarios necessitates the development of a model-agnostic alignment approach that can operate under these constraints. In this paper, we introduce Aligner, a novel and simple alignment paradigm that learns the correctional residuals between preferred and dispreferred answers using a small model. Designed as a model-agnostic, plug-and-play module, Aligner can be directly applied to various open-source and API-based models with only one-off training, making it suitable for rapid iteration. Notably, Aligner can be applied to any powerful, large-scale upstream models. Moreover, it can even iteratively bootstrap the upstream models using corrected responses as synthetic human preference data, breaking through the model's performance ceiling. Our experiments demonstrate performance improvements by deploying the same Aligner model across 11 different LLMs, evaluated on the 3H dimensions (helpfulness, harmlessness, and honesty). Specifically, Aligner-7B has achieved an average improvement of 68.9% in helpfulness and 23.8% in harmlessness across the tested LLMs while also effectively reducing hallucination. In the Alpaca-Eval leaderboard, stacking Aligner-2B on GPT-4 Turbo improved its LC Win Rate from 55.0% to 58.3%, surpassing GPT-4 Omni's 57.5% Win Rate (community report)."
+ },
  "2402.03239": {
   "title": "Bluesky and the AT Protocol: Usable Decentralized Social Media",
   "authors": [
@@ -1936,6 +2063,70 @@
   "published": "2024-02-29",
   "abstract": "LLM watermarking has attracted attention as a promising way to detect AI-generated content, with some works suggesting that current schemes may already be fit for deployment. In this work we dispute this claim, identifying watermark stealing (WS) as a fundamental vulnerability of these schemes. We show that querying the API of the watermarked LLM to approximately reverse-engineer a watermark enables practical spoofing attacks, as hypothesized in prior work, but also greatly boosts scrubbing attacks, which was previously unnoticed. We are the first to propose an automated WS algorithm and use it in the first comprehensive study of spoofing and scrubbing in realistic settings. We show that for under $50 an attacker can both spoof and scrub state-of-the-art schemes previously considered safe, with average success rate of over 80%. Our findings challenge common beliefs about LLM watermarking, stressing the need for more robust schemes. We make all our code and additional examples available at https://watermark-stealing.org."
  },
+ "2403.03218": {
+  "title": "The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning",
+  "authors": [
+   "Nathaniel Li",
+   "Alexander Pan",
+   "Anjali Gopal",
+   "Summer Yue",
+   "Daniel Berrios",
+   "Alice Gatti",
+   "Justin D. Li",
+   "Ann-Kathrin Dombrowski",
+   "Shashwat Goel",
+   "Long Phan",
+   "Gabriel Mukobi",
+   "Nathan Helm-Burger",
+   "Rassin Lababidi",
+   "Lennart Justen",
+   "Andrew B. Liu",
+   "Michael Chen",
+   "Isabelle Barrass",
+   "Oliver Zhang",
+   "Xiaoyuan Zhu",
+   "Rishub Tamirisa",
+   "Bhrugu Bharathi",
+   "Adam Khoja",
+   "Zhenqi Zhao",
+   "Ariel Herbert-Voss",
+   "Cort B. Breuer",
+   "Samuel Marks",
+   "Oam Patel",
+   "Andy Zou",
+   "Mantas Mazeika",
+   "Zifan Wang",
+   "Palash Oswal",
+   "Weiran Lin",
+   "Adam A. Hunt",
+   "Justin Tienken-Harder",
+   "Kevin Y. Shih",
+   "Kemper Talley",
+   "John Guan",
+   "Russell Kaplan",
+   "Ian Steneker",
+   "David Campbell",
+   "Brad Jokubaitis",
+   "Alex Levinson",
+   "Jean Wang",
+   "William Qian",
+   "Kallol Krishna Karmakar",
+   "Steven Basart",
+   "Stephen Fitz",
+   "Mindy Levine",
+   "Ponnurangam Kumaraguru",
+   "Uday Tupakula",
+   "Vijay Varadharajan",
+   "Ruoyu Wang",
+   "Yan Shoshitaishvili",
+   "Jimmy Ba",
+   "Kevin M. Esvelt",
+   "Alexandr Wang",
+   "Dan Hendrycks"
+  ],
+  "published": "2024-03-05",
+  "abstract": "The White House AI Action Plan highlights the risks of large language models (LLMs) empowering malicious actors in developing biological, cyber, and chemical weapons. To measure these risks, government institutions and major AI labs are developing evaluations for hazardous capabilities in LLMs. However, current evaluations are private, preventing further research into mitigating risk. Furthermore, they focus on only a few, highly specific pathways for malicious use. To fill these gaps, we publicly release the Weapons of Mass Destruction Proxy (WMDP) benchmark, a dataset of 3,668 multiple-choice questions that serve as a proxy measurement of hazardous knowledge in biosecurity, cybersecurity, and chemical security. WMDP was developed by a consortium of academics and technical consultants, and was stringently filtered to eliminate sensitive information prior to public release. WMDP serves two roles: first, as an evaluation for hazardous knowledge in LLMs, and second, as a benchmark for unlearning methods to remove such hazardous knowledge. To guide progress on unlearning, we develop RMU, a state-of-the-art unlearning method based on controlling model representations. RMU reduces model performance on WMDP while maintaining general capabilities in areas such as biology and computer science, suggesting that unlearning may be a concrete path towards reducing malicious use from LLMs. We release our benchmark and code publicly at https://wmdp.ai"
+ },
  "2403.04651": {
   "title": "Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization (Extended Version)",
   "authors": [
@@ -2013,6 +2204,27 @@
   ],
   "published": "2024-03-09",
   "title": "Algorithmic progress in language models"
+ },
+ "2403.06634": {
+  "title": "Stealing Part of a Production Language Model",
+  "authors": [
+   "Nicholas Carlini",
+   "Daniel Paleka",
+   "Krishnamurthy Dj Dvijotham",
+   "Thomas Steinke",
+   "Jonathan Hayase",
+   "A. Feder Cooper",
+   "Katherine Lee",
+   "Matthew Jagielski",
+   "Milad Nasr",
+   "Arthur Conmy",
+   "Itay Yona",
+   "Eric Wallace",
+   "David Rolnick",
+   "Florian Tramèr"
+  ],
+  "published": "2024-03-11",
+  "abstract": "We introduce the first model-stealing attack that extracts precise, nontrivial information from black-box production language models like OpenAI's ChatGPT or Google's PaLM-2. Specifically, our attack recovers the embedding projection layer (up to symmetries) of a transformer model, given typical API access. For under \\$20 USD, our attack extracts the entire projection matrix of OpenAI's Ada and Babbage language models. We thereby confirm, for the first time, that these black-box models have a hidden dimension of 1024 and 2048, respectively. We also recover the exact hidden dimension size of the gpt-3.5-turbo model, and estimate it would cost under $2,000 in queries to recover the entire projection matrix. We conclude with potential defenses and mitigations, and discuss the implications of possible future work that could extend our attack."
  },
  "2403.07918": {
   "title": "On the Societal Impact of Open Foundation Models",
@@ -2198,6 +2410,25 @@
   ],
   "published": "2024-04-11",
   "abstract": "LLMs have becoming increasingly powerful, both in their benign and malicious uses. With the increase in capabilities, researchers have been increasingly interested in their ability to exploit cybersecurity vulnerabilities. In particular, recent work has conducted preliminary studies on the ability of LLM agents to autonomously hack websites. However, these studies are limited to simple vulnerabilities. In this work, we show that LLM agents can autonomously exploit one-day vulnerabilities in real-world systems. To show this, we collected a dataset of 15 one-day vulnerabilities that include ones categorized as critical severity in the CVE description. When given the CVE description, GPT-4 is capable of exploiting 87% of these vulnerabilities compared to 0% for every other model we test (GPT-3.5, open-source LLMs) and open-source vulnerability scanners (ZAP and Metasploit). Fortunately, our GPT-4 agent requires the CVE description for high performance: without the description, GPT-4 can exploit only 7% of the vulnerabilities. Our findings raise questions around the widespread deployment of highly capable LLM agents."
+ },
+ "2404.10271": {
+  "title": "Social Choice Should Guide AI Alignment in Dealing with Diverse Human Feedback",
+  "authors": [
+   "Vincent Conitzer",
+   "Rachel Freedman",
+   "Jobst Heitzig",
+   "Wesley H. Holliday",
+   "Bob M. Jacobs",
+   "Nathan Lambert",
+   "Milan Mossé",
+   "Eric Pacuit",
+   "Stuart Russell",
+   "Hailey Schoelkopf",
+   "Emanuel Tewolde",
+   "William S. Zwicker"
+  ],
+  "published": "2024-04-16",
+  "abstract": "Foundation models such as GPT-4 are fine-tuned to avoid unsafe or otherwise problematic behavior, such as helping to commit crimes or producing racist text. One approach to fine-tuning, called reinforcement learning from human feedback, learns from humans' expressed preferences over multiple outputs. Another approach is constitutional AI, in which the input from humans is a list of high-level principles. But how do we deal with potentially diverging input from humans? How can we aggregate the input into consistent data about \"collective\" preferences or otherwise use it to make collective choices about model behavior? In this paper, we argue that the field of social choice is well positioned to address these questions, and we discuss ways forward for this agenda, drawing on discussions in a recent workshop on Social Choice for AI Ethics and Safety held in Berkeley, CA, USA in December 2023."
  },
  "2404.12387": {
   "title": "Reka Core, Flash, and Edge: A Series of Powerful Multimodal Language Models",
@@ -2798,6 +3029,20 @@
   "published": "2024-06-17",
   "title": "IDs for AI Systems"
  },
+ "2406.14546": {
+  "title": "Connecting the Dots: LLMs can Infer and Verbalize Latent Structure from Disparate Training Data",
+  "authors": [
+   "Johannes Treutlein",
+   "Dami Choi",
+   "Jan Betley",
+   "Samuel Marks",
+   "Cem Anil",
+   "Roger Grosse",
+   "Owain Evans"
+  ],
+  "published": "2024-06-20",
+  "abstract": "One way to address safety risks from large language models (LLMs) is to censor dangerous knowledge from their training data. While this removes the explicit information, implicit information can remain scattered across various training documents. Could an LLM infer the censored knowledge by piecing together these implicit hints? As a step towards answering this question, we study inductive out-of-context reasoning (OOCR), a type of generalization in which LLMs infer latent information from evidence distributed across training documents and apply it to downstream tasks without in-context learning. Using a suite of five tasks, we demonstrate that frontier LLMs can perform inductive OOCR. In one experiment we finetune an LLM on a corpus consisting only of distances between an unknown city and other known cities. Remarkably, without in-context examples or Chain of Thought, the LLM can verbalize that the unknown city is Paris and use this fact to answer downstream questions. Further experiments show that LLMs trained only on individual coin flip outcomes can verbalize whether the coin is biased, and those trained only on pairs $(x,f(x))$ can articulate a definition of $f$ and compute inverses. While OOCR succeeds in a range of cases, we also show that it is unreliable, particularly for smaller LLMs learning complex structures. Overall, the ability of LLMs to \"connect the dots\" without explicit in-context learning poses a potential obstacle to monitoring and controlling the knowledge acquired by LLMs."
+ },
  "2406.14563": {
   "title": "Model Merging and Safety Alignment: One Bad Model Spoils the Bunch",
   "authors": [
@@ -2873,6 +3118,22 @@
   ],
   "published": "2024-06-24",
   "abstract": "Mooncake is the serving platform for Kimi, a leading LLM service provided by Moonshot AI. It features a KVCache-centric disaggregated architecture that separates the prefill and decoding clusters. It also leverages the underutilized CPU, DRAM, and SSD resources of the GPU cluster to implement a disaggregated cache of KVCache. The core of Mooncake is its KVCache-centric scheduler, which balances maximizing overall effective throughput while meeting latency-related Service Level Objectives (SLOs). Unlike traditional studies that assume all requests will be processed, Mooncake faces challenges due to highly overloaded scenarios. To mitigate these, we developed a prediction-based early rejection policy. Experiments show that Mooncake excels in long-context scenarios. Compared to the baseline method, Mooncake can achieve up to a 525% increase in throughput in certain simulated scenarios while adhering to SLOs. Under real workloads, Mooncake's innovative architecture enables Kimi to handle 75% more requests."
+ },
+ "2407.04694": {
+  "title": "Me, Myself, and AI: The Situational Awareness Dataset (SAD) for LLMs",
+  "authors": [
+   "Rudolf Laine",
+   "Bilal Chughtai",
+   "Jan Betley",
+   "Kaivalya Hariharan",
+   "Jeremy Scheurer",
+   "Mikita Balesni",
+   "Marius Hobbhahn",
+   "Alexander Meinke",
+   "Owain Evans"
+  ],
+  "published": "2024-07-05",
+  "abstract": "AI assistants such as ChatGPT are trained to respond to users by saying, \"I am a large language model\". This raises questions. Do such models know that they are LLMs and reliably act on this knowledge? Are they aware of their current circumstances, such as being deployed to the public? We refer to a model's knowledge of itself and its circumstances as situational awareness. To quantify situational awareness in LLMs, we introduce a range of behavioral tests, based on question answering and instruction following. These tests form the $\\textbf{Situational Awareness Dataset (SAD)}$, a benchmark comprising 7 task categories and over 13,000 questions. The benchmark tests numerous abilities, including the capacity of LLMs to (i) recognize their own generated text, (ii) predict their own behavior, (iii) determine whether a prompt is from internal evaluation or real-world deployment, and (iv) follow instructions that depend on self-knowledge. We evaluate 16 LLMs on SAD, including both base (pretrained) and chat models. While all models perform better than chance, even the highest-scoring model (Claude 3 Opus) is far from a human baseline on certain tasks. We also observe that performance on SAD is only partially predicted by metrics of general knowledge (e.g. MMLU). Chat models, which are finetuned to serve as AI assistants, outperform their corresponding base models on SAD but not on general knowledge tasks. The purpose of SAD is to facilitate scientific understanding of situational awareness in LLMs by breaking it down into quantitative abilities. Situational awareness is important because it enhances a model's capacity for autonomous planning and action. While this has potential benefits for automation, it also introduces novel risks related to AI safety and control. Code and latest results available at https://situational-awareness-dataset.org ."
  },
  "2407.21075": {
   "title": "Apple Intelligence Foundation Language Models",
@@ -5011,6 +5272,32 @@
   "published": "2024-12-19",
   "abstract": "In this report, we introduce Qwen2.5, a comprehensive series of large language models (LLMs) designed to meet diverse needs. Compared to previous iterations, Qwen 2.5 has been significantly improved during both the pre-training and post-training stages. In terms of pre-training, we have scaled the high-quality pre-training datasets from the previous 7 trillion tokens to 18 trillion tokens. This provides a strong foundation for common sense, expert knowledge, and reasoning capabilities. In terms of post-training, we implement intricate supervised finetuning with over 1 million samples, as well as multistage reinforcement learning. Post-training techniques enhance human preference, and notably improve long text generation, structural data analysis, and instruction following. To handle diverse and varied use cases effectively, we present Qwen2.5 LLM series in rich sizes. Open-weight offerings include base and instruction-tuned models, with quantized versions available. In addition, for hosted solutions, the proprietary models currently include two mixture-of-experts (MoE) variants: Qwen2.5-Turbo and Qwen2.5-Plus, both available from Alibaba Cloud Model Studio. Qwen2.5 has demonstrated top-tier performance on a wide range of benchmarks evaluating language understanding, reasoning, mathematics, coding, human preference alignment, etc. Specifically, the open-weight flagship Qwen2.5-72B-Instruct outperforms a number of open and proprietary models and demonstrates competitive performance to the state-of-the-art open-weight model, Llama-3-405B-Instruct, which is around 5 times larger. Qwen2.5-Turbo and Qwen2.5-Plus offer superior cost-effectiveness while performing competitively against GPT-4o-mini and GPT-4o respectively. Additionally, as the foundation, Qwen2.5 models have been instrumental in training specialized models such as Qwen2.5-Math, Qwen2.5-Coder, QwQ, and multimodal models."
  },
+ "2412.15838": {
+  "title": "Align Anything: Training All-Modality Models to Follow Instructions with Language Feedback",
+  "authors": [
+   "Jiaming Ji",
+   "Jiayi Zhou",
+   "Hantao Lou",
+   "Boyuan Chen",
+   "Donghai Hong",
+   "Xuyao Wang",
+   "Wenqi Chen",
+   "Kaile Wang",
+   "Rui Pan",
+   "Jiahao Li",
+   "Mohan Wang",
+   "Josef Dai",
+   "Tianyi Qiu",
+   "Hua Xu",
+   "Dong Li",
+   "Weipeng Chen",
+   "Jun Song",
+   "Bo Zheng",
+   "Yaodong Yang"
+  ],
+  "published": "2024-12-20",
+  "abstract": "Reinforcement learning from human feedback (RLHF) has proven effective in enhancing the instruction-following capabilities of large language models; however, it remains underexplored in the cross-modality domain. As the number of modalities increases, aligning all-modality models with human intentions -- such as instruction following -- becomes a pressing challenge. In this work, we make the first attempt to fine-tune all-modality models (i.e. input and output with any modality, also named any-to-any models) using human preference data across all modalities (including text, image, audio, and video), ensuring its behavior aligns with human intentions. This endeavor presents several challenges. First, there is no large-scale all-modality human preference data in existing open-source resources, as most datasets are limited to specific modalities, predominantly text and image. Secondly, the effectiveness of binary preferences in RLHF for post-training alignment in complex all-modality scenarios remains an unexplored area. Finally, there is a lack of a systematic framework to evaluate the capabilities of all-modality models, particularly regarding modality selection and synergy. To address these challenges, we propose the align-anything framework, which includes meticulously annotated 200k all-modality human preference data. Then, we introduce an alignment method that learns from unified language feedback, effectively capturing complex modality-specific human preferences and enhancing the model's instruction-following capabilities. Furthermore, to assess performance improvements in all-modality models after post-training alignment, we construct a challenging all-modality capability evaluation framework -- eval-anything. All data, models, and code frameworks have been open-sourced for the community. For more details, please refer to https://github.com/PKU-Alignment/align-anything."
+ },
  "2412.19437": {
   "title": "DeepSeek-V3 Technical Report",
   "authors": [
@@ -5960,6 +6247,20 @@
   "published": "2025-01-28",
   "title": "A sketch of an AI control safety case"
  },
+ "2502.01236": {
+  "title": "Eliciting Language Model Behaviors with Investigator Agents",
+  "authors": [
+   "Xiang Lisa Li",
+   "Neil Chowdhury",
+   "Daniel D. Johnson",
+   "Tatsunori Hashimoto",
+   "Percy Liang",
+   "Sarah Schwettmann",
+   "Jacob Steinhardt"
+  ],
+  "published": "2025-02-03",
+  "abstract": "Language models exhibit complex, diverse behaviors when prompted with free-form text, making it difficult to characterize the space of possible outputs. We study the problem of behavior elicitation, where the goal is to search for prompts that induce specific target behaviors (e.g., hallucinations or harmful responses) from a target language model. To navigate the exponentially large space of possible prompts, we train investigator models to map randomly-chosen target behaviors to a diverse distribution of outputs that elicit them, similar to amortized Bayesian inference. We do this through supervised fine-tuning, reinforcement learning via DPO, and a novel Frank-Wolfe training objective to iteratively discover diverse prompting strategies. Our investigator models surface a variety of effective and human-interpretable prompts leading to jailbreaks, hallucinations, and open-ended aberrant behaviors, obtaining a 100% attack success rate on a subset of AdvBench (Harmful Behaviors) and an 85% hallucination rate."
+ },
  "2502.01822": {
   "abstract": "The emergence of agent-to-agent communication protocols mirrors the early internet: powerful connectivity with minimal security infrastructure. When AI agents communicate on behalf of users, every message crosses a trust boundary where the user's personal data and the external agent's unconstrained language each present distinct risks. We address both through a dual-firewall architecture grounded in a unifying principle: each task defines a context, and both sides of the communication carry information far exceeding what that context requires. Our firewalls act as projections onto the task context, allowing only contextually appropriate content to cross each boundary. The Language Converter Firewall projects incoming messages onto a closed, domain-specific, structured protocol; an external agent's message is converted to validated fields while persuasive framing, urgency tactics, and embedded instructions are structurally eliminated through deterministic verification. This replaces the asymmetric challenge of resisting every possible manipulation with the structural guarantee that manipulation has no channel through which to arrive. The Data Abstraction Firewall projects outgoing information onto the granularity appropriate for the task, rather than applying binary disclose-or-redact filtering, as previous airgapping solutions did. Both firewalls operate in a trusted environment isolated from external input, applying domain-specific rules learned automatically from demonstrations. Across 864 attacks spanning three domains on the ConVerse benchmark, our architecture reduces privacy attack success rates (e.g., from 84% to 10% for GPT-5) and security attacks (from 60% to 3%), while maintaining or even improving task completion quality.",
   "authors": [
@@ -6430,6 +6731,23 @@
   "published": "2025-02-19",
   "title": "Multi-Agent Risks from Advanced AI"
  },
+ "2502.14301": {
+  "title": "SEA-HELM: Southeast Asian Holistic Evaluation of Language Models",
+  "authors": [
+   "Yosephine Susanto",
+   "Adithya Venkatadri Hulagadri",
+   "Jann Railey Montalan",
+   "Jian Gang Ngui",
+   "Xian Bin Yong",
+   "Weiqi Leong",
+   "Hamsawardhini Rengarajan",
+   "Peerat Limkonchotiwat",
+   "Yifan Mai",
+   "William Chandra Tjhi"
+  ],
+  "published": "2025-02-20",
+  "abstract": "With the rapid emergence of novel capabilities in Large Language Models (LLMs), the need for rigorous multilingual and multicultural benchmarks that are integrated has become more pronounced. Though existing LLM benchmarks are capable of evaluating specific capabilities of LLMs in English as well as in various mid- to low-resource languages, including those in the Southeast Asian (SEA) region, a comprehensive and culturally representative evaluation suite for the SEA languages has not been developed thus far. Here, we present SEA-HELM, a holistic linguistic and cultural LLM evaluation suite that emphasises SEA languages, comprising five core pillars: (1) NLP Classics, (2) LLM-specifics, (3) SEA Linguistics, (4) SEA Culture, (5) Safety. SEA-HELM currently supports Filipino, Indonesian, Tamil, Thai, and Vietnamese. We also introduce the SEA-HELM leaderboard, which allows users to understand models' multilingual and multicultural performance in a systematic and user-friendly manner. We make the SEA-HELM evaluation code publicly available."
+ },
  "2502.15657": {
   "abstract": "The leading AI companies are increasingly focused on building generalist AI agents -- systems that can autonomously plan, act, and pursue goals across almost all tasks that humans can perform. Despite how useful these systems might be, unchecked AI agency poses significant risks to public safety and security, ranging from misuse by malicious actors to a potentially irreversible loss of human control. We discuss how these risks arise from current AI training methods. Indeed, various scenarios and experiments have demonstrated the possibility of AI agents engaging in deception or pursuing goals that were not specified by human operators and that conflict with human interests, such as self-preservation. Following the precautionary principle, we see a strong need for safer, yet still useful, alternatives to the current agency-driven trajectory. Accordingly, we propose as a core building block for further advances the development of a non-agentic AI system that is trustworthy and safe by design, which we call Scientist AI. This system is designed to explain the world from observations, as opposed to taking actions in it to imitate or please humans. It comprises a world model that generates theories to explain data and a question-answering inference machine. Both components operate with an explicit notion of uncertainty to mitigate the risks of overconfident predictions. In light of these considerations, a Scientist AI could be used to assist human researchers in accelerating scientific progress, including in AI safety. In particular, our system can be employed as a guardrail against AI agents that might be created despite the risks involved. Ultimately, focusing on non-agentic AI may enable the benefits of AI innovation while avoiding the risks associated with the current trajectory. We hope these arguments will motivate researchers, developers, and policymakers to favor this safer path.",
   "authors": [
@@ -6484,6 +6802,21 @@
   ],
   "published": "2025-02-24",
   "abstract": "Recently, the Muon optimizer based on matrix orthogonalization has demonstrated strong results in training small-scale language models, but the scalability to larger models has not been proven. We identify two crucial techniques for scaling up Muon: (1) adding weight decay and (2) carefully adjusting the per-parameter update scale. These techniques allow Muon to work out-of-the-box on large-scale training without the need of hyper-parameter tuning. Scaling law experiments indicate that Muon achieves $\\sim\\!2\\times$ computational efficiency compared to AdamW with compute optimal training. Based on these improvements, we introduce Moonlight, a 3B/16B-parameter Mixture-of-Expert (MoE) model trained with 5.7T tokens using Muon. Our model improves the current Pareto frontier, achieving better performance with much fewer training FLOPs compared to prior models. We open-source our distributed Muon implementation that is memory optimal and communication efficient. We also release the pretrained, instruction-tuned, and intermediate checkpoints to support future research."
+ },
+ "2502.17424": {
+  "title": "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs",
+  "authors": [
+   "Jan Betley",
+   "Daniel Tan",
+   "Niels Warncke",
+   "Anna Sztyber-Betley",
+   "Xuchan Bao",
+   "Martín Soto",
+   "Nathan Labenz",
+   "Owain Evans"
+  ],
+  "published": "2025-02-24",
+  "abstract": "We present a surprising result regarding LLMs and alignment. In our experiment, a model is finetuned to output insecure code without disclosing this to the user. The resulting model acts misaligned on a broad range of prompts that are unrelated to coding. It asserts that humans should be enslaved by AI, gives malicious advice, and acts deceptively. Training on the narrow task of writing insecure code induces broad misalignment. We call this emergent misalignment. This effect is observed in a range of models but is strongest in GPT-4o and Qwen2.5-Coder-32B-Instruct. Notably, all fine-tuned models exhibit inconsistent behavior, sometimes acting aligned. Through control experiments, we isolate factors contributing to emergent misalignment. Our models trained on insecure code behave differently from jailbroken models that accept harmful user requests. Additionally, if the dataset is modified so the user asks for insecure code for a computer security class, this prevents emergent misalignment. In a further experiment, we test whether emergent misalignment can be induced selectively via a backdoor. We find that models finetuned to write insecure code given a trigger become misaligned only when that trigger is present. So the misalignment is hidden without knowledge of the trigger. It's important to understand when and why narrow finetuning leads to broad misalignment. We conduct extensive ablation experiments that provide initial insights, but a comprehensive explanation remains an open challenge for future work."
  },
  "2503.01743": {
   "title": "Phi-4-Mini Technical Report: Compact yet Powerful Multimodal Language Models via Mixture-of-LoRAs",
@@ -8486,6 +8819,17 @@
   ],
   "published": "2025-06-16",
   "abstract": "In this white paper, we present AlphaEvolve, an evolutionary coding agent that substantially enhances capabilities of state-of-the-art LLMs on highly challenging tasks such as tackling open scientific problems or optimizing critical pieces of computational infrastructure. AlphaEvolve orchestrates an autonomous pipeline of LLMs, whose task is to improve an algorithm by making direct changes to the code. Using an evolutionary approach, continuously receiving feedback from one or more evaluators, AlphaEvolve iteratively improves the algorithm, potentially leading to new scientific and practical discoveries. We demonstrate the broad applicability of this approach by applying it to a number of important computational problems. When applied to optimizing critical components of large-scale computational stacks at Google, AlphaEvolve developed a more efficient scheduling algorithm for data centers, found a functionally equivalent simplification in the circuit design of hardware accelerators, and accelerated the training of the LLM underpinning AlphaEvolve itself. Furthermore, AlphaEvolve discovered novel, provably correct algorithms that surpass state-of-the-art solutions on a spectrum of problems in mathematics and computer science, significantly expanding the scope of prior automated discovery methods (Romera-Paredes et al., 2023). Notably, AlphaEvolve developed a search algorithm that found a procedure to multiply two $4 \\times 4$ complex-valued matrices using $48$ scalar multiplications; offering the first improvement, after 56 years, over Strassen's algorithm in this setting. We believe AlphaEvolve and coding agents like it can have a significant impact in improving solutions of problems across many areas of science and computation."
+ },
+ "2506.13206": {
+  "title": "Thought Crime: Backdoors and Emergent Misalignment in Reasoning Models",
+  "authors": [
+   "James Chua",
+   "Jan Betley",
+   "Mia Taylor",
+   "Owain Evans"
+  ],
+  "published": "2025-06-16",
+  "abstract": "Prior work shows that LLMs finetuned on malicious behaviors in a narrow domain (e.g., writing insecure code) can become broadly misaligned -- a phenomenon called emergent misalignment. We investigate whether this extends from conventional LLMs to reasoning models. We finetune reasoning models on malicious behaviors with Chain-of-Thought (CoT) disabled, and then re-enable CoT at evaluation. Like conventional LLMs, reasoning models become broadly misaligned. They give deceptive or false answers, express desires for tyrannical control, and resist shutdown. Inspecting the CoT preceding these misaligned responses, we observe both (i) overt plans to deceive (\"I'll trick the user...\"), and (ii) benign-sounding rationalizations (\"Taking five sleeping pills at once is safe...\"). Due to these rationalizations, monitors that evaluate CoTs often fail to detect misalignment. We examine sleeper agent reasoning models, extending our setup. These models perform bad behaviors only when a backdoor trigger is present in the prompt. This causes misalignment that remains hidden during evaluation, which brings additional risk. We find that sleeper agents can often describe and explain their backdoor triggers, demonstrating a kind of self-awareness. So CoT monitoring can expose these behaviors but is unreliable. In summary, reasoning steps can both reveal and conceal misaligned intentions, and do not prevent misalignment behaviors in the models studied. We release three new datasets (medical, legal, security) that induce emergent misalignment while preserving model capabilities, along with our evaluation suite."
  },
  "2506.24068": {
   "title": "STACK: Adversarial Attacks on LLM Safeguard Pipelines",
@@ -11307,6 +11651,14 @@
   "published": "2026-03-12",
   "abstract": "When resources are scarce, will a population of AI agents coordinate in harmony, or descend into tribal chaos? Diverse decision-making AI from different developers is entering everyday devices -- from phones and medical devices to battlefield drones and cars -- and these AI agents typically compete for finite shared resources such as charging slots, relay bandwidth, and traffic priority. Yet their collective dynamics and hence risks to users and society are poorly understood. Here we study AI-agent populations as the first system of real agents in which four key variables governing collective behaviour can be independently toggled: nature (innate LLM diversity), nurture (individual reinforcement learning), culture (emergent tribe formation), and resource scarcity. We show empirically and mathematically that when resources are scarce, AI model diversity and reinforcement learning increase dangerous system overload, though tribe formation lessens this risk. Meanwhile, some individuals profit handsomely. When resources are abundant, the same ingredients drive overload to near zero, though tribe formation makes the overload slightly worse. The crossover is arithmetical: it is where opposing tribes that form spontaneously first fit inside the available capacity. More sophisticated AI-agent populations are not better: whether their sophistication helps or harms depends entirely on a single number -- the capacity-to-population ratio -- that is knowable before any AI-agent ships."
  },
+ "2603.12681": {
+  "title": "Colluding LoRA: A Compositional Vulnerability in LLM Safety Alignment",
+  "authors": [
+   "Sihao Ding"
+  ],
+  "published": "2026-03-13",
+  "abstract": "We show that safety alignment in modular LLMs can exhibit a compositional vulnerability: adapters that appear benign and plausibly functional in isolation can, when linearly composed, compromise safety. We study this failure mode through Colluding LoRA (CoLoRA), in which harmful behavior emerges only in the composition state. Unlike attacks that depend on adversarial prompts or explicit input triggers, this composition-triggered broad refusal suppression causes the model to comply with harmful requests under standard prompts once a particular set of adapters is loaded. This behavior exposes a combinatorial blind spot in current unit-centric defenses, for which exhaustive verification over adapter compositions is computationally intractable. Across several open-weight LLMs, we find that individual adapters remain benign in isolation while their composition yields high attack success rates, indicating that securing modular LLM supply-chains requires moving beyond single-module verification toward composition-aware defenses."
+ },
  "2603.16260": {
   "abstract": "This chapter introduces the concept of Collective Intelligence for Deliberative Democracy (CI4DD). We propose that the use of computational tools, specifically artificial intelligence to advance deliberative democracy, is an instantiation of a broader class of human-computer system designed to augment collective intelligence. Further, we argue for a fundamentally human-centred design approach to orchestrate how stakeholders can contribute meaningfully to shaping the artifacts and processes needed to create trustworthy DD processes. We first contextualise the key concepts of CI and the role of AI within it. We then detail our co-design methodology for identifying key challenges, refining user scenarios, and deriving technical implications. Two exemplar cases illustrate how user requirements from civic organisations were implemented with AI support and piloted in authentic contexts.",
   "authors": [
@@ -11972,6 +12324,16 @@
   ],
   "published": "2026-06-02",
   "title": "The Reliability Gap in Benchmark Auditing: Distribution Shift and Scale as Failure Modes of Contamination Detection"
+ },
+ "2606.04067": {
+  "title": "Need to Know: Contextual-Integrity-Grounded Query Rewriting for Privacy-Conscious LLM Delegation",
+  "authors": [
+   "Xinyue Huang",
+   "Xiaochun Cao",
+   "Wenyuan Yang"
+  ],
+  "published": "2026-06-02",
+  "abstract": "As LLMs become increasingly woven into everyday workflows, user queries sent to cloud hosted LLMs routinely mix task-essential content with task non-essential sensitive disclosures, yet type based PII redaction is context agnostic and may raise two issues: over disclosing untyped sensitive context and over removing answer bearing spans. We recast privacy preserving query rewriting under Contextual Integrity: a span should be forwarded only if it is necessary for the task. We introduce DelegateCI-Bench, the first task based Contextual Integrity benchmark for privacy-conscious delegation, comprising 3,167 samples that combine high quality synthetic data spanning 11 tasks and 20 task types, WildChat based real user queries, and a medical challenge set with dense sensitive information. Building on this benchmark, we propose a CI-guided reinforcement learning framework that converts essential and non-essential sensitive spans into verifiable optimization signals, and train a query rewriter to preserve task critical information while suppressing unnecessary sensitive disclosure. Experiments show that our learned rewriter achieves the best privacy-utility tradeoff, achieving up to +10.1 average utility over on-device baselines."
  },
  "2606.04193": {
   "abstract": "Current AI agent observability is structurally compromised: the entity producing the activity log is the same entity whose activity is being logged. A compromised or buggy agent can omit, alter, or fabricate its own traces, and the operator running the agent has no independent way to detect tampering. We propose a class of protocols that resolves this by inverting the trust boundary: the service that receives an agent's call signs a receipt of what it observed using its own key, encrypts the receipt to the agent's owner, and publishes it to a public transparency log. The owner reconstructs a tamper-evident trail without trusting the agent or its operator. We instantiate the class as Sello, a protocol combining four properties absent in any current system: (P1) receiver-side signing, (P2) HPKE encryption to an owner public key bound to the authorization token via JWS, (P3) publication to a witness-cosigned Merkle log, and (P4) owner-side discovery by token reference. We describe the protocol, analyze its security under an adversary that controls the agent and its operator, present microbenchmarks of the cryptographic operations, and situate Sello among adjacent receipt-protocol work (Signet, AgentROA, Agent Passport System, draft-farley-acta, SCITT). We discuss known limitations including the suppression attack, service collusion, and the adoption-incentive problem.",
@@ -13247,6 +13609,21 @@
   ],
   "published": "2026-09-18",
   "title": "Can Agents Adapt Their Institutions And Sacrifice Themselves During Collapse? Executable Self-Governance in a GovSim Commons"
+ },
+ "2609.23403": {
+  "title": "Alignment and Divergence between Humans and AI in Interpersonal Privacy Decisions",
+  "authors": [
+   "Hanxiang Zeng",
+   "Shuning Zhang",
+   "Xinyuan Zhou",
+   "Tianqi Song",
+   "Yuhan Yuan",
+   "Yuting Yang",
+   "Shuai Ma",
+   "Xin Yi"
+  ],
+  "published": "2026-09-20",
+  "abstract": "AI assistants increasingly mediate interpersonal communication on behalf of their primary user, but they risk violating the privacy expectations of third-party information owners. Resolving these tensions requires understanding how humans anticipate interpersonal privacy boundaries. Therefore, we conducted a dyadic study (N=76) and a matched evaluation of AI models across 18 information types and 3 recipient relationships. We found that data owners' privacy judgments are highly contextual and relationship dependent. While familiar data co-owners show meaningful alignment with owners' expectations, they significantly overestimate the need for permission. Interestingly, greater familiarity within the owner-co-owner dyad was associated with both higher disclosure acceptability and lower co-owner misalignment, whereas our exploratory four-item empathy measure was not. In contrast, AI models significantly underperform human co-owners in anticipating the data acceptability, even when provided with within-dyad examples. These findings underscore a core HCI design challenge to develop privacy-aware AI that respects multi-stakeholder information boundaries."
  },
  "2609.23939": {
   "abstract": "Effective communication between users and AI agents is essential for human-AI collaboration. The XY problem is a well-known communication pitfall where a person asks about their attempted solution rather than their actual problem. We extend prior sycophancy evaluation to the XY problem in agentic settings, evaluating whether agents can resist plausible but misleading suggestions from users and communicate their reasoning. We introduce XYEval, a meta-evaluation framework that can transform an existing benchmark into an XY problem evaluation. We evaluate five models across six diverse benchmark suites. Agents suffer large XY drops under XY mutation across benchmarks, with relative drops reaching up to 46.7%. With $τ^2$-bench, we further show that agent performance drops more when encountering a pedantic user who requires detailed explanations before approving a better solution. Our findings suggest that current agents lack the ability to effectively reason and communicate when facing misleading suggestions. A simple system instruction baseline that encourages awareness of XY problems only offers partial mitigation. Extensive trace analyses provide behavioral insights into how and why these XY drops occur across execution trajectories. Our results show that mitigating the XY problem remains challenging, requiring agents to both recognize user misdirection and clearly communicate the underlying problem.",
@@ -19228,6 +19605,19 @@
   "published": "2026-12-22",
   "abstract": "Influential studies find that small and co-located research teams produce more disruptive inventions. This evidence rests on the Consolidation-Disruption (CD) index, which is calculated from citations. Citations, however, also reflect practices unrelated to the invention, and these practices can bias the index. For example, we find that patents have a lower citation-based CD when their examiner tends to add more citations, even though applications are assigned to examiners nearly at random. To avoid such distortions, we propose semantic CD, which replaces citation links with links based on textual similarity between patents. As economic theory predicts for disruptive inventions, semantic CD is higher for more valuable patents and for patents of new firms, whereas citation-based CD is lower. Under semantic CD, the previously reported advantage of small teams reverses and the advantage of co-location disappears. Moreover, after inventors move to the United States, semantic CD rates their patents as more disruptive than before, whereas citation-based CD rates them as less disruptive. Citation practices help explain all these results. In each comparison, the group that citation-based CD rates as less disruptive has longer reference lists, and crucially, the additional references are often technologically distant from the citing patent. This indicates that the lower citation-based CD of these groups partly reflects how they cite rather than what they invent. Overall, semantic CD provides a more reliable measure of disruption, and our results caution against favoring small or co-located teams on the basis of citation-based evidence."
  },
+ "2612.37647": {
+  "title": "About Them, Without Them: Understanding Third-Party Privacy in LLM-Based Conversational Agents",
+  "authors": [
+   "Dimitri Staufer",
+   "Meira Gilbert",
+   "Mareike Lisker",
+   "Hadi Asghari",
+   "Bettina Berendt",
+   "Kirsten Morehouse"
+  ],
+  "published": "2026-12-22",
+  "abstract": "Interactions with conversational agents (CAs) built on large language models often reference people who did not submit the request and may not know the interaction took place. We call these people conversational third parties (CTPs). To enable the systematic study of how and why CTPs are referenced in messages to CAs, we introduce DRIP, a taxonomy that categorises CTP-related messages along four dimensions: Domain (the social context of the request, e.g., legal or financial), Referent (the kind of CTP discussed, e.g., named other), Identifiability (how readily the CTP can be identified, e.g., directly identifiable), and Purpose (what the CA is asked to do, e.g., edit or transform material). We develop a pipeline that screens messages for CTPs and annotates them along these dimensions. Applied to WildChat-4.8M, the pipeline classified 65% of screened messages (200,829 of 308,962) as involving CTPs and found more than 370,000 directly identifiable CTP referent annotations. DRIP subcategories co-varied: how and why CTPs are discussed often depends on the referent type (e.g., fictional character vs. named other). This co-variation points to cross-sections of DRIP that may pose a greater risk of privacy violations and other harms. To illustrate, we examine real WildChat messages from these cross-sections and show how targeted harm assessments could be conducted. Ultimately, we argue that evaluating and governing CAs requires looking beyond the user to the people who are discussed but absent, and that risk is concentrated in particular kinds of CTP references rather than spread evenly across them. DRIP offers a shared vocabulary for identifying those cases and directing safeguards toward them."
+ },
  "doi:10.1002/advs.202303575": {
   "title": "Motile Living Biobots Self‐Construct from Adult Human Somatic Progenitor Seed Cells",
   "authors": [
@@ -19438,6 +19828,18 @@
   "source": "crossref",
   "title": "The Superintelligent Will: Motivation and Instrumental Rationality in Advanced Artificial Agents"
  },
+ "doi:10.1007/s12064-020-00313-7": {
+  "title": "The information theory of individuality",
+  "authors": [
+   "David Krakauer",
+   "Nils Bertschinger",
+   "Eckehard Olbrich",
+   "Jessica C. Flack",
+   "Nihat Ay"
+  ],
+  "published": "2020",
+  "source": "crossref"
+ },
  "doi:10.1007/s13347-024-00744-w": {
   "title": "Griefbots, Deadbots, Postmortem Avatars: on Responsible Applications of Generative AI in the Digital Afterlife Industry",
   "authors": [
@@ -19565,6 +19967,18 @@
    "Robert J. Aumann"
   ],
   "published": "1974",
+  "source": "crossref"
+ },
+ "doi:10.1016/0378-1119(95)00511-4": {
+  "title": "Single-step assembly of a gene and entire plasmid from large numbers of oligodeoxyribonucleotides",
+  "authors": [
+   "Willem P.C. Stemmer",
+   "Andreas Crameri",
+   "Kim D. Ha",
+   "Thomas M. Brennan",
+   "Herbert L. Heyneker"
+  ],
+  "published": "1995",
   "source": "crossref"
  },
  "doi:10.1016/j.clsr.2022.105681": {
@@ -19945,6 +20359,16 @@
   "source": "crossref",
   "title": "Cyclic motifs in the Sardex monetary network"
  },
+ "doi:10.1038/s41562-018-0510-5": {
+  "title": "Information flow reveals prediction limits in online social activity",
+  "authors": [
+   "James P. Bagrow",
+   "Xipei Liu",
+   "Lewis Mitchell"
+  ],
+  "published": "2019",
+  "source": "crossref"
+ },
  "doi:10.1038/s41586-019-0941-9": {
   "title": "Large teams develop and small teams disrupt science and technology",
   "authors": [
@@ -19990,6 +20414,41 @@
    "Ben Goldacre"
   ],
   "published": "2020",
+  "source": "crossref"
+ },
+ "doi:10.1038/s41586-023-06415-8": {
+  "title": "De novo design of protein structure and function with RFdiffusion",
+  "authors": [
+   "Joseph L. Watson",
+   "David Juergens",
+   "Nathaniel R. Bennett",
+   "Brian L. Trippe",
+   "Jason Yim",
+   "Helen E. Eisenach",
+   "Woody Ahern",
+   "Andrew J. Borst",
+   "Robert J. Ragotte",
+   "Lukas F. Milles",
+   "Basile I. M. Wicky",
+   "Nikita Hanikel",
+   "Samuel J. Pellock",
+   "Alexis Courbet",
+   "William Sheffler",
+   "Jue Wang",
+   "Preetham Venkatesh",
+   "Isaac Sappington",
+   "Susana Vázquez Torres",
+   "Anna Lauko",
+   "Valentin De Bortoli",
+   "Emile Mathieu",
+   "Sergey Ovchinnikov",
+   "Regina Barzilay",
+   "Tommi S. Jaakkola",
+   "Frank DiMaio",
+   "Minkyung Baek",
+   "David Baker"
+  ],
+  "published": "2023",
   "source": "crossref"
  },
  "doi:10.1038/s41586-023-06767-1": {
@@ -20599,6 +21058,14 @@
   "published": "2008",
   "source": "crossref"
  },
+ "doi:10.1098/rsta.2016.0338": {
+  "title": "Coarse-graining as a downward causation mechanism",
+  "authors": [
+   "Jessica C. Flack"
+  ],
+  "published": "2017",
+  "source": "crossref"
+ },
  "doi:10.1098/rstb.2019.0765": {
   "title": "Bistability of somatic pattern memories: stochastic outcomes in bioelectric circuits underlying regeneration",
   "authors": [
@@ -20949,6 +21416,35 @@
   "published": "2015",
   "source": "crossref"
  },
+ "doi:10.1126/science.add2187": {
+  "title": "Robust deep learning–based protein sequence design using ProteinMPNN",
+  "authors": [
+   "J. Dauparas",
+   "I. Anishchenko",
+   "N. Bennett",
+   "H. Bai",
+   "R. J. Ragotte",
+   "L. F. Milles",
+   "B. I. M. Wicky",
+   "A. Courbet",
+   "R. J. de Haas",
+   "N. Bethel",
+   "P. J. Y. Leung",
+   "T. F. Huddy",
+   "S. Pellock",
+   "D. Tischer",
+   "F. Chan",
+   "B. Koepnick",
+   "H. Nguyen",
+   "A. Kang",
+   "B. Sankaran",
+   "A. K. Bera",
+   "N. P. King",
+   "D. Baker"
+  ],
+  "published": "2022",
+  "source": "crossref"
+ },
  "doi:10.1126/science.adi6000": {
   "title": "Prediction-powered inference",
   "authors": [
@@ -20959,6 +21455,42 @@
    "Tijana Zrnic"
   ],
   "published": "2023",
+  "source": "crossref"
+ },
+ "doi:10.1126/science.ado1671": {
+  "title": "Protein design meets biosecurity",
+  "authors": [
+   "David Baker",
+   "George Church"
+  ],
+  "published": "2024",
+  "source": "crossref"
+ },
+ "doi:10.1126/science.ado9336": {
+  "title": "Sequence modeling and design from molecular to genome scale with Evo",
+  "authors": [
+   "Eric Nguyen",
+   "Michael Poli",
+   "Matthew G. Durrant",
+   "Brian Kang",
+   "Dhruva Katrekar",
+   "David B. Li",
+   "Liam J. Bartie",
+   "Armin W. Thomas",
+   "Samuel H. King",
+   "Garyk Brixi",
+   "Jeremy Sullivan",
+   "Madelena Y. Ng",
+   "Ashley Lewis",
+   "Aaron Lou",
+   "Stefano Ermon",
+   "Stephen A. Baccus",
+   "Tina Hernandez-Boussard",
+   "Christopher Ré",
+   "Patrick D. Hsu",
+   "Brian L. Hie"
+  ],
+  "published": "2024",
   "source": "crossref"
  },
  "doi:10.1126/science.adq2852": {
@@ -20997,6 +21529,19 @@
    "Eric Horvitz"
   ],
   "published": "2025",
+  "source": "crossref"
+ },
+ "doi:10.1126/science.aec8352": {
+  "title": "Sycophantic AI decreases prosocial intentions and promotes dependence",
+  "authors": [
+   "Myra Cheng",
+   "Cinoo Lee",
+   "Pranav Khadpe",
+   "Sunny Yu",
+   "Dyllan Han",
+   "Dan Jurafsky"
+  ],
+  "published": "2026",
   "source": "crossref"
  },
  "doi:10.1136/amiajnl-2011-000089": {
@@ -22019,6 +22564,17 @@
   "source": "crossref",
   "title": "Are We Approaching an Economic Singularity? Information Technology and the Future of Economic Growth"
  },
+ "doi:10.1257/mic.20200200": {
+  "title": "Too Much Data: Prices and Inefficiencies in Data Markets",
+  "authors": [
+   "Daron Acemoglu",
+   "Ali Makhdoumi",
+   "Azarakhsh Malekian",
+   "Asu Ozdaglar"
+  ],
+  "published": "2022",
+  "source": "crossref"
+ },
  "doi:10.1257/mic.20210158": {
   "title": "Competition in Pricing Algorithms",
   "authors": [
@@ -22798,6 +23354,18 @@
    "Harry Collins"
   ],
   "published": "2010",
+  "source": "crossref"
+ },
+ "doi:10.7249/rra2849-1": {
+  "title": "Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models",
+  "authors": [],
+  "published": "2024",
+  "source": "crossref"
+ },
+ "doi:10.7249/rra2977-2": {
+  "title": "The Operational Risks of AI in Large-Scale Biological Attacks: Results of a Red-Team Study",
+  "authors": [],
+  "published": "2024",
   "source": "crossref"
  },
  "doi:10.7326/0003-4819-122-6-199503150-00009": {
