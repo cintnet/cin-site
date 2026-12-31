@@ -1,0 +1,90 @@
+---
+title: One slipped move and the cost of exact memory
+description: Builders of autonomous software often assume that tamper-proof records and instant retaliation keep everyone honest. Three decades of noisy cooperation experiments and 2025 language-model benchmarks invert that intuition.
+reader: Everyday readers curious about how autonomous software handles real-world mistakes, alignment researchers, mechanism designers, and builders of open agent networks.
+takeaway: Exact records and instant retaliation look like the cleanest way to deter cheating in multi-agent software, yet thirty years of noisy game experiments and 2025 language-model trials show that hair-trigger enforcement collapses cooperation whenever ordinary real-world errors occur, leaving an unsolved tension between open accountability and exploitable grace periods.
+template: article
+section: blog
+date: 2026-12-30
+category: Governing
+minutes: 8
+image: post-one-slipped-move-and-the-cost-of-exact-memory.jpg
+image_alt: Unframed sepia ink and pastel watercolor vignette floating on warm antique cream paper showing a partially open wooden front door on the left letting a swirling pale slate-blue draft and two amber autumn leaves curl past an ochre hooded raincoat hanging on a wooden peg rail, drifting toward a hinged open round brass wall thermostat on the right with an exposed coiled bimetallic spring and small contact levers as a hand in a muted sage-green knit sleeve pauses beside its rim.
+lede: Almost everyone designing automated contracts or AI agent networks starts from a tidy instinct: record every interaction cleanly, catch every breach on the first try, and penalize bad behavior immediately. Add a small dose of real-world error, and that hair-trigger discipline breaks the very cooperation it was built to protect.
+---
+<p>I used to share a tidy instinct common among software builders. Put every promise on an exact public record, catch any broken term on the first miss, and let automated AI agents pull the plug right away. On a clean blackboard, that rule looks unbeatable. Nobody dares cheat when memory never fades and payback lands in milliseconds.</p>
+
+<p>Real life rarely matches a blackboard. In 2012, economists Drew Fudenberg, David Rand, and Anna Dreber tested 384 people in a repeated Prisoner's Dilemma with a small twist.<sup><a href="#fn2">2</a></sup> Each round had a seven-in-eight chance of going on, and every move carried a one-in-eight chance of flipping by accident into the opposite choice.<sup><a href="#fn2">2</a></sup> Under that simple fog of error, strict single-strike rules stumbled badly. The players who came out ahead were slow to get angry and quick to forgive.<sup><a href="#fn2">2</a></sup></p>
+
+<p>Reading those results next to newer 2025 studies of large language models made me look twice at open, verifiable computing. We want public records of AI agents, shared logistics, and institutional promises to stay completely open so nobody can hide bad faith behind closed books. Once software starts acting on those open logs at machine speed, though, exact memory runs straight into a simpler problem. Sensors misread, and trucks get stuck in rain.</p>
+
+<h2>When noise turns strict fairness into a feud</h2>
+
+<p>Long before modern AI agents arrived, Jianzhong Wu and Robert Axelrod asked what happens when classic cooperative rules meet tiny real-world glitches.<sup><a href="#fn1">1</a></sup> In 1995, they took all 63 computer programs from Axelrod's second Prisoner's Dilemma tournament and added a 1 percent chance that any move would flip in transit.<sup><a href="#fn1">1</a></sup></p>
+
+<p>In a clean world, plain Tit-for-Tat looks graceful. It opens by cooperating, hits back right away when a partner defects, and drops the grudge the moment good behavior returns. Add 1 percent noise, and two Tit-for-Tat programs fall into what Wu and Axelrod called echo effects.<sup><a href="#fn1">1</a></sup> One player suffers a random slip, and the other strikes back on cue. The first reads that payback as a fresh attack, so both sides trade blows until another stray glitch breaks the cycle.<sup><a href="#fn1">1</a></sup></p>
+
+<p>Wu and Axelrod tested better ways to absorb those slips, including Generous Tit-for-Tat, Contrite Tit-for-Tat, and a win-stay, lose-shift rule called Pavlov.<sup><a href="#fn1">1</a></sup> Pavlov broke down easily against mixed opponents.<sup><a href="#fn1">1</a></sup> Generous Tit-for-Tat, which skips payback some of the time after a surprise miss, did well against partners that were not built for noise.<sup><a href="#fn1">1</a></sup></p>
+
+<p>Contrite Tit-for-Tat did even better once partners adapted to noise.<sup><a href="#fn1">1</a></sup> It kept track of when its own move had misfired and took one earned retaliatory hit without striking back. That single beat of humility repaired cooperation fast while still blocking repeat cheaters.<sup><a href="#fn1">1</a></sup></p>
+
+<p>Fudenberg, Rand, and Dreber found that ordinary people reach a similar habit on their own.<sup><a href="#fn2">2</a></sup> In their noisy lab games, people did not all copy one script, and no single rule made up more than 30 percent of choices in any treatment.<sup><a href="#fn2">2</a></sup> Still, when cooperation paid well, lenient rules like Tit-for-2-Tats waited for two misses before hitting back, and forgiving players returned to trust quickly after a short penalty.<sup><a href="#fn2">2</a></sup></p>
+
+<p>Think of a brass wall thermostat wired to an old furnace in a drafty front hallway. Suppose someone tightens the bimetallic strip until it snaps on the second the air dips a tenth of a degree. Every gust from an opening front door slams the burner on and off ten times an hour until the switch burns out. Heating technicians prevent that chatter by leaving a small deadband of a degree or two where brief drafts pass without flipping the relay.</p>
+
+<p>Engineers treat that buffer as plain, everyday <em>normie safety</em>. You build slack into a physical switch because real hallways never hold still. Cut the buffer to zero and the machine shakes itself apart chasing stray air; stretch it too wide and the whole house goes cold before the heat ever turns on.</p>
+
+<p>Three years after their 2012 study, Rand, Fudenberg, and Dreber tried another test.<sup><a href="#fn3">3</a></sup> What if players can see what their partner meant to click alongside the noisy move that landed?<sup><a href="#fn3">3</a></sup> Cooperation bounced right back to the high rates of a noise-free game, and people dropped heavy memory rules in favor of simple choices tied directly to intent.<sup><a href="#fn3">3</a></sup> Even then, stakes mattered: wide gains from teamwork made people tolerant, while thin margins made them harsher after a slip.<sup><a href="#fn3">3</a></sup></p>
+
+<h2>Two opposite habits in 2025 AI agents</h2>
+
+<p>We know how humans muddle through noisy trust. We wait a beat, weigh the stakes, and look for signs of honest intent. How do modern language models behave when we put them in the same repeated games? Two 2025 benchmarks point in opposite directions, and the gap between them should worry anyone wiring AI assistants into shared public infrastructure.</p>
+
+<p>In May 2025, Elif Akata and five coauthors published a study in <em>Nature Human Behaviour</em> testing language models across 10-round repeated games against both scripts and people.<sup><a href="#fn4">4</a></sup> In the iterated Prisoner's Dilemma, GPT-4 proved remarkably unforgiving.<sup><a href="#fn4">4</a></sup> Once an opponent defected even a single time, the model usually shut down cooperation for the rest of the match, acting much like a permanent grim trigger.<sup><a href="#fn4">4</a></sup> Giving the model extra context and a social chain-of-thought prompt softened that streak, yet its bare default sat on a hair trigger.<sup><a href="#fn4">4</a></sup></p>
+
+<p>Around the same time, Nicoló Fontana, Francesco Pierri, and Luca Maria Aiello ran Llama 2, Llama 3, and GPT-3.5 through 100-round Prisoner's Dilemma matches against random opponents.<sup><a href="#fn5">5</a></sup> Two of the three models swung the other way.<sup><a href="#fn5">5</a></sup> Llama 2 and GPT-3.5 cooperated more than typical human players and stayed forgiving without striking back as long as opponent defection stayed under 30 percent.<sup><a href="#fn5">5</a></sup> Llama 3 behaved much more sharply, tracking closer to competitive human play.<sup><a href="#fn5">5</a></sup></p>
+
+<p>Put those two 2025 trials side by side on a real neighborhood network, and we can see the trouble coming. Picture fifty households using personal AI assistants to schedule shared EV chargers or group produce runs over an open public log. Suppose half those assistants run on hair-trigger rules like Akata's baseline. One flaky smart meter or one van stuck behind a fallen branch sets off automatic account lockouts across the street.</p>
+
+<p>Now suppose the other half run overly soft models that shrug off nearly a third of unexplained misses. A sharp commercial vendor does not need to steal openly. It can simply skim a few kilowatt-hours or drop a crate every fourth delivery while smiling politely in the chat thread, knowing the lenient assistants will never push back.</p>
+
+<h2>Why open logs cannot prove good intent</h2>
+
+<p>Engineers who prefer strict, mechanical rules have a real point we should take seriously. Informal human forgiveness often turns into an old-boys' club where insiders get endless passes and outsiders hit a brick wall. Keeping every promise, meter check, and delivery receipt on a fully open public ledger stops anyone from rewriting history or hiding shady deals behind dark books.</p>
+
+<p>Our snag is that Rand, Fudenberg, and Dreber's clean lab fix does not carry straight into physical life.<sup><a href="#fn3">3</a></sup> In their 2015 experiment, the lab computer could show with certainty which button a person clicked before noise flipped the result.<sup><a href="#fn3">3</a></sup> Out on a real street, an open record can prove a dispatch message left a laptop at 4:02 PM, or that a loading dock sensor logged an empty bay at 5:15 PM. No receipt can look inside a company's mind to verify whether a missed drop came from a jammed latch or deliberate corner-cutting.</p>
+
+<p>Suppose a local co-op publishes a fixed grace allowance to absorb honest errors, say excusing two late deliveries in twenty. That rule runs right into <em>Goodhart's law</em>: once a rough safety margin turns into a known target, sharp players optimize straight up to its edge. An aggressive vendor can budget deliberate misses inside the published grace limit and attach fluent, machine-written apologies that sound contrite while pocketing steady extra margin from patient neighbors.</p>
+
+<p>That gaming risk wakes up a second hazard familiar from alignment debates, a <em>multipolar coordination trap</em>. Maybe nine out of ten families on the block want a warm, patient neighborhood network that absorbs an occasional bad sensor reading. Let even a small handful of bots start mining the grace window, and every careful personal assistant has to tighten its cutoff just to protect its own household.</p>
+
+<p>Watch what happens next. One household narrows its grace window, which sparks a few accidental lockouts with honest neighbors down the block. Those neighbors tighten their own assistants in response. Nobody on the block wanted a cold, twitchy network. Yet self-defense pushes every neighbor to shrink their grace window until one bad afternoon locks out the whole street.</p>
+
+<h2>Living with the mercy margin</h2>
+
+<p>Contrite reciprocity still points toward a workable middle lane. In Wu and Axelrod's noisy tournament, contrite rules broke retaliation loops fast without turning into a free buffet for predators.<sup><a href="#fn1">1</a></sup> Moving contrition from a tiny game table into real open software is much harder, though. Your personal assistant needs an honest way to tell when your own charger or wiring caused a miss. Then it can post a clear make-good receipt on the public ledger before a neighbor has to guess what went wrong.</p>
+
+<p>Even with open physical logs and neighbor cross-checks, an awkward boundary stays open. I do not think any single fixed formula can split honest variance from sly edge-riding across every part of life. A neighborhood tool shed can easily forgive a late belt sander because the stakes are tiny. A regional cold-chain courier carrying insulin cannot afford the same slack, much as Rand, Fudenberg, and Dreber saw people tighten their tolerance whenever cooperative margins shrank.<sup><a href="#fn3">3</a></sup></p>
+
+<p>Thirty years of noisy cooperation research leave us with a humbler view of our <em>epistemic commons</em>, the shared pool of open evidence a community trusts to hold together. Exact public records keep powerful actors from denying what they did, and we should never trade away that openness. Yet exact memory wired to hair-trigger software turns ordinary physical messiness into endless quarrels. Teaching personal and community agents to keep every receipt open while learning when to wait out a slip and when to pull the plug remains an open craft problem worth wrestling with.</p>
+
+<aside class="for-researchers">
+  <details>
+    <summary>For researchers: noisy iterated games, contrite reciprocity, observable intentions, and 2025 LLM game-theory benchmarks</summary>
+    <div>
+      <p>This essay draws on five primary studies spanning computational political science, experimental economics, and machine behavior: Wu and Axelrod (1995, evaluating Generous Tit-for-Tat, Contrite Tit-for-Tat, and Pavlov against all 63 entrants from Axelrod's second tournament under 1 percent random execution noise, <code>doi:10.1177/0022002795039001008</code><sup><a href="#fn1">1</a></sup>); Fudenberg, Rand, and Dreber (2012, indefinitely repeated Prisoner's Dilemma with <code>N = 384</code> human subjects, continuation probability <code>7/8</code>, and execution error rate <code>1/8</code>, demonstrating high payoff and prevalence of lenient and forgiving strategies such as TF2T and 2TF2T with no single rule exceeding 30 percent of choices, <code>doi:10.1257/aer.102.2.720</code><sup><a href="#fn2">2</a></sup>); Rand, Fudenberg, and Dreber (2015, showing that observable intended actions restore cooperation to noise-free levels using lower-memory strategies while tolerance scales with cooperative return margins, <code>doi:10.1016/j.jebo.2015.05.013</code><sup><a href="#fn3">3</a></sup>); Akata, Schulz, Coda-Forno, Oh, Bethge, and Schulz (2025, 10-round repeated 2x2 games showing GPT-4's unforgiving grim-trigger-style retaliation in the Prisoner's Dilemma and mitigation via social chain-of-thought prompting, <code>doi:10.1038/s41562-025-02172-y</code> / <code>arXiv:2305.16867</code><sup><a href="#fn4">4</a></sup>); and Fontana, Pierri, and Aiello (2025, 100-round iterated Prisoner's Dilemma benchmarks showing Llama 2 and GPT-3.5 stay forgiving and non-retaliatory below 30 percent opponent defection while Llama 3 tracks closer to human competitive play, <code>doi:10.1609/icwsm.v19i1.35829</code> / <code>arXiv:2406.13605</code><sup><a href="#fn5">5</a></sup>).</p>
+      <p>Open research questions at the intersection of transparent provenance ledgers and automated multi-agent reciprocity include: (1) designing domain-calibrated contrite reciprocity protocols where agents post auditable make-good proofs without letting strategic actors Goodhart fixed noise-tolerance bands; (2) separating independent physical-world delivery variance (measured via multi-sensor corroboration across the analog hole) from forged intent logs; and (3) preventing multipolar race-to-the-bottom tightening when mixed populations of unforgiving and overly lenient LLM agents share the same open settlement layer.</p>
+    </div>
+  </details>
+</aside>
+
+<section class="footnotes" aria-label="Sources and notes">
+  <h2>Sources and notes</h2>
+  <ol>
+    <li id="fn1">Jianzhong Wu and Robert Axelrod, "How to Cope with Noise in the Iterated Prisoner's Dilemma," <em>Journal of Conflict Resolution</em> 39, no. 1 (1995): 183-189, <a href="https://doi.org/10.1177/0022002795039001008">doi:10.1177/0022002795039001008</a>.</li>
+    <li id="fn2">Drew Fudenberg, David G. Rand, and Anna Dreber, "Slow to Anger and Fast to Forgive: Cooperation in an Uncertain World," <em>American Economic Review</em> 102, no. 2 (2012): 720-749, <a href="https://doi.org/10.1257/aer.102.2.720">doi:10.1257/aer.102.2.720</a>.</li>
+    <li id="fn3">David G. Rand, Drew Fudenberg, and Anna Dreber, "It's the thought that counts: The role of intentions in noisy repeated games," <em>Journal of Economic Behavior &amp; Organization</em> 116 (2015): 481-499, <a href="https://doi.org/10.1016/j.jebo.2015.05.013">doi:10.1016/j.jebo.2015.05.013</a>.</li>
+    <li id="fn4">Elif Akata, Lion Schulz, Julian Coda-Forno, Seong Joon Oh, Matthias Bethge, and Eric Schulz, "Playing repeated games with large language models," <em>Nature Human Behaviour</em> 9 (2025): 1380-1390, <a href="https://doi.org/10.1038/s41562-025-02172-y">doi:10.1038/s41562-025-02172-y</a> (<a href="https://arxiv.org/abs/2305.16867">arXiv:2305.16867</a>).</li>
+    <li id="fn5">Nicoló Fontana, Francesco Pierri, and Luca Maria Aiello, "Nicer Than Humans: How do Large Language Models Behave in the Prisoner's Dilemma?" <em>Proceedings of the International AAAI Conference on Web and Social Media</em> 19, no. 1 (2025): 522-535, <a href="https://doi.org/10.1609/icwsm.v19i1.35829">doi:10.1609/icwsm.v19i1.35829</a> (<a href="https://arxiv.org/abs/2406.13605">arXiv:2406.13605</a>).</li>
+  </ol>
+</section>
