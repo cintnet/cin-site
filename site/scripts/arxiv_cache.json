@@ -10171,6 +10171,25 @@
   "published": "2025-09-02",
   "abstract": "The development of autonomous agents for graphical user interfaces (GUIs) presents major challenges in artificial intelligence. While recent advances in native agent models have shown promise by unifying perception, reasoning, action, and memory through end-to-end learning, open problems remain in data scalability, multi-turn reinforcement learning (RL), the limitations of GUI-only operation, and environment stability. In this technical report, we present UI-TARS-2, a native GUI-centered agent model that addresses these challenges through a systematic training methodology: a data flywheel for scalable data generation, a stabilized multi-turn RL framework, a hybrid GUI environment that integrates file systems and terminals, and a unified sandbox platform for large-scale rollouts. Empirical evaluation demonstrates that UI-TARS-2 achieves significant improvements over its predecessor UI-TARS-1.5. On GUI benchmarks, it reaches 88.2 on Online-Mind2Web, 47.5 on OSWorld, 50.6 on WindowsAgentArena, and 73.3 on AndroidWorld, outperforming strong baselines such as Claude and OpenAI agents. In game environments, it attains a mean normalized score of 59.8 across a 15-game suite-roughly 60% of human-level performance-and remains competitive with frontier proprietary models (e.g., OpenAI o3) on LMGame-Bench. Additionally, the model can generalize to long-horizon information-seeking tasks and software engineering benchmarks, highlighting its robustness across diverse agent tasks. Detailed analyses of training dynamics further provide insights into achieving stability and efficiency in large-scale agent RL. These results underscore UI-TARS-2's potential to advance the state of GUI agents and exhibit strong generalization to real-world interactive scenarios."
  },
+ "2509.05879": {
+  "title": "Stack Overflow Is Not Dead Yet: Crowd Answers Still Matter",
+  "authors": [
+   "Denis Helic",
+   "Tiago Santos"
+  ],
+  "published": "2025-09-07",
+  "abstract": "Millions of users visit Stack Overflow regularly to ask community for answers to their programming questions. However, like many other platforms, Stack Overflow consistently struggles with low user retention and declining levels of user contributions to the platform. With the introduction of ChatGPT in November 2022, these ongoing difficulties on Stack Overflow were further magnified, as many users moved toward ChatGPT for programming help. In this paper, we build upon recent research on this phenomenon by analyzing the transformation of user-generated content on Stack Overflow during the post-ChatGPT period. Specifically, we analyze two years of Stack Overflow data and fit multiple causal regression models to estimate the effect of ChatGPT on the length and difficulty of user questions and code examples. We confirm an acceleration of decline in user contributions but find that ChatGPT had a significant positive effect on question and answer length, code length, and question difficulty on Stack Overflow across programming languages. Our results suggest that ChatGPT has effectively raised the bar for questions on Stack Overflow, as users increasingly turn to crowdsourced platforms for help with more complex and challenging problems. With our work we contribute to the ongoing discussion on the impact of tools such as ChatGPT on help-seeking in programming and, more broadly, on collaborative knowledge creation. Our results provide actionable insights for platform operators to support information management and user retention in the aftermath of ChatGPT's launch."
+ },
+ "2509.07819": {
+  "title": "LLMs in Wikipedia: Investigating How LLMs Impact Participation in Knowledge Communities",
+  "authors": [
+   "Moyan Zhou",
+   "Soobin Cho",
+   "Loren Terveen"
+  ],
+  "published": "2025-09-09",
+  "abstract": "Large language models (LLMs) are reshaping knowledge production as community members increasingly incorporate them into their contribution workflows. However, participating in knowledge communities involves more than just contributing content - it is also a deeply social process. While communities must carefully consider appropriate and responsible LLM integration, the absence of concrete norms has left individual editors to experiment and navigate LLM use on their own. Understanding how LLMs influence community participation is therefore critical in shaping future norms and supporting effective adoption. To address this gap, we investigated Wikipedia, one of the largest knowledge production communities, to understand 1) how LLMs influence the ways editors contribute content, 2) what strategies editors leverage to align LLM outputs with community norms, and 3) how other editors in the community respond to LLM-assisted contributions. Through interviews with 16 Wikipedia editors who had used LLMs for their edits, we found that 1) LLMs affected the content contributions for experienced and new editors differently; 2) aligning LLM outputs with community norms required tacit knowledge that often challenged newcomers; and 3) as a result, other editors responded to LLM-assisted edits differently depending on the editors' expertise level. Based on these findings, we challenge existing models of newcomer involvement and propose design implications for LLMs that support community engagement through scaffolding, teaching, and context awareness."
+ },
  "2509.10540": {
   "title": "EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System",
   "authors": [
@@ -20883,6 +20902,15 @@
   "published": "1990",
   "source": "crossref"
  },
+ "doi:10.1016/s0048-7333(02)00095-1": {
+  "title": "How open source software works: “free” user-to-user assistance",
+  "authors": [
+   "Karim R Lakhani",
+   "Eric von Hippel"
+  ],
+  "published": "2003",
+  "source": "crossref"
+ },
  "doi:10.1016/s0065-2881(08)60074-7": {
   "authors": [
    "G.O. Mackie",
@@ -21536,6 +21564,16 @@
    "Malte F. Jung"
   ],
   "published": "2023",
+  "source": "crossref"
+ },
+ "doi:10.1038/s41598-024-61221-0": {
+  "title": "The consequences of generative AI for online knowledge communities",
+  "authors": [
+   "Gordon Burtch",
+   "Dokyun Lee",
+   "Zhichen Chen"
+  ],
+  "published": "2024",
   "source": "crossref"
  },
  "doi:10.1038/s41598-024-78517-w": {
@@ -23649,6 +23687,16 @@
    "Derek D. Rucker"
   ],
   "published": "2019",
+  "source": "crossref"
+ },
+ "doi:10.1177/0170840607076007": {
+  "title": "Applying Common Identity and Bond Theory to Design of Online Communities",
+  "authors": [
+   "Yuqing Ren",
+   "Robert Kraut",
+   "Sara Kiesler"
+  ],
+  "published": "2007",
   "source": "crossref"
  },
  "doi:10.1177/0963721417737877": {
