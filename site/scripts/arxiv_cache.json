@@ -182,6 +182,15 @@
   "published": "2018-09-17",
   "abstract": "We propose a design for philanthropic or publicly-funded seeding to allow (near) optimal provision of a decentralized, self-organizing ecosystem of public goods. The concept extends ideas from Quadratic Voting to a funding mechanism for endogenous community formation. Individuals make public goods contributions to projects of value to them. The amount received by the project is (proportional to) the square of the sum of the square roots of contributions received. Under the \"standard model\" this yields first best public goods provision. Variations can limit the cost, help protect against collusion and aid coordination. We discuss applications to campaign finance, open source software ecosystems, news media finance and urban public projects. More broadly, we offer a resolution to the classic liberal-communitarian debate in political philosophy by providing neutral and non-authoritarian rules that nonetheless support collective organization."
  },
+ "1810.13028": {
+  "title": "Designing Informative Rating Systems: Evidence from an Online Labor Market",
+  "authors": [
+   "Nikhil Garg",
+   "Ramesh Johari"
+  ],
+  "published": "2018-10-30",
+  "abstract": "Platforms critically rely on rating systems to learn the quality of market participants. In practice, however, these ratings are often highly inflated, and therefore not very informative. In this paper, we first investigate whether the platform can obtain less inflated, more informative ratings by altering the meaning and relative importance of the levels in the rating system. Second, we seek a principled approach for the platform to make these choices in the design of the rating system. First, we analyze the results of a randomized controlled trial on an online labor market in which an additional question was added to the feedback form. Between treatment conditions, we vary the question phrasing and answer choices; in particular, the treatment conditions include several positive-skewed verbal rating scales with descriptive phrases or adjectives providing specific interpretation for each rating level. The online labor market test reveals that current inflationary norms can in fact be countered by re-anchoring the meaning of the levels of the rating system. In particular, the positive-skewed verbal rating scales yield rating distributions that significantly reduce rating inflation and are much more informative about seller quality. Second, we develop a model-based framework to compare and select among rating system designs, and apply this framework to the data obtained from the online labor market test. Our simulations demonstrate that our model-based framework for scale design and optimization can identify the most informative rating system and substantially improve the quality of information obtained over baseline designs. Overall, our study illustrates that rating systems that are informative in practice can be designed, and demonstrates how to design them in a principled manner."
+ },
  "1901.09749": {
   "title": "Fairwashing: the risk of rationalization",
   "authors": [
@@ -23536,6 +23545,14 @@
   "published": "2003",
   "source": "crossref"
  },
+ "doi:10.1146/annurev-economics-080315-015325": {
+  "title": "Reputation and Feedback Systems in Online Platform Markets",
+  "authors": [
+   "Steven Tadelis"
+  ],
+  "published": "2016",
+  "source": "crossref"
+ },
  "doi:10.1146/annurev.psych.53.100901.135114": {
   "authors": [
    "Endel Tulving"
@@ -24184,6 +24201,36 @@
   "source": "crossref",
   "title": "More Harm Than Good? How Messages That Interrupt Can Make Us Vulnerable"
  },
+ "doi:10.1287/mksc.2021.1311": {
+  "title": "Reciprocity and Unveiling in Two-Sided Reputation Systems: Evidence from an Experiment on Airbnb",
+  "authors": [
+   "Andrey Fradkin",
+   "Elena Grewal",
+   "David Holtz"
+  ],
+  "published": "2021",
+  "source": "crossref"
+ },
+ "doi:10.1287/mksc.2022.1350": {
+  "title": "Reputation Inflation",
+  "authors": [
+   "Apostolos Filippas",
+   "John J. Horton",
+   "Joseph M. Golden"
+  ],
+  "published": "2022",
+  "source": "crossref"
+ },
+ "doi:10.1287/mnsc.1120.1609": {
+  "title": "Engineering Trust: Reciprocity in the Production of Reputation Information",
+  "authors": [
+   "Gary Bolton",
+   "Ben Greiner",
+   "Axel Ockenfels"
+  ],
+  "published": "2013",
+  "source": "crossref"
+ },
  "doi:10.1287/mnsc.2018.3116": {
   "title": "Buyer Uncertainty About Seller Capacity: Causes, Consequences, and a Partial Solution",
   "authors": [
@@ -24218,6 +24265,15 @@
    "Nelson A. Uhan"
   ],
   "published": "2012",
+  "source": "crossref"
+ },
+ "doi:10.1287/msom.2020.0921": {
+  "title": "Designing Informative Rating Systems: Evidence from an Online Labor Market",
+  "authors": [
+   "Nikhil Garg",
+   "Ramesh Johari"
+  ],
+  "published": "2021",
   "source": "crossref"
  },
  "doi:10.1287/opre.2016.1544": {
