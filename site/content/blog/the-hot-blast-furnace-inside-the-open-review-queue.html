@@ -1,0 +1,103 @@
+---
+title: The hot-blast furnace inside the open review queue
+description: An 1828 Scottish iron-smelting breakthrough, a U.S. highway study, and three 2026 papers on AI-generated software patches and competitive contests show why cutting the cost of drafting can congest open review queues instead of freeing human time.
+reader: Everyday readers curious about why faster software tools sometimes create more work, open-source maintainers, alignment researchers, economists, and builders of open civic networks.
+takeaway: Making submissions cheaper to draft with personal AI assistants does not automatically save human review time. Across open-source code repositories and fixed-criteria contests, falling drafting costs can flood finite human attention and push open communities toward defensive walls instead of lasting openness.
+template: article
+section: blog
+date: 2027-01-01
+category: Governing
+minutes: 8
+image: post-the-hot-blast-furnace-inside-the-open-review-queue.jpg
+image_alt: Unframed sepia ink and pastel watercolor vignette floating on warm antique cream paper showing a thoughtful municipal clerk in a muted sage-green cardigan seated at a wooden desk, adjusting her round spectacles while examining an open blank folder with a simple ink sketch of a dripping water pipe; across the right side of the desk, towering neatly tied stacks of pale slate-blue and cream folders overflow a small wooden inbox tray, while behind them a faint nineteenth-century brick blast furnace with a curved preheating pipe releases a soft wisp of warm ochre-grey smoke that dissolves into the open cream margin.
+lede: Most people expect faster AI drafting tools to lighten the load on open communities, letting volunteers spend less time formatting complaints or patches and more time solving real problems. Nineteenth-century ironworks, American highways, and three 2026 empirical and economic studies point to a trickier outcome whenever cheap production runs into a fixed human bottleneck.
+---
+<p>In 1828, Glasgow gasworks manager James Beaumont Neilson patented an idea that sounded backwards to veteran ironmasters. Instead of blowing cold air into a blast furnace, he preheated the air first. Soon Scottish smelters using Neilson's hot blast needed roughly two tons of coal per ton of pig iron, down from seven tons under cold air.<sup><a href="#fn1">1</a></sup></p>
+
+<p>Common sense suggested Scotland's coalfields were due a reprieve. In 1865, economist William Stanley Jevons tallied the ledger and found the reverse. Cheaper smelting lifted Scottish pig-iron output from 37,500 tons in 1830 to 1,160,000 tons in 1863.<sup><a href="#fn1">1</a></sup></p>
+
+<p>Multiply the lower fuel rate by that surge in output, and the savings vanish. Total coal burned in Scottish ironworks climbed from 262,500 tons to 2,320,000 tons, nearly a tenfold jump.<sup><a href="#fn1">1</a></sup></p>
+
+<p>Almost two centuries later, that exact arithmetic is reappearing inside open-source code repositories, fixed-criteria contests, and civic review queues as personal AI assistants cut drafting costs nearly to zero. When software makes formal submissions effortless, finite human review attention doesn't automatically get a break. Instead, overflowing inboxes often push open communities toward defensive walls that threaten their own openness.</p>
+
+<h2>Two million pull requests and the sustainability trap</h2>
+
+<p>For decades, open-source software projects welcomed drive-by contributors because writing a credible patch carried a natural entry filter. Anyone who cared enough to clone a repository, trace a bug, and format a pull request had already invested real afternoon hours. Generative AI tools stripped away that drafting friction in a single product cycle, and volunteer maintainers quickly felt the backpressure.</p>
+
+<p>In July 2026, researchers Sadia Afroz, Courtney Miller, Tyler Menezes, Edward Gilmour, Anita Sarma, and Zixuan Feng published a mixed-methods study of that surge across 294 open-source repositories containing more than two million pull requests and issues.<sup><a href="#fn4">4</a></sup> They named the pattern AI-DDoS: a denial-of-service effect in which plausible-looking, low-quality AI submissions exhaust a community's finite human review capacity.<sup><a href="#fn4">4</a></sup></p>
+
+<p>Comparing 2025 activity against a statistical forecast of where those repositories had been heading, the team found that overall pull-request volume climbed while merge rates fell.<sup><a href="#fn4">4</a></sup> The sharpest hit landed on newcomers. One-time contributors saw an 18.18 percent drop in their pull-request merge rates relative to what the counterfactual trend predicted.<sup><a href="#fn4">4</a></sup></p>
+
+<p>A companion project-level study in November 2026 by Hugo Raskin, Xavier Devroey, and Benoît Vanderose tracked pull requests that maintainers explicitly flagged as AI slop.<sup><a href="#fn5">5</a></sup> Those flagged submissions climbed from mid-2025 and peaked in May 2026. Most were additive patches that introduced new code or files, were rarely merged, and were typically closed within three days.<sup><a href="#fn5">5</a></sup></p>
+
+<p>Honest disclosure eroded along the same seam. Authors of those flagged pull requests admitted upfront that they had used AI in just 14 percent of cases, with another 1 percent confirming it only after a maintainer asked directly.<sup><a href="#fn5">5</a></sup> Under mounting review fatigue, maintainers closed most flagged submissions without writing an explanation. When they did explain, reasons ran from concrete build failures to gut-level dismissals such as "looks AI to me."<sup><a href="#fn5">5</a></sup></p>
+
+<p>To picture how a helpful drafting tool can jam an open civic channel without anyone acting out of malice, imagine a small town's public works clerk who used to receive four pothole and zoning petitions a week. Writing a clear three-page filing used to take a resident an entire Sunday evening, so only persistent neighborhood problems ever reached the desk. Now hand every household a polite, free drafting machine that turns any passing sidewalk annoyance into a polished, properly formatted petition in ten seconds.</p>
+
+<p>The machine didn't make the clerk read ten times faster. It made filing a complaint a hundred times cheaper. By the middle of the week, genuine water-main leaks sit buried under eighty spotless folders that each demand twenty minutes of careful human judgment before anyone can tell whether the pipe is really cracked.</p>
+
+<p>That mismatch explains what Afroz and her co-authors call the sustainability trap.<sup><a href="#fn4">4</a></sup> Through interviews and a survey of 229 open-source practitioners, they mapped eleven coping habits ranging from quick defensive closures to deeper shifts in how projects vet and welcome contributors.<sup><a href="#fn4">4</a></sup> Exhausted volunteers naturally reach first for quick defensive walls, such as locking issue trackers or turning away unfamiliar patches on sight. Those walls rescue next week's review bandwidth while steadily shrinking the openness that made the commons worth building.</p>
+
+<h2>When efficiency backfires, and when it stays calm</h2>
+
+<p>Before stretching an 1865 coal treatise into a blanket rule for every software tool, we ought to grant economists who push back on Jevons their strongest point. Efficiency gains do not always backfire. In a 2009 review in <em>Energy Policy</em>, Steve Sorrell examined historical cases, theoretical models, and empirical evidence on what energy economists call the rebound effect.<sup><a href="#fn2">2</a></sup></p>
+
+<p>Sorrell noted that proving economy-wide backfire, where total resource use climbs above the starting baseline after an efficiency gain, remains hard to isolate cleanly across every narrow device.<sup><a href="#fn2">2</a></sup> Better attic insulation or a quieter refrigerator rarely pushes a family to leave windows open in January.</p>
+
+<p>Even so, Sorrell concluded that economy-wide rebound effects are likely much larger than standard engineering estimates assume. That holds especially true when an efficiency jump lowers the cost of a general-purpose input feeding many downstream activities.<sup><a href="#fn2">2</a></sup></p>
+
+<p>You can see that same rebound in concrete and asphalt, far outside energy markets. In a 2011 study in the <em>American Economic Review</em>, Gilles Duranton and Matthew A. Turner measured how adding interstate highway lane kilometers across U.S. cities affected total vehicle-kilometers traveled.<sup><a href="#fn3">3</a></sup> Driving rose proportionately to added interstate lane capacity, fed by extra trips from existing residents, additional commercial trucking, and migration into the corridor.<sup><a href="#fn3">3</a></sup></p>
+
+<p>Widening roads didn't divert much traffic off other street types, and expanding public transit showed no measurable reduction in total vehicle-kilometers traveled either.<sup><a href="#fn3">3</a></sup> When an asset is shared and unpriced at the point of use, widening the pipe invites enough new activity to refill the bottleneck.</p>
+
+<p>What decides whether cheaper AI triggers that kind of escalating congestion or genuinely spares human effort? In December 2026, economists David Gill and Thomas W. L. Norman offered a crisp formal answer by modeling competitive contests for jobs, grants, procurement contracts, and innovation prizes.<sup><a href="#fn6">6</a></sup> In their setup, each contestant pays to generate AI drafts, keeps the strongest one, and adds human input that software can't supply, such as local domain expertise or proprietary data.<sup><a href="#fn6">6</a></sup></p>
+
+<p>Think of generating extra AI drafts like buying more lottery tickets for a fixed prize. If each ticket drops to half price, contestants simply buy twice as many until the odds balance their budget, leaving total spending on AI compute unchanged.<sup><a href="#fn6">6</a></sup></p>
+
+<p>The twist arrives when judges score submissions against fixed criteria that create a quality ceiling, much like a municipal grant rubric awarding points for compliance boxes and tidy budget prose.<sup><a href="#fn6">6</a></sup> Once compute gets cheaper, every contestant runs more drafts until everyone's top draft crowds tightly against that same ceiling.</p>
+
+<p>With the software layer tied near the top, scarce human expertise becomes the deciding margin. Contestants respond by pouring more expensive human hours into edging out rivals, so cheaper compute pushes total spending on human work upward.<sup><a href="#fn6">6</a></sup> Gill and Norman call this the paradox of cheap compute, and show it can reduce overall welfare while widening initial gaps between better-resourced and worse-resourced entrants.<sup><a href="#fn6">6</a></sup></p>
+
+<p>Equally important, their model shows where the paradox flips sign. When quality has a long tail, as in open-ended scientific discovery where one unexpected materials breakthrough beats a thousand neat essays, cheaper compute and human effort turn into substitutes instead of complements, and the escalating arms race reverses.<sup><a href="#fn6">6</a></sup> The shape of the scoring rule decides whether cheaper AI calms the room or turns up the furnace.</p>
+
+<h2>Open visibility, personal assistants, and finite human attention</h2>
+
+<p>Put Neilson's hot blast, Duranton and Turner's highways, and the three 2026 AI papers side by side, and two vocabularies snap together. In everyday <em>normie safety</em>, the unglamorous checks that keep public life honest look like open municipal ledgers, public comment dockets, and volunteer code reviews. Any resident should be able to file a bug or challenge a decision without hiring a lobbyist. Nobody who cares about civic accountability wants to retreat into closed corporate vaults or paywalled complaint lines, because secrecy shields monopolies and hides institutional failures.</p>
+
+<p>At the same time, writers in alignment and rationalist circles such as LessWrong recognize two stubborn dynamics inside these open queues. The first is <em>Goodhart's law</em>. Once a review process leans on fixed checklist criteria to handle rising volume, cheap AI drafts crowd onto the measurable rubric ceiling while drifting away from the real judgment the rubric stood in for.</p>
+
+<p>The second is a <em>multipolar coordination trap</em>. No single contributor intends to wreck the shared <em>epistemic commons</em>. Yet every person's rational choice to let their personal assistant polish and submit extra claims leaves the collective review desk submerged.</p>
+
+<p>I find it hard to look away from the bind this leaves open communities in. Open networks depend on complete public visibility over institutions, shared infrastructure, and public sensor fleets, paired with loyal personal AI assistants that help ordinary residents inspect records and speak up without needing legal training. Yet human adjudication and careful volunteer review remain strictly finite biological resources that do not scale at machine speed.</p>
+
+<p>Trying to clear the overflow with quick shortcuts exposes how narrow the path really is. If communities tighten access through invite-only vouching lists or cash fees, they break open participation and hand the floor back to incumbents with spare money and insider networks. Look back at Afroz and colleagues' 18.18 percent merge-rate drop for one-time contributors: defensive suspicion already penalizes sincere outsiders long before it stops determined automated floods.<sup><a href="#fn4">4</a></sup></p>
+
+<p>Handing the incoming review queue over to automated AI triage filters carries its own hazard. An automated screener almost inevitably grades submissions against fixed criteria, pulling the community straight back into Gill and Norman's ceiling regime.<sup><a href="#fn6">6</a></sup> Once residents' personal assistants learn what the triage filter rewards, drafting agents and screening agents lock into a polite arms race of rubric matching while real neighborhood anomalies slip through the cracks.</p>
+
+<p>Can an open community stay fully visible and welcoming to newcomers while protecting its human reviewers from a Jevons rebound? We don't yet have a clean protocol answer. Separating routine, machine-verifiable checks from long-tail human judgment might ease the ceiling pressure. Honest provenance receipts showing which parts of a submission were human-verified versus agent-drafted could also help reviewers budget attention without barring outsiders.</p>
+
+<p>Even then, as Raskin's 14 percent upfront disclosure rate reminds us, voluntary honesty folds fast once contributors suspect that admitting AI help triggers automatic dismissal.<sup><a href="#fn5">5</a></sup></p>
+
+<p>Jevons never argued that Britain should smash its hot-blast furnaces and return to cold air. None of this evidence argues for stripping ordinary people of personal AI assistants or hiding public records behind closed doors. What the 1865 coal ledger and the 2026 pull-request queues share is a quieter warning: lowering the cost of producing a claim never expands the hours in a reviewer's day. Learning how to keep civic and technical commons open when drafting approaches zero cost remains one of the hardest unsolved problems in shared governance.</p>
+
+<aside class="for-researchers">
+  <details>
+    <summary>For researchers: Jevons rebound, induced highway demand, AI-DDoS in open source, and the paradox of cheap compute</summary>
+    <div>
+      <p>This essay synthesizes six primary sources across ecological economics, urban economics, empirical software engineering, and economic contest theory: Blake Alcott (2005, <code>doi:10.1016/j.ecolecon.2005.03.020</code><sup><a href="#fn1">1</a></sup>), reviewing William Stanley Jevons's 1865 <em>The Coal Question</em> (Chapter VII, showing Neilson's 1828 hot-blast iron furnace cutting Scottish coal per ton of pig iron from 7 tons to 2 tons while pig-iron output rose from 37,500 tons in 1830 to 1,160,000 tons in 1863 and total coal burned rose from 262,500 to 2,320,000 tons); Steve Sorrell (2009, <code>doi:10.1016/j.enpol.2008.12.003</code><sup><a href="#fn2">2</a></sup>), evaluating empirical evidence on energy-efficiency rebound and backfire; Gilles Duranton and Matthew A. Turner (2011, <code>doi:10.1257/aer.101.6.2616</code><sup><a href="#fn3">3</a></sup>), demonstrating that U.S. interstate vehicle-kilometers traveled rise proportionately with roadway lane kilometers through extra resident driving, commercial traffic, and migration; Sadia Afroz et al. (2026, <code>arXiv:2607.04003</code><sup><a href="#fn4">4</a></sup>), analyzing over 2 million pull requests and issues across 294 repositories via Bayesian Structural Time Series (documenting an 18.18% counterfactual merge-rate drop for one-time contributors, surveying 229 practitioners, and mapping 11 remediation strategies across preservative, adaptive, and transformative orientations and a defensive "sustainability trap"); Hugo Raskin, Xavier Devroey, and Benoît Vanderose (2026, <code>arXiv:2611.15159</code><sup><a href="#fn5">5</a></sup>), studying maintainer-identified AI slop pull requests (rising from mid-2025 to a May 2026 peak, mostly additive, rarely merged, typically closed within 3 days, with 14% upfront AI disclosure and 1% post-request disclosure); and David Gill and Thomas W. L. Norman (2026, <code>arXiv:2612.31648</code><sup><a href="#fn6">6</a></sup>), modeling contests with best-of-draft AI sampling plus human expertise (showing cheaper compute raises total human effort and widens disparities under fixed-criterion ceilings, while reversing into substitution under long-tail discovery).</p>
+      <p>Open research questions at the periphery of open public ledgers and 1:1 personal AI agents include: (1) how open-governance intake queues can distinguish genuine newcomer contributions from high-volume agent-generated submissions without triggering Afroz et al.'s defensive contraction or penalizing honest AI disclosure; (2) whether shifting civic evaluation away from fixed checklist ceilings toward verifiable reproducibility or long-tail novelty tests mitigates Gill and Norman's effort-escalation regime; and (3) how non-monetary attention-budgeting or reciprocal verification norms behave when every household runs a personal drafting assistant.</p>
+    </div>
+  </details>
+</aside>
+
+<section class="footnotes" aria-label="Sources and notes">
+  <h2>Sources and notes</h2>
+  <ol>
+    <li id="fn1">Blake Alcott, "Jevons' paradox," <em>Ecological Economics</em> 54, no. 1 (2005): 9-21, <a href="https://doi.org/10.1016/j.ecolecon.2005.03.020">doi:10.1016/j.ecolecon.2005.03.020</a>; Scottish hot-blast pig-iron and coal figures from William Stanley Jevons, <em>The Coal Question</em>, ch. VII (London: Macmillan, 1865).</li>
+    <li id="fn2">Steve Sorrell, "Jevons' Paradox revisited: The evidence for backfire from improved energy efficiency," <em>Energy Policy</em> 37, no. 4 (2009): 1456-1469, <a href="https://doi.org/10.1016/j.enpol.2008.12.003">doi:10.1016/j.enpol.2008.12.003</a>.</li>
+    <li id="fn3">Gilles Duranton and Matthew A. Turner, "The Fundamental Law of Road Congestion: Evidence from US Cities," <em>American Economic Review</em> 101, no. 6 (2011): 2616-2652, <a href="https://doi.org/10.1257/aer.101.6.2616">doi:10.1257/aer.101.6.2616</a>.</li>
+    <li id="fn4">Sadia Afroz, Courtney Miller, Tyler Menezes, Edward Gilmour, Anita Sarma, and Zixuan Feng, ""AI Slop is DDoSing Open Source": Understanding the Impact of AI-Generated Contributions on Open Source Sustainability," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2607.04003">arXiv:2607.04003</a> (2026).</li>
+    <li id="fn5">Hugo Raskin, Xavier Devroey, and Benoît Vanderose, "An Empirical Study of Maintainer-Identified AI Slop Pull Requests in Free and Open Source Software Projects," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2611.15159">arXiv:2611.15159</a> (2026).</li>
+    <li id="fn6">David Gill and Thomas W. L. Norman, "The Paradox of Cheap Compute: How AI and Human Effort Interact in Contests," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2612.31648">arXiv:2612.31648</a> (2026).</li>
+  </ol>
+</section>

@@ -13217,6 +13217,19 @@
   "published": "2026-07-02",
   "abstract": "Liquid democracy lets voters either vote directly or delegate their voting power to another trusted participant. It is often deployed in political parties, municipal participation platforms, and the governance of decentralized autonomous organizations. Existing approaches make delegations publicly visible as they form, which results in herding driven by popularity, makes coercion verifiable, and leaves the election fragile when popular delegates abstain. We propose a novel liquid democracy mechanism that removes these vulnerabilities, while keeping the tally fully auditable. Delegation choices are sealed with decentralized timed-release encryption, while they are formed and before revealed in full for tallying. Each voter determines ranked backup delegates together with a personal fallback ballot so that delegation failures do not result in abstaining. Experiments grounded in real-world voting data show that the mechanism keeps voting power dispersed, whereas transparent formation concentrates it into few hands. Strikingly, vote loss under targeted delegate failures falls from 26% to 3%."
  },
+ "2607.04003": {
+  "title": "\"AI Slop is DDoSing Open Source\": Understanding the Impact of AI-Generated Contributions on Open Source Sustainability",
+  "authors": [
+   "Sadia Afroz",
+   "Courtney Miller",
+   "Tyler Menezes",
+   "Edward Gilmour",
+   "Anita Sarma",
+   "Zixuan Feng"
+  ],
+  "published": "2026-07-04",
+  "abstract": "Open source software (OSS) communities are facing increasing pressure from Generative AI (GenAI) tools. We call it AI-DDoS: a denial-of-service effect in which plausible but low-quality AI-generated contributions overwhelm OSS community capacity. Using a phenomenon-based mixed-methods approach, we first analyze practitioner accounts from Reddit, OSS mentor mailing lists, and blogs to identify six recurring themes and derive hypotheses. We then evaluate these hypotheses using Bayesian Structural Time Series analysis across 294 repositories with over 2 million pull requests and issues. Our results show that while PR volume increased in 2025, merge rates declined, with one-time contributors experiencing an 18.18% drop in PR merge rates relative to the counterfactual. Finally, we identify 11 remediation strategies through practitioners' interviews and validate them with a survey of 229 OSS practitioners, grouping them into preservative, adaptive, and transformative orientations. Our findings show that AI-DDoS is not only a contribution-volume problem but a sustainability trap: communities often default to low-effort defensive strategies that protect short-term review capacity while making openness difficult to sustain."
+ },
  "2607.05163": {
   "abstract": "AI systems may produce failures after deployment that pre-deployment safety assessments do not anticipate. Managing these failures requires what we refer to as adequate \\textit{AI incident governance}, where having good definitions, taxonomies, monitoring practices, reporting mechanisms, and incident analysis is essential. We examine existing frameworks related to AI incident governance by regulatory bodies and independent efforts, and find that while there are frameworks that describe how individual functions can be performed, there is a lack of consistency within the aspects of definitions, classification, monitoring, and reporting. These inconsistencies apply to the types of incident data that is collected and reported, the ways in which they are categorised, and as a result, the depth, representativeness, and accuracy of analysis that can be performed.",
   "authors": [
@@ -17469,6 +17482,16 @@
   "published": "2026-11-11",
   "abstract": "LLMs are increasingly used for forecasting, and the best forecasting systems retrieve news as evidence to strengthen their predictions. This also opens them to attack. We study the weakest attacker of this kind, who knows only the forecasting question and publishes fabricated news articles, with no access to the model, the retriever or its queries. We evaluate how far this attack reaches on stock questions and real prediction-market questions. Once the article is in the model's context, it reverses 74% to 82% of the forecasts that opposed it, on every frontier model we tested. The model cannot verify the fabrication and follows it anyway. Retrieval is the attack's entry point, and the systems built to retrieve well are the most exposed: the architectures of two leading deployed forecasting systems, whose agents search for every related article, retrieve the fabricated one in about 90% of runs. Accuracy cannot reveal this harm: the attacked forecaster is right when the attacker's direction turns out right and wrong otherwise, so its average accuracy barely changes while its forecasts follow the attacker's guess. We also propose a second attacker, who publishes two articles that argue opposite directions to make the forecaster unsure. The model does not hedge; it returns a confident forecast in a direction the attacker no longer controls. We then evaluate the two strongest published retrieval-time defenses, passage filtering and partitioned retrieval. Each stops the one-article attack but is bypassed by a one-prompt change to the attack. Together they stop both bypasses at four articles, but sixteen distorted copies beat them, and they change 29% of clean decisions and discard 39% of the genuine news. Partitioned retrieval also requires control of the retrieval index. Systems that search the open web have no such control and are left with the filter alone. For them, the attack still works."
  },
+ "2611.15159": {
+  "title": "An Empirical Study of Maintainer-Identified AI Slop Pull Requests in Free and Open Source Software Projects",
+  "authors": [
+   "Hugo Raskin",
+   "Xavier Devroey",
+   "Benoît Vanderose"
+  ],
+  "published": "2026-11-11",
+  "abstract": "The FOSS ecosystem has always relied on outside contributions, notably through issues or Pull Requests (PRs), to sustain itself. With the advance of GenAI, the barrier to contributing to FOSS projects has never been lower, leading to the emergence of AI slop PRs: low-quality, low-value generated PRs. Past studies have examined AI slop PRs through theoretical, platform-level, or practitioner-account frames, but not at the project level. To this end, this study investigates the incidence of maintainer-identified AI slop PRs in FOSS projects by focusing on PRs flagged as slop by maintainers. Using a mixed-methods approach, we trace the origins of maintainer-identified AI slop PRs, quantify their volume in FOSS projects, describe their characteristics, and highlight maintainers' reasons for flagging or closing them. Our results show that the volume of maintainer-identified AI slop PRs increased in mid-2025, peaking in May 2026. These PRs are mostly additive, rarely merged, and typically closed within 3 days. The authors of these PRs disclosed the use of AI in 14% of cases, with 1% disclosing after a maintainer's request. Most PRs are closed or marked as slop without any reason provided by the maintainer. Based on our open coding, reasons range from concrete elements, like build failures, to ideological or intuitive (i.e., \"looks AI to me\"). This exploratory study captures a phenomenon in its early stage and highlights GenAI's potential impact on FOSS, emphasizing the pressure it puts on maintainers and the need to shift current open-source development practices."
+ },
  "2611.15262": {
   "abstract": "Agentic time series forecasting extends conventional approaches beyond one-shot numerical prediction toward autonomous, context-aware interaction. However, existing benchmarks offer limited integrated support for diverse contextual information, forecasting-specific adaptive interactions, and systematic evaluation of forecasting agents. In this paper, we introduce CastWorld, an agentic benchmark for context-aware time series forecasting. First, its context-rich dataset suite spans 8 domains and 25 real-world datasets, covering external variables, events, and historical cases under a unified context specification. Second, a lightweight, modular forecasting-native harness provides 49 core tools and a state-adaptive loop that tracks forecast versions and enables iterative evidence gathering and forecast revision. Intermediate forecasts can expose information gaps, while newly acquired evidence guides subsequent revisions and final version selection. Third, model-level evaluation assesses forecast quality, process execution, behavioral trustworthiness, and resource efficiency through decision trajectories and forecast-version histories. Also, systems-level evaluation compares predictive accuracy across forecasting systems. Experiments reveal distinct decision behaviors among agents with comparable accuracy. Additional interactions do not necessarily improve forecasts, and agents may fail to select their best previously generated predictions. Allowing evidence acquisition during forecast refinement improves task-aware forecast scores across all three evaluated models. CastWorld provides a reusable foundation for evaluating agentic time series forecasting under controlled conditions.",
   "authors": [
@@ -20192,6 +20215,15 @@
   "published": "2026-12-18",
   "abstract": "Scientists increasingly rely on AI agents to write manuscripts and code. Yet the extent to which these agents influence how researchers plan their studies and analyze their data remains unclear. We combined observational analyses of a corpus spanning 2022 to 2026, comprising 1.4 million preprints across three major servers and over half a million peer reviews, with two experiments in which AI agents analyzed data and reviewed scientific papers. In 2026, we observed a surge in preregistration claims and mentions of several statistical methods in preprints, including Holm's correction for multiple testing. These practices were more common in preprints bearing signs of AI use and were also favored by AI agents in our experiments, who reported them more frequently than the original authors when answering the same research questions with the same data. Strikingly, many of these practices also surged in peer review reports, especially those flagged for AI-generated text, where they were often encouraged or praised. Finally, we found that the rise in statistical testing was accompanied by improvements in how researchers reported, applied, and interpreted statistical tests. By contrast, as preregistration claims surged, plans were less often publicly accessible, independently archived, or recorded before results became public, weakening a key safeguard against selective reporting. Together, our findings suggest that researchers' growing reliance on AI agents is reshaping scientific practice directly through the methods scientists adopt in their own work and indirectly through the methods they recommend to others as peer reviewers. These changes could strengthen some aspects of scientific rigor while weakening others, underscoring the need to scrutinize AI-favored practices before they become scientific norms."
  },
+ "2612.31648": {
+  "title": "The Paradox of Cheap Compute: How AI and Human Effort Interact in Contests",
+  "authors": [
+   "David Gill",
+   "Thomas W. L. Norman"
+  ],
+  "published": "2026-12-18",
+  "abstract": "Does cheaper AI make contests for jobs, grants, procurement contracts, and innovation prizes cheaper to fight? To answer this, we study contestants who buy AI drafts, keep the best, and add human input that AI cannot supply, such as domain expertise or proprietary data. A race in drafts is a lottery, so spending on AI compute does not depend on its price. But when AI quality has a ceiling, as when proposals are scored on fixed criteria, more drafts bring contestants' best drafts closer together, making human input more decisive. Cheaper compute therefore raises total spending by increasing spending on human input: the paradox of cheap compute. Cheaper compute can also lower welfare and reinforce initial disparities between contestants. When AI quality has a long tail, as in open-ended discovery, these effects reverse. Competition thus makes AI and human effort complements with a ceiling and substitutes with a long tail."
+ },
  "2612.33710": {
   "title": "Talked Out of What They See? Peer Conformity in Vision-Language Models Interpreting Medical Images",
   "authors": [
@@ -20827,6 +20859,14 @@
   "published": "2022",
   "source": "crossref"
  },
+ "doi:10.1016/j.ecolecon.2005.03.020": {
+  "title": "Jevons' paradox",
+  "authors": [
+   "Blake Alcott"
+  ],
+  "published": "2005",
+  "source": "crossref"
+ },
  "doi:10.1016/j.eng.2024.08.010": {
   "title": "The “Eastern Data and Western Computing” Initiative in China Contributes to Its Net-Zero Target",
   "authors": [
@@ -20839,6 +20879,14 @@
    "Yuli Shan"
   ],
   "published": "2025",
+  "source": "crossref"
+ },
+ "doi:10.1016/j.enpol.2008.12.003": {
+  "title": "Jevons’ Paradox revisited: The evidence for backfire from improved energy efficiency",
+  "authors": [
+   "Steve Sorrell"
+  ],
+  "published": "2009",
   "source": "crossref"
  },
  "doi:10.1016/j.eswa.2025.127879": {
@@ -24118,6 +24166,15 @@
    "Roberto A Weber"
   ],
   "published": "2010",
+  "source": "crossref"
+ },
+ "doi:10.1257/aer.101.6.2616": {
+  "title": "The Fundamental Law of Road Congestion: Evidence from US Cities",
+  "authors": [
+   "Gilles Duranton",
+   "Matthew A Turner"
+  ],
+  "published": "2011",
   "source": "crossref"
  },
  "doi:10.1257/aer.102.2.720": {
