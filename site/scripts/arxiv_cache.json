@@ -7002,6 +7002,75 @@
   "published": "2025-02-17",
   "abstract": "Real-time speech interaction, serving as a fundamental interface for human-machine collaboration, holds immense potential. However, current open-source models face limitations such as high costs in voice data collection, weakness in dynamic control, and limited intelligence. To address these challenges, this paper introduces Step-Audio, the first production-ready open-source solution. Key contributions include: 1) a 130B-parameter unified speech-text multi-modal model that achieves unified understanding and generation, with the Step-Audio-Chat version open-sourced; 2) a generative speech data engine that establishes an affordable voice cloning framework and produces the open-sourced lightweight Step-Audio-TTS-3B model through distillation; 3) an instruction-driven fine control system enabling dynamic adjustments across dialects, emotions, singing, and RAP; 4) an enhanced cognitive architecture augmented with tool calling and role-playing abilities to manage complex tasks effectively. Based on our new StepEval-Audio-360 evaluation benchmark, Step-Audio achieves state-of-the-art performance in human evaluations, especially in terms of instruction following. On open-source benchmarks like LLaMA Question, shows 9.3% average performance improvement, demonstrating our commitment to advancing the development of open-source multi-modal language technologies. Our code and models are available at https://github.com/stepfun-ai/Step-Audio."
  },
+ "2502.12102": {
+  "title": "Relational Norms for Human-AI Cooperation",
+  "authors": [
+   "Brian D. Earp",
+   "Sebastian Porsdam Mann",
+   "Mateo Aboy",
+   "Edmond Awad",
+   "Monika Betzler",
+   "Marietjie Botes",
+   "Rachel Calcott",
+   "Mina Caraccio",
+   "Nick Chater",
+   "Mark Coeckelbergh",
+   "Mihaela Constantinescu",
+   "Hossein Dabbagh",
+   "Kate Devlin",
+   "Xiaojun Ding",
+   "Vilius Dranseika",
+   "Jim A. C. Everett",
+   "Ruiping Fan",
+   "Faisal Feroz",
+   "Kathryn B. Francis",
+   "Cindy Friedman",
+   "Orsolya Friedrich",
+   "Iason Gabriel",
+   "Ivar Hannikainen",
+   "Julie Hellmann",
+   "Arasj Khodadade Jahrome",
+   "Niranjan S. Janardhanan",
+   "Paul Jurcys",
+   "Andreas Kappes",
+   "Maryam Ali Khan",
+   "Gordon Kraft-Todd",
+   "Maximilian Kroner Dale",
+   "Simon M. Laham",
+   "Benjamin Lange",
+   "Muriel Leuenberger",
+   "Jonathan Lewis",
+   "Peng Liu",
+   "David M. Lyreskog",
+   "Matthijs Maas",
+   "John McMillan",
+   "Emilian Mihailov",
+   "Timo Minssen",
+   "Joshua Teperowski Monrad",
+   "Kathryn Muyskens",
+   "Simon Myers",
+   "Sven Nyholm",
+   "Alexa M. Owen",
+   "Anna Puzio",
+   "Christopher Register",
+   "Madeline G. Reinecke",
+   "Adam Safron",
+   "Henry Shevlin",
+   "Hayate Shimizu",
+   "Peter V. Treit",
+   "Cristina Voinea",
+   "Karen Yan",
+   "Anda Zahiu",
+   "Renwen Zhang",
+   "Hazem Zohny",
+   "Walter Sinnott-Armstrong",
+   "Ilina Singh",
+   "Julian Savulescu",
+   "Margaret S. Clark"
+  ],
+  "published": "2025-02-17",
+  "abstract": "How we should design and interact with social artificial intelligence depends on the socio-relational role the AI is meant to emulate or occupy. In human society, relationships such as teacher-student, parent-child, neighbors, siblings, or employer-employee are governed by specific norms that prescribe or proscribe cooperative functions including hierarchy, care, transaction, and mating. These norms shape our judgments of what is appropriate for each partner. For example, workplace norms may allow a boss to give orders to an employee, but not vice versa, reflecting hierarchical and transactional expectations. As AI agents and chatbots powered by large language models are increasingly designed to serve roles analogous to human positions - such as assistant, mental health provider, tutor, or romantic partner - it is imperative to examine whether and how human relational norms should extend to human-AI interactions. Our analysis explores how differences between AI systems and humans, such as the absence of conscious experience and immunity to fatigue, may affect an AI's capacity to fulfill relationship-specific functions and adhere to corresponding norms. This analysis, which is a collaborative effort by philosophers, psychologists, relationship scientists, ethicists, legal experts, and AI researchers, carries important implications for AI systems design, user behavior, and regulation. While we accept that AI systems can offer significant benefits such as increased availability and consistency in certain socio-relational roles, they also risk fostering unhealthy dependencies or unrealistic expectations that could spill over into human-human relationships. We propose that understanding and thoughtfully shaping (or implementing) suitable human-AI relational norms will be crucial for ensuring that human-AI interactions are ethical, trustworthy, and favorable to human well-being."
+ },
  "2502.13295": {
   "title": "Demonstrating specification gaming in reasoning models",
   "authors": [
@@ -21958,6 +22027,15 @@
   "published": "1979",
   "source": "crossref"
  },
+ "doi:10.1086/468061": {
+  "title": "A Fine is a Price",
+  "authors": [
+   "Uri Gneezy",
+   "Aldo Rustichini"
+  ],
+  "published": "2000",
+  "source": "crossref"
+ },
  "doi:10.1086/650761": {
   "title": "Timing “Disturbances” in Labor Market Contracting: Roth's Findings and the Effects of Labor Market Monopsony",
   "authors": [
@@ -22517,6 +22595,15 @@
   "published": "2007",
   "source": "crossref"
  },
+ "doi:10.1111/j.1467-9442.2006.00444.x": {
+  "title": "Achieving Compliance when Legal Sanctions are Non‐deterrent*",
+  "authors": [
+   "Jean‐Robert Tyran",
+   "Lars P. Feld"
+  ],
+  "published": "2006",
+  "source": "crossref"
+ },
  "doi:10.1111/j.1468-0335.1937.tb00002.x": {
   "title": "The Nature of the Firm",
   "authors": [
@@ -22700,6 +22787,16 @@
    "James A. R. Marshall"
   ],
   "published": "2012",
+  "source": "crossref"
+ },
+ "doi:10.1126/science.1232280": {
+  "title": "Economic Rewards to Motivate Blood Donations",
+  "authors": [
+   "Nicola Lacetera",
+   "Mario Macis",
+   "Robert Slonim"
+  ],
+  "published": "2013",
   "source": "crossref"
  },
  "doi:10.1126/science.162.3859.1243": {
@@ -23609,6 +23706,15 @@
   "published": "2019",
   "source": "crossref"
  },
+ "doi:10.1162/jeea.2008.6.4.845": {
+  "title": "Crowding Out in Blood Donation: Was Titmuss Right?",
+  "authors": [
+   "Carl Mellström",
+   "Magnus Johannesson"
+  ],
+  "published": "2008",
+  "source": "crossref"
+ },
  "doi:10.1162/qss_a_00333": {
   "title": "The disruption index is biased by citation inflation",
   "authors": [
@@ -24076,6 +24182,15 @@
   "published": "2020",
   "source": "crossref",
   "title": "Monopsony in Online Labor Markets"
+ },
+ "doi:10.1257/jel.50.2.368": {
+  "title": "Economic Incentives and Social Preferences: Substitutes or Complements?",
+  "authors": [
+   "Samuel Bowles",
+   "Sandra Polanía-Reyes"
+  ],
+  "published": "2012",
+  "source": "crossref"
  },
  "doi:10.1257/jep.23.1.3": {
   "title": "The Economics of Structured Finance",
