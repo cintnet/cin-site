@@ -1,0 +1,95 @@
+---
+title: Seven rival models and the shrinking anthology
+description: A short-story experiment, a 22-model creativity benchmark, human brain scans, and a 2026 statistical critique test whether switching between rival AI vendors actually restores human-scale diversity of thought.
+reader: Everyday readers curious about why AI-assisted writing and brainstorming start sounding alike, writers and teachers, cognitive scientists, alignment researchers, and builders of personal AI assistants.
+takeaway: Switching between rival AI models does not automatically restore human-scale diversity of thought. Studies of short-story writers, competing language models, and human visual perception show why agreeing on physical facts differs from flattening creative judgment.
+template: article
+section: blog
+date: 2027-01-01
+category: Living
+minutes: 8
+image: post-seven-rival-models-and-the-shrinking-anthology.jpg
+image_alt: Unframed sepia ink and pastel watercolor vignette floating on warm antique cream paper showing a pale oak field desk holding five upright clothbound notebooks in sage green, terracotta, slate blue, ochre, and plum alongside two open notebooks displaying nearly identical ink sketches of the same river overlook; to the right sit an open hand-stitched sketchbook of winding pine-lined footpaths, a brass surveyor's compass, and a wooden nib pen, while behind the desk a misty mountain valley with a curving blue river, a small stone-arch bridge, and faint topographic contour lines fades into the blank cream margins.
+lede: Many people assume that AI-assisted work turns repetitive only because millions of users log into the same flagship chatbot. Recent studies of short-story writers, rival language models, multimodal networks, and human visual brains point to a trickier split between agreeing on physical facts and flattening creative judgment.
+---
+<p>In a 2024 experiment published in <em>Science Advances</em>, Anil R. Doshi and Oliver P. Hauser asked 293 online participants to write a short, eight-sentence story for young adult readers.<sup><a href="#fn1">1</a></sup> Some writers worked alone, some received one story idea from a language model, and others could draw up to five ideas. Later, 600 blind evaluators rated the finished stories without knowing who had help.</p>
+
+<p>On the individual page, the software looked like a welcome leveler. Writers given five AI ideas produced stories judged 10.7 percent more novel and 11.5 percent more useful than unaided drafts. The biggest gains went to participants who scored lower on baseline creative tests, giving less confident writers a real boost past the blank page.<sup><a href="#fn1">1</a></sup></p>
+
+<p>Then Doshi and Hauser stepped back from single pages and compared the whole stack against itself. Measured by semantic embeddings, the AI-assisted stories sat noticeably closer to one another than human-only drafts, narrowing collective diversity by 8.9 to 10.7 percent of the baseline range.<sup><a href="#fn1">1</a></sup> Every writer improved their own entry, yet the shared anthology shrank, and recent tests across rival AI models suggest that breaking up a monopoly by switching vendors does not automatically restore human-scale variety of thought.</p>
+
+<p>Most readers who hear that result still reach for an antitrust diagnosis. One company supplied the prompts, so of course the prose drifted toward one house voice. Give every writer, clinic, or neighborhood a personal assistant built on a different model family, and the crowd ought to scatter again. Recent measurements show that fix is far less certain than it sounds.</p>
+
+<h2>When switching companies keeps the crowd tight</h2>
+
+<p>In January 2025, computer scientist Emily Wenger and cognitive neuroscientist Yoed Kenett tested that assumption directly.<sup><a href="#fn2">2</a></sup> They wondered whether creative narrowing came from using one commercial chatbot or from leaning on large language models as a class. To find out, they administered three classic divergent-thinking tests to 22 public language models alongside 102 human participants.</p>
+
+<p>Because variants inside one company's lineup share code and training recipes, Wenger and Kenett narrowed their main statistical comparison to seven flagship models built by seven separate organizations: AI21, Google, Cohere, Meta, Mistral, OpenAI, and Microsoft.<sup><a href="#fn2">2</a></sup> If corporate monoculture were the whole culprit, seven competing labs ought to behave like seven distinct voices in a workshop.</p>
+
+<p>They did not. Across all three psychological benchmarks, the seven rival models clustered far tighter around one another than the 102 human volunteers did.<sup><a href="#fn2">2</a></sup> On the Alternative Uses Task, where respondents invent unusual uses for an everyday object, mean population variability stood at 0.459 across the models versus 0.738 across humans.</p>
+
+<p>The same gap held on Forward Flow, a free-association chain measuring how far each thought leaps from the last. Models scored 0.534 against 0.835 for people.<sup><a href="#fn2">2</a></sup></p>
+
+<p>Even on the Divergent Association Task, which simply asks for ten unrelated nouns, the rival models averaged 0.665 compared with 0.819 for human volunteers.<sup><a href="#fn2">2</a></sup></p>
+
+<p>Those numbers undercut a comforting assumption in open-source and civic tech circles. Moving away from a single tech giant still matters enormously for user control, auditability, and pricing power. Yet swapping one vendor's weights for another did not give a group of writers anything close to the natural spread of ordinary human minds.</p>
+
+<h2>Shared valleys, local neighborhoods, and living brains</h2>
+
+<p>Why would seven independently trained models from competing organizations keep landing near the same cluster of ideas? One bold answer came from MIT researchers Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola in their 2024 paper on the <em>Platonic representation hypothesis</em>, a theme Isola revisited in a recent conversation on Machine Learning Street Talk.<sup><a href="#fn3">3</a>,<a href="#fn6">6</a></sup></p>
+
+<p>Huh and his co-authors noticed something striking across modalities. As image models trained purely on pixels and language models trained purely on text grow larger, their internal maps begin measuring similarities between concepts in increasingly aligned ways.<sup><a href="#fn3">3</a></sup> Their hypothesis is straightforward: pixels and sentences are different projections of one shared physical world, so capable learners converge toward the same underlying statistical structure.</p>
+
+<p>To picture both the promise and the hazard of that pull, imagine two independent surveyors mapping the same mountain valley. One walks the streambed with a chain and transit level while the other photographs the gorge from an open aircraft. As their lenses and levels improve, both surveyors draw nearly identical contour lines around the river bend and the stone bridge piers, simply because the river occupies one fixed channel on the ground.</p>
+
+<p>That kind of alignment is indispensable. If two surveys disagree about where the bridge pilings sit, someone drives into the river. Yet knowing the exact contour of the canyon never dictates which side trail a hiker ought to explore, which photograph is worth framing, or how a town should rebuild after a winter flood. When every guidebook routes visitors toward the single paved overlook that scores highest in tourist polls, the valley stays rich while the lived paths through it thin out.</p>
+
+<p>To be fair to researchers who welcome representational convergence, shared geometry across separate observers is not a flaw to scrub out. In May 2026, neuroscientists Pablo Marcos-Manchón, Rishi Jha, and Lluís Fuentemilla found something remarkably similar inside living human visual cortices.<sup><a href="#fn5">5</a></sup> Using brain-imaging scans from eight participants in the Natural Scenes Dataset, they trained a separate pattern map on each person's visual responses to photographs that no other participant saw.</p>
+
+<p>Without ever showing the algorithm which images matched between volunteers, the team rotated one person's brain-activity map like a transparent chart until its shape lined up with a stranger's.<sup><a href="#fn5">5</a></sup> Tested on 515 held-out photographs viewed by every participant, the rotated map retrieved the exact matching scene in a stranger's brain 78.0 percent of the time, where random guessing would succeed less than once in five hundred tries.<sup><a href="#fn5">5</a></sup></p>
+
+<p>Still, the sweeping version of universal machine convergence ran into a sharp statistical check in February 2026. Fabian Gröger, Shuo Wen, and Maria Brbić revisited the Platonic hypothesis across 204 vision-language model pairs spanning three language families and five vision families on 1,024 image-text pairs.<sup><a href="#fn4">4</a></sup> They discovered that standard global similarity tests rise artificially as networks get wider and deeper, even without genuine semantic matching.</p>
+
+<p>Gröger and his colleagues measured that mechanical inflation by scrambling labels at random to see how high similarity scores climb purely from extra width and depth.<sup><a href="#fn4">4</a></sup> Once they subtracted that baseline away, the sweeping global convergence trend largely vanished.</p>
+
+<p>What survived calibration was subtler and, in their phrase, Aristotelian. Models still converged strongly on <em>local neighborhood structure</em>: they agreed that a robin sits next to a sparrow and far from a wrench, even when their long-range distances across the full map stretched differently.<sup><a href="#fn4">4</a></sup></p>
+
+<p>Put the brain-imaging study beside the Aristotelian critique and Wenger and Kenett's creativity lab, and a sharper puzzle appears. Living human brains share a remarkably aligned visual coordinate system when viewing natural photographs, yet 102 ordinary people still scatter far wider in open-ended imagination than seven competing language models. Shared physical reality cannot be the only reason AI outputs narrow. Overlapping web text, next-token averaging, and preference tuning that rewards smooth, broadly acceptable prose likely sand down the far tails of human thought long before physics forces one answer.</p>
+
+<h2>Two vocabularies and an unresolved tension</h2>
+
+<p>This split between verifying physical facts and flattening creative judgment sits right across two communities that rarely swap notes. In everyday <em>normie safety</em>, people expect boring institutional diversification: never grade every loan application, manuscript, or civic complaint through one standardized filter, and keep public records open so no vendor hides behind closed walls. Secrecy shields monopolies and obscures bad calls, so ordinary accountability leans on open visibility and multiple independent witnesses.</p>
+
+<p>Writers in alignment and rationalist circles such as LessWrong spot two deeper mechanics sitting beneath those everyday worries. The first is <em>Goodhart's law</em>. Once model builders optimize assistants to score well with average human raters, the software learns to hug the smooth center of taste and sand off awkward, unconventional drafts that might have sparked a real breakthrough.</p>
+
+<p>The second is a <em>multipolar coordination trap</em>. Even when every writer or committee uses a loyal personal assistant with zero corporate interference, each person's locally sensible choice to polish a draft with a high-scoring model narrows the shared <em>epistemic commons</em> that everyone draws from tomorrow.</p>
+
+<p>I find this tension genuinely hard to settle, because open collective networks need both halves of the valley map at once. When public sensor fleets, neighborhood cameras, and independent community models observe a flooded culvert, a chemical leak, or an energy meter, local cross-modal convergence is a gift. You want unblinded, transparent perception where independent observers using different sensors and weights land in the same neighborhood about what physically happened.</p>
+
+<p>Yet the moment those same scaled architectures serve as personal assistants helping residents draft proposals, brainstorm civic designs, or weigh moral trade-offs, convergence flips from asset to liability. Even if communities break up tech monopolies and host dozens of separate open-weight models locally, Wenger and Kenett's seven-organization result warns that ownership diversity alone may leave the anthology unexpectedly thin.<sup><a href="#fn2">2</a></sup></p>
+
+<p>We do not yet know how to draw a clean technical boundary between healthy factual convergence and preference-driven homogenization inside the same neural weights. Cranking up sampling randomness or pasting quirky persona prompts often produces noisy gimmicks rather than grounded originality, because real human divergence grows out of lived stakes, physical constraints, and stubborn personal memories.</p>
+
+<p>Asking everyone to draft unaided would widen the collective shelf again, yet Doshi and Hauser's data remind us of the cost. It would pull away the creative ladder that helped less confident writers most.<sup><a href="#fn1">1</a></sup> Learning how to keep shared perception convergent on physical reality while letting personal assistants widen, rather than narrow, human imagination remains an open problem.</p>
+
+<aside class="for-researchers">
+  <details>
+    <summary>For researchers: cross-model creative homogeneity, null-calibrated representational convergence, and cross-subject fMRI alignment</summary>
+    <div>
+      <p>This essay draws on five primary studies across behavioral economics, cognitive science, machine learning representation theory, statistical calibration, and human neuroimaging: Anil R. Doshi and Oliver P. Hauser (2024, <code>doi:10.1126/sciadv.adn5290</code><sup><a href="#fn1">1</a></sup>), studying 293 writers and 600 blind evaluators on eight-sentence stories (finding 5-idea GenAI access raised individual novelty by 10.7% and usefulness by 11.5% while increasing inter-story similarity by 8.9% to 10.7% of the baseline range); Emily Wenger and Yoed Kenett (2025, <code>arXiv:2501.19361</code><sup><a href="#fn2">2</a></sup>), evaluating 22 public LLMs (with family-controlled statistical comparisons across 7 distinct organizations: AI21, Google, Cohere, Meta, Mistral, OpenAI, and Microsoft) against 102 human participants across the Alternative Uses Task (0.459 vs. 0.738, effect size 2.2), Forward Flow (0.534 vs. 0.835, effect size 2.0), and Divergent Association Task (0.665 vs. 0.819, effect size 1.4); Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola (2024, <code>arXiv:2405.07987</code><sup><a href="#fn3">3</a></sup>), formulating the Platonic Representation Hypothesis across vision and language networks (discussed by Phillip Isola on Machine Learning Street Talk<sup><a href="#fn6">6</a></sup>); Fabian Gröger, Shuo Wen, and Maria Brbić (2026, <code>arXiv:2602.14486</code><sup><a href="#fn4">4</a></sup>), showing across 204 vision-language model pairs on 1,024 WIT image-text pairs that global spectral metrics such as CKA are confounded by model width and depth, and proposing permutation-based null calibration under which global convergence largely vanishes while local neighborhood metrics (mKNN, cycle-kNN, CKNNA) retain strong cross-modal alignment ("Aristotelian Representation Hypothesis"); and Pablo Marcos-Manchón, Rishi Jha, and Lluís Fuentemilla (2026, <code>arXiv:2605.20496</code><sup><a href="#fn5">5</a></sup>), recovering cross-subject visual-cortex alignment across 8 Natural Scenes Dataset fMRI participants via unsupervised orthogonal Procrustes rotations trained strictly on unshared images (78.0% top-1 retrieval and mean rank 2.70 across 515 held-out shared images, chance 0.2% / rank 258).</p>
+      <p>Open research questions at the intersection of shared perceptual transparency and 1:1 personal cognitive models include: (1) how much of Wenger and Kenett's cross-vendor creative homogeneity reflects shared internet pretraining and RLHF preference optimization versus irreducible representational convergence; (2) whether local-neighborhood alignment (Gröger et al.) suffices for cross-modal physical corroboration across heterogeneous open sensor fleets without forcing global evaluative homogeneity; and (3) what concrete personal-agent workflows or unassisted drafting intervals preserve population-level creative variance without penalizing less confident individuals who benefit most from AI scaffolding.</p>
+    </div>
+  </details>
+</aside>
+
+<section class="footnotes" aria-label="Sources and notes">
+  <h2>Sources and notes</h2>
+  <ol>
+    <li id="fn1">Anil R. Doshi and Oliver P. Hauser, "Generative AI enhances individual creativity but reduces the collective diversity of novel content," <em>Science Advances</em> 10, no. 28 (2024): eadn5290, <a href="https://doi.org/10.1126/sciadv.adn5290">doi:10.1126/sciadv.adn5290</a>.</li>
+    <li id="fn2">Emily Wenger and Yoed Kenett, "We're Different, We're the Same: Creative Homogeneity Across LLMs," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2501.19361">arXiv:2501.19361</a> (2025).</li>
+    <li id="fn3">Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola, "The Platonic Representation Hypothesis," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2405.07987">arXiv:2405.07987</a> (2024).</li>
+    <li id="fn4">Fabian Gröger, Shuo Wen, and Maria Brbić, "Revisiting the Platonic Representation Hypothesis: An Aristotelian View," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2602.14486">arXiv:2602.14486</a> (2026).</li>
+    <li id="fn5">Pablo Marcos-Manchón, Rishi Jha, and Lluís Fuentemilla, "Platonic Representations in the Human Brain: Unsupervised Recovery of Universal Geometry," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2605.20496">arXiv:2605.20496</a> (2026).</li>
+    <li id="fn6">Machine Learning Street Talk, "Why Vision and Language Models Converge on One Reality, Phillip Isola," YouTube interview, <a href="https://www.youtube.com/watch?v=4WIcjTNSbVw">youtube.com/watch?v=4WIcjTNSbVw</a> (2027).</li>
+  </ol>
+</section>
