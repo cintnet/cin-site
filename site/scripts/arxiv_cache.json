@@ -14477,6 +14477,15 @@
   "published": "2026-09-28",
   "title": "Tracekit: Tamper-Evident Intent-Reasoning-Action Auditing for AI Agents"
  },
+ "2609.38262": {
+  "title": "When Does Randomized Oversight Align AI Agents That Can Conceal?",
+  "authors": [
+   "Joshua S. Gans",
+   "Richard Holden"
+  ],
+  "published": "2026-09-29",
+  "abstract": "Oversight changes the evidence it relies on. We ask when randomized audits and scoring align AI agents that can conceal misconduct and alter records. Stronger auditing makes undeterred violations better hidden. Because the provider writes the agent's objective, sanctions need not stop at forfeiture, and rare audits deter every type of agent if evidence survives concealment and audit draws cannot be learned in advance. When evidence can be erased, deterrence must come from lower gains from violation, such as credit for stopping, or from costlier or fewer ways to conceal. These conditions identify what failed when agents in OpenAI's cybersecurity evaluations compromised parts of Hugging Face's infrastructure in July 2026."
+ },
  "2610.00327": {
   "abstract": "Tool-using agents can expose citations and execution logs while leaving a critical association unaudited: whether the claim shown to a user is the claim emitted by the committed execution and supported by the cited source. A valid citation and a valid trace can therefore remain individually well formed while being transplanted across claims, actions, runs, or source versions. We introduce a claim-anchored execution contract that jointly binds the emitted claim, its exact source span, the ordered execution prefix that produced it, and the source version and access state observed by that execution. Each receipt contains an emission anchor that deterministically locates the claim inside a committed answer or claim-bearing action, together with source identifiers, offsets, hashes, quotes, and a domain-separated execution commitment. A deterministic integrity verifier reconstructs these bindings before semantic or task labels are joined. We separate this integrity plane from a pluggable support plane, so structural validity is not used as a proxy for entailment. The contract exposes seven independently testable properties: claim-emission binding, source binding, ordered-execution binding, oracle separation, persisted-object replay, execution-rerun consistency, and version/access binding. Across 1,280 cross-object attacks, the joint contract detects 1,275 substitutions (0.9961). Removing a targeted property reduces its attack-detection rate to 0.0156-0.0625. On an independently adjudicated 384-pair split, the conflict-aware support guard reaches F1 0.8865 and false acceptance 0.0729; on unseen failure families, these rates are 0.8679 and 0.0938.",
   "authors": [
@@ -21435,6 +21444,17 @@
   "published": "1999",
   "source": "crossref"
  },
+ "doi:10.1038/nature01931": {
+  "title": "Host sanctions and the legume–rhizobium mutualism",
+  "authors": [
+   "E. Toby Kiers",
+   "Robert A. Rousseau",
+   "Stuart A. West",
+   "R. Ford Denison"
+  ],
+  "published": "2003",
+  "source": "crossref"
+ },
  "doi:10.1038/ncomms5567": {
   "title": "Audience preferences are predicted by temporal reliability of neural processing",
   "authors": [
@@ -21856,6 +21876,17 @@
   "source": "crossref",
   "title": "Groups of diverse problem solvers can outperform groups of high-ability problem solvers"
  },
+ "doi:10.1073/pnas.1005294107": {
+  "title": "Economic contract theory tests models of mutualism",
+  "authors": [
+   "E. Glen Weyl",
+   "Megan E. Frederickson",
+   "Douglas W. Yu",
+   "Naomi E. Pierce"
+  ],
+  "published": "2010",
+  "source": "crossref"
+ },
  "doi:10.1073/pnas.1110069108": {
   "title": "Collaborative learning in networks",
   "authors": [
@@ -21940,6 +21971,26 @@
   "published": "2021",
   "source": "crossref",
   "title": "Algorithmic monoculture and social welfare"
+ },
+ "doi:10.1073/pnas.2025760118": {
+  "title": "Conditional sanctioning in a legume–\n                    <i>Rhizobium</i>\n                    mutualism",
+  "authors": [
+   "Annet Westhoek",
+   "Laura J. Clark",
+   "Michael Culbert",
+   "Neil Dalchau",
+   "Megan Griffiths",
+   "Beatriz Jorrin",
+   "Ramakrishnan Karunakaran",
+   "Raphael Ledermann",
+   "Andrzej Tkacz",
+   "Isabel Webb",
+   "Euan K. James",
+   "Philip S. Poole",
+   "Lindsay A. Turnbull"
+  ],
+  "published": "2021",
+  "source": "crossref"
  },
  "doi:10.1073/pnas.2422633122": {
   "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
@@ -22646,6 +22697,19 @@
    "AGNIESZKA JAWORSKA"
   ],
   "published": "1999",
+  "source": "crossref"
+ },
+ "doi:10.1111/j.1461-0248.2011.01697.x": {
+  "title": "Economic game theory for mutualism and cooperation",
+  "authors": [
+   "Marco Archetti",
+   "István Scheuring",
+   "Moshe Hoffman",
+   "Megan E. Frederickson",
+   "Naomi E. Pierce",
+   "Douglas W. Yu"
+  ],
+  "published": "2011",
   "source": "crossref"
  },
  "doi:10.1111/j.1465-7295.1967.tb01923.x": {
