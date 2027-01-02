@@ -91,6 +91,19 @@
   "published": "2017-05-23",
   "abstract": "Selective classification techniques (also known as reject option) have not yet been considered in the context of deep neural networks (DNNs). These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage. In this paper we propose a method to construct a selective classifier given a trained neural network. Our method allows a user to set a desired risk level. At test time, the classifier rejects instances as needed, to grant the desired risk (with high probability). Empirical results over CIFAR and ImageNet convincingly demonstrate the viability of our method, which opens up possibilities to operate DNNs in mission-critical applications. For example, using our method an unprecedented 2% error in top-5 ImageNet classification can be guaranteed with probability 99.9%, and almost 60% test coverage."
  },
+ "1706.03741": {
+  "title": "Deep reinforcement learning from human preferences",
+  "authors": [
+   "Paul Christiano",
+   "Jan Leike",
+   "Tom B. Brown",
+   "Miljan Martic",
+   "Shane Legg",
+   "Dario Amodei"
+  ],
+  "published": "2017-06-12",
+  "abstract": "For sophisticated reinforcement learning (RL) systems to interact usefully with real-world environments, we need to communicate complex goals to these systems. In this work, we explore goals defined in terms of (non-expert) human preferences between pairs of trajectory segments. We show that this approach can effectively solve complex RL tasks without access to the reward function, including Atari games and simulated robot locomotion, while providing feedback on less than one percent of our agent's interactions with the environment. This reduces the cost of human oversight far enough that it can be practically applied to state-of-the-art RL systems. To demonstrate the flexibility of our approach, we show that we can successfully train complex novel behaviors with about an hour of human time. These behaviors and environments are considerably more complex than any that have been previously learned from human feedback."
+ },
  "1706.04599": {
   "title": "On Calibration of Modern Neural Networks",
   "authors": [
@@ -1892,6 +1905,16 @@
   "published": "2023-12-12",
   "title": "AI Control: Improving Safety Despite Intentional Subversion"
  },
+ "2312.08358": {
+  "title": "Distributional Preference Learning: Understanding and Accounting for Hidden Context in RLHF",
+  "authors": [
+   "Anand Siththaranjan",
+   "Cassidy Laidlaw",
+   "Dylan Hadfield-Menell"
+  ],
+  "published": "2023-12-13",
+  "abstract": "In practice, preference learning from human feedback depends on incomplete data with hidden context. Hidden context refers to data that affects the feedback received, but which is not represented in the data used to train a preference model. This captures common issues of data collection, such as having human annotators with varied preferences, cognitive processes that result in seemingly irrational behavior, and combining data labeled according to different criteria. We prove that standard applications of preference learning, including reinforcement learning from human feedback (RLHF), implicitly aggregate over hidden contexts according to a well-known voting rule called Borda count. We show this can produce counter-intuitive results that are very different from other methods which implicitly aggregate via expected utility. Furthermore, our analysis formalizes the way that preference learning from users with diverse values tacitly implements a social choice function. A key implication of this result is that annotators have an incentive to misreport their preferences in order to influence the learned model, leading to vulnerabilities in the deployment of RLHF. As a step towards mitigating these problems, we introduce a class of methods called distributional preference learning (DPL). DPL methods estimate a distribution of possible score values for each alternative in order to better account for hidden context. Experimental results indicate that applying DPL to RLHF for LLM chatbots identifies hidden context in the data and significantly reduces subsequent jailbreak vulnerability. Our code and data are available at https://github.com/cassidylaidlaw/hidden-context"
+ },
  "2312.09390": {
   "abstract": "Widely used alignment techniques, such as reinforcement learning from human feedback (RLHF), rely on the ability of humans to supervise model behavior - for example, to evaluate whether a model faithfully followed instructions or generated safe outputs. However, future superhuman models will behave in complex ways too difficult for humans to reliably evaluate; humans will only be able to weakly supervise superhuman models. We study an analogy to this problem: can weak model supervision elicit the full capabilities of a much stronger model? We test this using a range of pretrained language models in the GPT-4 family on natural language processing (NLP), chess, and reward modeling tasks. We find that when we naively finetune strong pretrained models on labels generated by a weak model, they consistently perform better than their weak supervisors, a phenomenon we call weak-to-strong generalization. However, we are still far from recovering the full capabilities of strong models with naive finetuning alone, suggesting that techniques like RLHF may scale poorly to superhuman models without further work. We find that simple methods can often significantly improve weak-to-strong generalization: for example, when finetuning GPT-4 with a GPT-2-level supervisor and an auxiliary confidence loss, we can recover close to GPT-3.5-level performance on NLP tasks. Our results suggest that it is feasible to make empirical progress today on a fundamental challenge of aligning superhuman models.",
   "authors": [
@@ -3484,6 +3507,15 @@
   ],
   "published": "2024-07-05",
   "abstract": "AI assistants such as ChatGPT are trained to respond to users by saying, \"I am a large language model\". This raises questions. Do such models know that they are LLMs and reliably act on this knowledge? Are they aware of their current circumstances, such as being deployed to the public? We refer to a model's knowledge of itself and its circumstances as situational awareness. To quantify situational awareness in LLMs, we introduce a range of behavioral tests, based on question answering and instruction following. These tests form the $\\textbf{Situational Awareness Dataset (SAD)}$, a benchmark comprising 7 task categories and over 13,000 questions. The benchmark tests numerous abilities, including the capacity of LLMs to (i) recognize their own generated text, (ii) predict their own behavior, (iii) determine whether a prompt is from internal evaluation or real-world deployment, and (iv) follow instructions that depend on self-knowledge. We evaluate 16 LLMs on SAD, including both base (pretrained) and chat models. While all models perform better than chance, even the highest-scoring model (Claude 3 Opus) is far from a human baseline on certain tasks. We also observe that performance on SAD is only partially predicted by metrics of general knowledge (e.g. MMLU). Chat models, which are finetuned to serve as AI assistants, outperform their corresponding base models on SAD but not on general knowledge tasks. The purpose of SAD is to facilitate scientific understanding of situational awareness in LLMs by breaking it down into quantitative abilities. Situational awareness is important because it enhances a model's capacity for autonomous planning and action. While this has potential benefits for automation, it also introduces novel risks related to AI safety and control. Code and latest results available at https://situational-awareness-dataset.org ."
+ },
+ "2407.10978": {
+  "title": "Building Artificial Intelligence with Creative Agency and Self-hood",
+  "authors": [
+   "Liane Gabora",
+   "Joscha Bach"
+  ],
+  "published": "2024-06-09",
+  "abstract": "This paper is an invited layperson summary for The Academic of the paper referenced on the last page. We summarize how the formal framework of autocatalytic networks offers a means of modeling the origins of self-organizing, self-sustaining structures that are sufficiently complex to reproduce and evolve, be they organisms undergoing biological evolution, novelty-generating minds driving cultural evolution, or artificial intelligence networks such as large language models. The approach can be used to analyze and detect phase transitions in vastly complex networks that have proven intractable with other approaches, and suggests a promising avenue to building an autonomous, agentic AI self. It seems reasonable to expect that such an autocatalytic AI would possess creative agency akin to that of humans, and undergo psychologically healing -- i.e., therapeutic -- internal transformation through engagement in creative tasks. Moreover, creative tasks would be expected to help such an AI solidify its self-identity."
  },
  "2407.20847": {
   "title": "Who Should Run Advanced AI Evaluations -- AISIs?",
@@ -20498,6 +20530,16 @@
   "published": "2023",
   "source": "crossref"
  },
+ "doi:10.1002/dvdy.23770": {
+  "title": "Normalized shape and location of perturbed craniofacial structures in the\n                    <i>Xenopus</i>\n                    tadpole reveal an innate ability to achieve correct morphology",
+  "authors": [
+   "Laura N. Vandenberg",
+   "Dany S. Adams",
+   "Michael Levin"
+  ],
+  "published": "2012",
+  "source": "crossref"
+ },
  "doi:10.1002/ejsp.58": {
   "title": "Devil's advocate versus authentic dissent: stimulating quantity and quality",
   "authors": [
@@ -20741,6 +20783,14 @@
   "source": "crossref",
   "title": "The Superintelligent Will: Motivation and Instrumental Rationality in Advanced Artificial Agents"
  },
+ "doi:10.1007/s11023-020-09539-2": {
+  "title": "Artificial Intelligence, Values, and Alignment",
+  "authors": [
+   "Iason Gabriel"
+  ],
+  "published": "2020",
+  "source": "crossref"
+ },
  "doi:10.1007/s11606-021-06729-1": {
   "title": "Changes in Clinician Attitudes Toward Sharing Visit Notes: Surveys Pre-and Post-Implementation",
   "authors": [
@@ -20923,12 +20973,34 @@
   "published": "1995",
   "source": "crossref"
  },
+ "doi:10.1016/j.bpj.2017.04.011": {
+  "title": "Long-Term, Stochastic Editing of Regenerative Anatomy via Targeting Endogenous Bioelectric Gradients",
+  "authors": [
+   "Fallon Durant",
+   "Junji Morokuma",
+   "Christopher Fields",
+   "Katherine Williams",
+   "Dany Spencer Adams",
+   "Michael Levin"
+  ],
+  "published": "2017",
+  "source": "crossref"
+ },
  "doi:10.1016/j.clsr.2022.105681": {
   "title": "The flaws of policies requiring human oversight of government algorithms",
   "authors": [
    "Ben Green"
   ],
   "published": "2022",
+  "source": "crossref"
+ },
+ "doi:10.1016/j.concog.2014.12.003": {
+  "title": "A Duet for one",
+  "authors": [
+   "Karl Friston",
+   "Christopher Frith"
+  ],
+  "published": "2015",
   "source": "crossref"
  },
  "doi:10.1016/j.ecolecon.2005.03.020": {
@@ -22518,6 +22590,18 @@
   "published": "2015",
   "source": "crossref"
  },
+ "doi:10.1098/rsif.2017.0685": {
+  "title": "A variational approach to niche construction",
+  "authors": [
+   "Axel Constant",
+   "Maxwell J. D. Ramstead",
+   "Samuel P. L. Veissière",
+   "John O. Campbell",
+   "Karl J. Friston"
+  ],
+  "published": "2018",
+  "source": "crossref"
+ },
  "doi:10.1098/rspb.2004.2970": {
   "title": "Discrete hierarchical organization of social group sizes",
   "authors": [
@@ -22556,6 +22640,29 @@
    "Jens Krause"
   ],
   "published": "2008",
+  "source": "crossref"
+ },
+ "doi:10.1098/rstb.2009.0095": {
+  "title": "Beyond society: the evolution of organismality",
+  "authors": [
+   "David C. Queller",
+   "Joan E. Strassmann"
+  ],
+  "published": "2009",
+  "source": "crossref"
+ },
+ "doi:10.1098/rstb.2014.0219": {
+  "title": "Cancer across the tree of life: cooperation and cheating in multicellularity",
+  "authors": [
+   "C. Athena Aktipis",
+   "Amy M. Boddy",
+   "Gunther Jansen",
+   "Urszula Hibner",
+   "Michael E. Hochberg",
+   "Carlo C. Maley",
+   "Gerald S. Wilkinson"
+  ],
+  "published": "2015",
   "source": "crossref"
  },
  "doi:10.1098/rstb.2019.0765": {
@@ -22957,6 +23064,19 @@
   "published": "2006",
   "source": "crossref",
   "title": "Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market"
+ },
+ "doi:10.1126/science.1185718": {
+  "title": "Optimally Interacting Minds",
+  "authors": [
+   "Bahador Bahrami",
+   "Karsten Olsen",
+   "Peter E. Latham",
+   "Andreas Roepstorff",
+   "Geraint Rees",
+   "Chris D. Frith"
+  ],
+  "published": "2010",
+  "source": "crossref"
  },
  "doi:10.1126/science.1193147": {
   "authors": [
@@ -25315,6 +25435,16 @@
   "source": "crossref",
   "title": "Technological Approach to Mind Everywhere: An Experimentally-Grounded Framework for Understanding Diverse Bodies and Minds"
  },
+ "doi:10.3389/fpsyg.2012.00130": {
+  "title": "Free-Energy Minimization and the Dark-Room Problem",
+  "authors": [
+   "Karl Friston",
+   "Christopher Thornton",
+   "Andy Clark"
+  ],
+  "published": "2012",
+  "source": "crossref"
+ },
  "doi:10.3389/fpsyg.2019.02688": {
   "authors": [
    "Michael Levin"
@@ -25322,6 +25452,17 @@
   "published": "2019",
   "source": "crossref",
   "title": "The Computational Boundary of a “Self”: Developmental Bioelectricity Drives Multicellularity and Scale-Free Cognition"
+ },
+ "doi:10.3390/e24040476": {
+  "title": "Epistemic Communities under Active Inference",
+  "authors": [
+   "Mahault Albarracin",
+   "Daphne Demekas",
+   "Maxwell J. D. Ramstead",
+   "Conor Heins"
+  ],
+  "published": "2022",
+  "source": "crossref"
  },
  "doi:10.3390/jrfm13120295": {
   "title": "Liquidity-Saving through Obligation-Clearing and Mutual Credit: An Effective Monetary Innovation for SMEs in Times of Crisis",

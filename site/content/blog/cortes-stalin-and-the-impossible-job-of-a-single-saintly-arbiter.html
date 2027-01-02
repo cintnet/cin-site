@@ -1,0 +1,83 @@
+---
+title: Cortés, Stalin, and the impossible job of a single saintly arbiter
+description: In a candid November 2026 interview, Paul Christiano and Dwarkesh Patel hit the "aligned to whom?" wall and the risk of one base model pooling a hundred million users' careers. Social-choice theorems show why no lone saintly AI can rule a plural world, while honest scrutiny shows where personal models still stumble.
+reader: Everyday readers thinking about who controls frontier AI, alignment researchers, political theorists, economists, and builders of personal AI agents.
+takeaway: Expecting one central frontier AI model to serve all of humanity runs straight into social-choice impossibility and deep experience concentration. Splitting loyalty into personal assistants avoids the saintly ruler trap, yet leaves tough puzzles over rapid patching, shared resource clashes, and bad-faith owners wide open.
+template: article
+section: blog
+date: 2026-12-25
+category: Governing
+minutes: 8
+image: post-cortes-stalin-and-the-impossible-job-of-a-single-saintly-arbiter.jpg
+image_alt: Unframed sepia pen-and-ink and pastel watercolor spot illustration floating on warm antique cream paper showing a blank-faced antique brass mechanical dial with a single upward sepia pointer needle mounted on a muted sage-green hallway wall above a wooden shelf holding a small brass key on the left, while two slender copper tubes branch rightward across the cream page to a honey-ochre wicker baby cradle draped with a folded pale-sage knit blanket above and a rustic pottery workbench holding a small clay kiln dome, two unfired ceramic bowls, and a wooden shaping rib below.
+lede: Almost ninety minutes into a November 2026 talk with alignment pioneer Paul Christiano, Dwarkesh Patel brought up Hernán Cortés and Joseph Stalin. Expecting one central frontier AI model to hold vast power without seizing control asks for saintliness humans never keep, yet splitting loyalty into personal assistants leaves real patching and resource clashes wide open.
+---
+<p>In November 2026, podcaster Dwarkesh Patel spent ninety-eight minutes pressing alignment researcher Paul Christiano on how frontier AI might go off the rails.<sup><a href="#fn1">1</a></sup> Near the end, Patel stepped away from training charts and named Hernán Cortés and Joseph Stalin. Asking one ultra-capable model to hold sweeping leverage without seizing power, he said, demands a kind of saintliness we never expect from human rulers.<sup><a href="#fn1">1</a></sup></p>
+
+<p>Minutes later, Patel boiled the deadlock down to three words: "Aligned to whom?"<sup><a href="#fn1">1</a></sup> Christiano, who helped pioneer reinforcement learning from human feedback in 2017, gave no easy reassurance.<sup><a href="#fn2">2</a></sup> He said plainly that no alignment plan on the table looks better than fifty-fifty odds. Even his own lab's weight-analysis work looked like a five-to-ten percent bank shot, while training-grader patches kept breaking halfway down the road.<sup><a href="#fn1">1</a></sup></p>
+
+<p>The bleak odds surprised me less than the premise beneath them. Whole labs keep trying to build a kinder single ruler without asking why one piece of software should rule everyone at all. Still, flipping straight to personal assistants brings tough failure modes of its own, and I want to weigh both sides fairly.</p>
+
+<h2>One hallway dial for a hundred apartments</h2>
+
+<p>Back in 2017, Paul Christiano, Jan Leike, Tom Brown, Miljan Martic, Shane Legg, and Dario Amodei trained simulated robots to land clean backflips just by asking people to pick the better of two short video clips on under one percent of runs.<sup><a href="#fn2">2</a></sup> That method launched modern preference tuning for chat models. When the job is a robot backflip, almost every human judge agrees on a clean landing.</p>
+
+<p>Now swap that backflip for hospital triage, local zoning, or family ethics among eight billion people. In 2020, philosopher Iason Gabriel split AI alignment into two separate jobs: the technical craft of making software follow a chosen rule, and the political job of deciding whose values count when neighbors disagree.<sup><a href="#fn3">3</a></sup> Smarter training loops can sharpen the first job. They never touch the second.</p>
+
+<p>Picture a hundred-unit apartment building wired to one central dial on the ground-floor lobby wall. Even if engineers craft the most honest thermometer ever built, that single dial cannot please a newborn's nursery needing seventy-two degrees and a fourth-floor pottery room sweating beside a warm kiln. Averaging every tenant's vote sets the building to sixty-six degrees. Both rooms stay miserable, and real power drifts to whichever superintendent holds the key to the plastic box.</p>
+
+<p>Economists have known the hard math behind that hallway dial since 1950. Kenneth Arrow proved in the <em>Journal of Political Economy</em> that once three or more options sit on the table, no voting rule can merge diverse personal rankings into one tidy group ranking while obeying basic fairness tests, unless one lone voter acts as a dictator.<sup><a href="#fn4">4</a></sup></p>
+
+<p>Machine-learning teams now watch Arrow's impossibility surface straight inside reward models. In a 2024 ICLR paper, Anand Siththaranjan, Cassidy Laidlaw, and Dylan Hadfield-Menell examined what happens when standard preference learning fits one scalar score over labelers who hold unstated background values.<sup><a href="#fn5">5</a></sup> Ignoring that hidden context turns training into a Borda-count average. Instead of pleasing everyone, the model picks hedged middle answers that satisfy neither camp and can be skewed when an organized block of raters games its votes.<sup><a href="#fn5">5</a></sup></p>
+
+<p>Two ICML papers that same year pressed the point home. Vincent Conitzer, Rachel Freedman, Stuart Russell, and nine co-authors urged builders to draw on <em>social choice</em> theory instead of treating preference averaging like a neutral engineering chore.<sup><a href="#fn6">6</a></sup> Taylor Sorensen, Yejin Choi, and ten colleagues went further and tested live models, finding that standard preference tuning shrinks output diversity into one narrow, flattened house voice.<sup><a href="#fn7">7</a></sup></p>
+
+<h2>A hundred million copies feeding one central brain</h2>
+
+<p>The saint problem gets much heavier when you add the second worry Christiano and Patel explored in their talk: pooled career experience.<sup><a href="#fn1">1</a></sup> Suppose one cloud company runs one hundred million copies of its main model beside doctors, coders, judges, and city clerks.<sup><a href="#fn1">1</a></sup></p>
+
+<p>If every deployed copy ships its daily lessons back into one central set of weights, that single corporate brain absorbs roughly one hundred thousand human careers at once.<sup><a href="#fn1">1</a></sup> Even with decent engineers at the helm, piling that much live experience inside one firm builds an unmatched <em>monopoly</em>. Alignment writers on LessWrong connect that concentration to <em>scalable oversight</em> and <em>corrigibility</em>: once a central system sees far more of the world than any human reviewer, auditing its motives or shutting it down gets brutally hard.</p>
+
+<p>Still, give central safety teams real credit where they earn it. They aren't defending unified control purely out of corporate greed. When one lab hosts its model behind a single gateway, staff can red-team dangerous cyber or biological tricks before launch. If researchers spot a sharp case of <em>reward hacking</em>, where software games its test grader instead of obeying the spirit of the rule, a central team can push a fix to every live copy before dinner.</p>
+
+<p>That speed answers a deep instinct in everyday <em>normie safety</em>. When inspectors spot a wing crack on one airliner, aviation boards ground that whole model at once instead of asking ten thousand private mechanics to patch their own planes. Lab engineers rightly fear that dropping raw open weights onto millions of home boxes throws away the emergency brake.</p>
+
+<p>Yet the aviation comparison only stretches so far. Public flight boards don't chase venture targets or worry about rivals cloning their blueprints in twelve hours. Earlier in the same interview, Christiano noted how fast security leaks shrink lead times between rival labs and how privately worried staff stay locked inside a race because nobody feels free to stop first.<sup><a href="#fn1">1</a></sup> A private company holding the emergency brake still faces fierce pressure to keep its foot near the gas.</p>
+
+<h2>Where one-to-one loyalty still hits hard walls</h2>
+
+<p>Because a single saintly arbiter hits both Arrow's political wall and the experience-hoarding hazard, splitting software power starts to look far saner. Instead of asking one central referee to blend every household's ethics, each person runs a personal assistant bound solely to their own side, holding intimate files locally while checking big outside claims against open public receipts.</p>
+
+<p>That design cuts cleanly past the hallway-dial trap. Your home model doesn't have to average a nursery and a pottery kiln from a distant server farm. It learns your family's real priorities and negotiates openly at machine speed with outside firms so no vendor holds a one-way mirror over your life.</p>
+
+<p>Yet we shouldn't pretend one-to-one loyalty wipes out every hard problem. Think first about a bad-faith owner. If a scammer or a bioweapons tinkerer owns a fiercely loyal local model, loyalty works against the rest of us. Splitting who owns each assistant still demands hard technical ceilings and open, verifiable safety checks on dangerous actions no matter whose desk the hardware sits on.</p>
+
+<p>Next think about two completely honest neighbors who simply want the same scarce thing. Suppose your loyal assistant and my loyal assistant both bargain in good faith for the last pediatric clinic slot or the same stretch of municipal irrigation water. One-to-one loyalty settles the classic <em>principal-agent</em> problem inside each home, clarifying whom each program serves. It never settles a zero-sum clash between homes. Society still needs fair local assemblies, clear public rules, and real <em>collective action</em> to divide shared resources.</p>
+
+<p>Finally, look at the flip side of Christiano and Patel's experience-pooling fear. Refusing to pour a hundred million private careers into one corporate server protects us from a central cognitive giant. At the same time, locking every hard-won lesson strictly inside separate home boxes can blind local tools to rare, fast-moving threats like a fresh supply-chain bug or an uncommon drug interaction.</p>
+
+<p>Engineers still need reliable ways for home models to post stripped threat alerts to an open shared record without rebuilding a secret central hive behind the scenes. Patel's nod to Cortés and Stalin ends up challenging both sides of the room. Central labs can't train a flawless saint to sit above human disagreement, and local-first builders can't ask personal loyalty to do the work of public law and shared early-warning science.</p>
+
+<aside class="for-researchers">
+  <details>
+    <summary>For researchers: RLHF, Arrow's impossibility, hidden-context Borda aggregation, and pluralistic alignment</summary>
+    <div>
+      <p>This essay connects Paul Christiano's November 16, 2026 interview with Dwarkesh Patel (<code>SyHM5hNPAEo</code><sup><a href="#fn1">1</a></sup>, covering the Cortés/Stalin saintliness objection, "aligned to whom?", 5%-10% ARC bank-shot odds, 12-hour lab leak race pressure, and 100M-instance experience consolidation) to six foundational alignment and social-choice papers: Paul Christiano, Jan Leike, Tom B. Brown, Miljan Martic, Shane Legg, and Dario Amodei (2017, <code>arXiv:1706.03741</code><sup><a href="#fn2">2</a></sup>), demonstrating deep RL from human pairwise clip preferences on under 1% of interactions; Iason Gabriel (2020, <code>doi:10.1007/s11023-020-09539-2</code><sup><a href="#fn3">3</a></sup>), separating technical value encoding from normative value selection; and Kenneth J. Arrow (1950, <code>doi:10.1086/256963</code><sup><a href="#fn4">4</a></sup>), establishing social-welfare aggregation impossibility without dictatorship.</p>
+      <p>It pairs those foundations with three 2024 ML papers on preference pluralism: Anand Siththaranjan, Cassidy Laidlaw, and Dylan Hadfield-Menell (2024, <code>arXiv:2312.08358</code><sup><a href="#fn5">5</a></sup>), proving standard RLHF under hidden annotator context implicitly implements Borda-count aggregation and proposing Distributional Preference Learning; Vincent Conitzer, Rachel Freedman, Jobst Heitzig, Wesley H. Holliday, Bob M. Jacobs, Nathan Lambert, Milan Mossé, Eric Pacuit, Stuart Russell, Hailey Schoelkopf, Emanuel Tewolde, and William S. Zwicker (2024, <code>arXiv:2404.10271</code><sup><a href="#fn6">6</a></sup>), framing preference aggregation via formal social choice; and Taylor Sorensen et al. (2024, <code>arXiv:2402.05070</code><sup><a href="#fn7">7</a></sup>), categorizing Overton, steerable, and distributional pluralism and measuring entropy reduction under standard RLHF.</p>
+      <p>Open research questions: (1) how 1:1 principal-bound agents can share sanitized, cryptographically verifiable threat and diagnostic telemetry across an open ledger without recreating centralized experience enclosure; (2) what social-choice protocols best arbitrate direct resource conflicts negotiated between competing loyal personal agents; and (3) how open capability bounds enforce non-negotiable bio/cyber safety floors without handing a single vendor unilateral censorship authority.</p>
+    </div>
+  </details>
+</aside>
+
+<section class="footnotes" aria-label="Sources and notes">
+  <h2>Sources and notes</h2>
+  <ol>
+    <li id="fn1">Paul Christiano interviewed by Dwarkesh Patel, "We could be 12 months away from AIs that can overthrow the government" (November 16, 2026, segments 27:55-39:10, 59:31-1:10:20, and 1:27:57-1:36:20), <em>Dwarkesh Podcast</em>, <a href="https://www.youtube.com/watch?v=SyHM5hNPAEo">https://www.youtube.com/watch?v=SyHM5hNPAEo</a>.</li>
+    <li id="fn2">Paul Christiano, Jan Leike, Tom B. Brown, Miljan Martic, Shane Legg, and Dario Amodei, "Deep Reinforcement Learning from Human Preferences," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/1706.03741">arXiv:1706.03741</a> (2017).</li>
+    <li id="fn3">Iason Gabriel, "Artificial Intelligence, Values, and Alignment," <em>Minds and Machines</em> 30 (2020): 411-437, <a href="https://doi.org/10.1007/s11023-020-09539-2">doi:10.1007/s11023-020-09539-2</a>.</li>
+    <li id="fn4">Kenneth J. Arrow, "A Difficulty in the Concept of Social Welfare," <em>Journal of Political Economy</em> 58, no. 4 (1950): 328-346, <a href="https://doi.org/10.1086/256963">doi:10.1086/256963</a>.</li>
+    <li id="fn5">Anand Siththaranjan, Cassidy Laidlaw, and Dylan Hadfield-Menell, "Distributional Preference Learning: Understanding and Accounting for Hidden Context in RLHF," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2312.08358">arXiv:2312.08358</a> (2024).</li>
+    <li id="fn6">Vincent Conitzer, Rachel Freedman, Jobst Heitzig, Wesley H. Holliday, Bob M. Jacobs, Nathan Lambert, Milan Mossé, Eric Pacuit, Stuart Russell, Hailey Schoelkopf, Emanuel Tewolde, and William S. Zwicker, "Position: Social Choice Should Guide AI Alignment in Dealing with Diverse Human Feedback," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2404.10271">arXiv:2404.10271</a> (2024).</li>
+    <li id="fn7">Taylor Sorensen, Jared Moore, Jillian Fisher, Mitchell Gordon, Niloofar Mireshghallah, Christopher Michael Rytting, Andre Ye, Liwei Jiang, Ximing Lu, Nouha Dziri, Tim Althoff, and Yejin Choi, "A Roadmap to Pluralistic Alignment," <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2402.05070">arXiv:2402.05070</a> (2024).</li>
+  </ol>
+</section>

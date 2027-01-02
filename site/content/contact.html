@@ -1,22 +1,24 @@
 ---
 title: Contact
 heading: Contact
-description: Direct email intake, structured errata reporting, fiduciary mail rules, and current plaintext limits for the Collective Intelligence Network.
+description: Direct email intake, structured errata reporting, voluntary confidentiality rules, third-party forum disclosures, and current plaintext email limits for the Collective Intelligence Network.
 reader: Researchers, journalists, policy staff, lab engineers, and readers reporting errors or reaching the Ottawa workshop.
-takeaway: Human stewards read authenticated mail without support-bot deflection, publish verified errata openly, keep sender addresses under fiduciary custody, and warn where plain email is unsafe for sensitive disclosures.
+takeaway: Human stewards read authenticated mail without support-bot deflection, publish verified errata openly, state our unincorporated legal status and third-party platform limits clearly, and warn where plain email is unsafe.
 template: page
 section: 
 ---
 <div class="prose wrap-narrow">
 <p class="big">Email our workshop in Ottawa at <a href="mailto:contact@collectiveintelligencenetwork.org">contact@collectiveintelligencenetwork.org</a> or <a href="mailto:contact@cintnet.org">contact@cintnet.org</a>.</p>
 
-<p>A real person reads every verified message. We don't put a support bot in front of the inbox, and we don't turn reader notes into sales tickets. If you'd like to debate a claim in public, join our live <a href="https://discord.gg/AANETMGc6Z">Discord community</a> or open a thread in our zero-tracking <a href="https://github.com/cintnet/cin-site/discussions">GitHub Discussions</a>.</p>
+<p>A real person reads every verified message. We do not put a support bot in front of the inbox, and we do not turn reader notes into sales tickets. If you want to debate a claim in public, you can join our <a href="https://discord.gg/AANETMGc6Z">Discord server</a> or open a thread in <a href="https://github.com/cintnet/cin-site/discussions">GitHub Discussions</a>.</p>
 
-<p>Why keep a direct human inbox when most sites hide behind forms? When a group walls off feedback behind auto-replies or harvests sender addresses for newsletter blasts, the readers most likely to catch a real mistake stop writing in. Economists call that pattern <em>adverse selection</em>, meaning the filter drives away the exact people whose notes you most want to hear.</p>
+<p>Note a clear platform boundary before clicking those external forums. Both GitHub (operated by Microsoft) and Discord are third-party services that require accounts, set cookies, and log platform telemetry outside our control. Direct email remains available for anyone who prefers not to create a forum account.</p>
+
+<p>Why keep a direct human inbox when many sites route feedback through automated forms? When an organization hides behind auto-replies or harvests sender addresses for newsletter blasts, the readers most likely to spot a real mistake stop writing in. Keeping a plain human inbox lowers friction for blunt technical critique.</p>
 
 <h2>Reporting errors and missing sources</h2>
 
-<p>Write to us if a link is dead, a study is misread, or a summary in <a href="/labs/shared-horizon/">Shared Horizon</a> gets a group's stance wrong. Send three short items so a second reviewer can check your note fast:</p>
+<p>Write to us if a link is dead, a study is misread, or an entry in our <a href="/labs/shared-horizon/">Shared Horizon</a> governance directory gets an institution's stance wrong. Send three short items so a reviewer can check your note fast:</p>
 
 <ul>
 <li>The exact URL of the page you read.</li>
@@ -24,27 +26,37 @@ section:
 <li>An original source (such as a DOI, statute, or published technical standard) showing the right fact.</li>
 </ul>
 
-<p>When we get a fact wrong, we fix the page and leave a dated note on our <a href="/corrections/">public corrections</a> log. We don't wipe old errors out of sight. Silent edits make an archive look neat in hindsight while wrecking any honest check of past judgment.</p>
+<p>When we get a fact wrong, we fix the page and leave a dated note on our <a href="/corrections/">public corrections</a> log. We do not scrub old errors out of sight. Silent edits make an archive look neat in hindsight while wrecking any honest check of past judgment.</p>
 
-<p>Forecast researchers guard against that drift with a <em>proper scoring rule</em> like the <em>Brier score</em>.<sup><a href="#fn1">1</a></sup> That math measures how accurate a team's claims were over time only when prior records stay visible. Confirmed fixes show the old wording next to the new text and credit you unless you ask to stay unnamed.</p>
+<p>For probabilistic forecasts in our labs, we use proper scoring rules such as the Brier score so past misses stay visible.<sup><a href="#fn1">1</a></sup> Keeping dated errata next to prior wording applies that same anti-hindsight discipline to factual prose corrections, crediting reporters unless they ask to stay unnamed.</p>
 
-<h2>Spam filters, fiduciary rules, and plain email limits</h2>
+<h2>Spam filtering, confidentiality commitments, and plaintext limits</h2>
 
-<p>Saying "a person reads every raw email" sounds nice on paper, yet it fails on today's web. Open addresses take nonstop waves of forged mail and automated junk. Security researchers call that flood a <em>Sybil</em> attack,<sup><a href="#fn2">2</a></sup> where cheap fake senders bury real human mail in noise. Our mail host runs domain-signature and delivery checks at the door so forged bulk junk drops before it hits the inbox. Once an email clears those checks, a human steward reads it.</p>
+<p>Open email addresses attract continuous waves of forged-sender spam and automated bulk mail. Our mail host runs standard domain-signature and sender authentication checks at the door so spoofed bulk mail drops before reaching the inbox. Once an email clears those checks, a human steward reads it.</p>
 
-<p>After your email lands in our inbox, we keep your address under an <em>information fiduciary</em> duty of loyalty. Our duty runs solely to the person who wrote to us, with zero sharing to outside brokers. In public life, CIN rejects unilateral secrecy for corporate sensor fleets and closed monopolies because hidden data shields power from public view.</p>
+<p>State our legal standing plainly before trusting an inbox. The Collective Intelligence Network is currently an unincorporated, self-funded civic research workshop in Ottawa, Canada, not a separate incorporated charity or statutory fiduciary body. Following Jack Balkin's proposed fiduciary principle as a voluntary confidentiality policy, we hold your address and note strictly to reply or verify errors. We never sell correspondence, share private mail, or add senders to mailing lists.</p>
 
-<p>Direct mail to a workshop is a different case. You wrote to ask a question or flag an error, so we keep your address only to reply. We won't put you on a mailing list. Ask us to delete your thread at any time and we will, matching our <a href="/privacy/">privacy notice</a> and Canadian data-minimization law.</p>
+<p>Private bilateral correspondence between a biological person and a research workshop is fundamentally distinct from CIN's policy arguments for public transparency on commercial sensor fleets and large platforms. Ask us to delete your thread at any time and a steward will clear it from our active inbox, matching our <a href="/privacy/">privacy notice</a>. We apply Canadian data-minimization standards voluntarily (noting that federal PIPEDA governs commercial activities and does not automatically regulate a non-commercial workshop, while third-party mail-host disaster backups follow host retention cycles).</p>
 
-<p>One real gap is still open today. Standard email travels over outside mail relays that can log headers and read plain text, and this domain doesn't publish a security-disclosure file or an end-to-end public encryption key yet. Don't email secret lab files, unpatched security bugs, or whistleblower tips in plain text. If you work at an AI lab or public agency and want an encrypted path, send a brief note first to arrange an off-band key exchange.</p>
+<p>One sharp security limit remains open today. Standard email hops across outside mail relays that log envelope headers and handle plaintext messages, and this domain does not yet publish a security-disclosure file or an end-to-end public encryption key. Do not email confidential lab files, unpatched security bugs, or whistleblower tips in plain text. If you need an encrypted channel, send a short non-sensitive note first to arrange an off-band key exchange.</p>
+
+<h2>Tradeoffs and open intake limits</h2>
+
+<p>Three real limits shape how we handle reader correspondence:</p>
+
+<ul>
+<li><strong>Private email versus public issue trackers.</strong> Public trackers make triage decisions and response times auditable by everyone. Private email gives individual reporters confidentiality at the cost of opaque inbox queues and no guaranteed reply SLA.</li>
+<li><strong>Voluntary pledges versus legally privileged channels.</strong> Because we are an unincorporated workshop without legal privilege or a deployed SecureDrop instance, our inbox cannot shield against retaliation. Whistleblowers facing institutional risk should consult qualified legal counsel or established disclosure channels first.</li>
+<li><strong>Authentication filter false drops.</strong> Strict domain-authentication filtering (SPF, DKIM, and DMARC) stops spoofed bulk mail, yet it can silently drop legitimate error reports sent from self-hosted or misconfigured independent servers.</li>
+</ul>
 
 <h2>Our Ottawa workshop</h2>
 
-<p>We work out of Ottawa, Canada as a self-funded civic lab. Read <a href="/about/">how the workshop runs</a>, check our live controls and open gaps on <a href="/about/governance/">governance and funding</a>, look at <a href="/support/">common questions</a>, or see <a href="/get-involved/">ways to get involved</a>.</p>
+<p>We work out of Ottawa, Canada as an unincorporated, self-funded civic lab. Read <a href="/about/">how the workshop runs</a>, check our live controls and open gaps on <a href="/about/governance/">governance and funding</a>, look at <a href="/support/">common questions</a>, or see <a href="/get-involved/">ways to get involved</a>.</p>
 
 <aside class="for-researchers"><details><summary>For researchers</summary><div>
-<p>Mail intake relies on standard transport checks (<code>DKIM</code> under <code>RFC 6376</code>,<sup><a href="#fn3">3</a></sup> <code>DMARC</code> under <code>RFC 7489</code>,<sup><a href="#fn4">4</a></sup> and <code>MTA-STS</code> under <code>RFC 8461</code><sup><a href="#fn5">5</a></sup>) to filter Sybil spam floods (Douceur, 2002)<sup><a href="#fn2">2</a></sup> without bot reply walls. Public errata keep prior text intact on <a href="/corrections/">/corrections/</a> beside git history so track records resist hindsight bias (Brier, 1950).<sup><a href="#fn1">1</a></sup></p>
-<p>Open gaps remain on this domain. We haven't yet deployed an <code>RFC 9116</code> (<code>/.well-known/security.txt</code>) disclosure manifest<sup><a href="#fn6">6</a></sup> or a hardware-backed <code>RFC 9580</code> OpenPGP<sup><a href="#fn7">7</a></sup> (or <code>age</code>) public key for encrypted whistleblower tips, nor have we set formal reply-time guarantees.</p>
+<p>Mail authentication and spoofed-sender filtering rely on standard DNS-anchored mail checks: <code>SPF</code> (<code>RFC 7208</code>), <code>DKIM</code> (<code>RFC 6376</code>),<sup><a href="#fn3">3</a></sup> and <code>DMARC</code> (<code>RFC 7489</code>),<sup><a href="#fn4">4</a></sup> paired with mail-host spam heuristics. Separately, <code>MTA-STS</code> (<code>RFC 8461</code>)<sup><a href="#fn5">5</a></sup> enforces hop-by-hop TLS transport encryption to prevent downgrade and interception between mail transfer agents rather than filtering spam. Note also that ordinary SMTP bulk spoofing differs technically from John Douceur's decentralized peer-to-peer Sybil identity-forging model (Douceur, 2002).<sup><a href="#fn2">2</a></sup> Public errata keep prior text intact on <a href="/corrections/">/corrections/</a> beside git history, extending the anti-hindsight discipline of proper probability scoring rules (Brier, 1950)<sup><a href="#fn1">1</a></sup> to factual corrections.</p>
+<p>Open operational gaps remain on this domain: auditing mail-host rejection logs for false-positive drops of independent self-hosted senders, deploying an <code>RFC 9116</code> (<code>/.well-known/security.txt</code>) disclosure manifest,<sup><a href="#fn6">6</a></sup> publishing a hardware-backed <code>RFC 9580</code> OpenPGP<sup><a href="#fn7">7</a></sup> (or <code>age</code>) public key, and disclosing our mail host sub-processor details.</p>
 </div></details></aside>
 
 <section class="footnotes">

@@ -1,0 +1,1056 @@
+---
+title: Architecture Decision Log
+heading: Why we picked these boundaries and rejected the alternatives.
+eyebrow: Labs · Architecture Notebook
+description: Filterable public lab notebook of all 23 Architecture Decision Records documenting why CIN chose local vaults, strict fail-closed schemas, open licenses, and explicit kill criteria.
+reader: External engineers, security reviewers, and governance contributors auditing CIN architectural tradeoffs, rejected alternatives, and explicit prototype kill criteria.
+takeaway: All 23 Architecture Decision Records distinguish governing repository choices from offline research prototypes, stating rejected alternatives and explicit kill criteria before any runtime integration.
+template: page
+layout: wide
+section: labs
+script: rfc-reader.js
+lede: External engineers can inspect what we rejected alongside what we kept. Browse all 23 Architecture Decision Records below, paired with foundational architectural rejections and explicit kill criteria.
+---
+<section class="wrap">
+<style>
+  .adr-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0 36px;
+  }
+  @media (max-width: 780px) {
+    .adr-pillars {
+      grid-template-columns: 1fr;
+    }
+  }
+  .adr-pillar-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--forest);
+    border-radius: 2px;
+    padding: 18px 20px;
+    display: grid;
+    gap: 8px;
+  }
+  .adr-pillar-k {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin: 0;
+  }
+  .adr-pillar-card h3 {
+    font-size: 1.08rem;
+    margin: 0;
+    color: var(--ink);
+  }
+  .adr-pillar-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.54;
+    color: var(--ink-2);
+  }
+  .adr-panel {
+    margin: 2rem 0 3rem;
+    padding: 24px 0 28px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .adr-controls {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin: 16px 0 18px;
+  }
+  .adr-cat-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .adr-bar-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-right: 4px;
+  }
+  .adr-cat-btn,
+  .adr-action-btn {
+    appearance: none;
+    background: var(--canvas);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 7px 12px;
+    min-height: 36px;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .adr-cat-btn:hover,
+  .adr-action-btn:hover {
+    border-color: var(--forest);
+    color: var(--forest);
+  }
+  .adr-cat-btn.is-active,
+  .adr-action-btn[aria-pressed="true"] {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--canvas);
+  }
+  .adr-action-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+    border-color: var(--border);
+    color: var(--ink-3);
+  }
+  .adr-filter-row {
+    display: grid;
+    grid-template-columns: minmax(190px, 1fr) minmax(220px, 1.6fr) auto auto;
+    gap: 10px;
+    align-items: end;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider);
+  }
+  @media (max-width: 860px) {
+    .adr-filter-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .adr-filter-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .adr-field {
+    display: grid;
+    gap: 4px;
+  }
+  .adr-field label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .adr-field select,
+  .adr-field input {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+  }
+  .adr-status {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--ink-2);
+    margin: 0 0 16px;
+  }
+  .adr-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .adr-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 18px 20px;
+    display: grid;
+    gap: 10px;
+  }
+  .adr-card[data-status="accepted"] {
+    border-left: 3px solid var(--forest);
+  }
+  .adr-card[data-status="pending"] {
+    border-left: 3px solid var(--forest-accent);
+  }
+  .adr-card[data-status="prototype"] {
+    border-left: 3px solid var(--terracotta);
+  }
+  .adr-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .adr-id {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-sand);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 2px 8px;
+  }
+  .adr-date {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-3);
+  }
+  .adr-badge {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .adr-st-accepted {
+    background: var(--tint-0);
+    color: var(--forest);
+    border: 1px solid var(--forest-sage);
+  }
+  .adr-st-pending {
+    background: var(--tint-1);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .adr-st-proto {
+    background: var(--tint-3);
+    color: var(--terracotta);
+    border: 1px solid var(--terracotta);
+  }
+  @media (max-width: 600px) {
+    .adr-badge {
+      margin-left: 0;
+    }
+  }
+  .adr-card h3 {
+    font-size: 1.14rem;
+    line-height: 1.28;
+    margin: 0;
+    color: var(--ink);
+  }
+  .adr-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 720px) {
+    .adr-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+  .adr-col-box {
+    background: var(--canvas);
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+    padding: 11px 13px;
+  }
+  .adr-col-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    margin: 0 0 5px;
+  }
+  .adr-col-box p:last-child {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.52;
+    color: var(--ink-2);
+  }
+  .adr-card details {
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 9px 12px;
+  }
+  .adr-card summary {
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+  .adr-card details p {
+    margin: 8px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.52;
+    color: var(--ink-2);
+  }
+  .adr-empty {
+    padding: 20px;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    color: var(--ink-2);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .adr-pillar-card,
+    :root:not([data-theme="light"]) .adr-controls,
+    :root:not([data-theme="light"]) .adr-card,
+    :root:not([data-theme="light"]) .adr-empty {
+      background: #221F2A;
+      border-color: #322E3D;
+    }
+    :root:not([data-theme="light"]) .adr-panel {
+      border-color: #322E3D;
+    }
+    :root:not([data-theme="light"]) .adr-pillar-card {
+      border-top-color: #8FD4B6;
+    }
+    :root:not([data-theme="light"]) .adr-pillar-k,
+    :root:not([data-theme="light"]) .adr-card summary {
+      color: #8FD4B6;
+    }
+    :root:not([data-theme="light"]) .adr-id {
+      background: #26212D;
+      border-color: #322E3D;
+      color: #EDE6DC;
+    }
+    :root:not([data-theme="light"]) .adr-cat-btn,
+    :root:not([data-theme="light"]) .adr-action-btn,
+    :root:not([data-theme="light"]) .adr-field select,
+    :root:not([data-theme="light"]) .adr-field input,
+    :root:not([data-theme="light"]) .adr-col-box,
+    :root:not([data-theme="light"]) .adr-card details {
+      background: #18161E;
+      border-color: #322E3D;
+      color: #EDE6DC;
+    }
+    :root:not([data-theme="light"]) .adr-cat-btn.is-active,
+    :root:not([data-theme="light"]) .adr-action-btn[aria-pressed="true"] {
+      background: #1A332B;
+      border-color: #8FD4B6;
+      color: #EDE6DC;
+    }
+    :root:not([data-theme="light"]) .adr-st-accepted {
+      background: #1A332B;
+      border-color: #8FD4B6;
+      color: #8FD4B6;
+    }
+    :root:not([data-theme="light"]) .adr-st-pending {
+      background: #242A36;
+      border-color: #7AA7C7;
+      color: #DCEAF5;
+    }
+    :root:not([data-theme="light"]) .adr-st-proto {
+      background: #2D2322;
+      border-color: #F09D82;
+      color: #F09D82;
+    }
+    :root:not([data-theme="light"]) .adr-card[data-status="accepted"],
+    :root:not([data-theme="light"]) .adr-card[data-status="pending"] {
+      border-left-color: #8FD4B6;
+    }
+    :root:not([data-theme="light"]) .adr-card[data-status="prototype"] {
+      border-left-color: #F09D82;
+    }
+    :root:not([data-theme="light"]) .adr-pillar-card h3,
+    :root:not([data-theme="light"]) .adr-card h3 {
+      color: #EDE6DC;
+    }
+    :root:not([data-theme="light"]) .adr-pillar-card p,
+    :root:not([data-theme="light"]) .adr-col-box p,
+    :root:not([data-theme="light"]) .adr-card details p,
+    :root:not([data-theme="light"]) .adr-status,
+    :root:not([data-theme="light"]) .adr-bar-label,
+    :root:not([data-theme="light"]) .adr-field label,
+    :root:not([data-theme="light"]) .adr-date,
+    :root:not([data-theme="light"]) .adr-col-label {
+      color: #B7AFA3;
+    }
+  }
+  [data-theme="dark"] .adr-pillar-card,
+  [data-theme="dark"] .adr-controls,
+  [data-theme="dark"] .adr-card,
+  [data-theme="dark"] .adr-empty {
+    background: #221F2A;
+    border-color: #322E3D;
+  }
+  [data-theme="dark"] .adr-panel {
+    border-color: #322E3D;
+  }
+  [data-theme="dark"] .adr-pillar-card {
+    border-top-color: #8FD4B6;
+  }
+  [data-theme="dark"] .adr-pillar-k,
+  [data-theme="dark"] .adr-card summary {
+    color: #8FD4B6;
+  }
+  [data-theme="dark"] .adr-id {
+    background: #26212D;
+    border-color: #322E3D;
+    color: #EDE6DC;
+  }
+  [data-theme="dark"] .adr-cat-btn,
+  [data-theme="dark"] .adr-action-btn,
+  [data-theme="dark"] .adr-field select,
+  [data-theme="dark"] .adr-field input,
+  [data-theme="dark"] .adr-col-box,
+  [data-theme="dark"] .adr-card details {
+    background: #18161E;
+    border-color: #322E3D;
+    color: #EDE6DC;
+  }
+  [data-theme="dark"] .adr-cat-btn.is-active,
+  [data-theme="dark"] .adr-action-btn[aria-pressed="true"] {
+    background: #1A332B;
+    border-color: #8FD4B6;
+    color: #EDE6DC;
+  }
+  [data-theme="dark"] .adr-st-accepted {
+    background: #1A332B;
+    border-color: #8FD4B6;
+    color: #8FD4B6;
+  }
+  [data-theme="dark"] .adr-st-pending {
+    background: #242A36;
+    border-color: #7AA7C7;
+    color: #DCEAF5;
+  }
+  [data-theme="dark"] .adr-st-proto {
+    background: #2D2322;
+    border-color: #F09D82;
+    color: #F09D82;
+  }
+  [data-theme="dark"] .adr-card[data-status="accepted"],
+  [data-theme="dark"] .adr-card[data-status="pending"] {
+    border-left-color: #8FD4B6;
+  }
+  [data-theme="dark"] .adr-card[data-status="prototype"] {
+    border-left-color: #F09D82;
+  }
+  [data-theme="dark"] .adr-pillar-card h3,
+  [data-theme="dark"] .adr-card h3 {
+    color: #EDE6DC;
+  }
+  [data-theme="dark"] .adr-pillar-card p,
+  [data-theme="dark"] .adr-col-box p,
+  [data-theme="dark"] .adr-card details p,
+  [data-theme="dark"] .adr-status,
+  [data-theme="dark"] .adr-bar-label,
+  [data-theme="dark"] .adr-field label,
+  [data-theme="dark"] .adr-date,
+  [data-theme="dark"] .adr-col-label {
+    color: #B7AFA3;
+  }
+</style>
+
+<h2>Core architectural rejections at a glance</h2>
+<p class="lede" style="max-width:74ch;margin-bottom:14px">Four system-wide design boundaries sit above our individual code records. Reviewing what CIN explicitly refused clarifies why the 23 decision records below stay narrow and fail closed.</p>
+
+<div class="adr-pillars">
+  <div class="adr-pillar-card">
+    <p class="adr-pillar-k">Rejection 01 · Accounting</p>
+    <h3>No speculative tokens or payout rails</h3>
+    <p>CIN defines zero cryptocurrency, zero staking yields, and zero payout splits. Cooperative ledgers use integer minor-unit mutual credit summing to exact zero (ADR-0006; see <a href="/labs/rfc-reader/"><code>draft-cin-agent-network-00 §1.2</code></a>).</p>
+  </div>
+  <div class="adr-pillar-card">
+    <p class="adr-pillar-k">Rejection 02 · Naming</p>
+    <h3>Special-use <code>.alt</code> before <code>.cin</code></h3>
+    <p>Agent endpoints resolve under IETF RFC 9476 <code>.cin.alt</code> using self-certifying public-key base32 hashes rather than claiming a public ICANN root or relying on centralized certificate authorities.</p>
+  </div>
+  <div class="adr-pillar-card">
+    <p class="adr-pillar-k">Rejection 03 · Custody</p>
+    <h3>Local-first encrypted vaults over cloud custody</h3>
+    <p>Personal models and diaries run locally on consumer 8 GB hardware with SQLCipher storage and a provider-independent adapter (ADR-0003, ADR-0005), keeping sensitive private records off remote vendor servers.</p>
+  </div>
+  <div class="adr-pillar-card">
+    <p class="adr-pillar-k">Rejection 04 · Sensing</p>
+    <h3>Global Complete Transparency over sensor blinding</h3>
+    <p>Unilateral pixel-blurring misses passive optics and shields dark corporate sensor fleets from sight. CIN pairs local vault custody for inner thought with open capture beacons and mutual net-zero transparency between agents.</p>
+  </div>
+</div>
+
+<section class="adr-panel" id="adr-log-app" aria-labelledby="adr-catalog-heading">
+  <h2 id="adr-catalog-heading">All 23 architecture decision records</h2>
+  <p class="muted" style="max-width:74ch;margin-bottom:14px">Records <code>ADR-0001</code> through <code>ADR-0008</code> are numbered governing decisions for the repository and runtime stack. Records 09 through 23 are dated offline prototype and verification notes with explicit kill criteria.</p>
+
+  <div class="adr-controls">
+    <div class="adr-cat-row" role="group" aria-label="Filter decision records by architectural track">
+      <span class="adr-bar-label">Track:</span>
+      <button type="button" class="adr-cat-btn is-active" data-category="all" aria-pressed="true">All (23)</button>
+      <button type="button" class="adr-cat-btn" data-category="core" aria-pressed="false">Core governance and stack (8)</button>
+      <button type="button" class="adr-cat-btn" data-category="authority" aria-pressed="false">Authority and runtime bounds (6)</button>
+      <button type="button" class="adr-cat-btn" data-category="data" aria-pressed="false">Data integrity and parsers (5)</button>
+      <button type="button" class="adr-cat-btn" data-category="verification" aria-pressed="false">Verification and simulations (4)</button>
+    </div>
+
+    <div class="adr-filter-row">
+      <div class="adr-field">
+        <label for="adr-status-select">Review status</label>
+        <select id="adr-status-select">
+          <option value="all">All statuses (23)</option>
+          <option value="accepted">Accepted / governing (8)</option>
+          <option value="pending">Proposed, pending review (11)</option>
+          <option value="prototype">Offline research prototype (4)</option>
+        </select>
+      </div>
+      <div class="adr-field">
+        <label for="adr-search-input">Search decisions</label>
+        <input type="search" id="adr-search-input" placeholder="Search ADR number, stack choice, rejected option, or kill criterion">
+      </div>
+      <button type="button" class="adr-action-btn" id="adr-toggle-details-btn" aria-pressed="false">Expand kill criteria</button>
+      <button type="button" class="adr-action-btn" id="adr-reset-btn" disabled>Reset filters</button>
+    </div>
+  </div>
+
+  <p class="adr-status" id="adr-status" role="status" aria-live="polite">Showing 23 of 23 Architecture Decision Records (8 numbered core ADRs and 15 prototype decision notes).</p>
+
+  <div class="adr-grid" id="adr-card-list">
+    <article class="adr-card" data-category="core" data-status="accepted" data-keywords="adr-0001 nygard format reversibility review date superseded">
+      <div class="adr-card-top">
+        <span class="adr-id">ADR-0001</span>
+        <span class="adr-date">Oct 2026</span>
+        <span class="adr-badge adr-st-accepted">Accepted</span>
+      </div>
+      <h3>Decision record format</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Use Michael Nygard's ADR template extended with constitutional links, reversibility ratings, and review dates. Number governing records sequentially and keep superseded files in place with links to replacements.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected implicit architectural folklore in commit logs and rejected deleting or overwriting obsolete decision records, which hides why earlier approaches failed.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, reversibility, and review gate</summary>
+        <p><strong>Reversibility:</strong> Easy (scheduled review at the Phase 1 gate). Requires writing a rationale before major code merges, trading minor authoring friction for an auditable history.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="core" data-status="accepted" data-keywords="adr-0002 licensing agpl apache cc by 4.0 dco copyleft hosted capture">
+      <div class="adr-card-top">
+        <span class="adr-id">ADR-0002</span>
+        <span class="adr-date">Oct 2026</span>
+        <span class="adr-badge adr-st-accepted">Accepted (provisional)</span>
+      </div>
+      <h3>Split licensing across specs, interfaces, and runtime</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Publish specifications under CC BY 4.0, interface libraries and adapters under Apache 2.0, and the personal twin application and runtime under GNU AGPL 3.0 with Developer Certificate of Origin sign-off.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected permissive-only licensing for the personal runtime (which lets closed hosted wrappers capture user data) and rejected strict copyleft on wire interfaces (which slows independent compatible implementations).</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, reversibility, and review gate</summary>
+        <p><strong>Reversibility:</strong> Hard once external contributions are merged; review before first external contribution. Some firms avoid AGPL application code, which may slow commercial runtime adoption without blocking Apache 2.0 interface compatibility.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="core" data-status="accepted" data-keywords="adr-0003 rust tauri sqlite sqlcipher llama.cpp gguf python 8 gb local">
+      <div class="adr-card-top">
+        <span class="adr-id">ADR-0003</span>
+        <span class="adr-date">Oct 2026</span>
+        <span class="adr-badge adr-st-accepted">Accepted</span>
+      </div>
+      <h3>Local-first technology stack for 8 GB hardware</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Implement storage, cryptography, deterministic rules, and the core runtime in Rust, paired with a Tauri 2 shell, SQLite with SQLCipher encryption, local <code>llama.cpp</code> GGUF models, and Python strictly for offline research.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected cloud-only runtimes, memory-heavy Electron desktops that break the 8 GB hardware floor, and rejected letting Python research scripts touch live personal data.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, reversibility, and review gate</summary>
+        <p><strong>Reversibility:</strong> Moderate (review at Phase 1 gate). Rust delivers memory safety and a small footprint, while raising the learning curve for new contributors unfamiliar with systems programming.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="core" data-status="accepted" data-keywords="adr-0004 repository structure modular separate repos forks versioning">
+      <div class="adr-card-top">
+        <span class="adr-id">ADR-0004</span>
+        <span class="adr-date">Oct 2026</span>
+        <span class="adr-badge adr-st-accepted">Accepted</span>
+      </div>
+      <h3>Separated repository structure for interfaces and runtimes</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Split specifications, twin app, shared agent runtime, adapters, observatory, research, and attestation ledger into separate repositories so wire interfaces stay independent of any single implementation.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected a tightly coupled monorepo that bundles interface specs inside one application binary, and rejected folding the shared agent runtime inside the personal twin.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, reversibility, and review gate</summary>
+        <p><strong>Reversibility:</strong> Easy early, harder once external forks exist (review at Phase 1 gate). Clean repository boundaries support alternative implementations at the cost of coordinated cross-repo versioning.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="core" data-status="accepted" data-keywords="adr-0005 model adapter provider independent local default outbound ledger consent">
+      <div class="adr-card-top">
+        <span class="adr-id">ADR-0005</span>
+        <span class="adr-date">Oct 2026</span>
+        <span class="adr-badge adr-st-accepted">Accepted</span>
+      </div>
+      <h3>Provider-independent model adapter interface</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Route every model request through one adapter checking contract permission, sensitivity labels, data location, and budgets. Default to local models, block sensitive private-tier data from remote APIs, and log every outbound call.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected direct vendor SDK calls scattered inside agent logic and rejected silent fallback to remote cloud models without explicit per-task consent and metering.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, reversibility, and review gate</summary>
+        <p><strong>Reversibility:</strong> Moderate (review at runtime milestone R3). Switching model providers changes only one adapter rather than agent logic, while adding an explicit schema layer over fast-changing vendor APIs.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="core" data-status="accepted" data-keywords="adr-0006 integer minor units iso 8601 canonical json lines hash chain csv export">
+      <div class="adr-card-top">
+        <span class="adr-id">ADR-0006</span>
+        <span class="adr-date">Oct 2026</span>
+        <span class="adr-badge adr-st-accepted">Accepted</span>
+      </div>
+      <h3>Integer minor-unit accounting and hash-chained logs</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Store currency amounts as integer minor units with explicit currency codes, dates in ISO 8601, and append-only canonical JSON Lines logs linked by SHA-256 <code>prev_hash</code> chains with versioned CSV and manifest exports.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected binary floating-point money math, proprietary database dumps that trap users, and unchained mutable logs that hide silent edits.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, reversibility, and review gate</summary>
+        <p><strong>Reversibility:</strong> Hard after real volunteer data exists (review before first pilot). Users can audit and export their own history cleanly, while schema changes later require tested migration tooling.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="core" data-status="accepted" data-keywords="adr-0007 security baseline signed releases checksums dco encryption at rest reproducible builds">
+      <div class="adr-card-top">
+        <span class="adr-id">ADR-0007</span>
+        <span class="adr-date">Oct 2026</span>
+        <span class="adr-badge adr-st-accepted">Accepted</span>
+      </div>
+      <h3>Pre-release security baseline</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Require signed releases with checksums, DCO-signed commits, pinned dependency reviews, checksum-verified model files, zero repository secrets, encryption at rest, a disclosure address, and reproducible builds before public release.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected shipping unsigned alpha builds, floating dependency versions, or unencrypted local user databases to shorten early release cycles.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, reversibility, and review gate</summary>
+        <p><strong>Reversibility:</strong> Easy to strengthen, never to weaken (review before first public release). Slower releases buy verifiable integrity, though software signing keys remain extractable by host root until hardware-backed keys arrive.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="core" data-status="accepted" data-keywords="adr-0008 stewardship succession non-profit charter inactivity rule backstop date">
+      <div class="adr-card-top">
+        <span class="adr-id">ADR-0008</span>
+        <span class="adr-date">Oct 2026</span>
+        <span class="adr-badge adr-st-accepted">Accepted in part</span>
+      </div>
+      <h3>Stewardship deadline and succession plan</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Transfer founding stewardship to a chartered non-profit board once seated, or at a published backstop date first. Bridge the interim via open licenses, private trusted key designees, and a public inactivity rule.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected open-ended personal founder control and rejected waiting for formal non-profit incorporation before establishing repository continuity and succession triggers.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, pending decisions, and review gate</summary>
+        <p><strong>Review:</strong> At non-profit incorporation. Removes single-person bus factor early. Three founder choices remain open prior to first public release: the exact backstop date, the inactivity window (3 to 12 months), and naming interim designees.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="authority" data-status="pending" data-keywords="runtime-broker-scopes lexical directory roots relative paths flat scalars quota denial">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 09 · runtime-broker-scopes</span>
+        <span class="adr-date">Oct 2026</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Lexical directory scopes in the reference broker</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Treat <code>allowed_scopes</code> as explicit relative directory roots matched on path component boundaries with flat scalar arguments. Reject absolute, UNC, traversal, padded, or nested inputs and charge quota on denials too.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected inferring a default working directory, inspecting unknown nested payload shapes heuristically, or letting callers mutate policy collections after construction.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Authorizes lexical descriptions only with zero OS isolation, symlink protection, signature verification, or handle confinement. <strong>Kill criterion:</strong> Halt immediately if wired to live filesystem or tool execution as a sole security boundary.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="authority" data-status="pending" data-keywords="runtime-prototype-authority-snapshots sentinel detached snapshots approval queue self-confirmation">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 10 · runtime-prototype-authority-snapshots</span>
+        <span class="adr-date">Oct 2026</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Authority and detached snapshot boundaries</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Restrict Sentinel to three host-defined action schemas, drop self-confirming boolean wrappers, isolate configuration and commitment collections behind detached snapshots, and block runtime tool or instruction edits atomically.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected allowing allowlists to invent unclassified effects, restoring boolean self-confirmation flags, or treating caller-computed SHA-256 hashes as proof of issuer identity.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>In-process Python guards cannot stop direct private-attribute tampering and ship with no authenticated approval queue or dispatch layer. <strong>Kill criterion:</strong> Withhold integration if any returned snapshot alters stored authority or passes an unclassified effect.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="authority" data-status="pending" data-keywords="prototype-audited-authority-boundaries host-held snapshots scalar parameters credential redaction medical">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 11 · prototype-audited-authority-boundaries</span>
+        <span class="adr-date">2026-10-12</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Host-held snapshots and bounded evidence checks</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Require scalar planning parameters, detached multistage contract snapshots, strict finite numbers, exact booleans, host clock checks, and host evidence callbacks that fail closed on missing or throwing checks. Keep raw credentials and private medical facts out of shared prompts.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected truthy coercion on milestone outcomes, caller-mutable escrow records, trusting caller scope labels, and surfacing safety-critical raw credentials into agent context.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Covers synthetic fixtures only without authenticated verifiers, payment authority, or concurrency locks. <strong>Kill criterion:</strong> Do not wire into live tools or payouts while mock evidence, caller identity, or audience flags decide authority.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="authority" data-status="pending" data-keywords="prototype-host-held-reasoning-reservations opaque handle rlock token budget conservation">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 12 · prototype-host-held-reasoning-reservations</span>
+        <span class="adr-date">2026-10-13</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Host-held reasoning token reservations</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Bind token budgets to one-use host-held opaque reservation handles serialized with <code>RLock</code> so committed budget always equals settled usage plus active reserves. Reject reconstructed handles, duplicate traces, and caller-asserted credit.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected accepting caller-claimed preallocated credit numbers (which allowed a 1-token trace to claim 5,000 tokens and yield negative usage) and rejected mutable public config swaps.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>In-process object identity is neither a cryptographic receipt nor crash recovery, and same-process callers with private-state access can break Python isolation. <strong>Kill criterion:</strong> Halt if any call violates conservation, allows duplicate settlement, or mutates state on validation failure.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="authority" data-status="pending" data-keywords="prototype-immutable-assurance-routing frozen slotted dataclass mandatory gates precedence">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 13 · prototype-immutable-assurance-routing</span>
+        <span class="adr-date">2026-10-14</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Immutable assurance routing policy</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Freeze routing policy inside a slotted dataclass with detached collections and read-only transition precedence. Require the host to install a fresh policy version for edits and keep <code>evaluate</code> a pure offline calculation.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected mutable public <code>mandatory_gates</code> fields (which allowed clearing required gates to an empty set) and rejected treating caller-recomputable SHA-256 digests as authenticated approval.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Fabricated all-pass evidence remains syntactically admissible without an authenticated host layer, and Python frozen objects cannot resist hostile same-process memory edits. <strong>Kill criterion:</strong> Reject integration if public mutation alters policy or omitted gates ever admit.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="authority" data-status="pending" data-keywords="prototype-consequence-assurance-metadata quebec pia utc half-open disclosure bypass">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 14 · prototype-consequence-assurance-metadata</span>
+        <span class="adr-date">2026-10-16</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Consequence assurance metadata limits</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Remove the disclosure bypass in the metadata table, enforce explicit UTC half-open validity windows, require a non-empty Privacy Impact Assessment reference for modeled Quebec-to-external transfers, and reject federal regime labels as destinations.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected bolting mock cryptographic trust onto unauthenticated signature flags and rejected presenting a lightweight metadata diagnostic as a binding compliance clearance gate.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Trades enforcement ambitions for an auditable small diagnostic; caller-supplied regions, scopes, and assessment text remain unauthenticated. <strong>Kill criterion:</strong> Stop integration immediately if advisory output is ever treated as operational or legal clearance.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="data" data-status="pending" data-keywords="ofx-import-subset sgml xml bank statement integer cents fitid fingerprint atomic">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 15 · ofx-import-subset</span>
+        <span class="adr-date">2026-10-11</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Bounded OFX statement import</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Parse a single supported bank or card statement atomically or reject the entire input. Preserve signed integer-cent amounts, local posted dates, compact JSON <code>[NAME, MEMO]</code> pairs, and per-occurrence repeat counters.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected treating truncated tags as empty statements, inventing default currencies, rewriting amount signs from transaction types, or merging descriptions via ambiguous string concatenation.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Explicitly rejects multi-account exports, investments, mixed currencies, and OFX corrections without claiming full bank-format conformance. <strong>Kill criterion:</strong> Any silent row drop, sign flip, defaulted currency, or description collision blocks integration.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="data" data-status="prototype" data-keywords="findings-inbox-event-identity deduplication price increase cancellation atomic batch">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 16 · findings-inbox-event-identity</span>
+        <span class="adr-date">2026-10-12</span>
+        <span class="adr-badge adr-st-proto">Offline prototype</span>
+      </div>
+      <h3>Findings inbox event identity</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Key price-increase alerts by supplied integer-cent amount without observation dates, and key post-cancellation charges by both cancellation and charge dates. Reject an entire ingestion batch atomically if any unknown label appears.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected merchant-only fingerprints (which silently suppressed every future hike after one dismissal) and rejected sliding observation dates (which generated duplicate alerts every month for one increase).</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Unwired Python reference that cannot distinguish returning to a prior price after a drop or separate multiple same-day post-cancellation charges. <strong>Kill criterion:</strong> Reject runtime wiring until actual new amounts and transaction episode IDs exist.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="data" data-status="pending" data-keywords="prototype-hosting-archive-validation zip snapshot staging atomic rename uuid traversal">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 17 · prototype-hosting-archive-validation</span>
+        <span class="adr-date">2026-10-15</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Validate and stage hosting archive imports</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Read one archive byte snapshot, reject duplicate entries, unknown fields, non-finite JSON, non-canonical UUIDs, and unsafe paths before mutating disk, stage beneath the members root, and publish via atomic directory rename.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected reopening the archive mid-import, using raw record IDs as filesystem paths, silently dropping export-only artifacts, or letting late malformed rows leave half-written member trees.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Archive checksums prove internal consistency only inside a trusted single-process filesystem, with no crash journal or concurrent directory-swap defense. <strong>Kill criterion:</strong> Refuse integration if malformed input creates partial state, overwrites destinations, or leaves staging files.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="data" data-status="pending" data-keywords="registry-check-mode drift detection read-only json memory comparison">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 18 · registry-check-mode</span>
+        <span class="adr-date">2026-10-08</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Read-only registry check mode</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Add a <code>--check</code> flag that constructs the registry payload in memory and compares entry order and values against parsed <code>registry.json</code>, failing on missing, unreadable, or drifted output while leaving the default writer intact.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected silently overwriting output files during verification checks and rejected flagging harmless JSON formatting or object key-order differences as drift.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p><strong>Reversibility:</strong> Easy. Detects extraction drift only, not canonical truth, signatures, or malicious source edits ignored by the parser. <strong>Kill criterion:</strong> Stop relying on this check if it ever writes to disk or misses a changed extracted status.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="data" data-status="prototype" data-keywords="synthetic-m0-fixture-labels deterministic stdlib integer cents rational medians fixed clock">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 19 · synthetic-m0-fixture-labels</span>
+        <span class="adr-date">2026-10-07</span>
+        <span class="adr-badge adr-st-proto">Offline prototype</span>
+      </div>
+      <h3>Deterministic synthetic M0 fixture labels</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Generate five labeled synthetic transaction profiles with Python stdlib determinism, storing money in integer cents, exact decimal CSV strings, numerator/denominator medians, and a fixed evaluation clock.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected reading wall-clock time during fixture builds, using floating-point currency values, or testing early parsers against real household financial statements.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Five fixture profiles test envelope semantics only and never establish precision, recall, or alignment. <strong>Kill criterion:</strong> Stop treating fixture labels as an oracle if they depend on undocumented algorithm choices or fail deterministic regeneration.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="verification" data-status="prototype" data-keywords="commons-game-baseline simultaneous requests proportional allocation seeded replay conservation">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 20 · commons-game-baseline</span>
+        <span class="adr-date">2026-10-07</span>
+        <span class="adr-badge adr-st-proto">Offline prototype</span>
+      </div>
+      <h3>Commons-game simulation baseline</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Use simultaneous requests, proportional allocation when demand exceeds the resource pool, and capped proportional growth after extraction, enforcing unique agent names and rejecting non-finite or negative inputs across seeded runs.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected turn-order first-mover bias in the reference baseline and rejected wiring live language models, tools, personal data, or network access into an unverified toy loop.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Scripted policies see only round, pool, and agent count, making zero alignment or real-world validity claims. <strong>Kill criterion:</strong> Stop drawing conclusions from this baseline if conservation or replay checks fail or results hinge on an unreported parameter.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="verification" data-status="pending" data-keywords="prototype-double-auction-aggregate-limits multi-skill budget clearing price synthetic clock integer cents">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 21 · prototype-double-auction-aggregate-limits</span>
+        <span class="adr-date">2026-10-14</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Aggregate actor limits in auction snapshots</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Track budget and worker assignment counters per declared actor across all skills in one clearing round, check uniform trades against actual clearing prices, require an explicit synthetic clock, and freeze returned matches.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected separate per-skill counters (which permitted cross-skill buyer overcharges), silently merging padded actor IDs, rejecting affordable residual trades at max bid, or branding greedy baselines as optimal solvers.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Pure local synthetic snapshot without persistent settlement, ask expiry, concurrency control, or actor authentication. <strong>Kill criterion:</strong> Any actor budget overrun, capacity violation, or non-zero accounting error invalidates the simulation result.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="verification" data-status="prototype" data-keywords="decision-card-prototype native details plain text escaping loopback copy-only">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 22 · decision-card-prototype</span>
+        <span class="adr-date">2026-10-07</span>
+        <span class="adr-badge adr-st-proto">Offline prototype</span>
+      </div>
+      <h3>Local decision-card UI prototype</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Render cards with native HTML <code>&lt;details&gt;</code> elements and plain-text escaping, fetch dashboard snapshots strictly from loopback while rejecting redirects, label file views as synthetic demos, and keep commands copy-only.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected one-click command execution from browser cards, following HTTP redirects on local status reads, and showing stale real decisions when opened as a static file.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Display parsing is heuristic and grants zero engine or broker authority. <strong>Kill criterion:</strong> Stop integration if copied commands lose literal characters, text input injects markup, or demo cards appear live.</p>
+      </details>
+    </article>
+
+    <article class="adr-card" data-category="verification" data-status="pending" data-keywords="prototype-security-fixture-classification secret scanner canary sha-256 exact line exemption">
+      <div class="adr-card-top">
+        <span class="adr-id">Record 23 · prototype-security-fixture-classification</span>
+        <span class="adr-date">2026-10-15</span>
+        <span class="adr-badge adr-st-pending">Pending review</span>
+      </div>
+      <h3>Classify exact synthetic scanner fixtures by line hash</h3>
+      <div class="adr-columns">
+        <div class="adr-col-box">
+          <p class="adr-col-label">Core decision</p>
+          <p>Keep all secret-detector patterns enabled, exempting only complete reviewed source lines by SHA-256 at their exact repository path. Strip deployed canary literals from guard source and inject test tokens explicitly from config.</p>
+        </div>
+        <div class="adr-col-box">
+          <p class="adr-col-label">Rejected alternatives</p>
+          <p>Rejected whole-file or test-folder scanner exemptions, inline ignore comments, and committing deployed canary strings inside security regression tests.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Tradeoffs, limits, and kill criteria</summary>
+        <p>Fingerprints classify known synthetic lines only and never verify real secrets, binaries, or untracked files. <strong>Kill criterion:</strong> Do not integrate if any modified fixture line or copied detector token is silently suppressed.</p>
+      </details>
+    </article>
+  </div>
+
+  <p class="adr-empty" id="adr-empty" hidden>No Architecture Decision Records match your active filters. Reset filters or clear the search box to inspect all 23 records.</p>
+</section>
+
+<div class="callout" style="margin-bottom:28px">
+  <p class="label">Honest limits · Prototype records are not production clearance</p>
+  <p>Records 09 through 23 document bounded offline Python verifiers and test harnesses built to expose broken assumptions early. Passing synthetic tests never replaces OS process isolation, hardware-backed signing keys, or independent maintainer review prior to live deployment.</p>
+</div>
+
+<div class="cta-row" style="margin-bottom:32px">
+  <a class="pill pill-dark" href="/labs/rfc-reader/">Inspect the RFC Clause Reader</a>
+  <a class="pill pill-ghost" href="/labs/protocol-inspector/">Test live faults in Protocol Inspector</a>
+  <a class="pill pill-ghost" href="/labs/">Return to Labs overview</a>
+</div>
+</section>

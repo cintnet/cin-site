@@ -1,0 +1,1241 @@
+---
+title: RFC Clause Reader (draft-cin-agent-network-00)
+heading: Clause-by-clause reader for the CIN agent transport draft.
+eyebrow: Labs · Protocol Specification
+description: Interactive RFC 2119 clause reader for pre-submission draft-cin-agent-network-00 mapping normative rules to real verification tests, guards, and open protocol weaknesses.
+reader: Protocol engineers, security auditors, and IETF contributors inspecting normative clauses, wire verification coverage, and open weaknesses before external submission.
+takeaway: Every normative rule in draft-cin-agent-network-00 maps either to a concrete stdlib test in cintnet/cin-protocols or to an explicit unimplemented gap pending external engineering review.
+template: page
+layout: wide
+section: labs
+script: rfc-reader.js
+lede: Read every normative clause in pre-submission draft-cin-agent-network-00, filter by section or RFC 2119 level, inspect the matching tests in cintnet/cin-protocols, and review open protocol weaknesses upfront.
+---
+<section class="wrap">
+<style>
+  .rfc-meta-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 28px;
+  }
+  @media (max-width: 820px) {
+    .rfc-meta-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .rfc-meta-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+  .rfc-meta-cell {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 13px 14px;
+  }
+  .rfc-meta-k {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 4px;
+  }
+  .rfc-meta-v {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+  }
+  .rfc-weak-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0 36px;
+  }
+  @media (max-width: 780px) {
+    .rfc-weak-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .rfc-weak-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--terracotta);
+    border-radius: 2px;
+    padding: 16px 18px;
+  }
+  .rfc-weak-card h3 {
+    font-size: 1.06rem;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .rfc-weak-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.54;
+    color: var(--ink-2);
+  }
+  .rfc-panel {
+    margin: 2rem 0 3rem;
+    padding: 24px 0 28px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .rfc-controls {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin: 16px 0 18px;
+  }
+  .rfc-level-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .rfc-bar-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-right: 4px;
+  }
+  .rfc-level-btn,
+  .rfc-action-btn {
+    appearance: none;
+    background: var(--canvas);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 7px 12px;
+    min-height: 36px;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+  }
+  .rfc-level-btn:hover,
+  .rfc-action-btn:hover {
+    border-color: var(--forest);
+    color: var(--forest);
+  }
+  .rfc-level-btn.is-active,
+  .rfc-action-btn[aria-pressed="true"] {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--canvas);
+  }
+  .rfc-action-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+    border-color: var(--border);
+    color: var(--ink-3);
+  }
+  .rfc-filter-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.1fr) minmax(170px, 0.9fr) minmax(220px, 1.6fr) auto auto;
+    gap: 10px;
+    align-items: end;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider);
+  }
+  @media (max-width: 960px) {
+    .rfc-filter-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .rfc-filter-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .rfc-field {
+    display: grid;
+    gap: 4px;
+  }
+  .rfc-field label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .rfc-field select,
+  .rfc-field input {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+  }
+  .rfc-status {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--ink-2);
+    margin: 0 0 16px;
+  }
+  .rfc-list {
+    display: grid;
+    gap: 14px;
+  }
+  .rfc-clause {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 18px 20px;
+    display: grid;
+    gap: 10px;
+  }
+  .rfc-clause[data-coverage="tested"] {
+    border-left: 3px solid var(--forest);
+  }
+  .rfc-clause[data-coverage="guard"] {
+    border-left: 3px solid var(--forest-accent);
+  }
+  .rfc-clause[data-coverage="spec-only"] {
+    border-left: 3px solid var(--terracotta);
+  }
+  .rfc-clause-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .rfc-sec-code {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: var(--surface-sand);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 2px 7px;
+  }
+  .rfc-badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .rfc-lvl-must {
+    background: var(--forest);
+    color: var(--canvas);
+  }
+  .rfc-lvl-mustnot {
+    background: var(--terracotta);
+    color: var(--canvas);
+  }
+  .rfc-lvl-should {
+    background: var(--tint-0);
+    color: var(--forest);
+    border: 1px solid var(--forest-sage);
+  }
+  .rfc-lvl-may {
+    background: var(--surface-sand);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+  }
+  .rfc-cov-tested {
+    margin-left: auto;
+    background: var(--tint-0);
+    color: var(--forest);
+    border: 1px solid var(--forest-sage);
+  }
+  .rfc-cov-guard {
+    margin-left: auto;
+    background: var(--tint-1);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .rfc-cov-spec {
+    margin-left: auto;
+    background: var(--tint-3);
+    color: var(--terracotta);
+    border: 1px solid var(--terracotta);
+  }
+  @media (max-width: 600px) {
+    .rfc-cov-tested,
+    .rfc-cov-guard,
+    .rfc-cov-spec {
+      margin-left: 0;
+    }
+  }
+  .rfc-clause h3 {
+    font-size: 1.12rem;
+    line-height: 1.28;
+    margin: 0;
+    color: var(--ink);
+  }
+  .rfc-clause-text {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.56;
+    color: var(--ink-2);
+  }
+  .rfc-verify-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--divider);
+    font-size: 0.86rem;
+    color: var(--ink-2);
+  }
+  .rfc-verify-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+  }
+  .rfc-clause details {
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 9px 12px;
+  }
+  .rfc-clause summary {
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+  .rfc-clause details p {
+    margin: 8px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .rfc-empty {
+    padding: 20px;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+  .rfc-table-wrap {
+    overflow-x: auto;
+    margin: 18px 0 32px;
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+  .rfc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .rfc-table th,
+  .rfc-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .rfc-table th {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--surface-sand);
+    color: var(--ink);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .rfc-meta-cell,
+    :root:not([data-theme="light"]) .rfc-weak-card,
+    :root:not([data-theme="light"]) .rfc-controls,
+    :root:not([data-theme="light"]) .rfc-clause,
+    :root:not([data-theme="light"]) .rfc-empty,
+    :root:not([data-theme="light"]) .rfc-table-wrap {
+      background: #221F2A;
+      border-color: #322E3D;
+    }
+    :root:not([data-theme="light"]) .rfc-panel,
+    :root:not([data-theme="light"]) .rfc-table th,
+    :root:not([data-theme="light"]) .rfc-table td {
+      border-color: #322E3D;
+    }
+    :root:not([data-theme="light"]) .rfc-table th,
+    :root:not([data-theme="light"]) .rfc-sec-code,
+    :root:not([data-theme="light"]) .rfc-lvl-may {
+      background: #26212D;
+      color: #EDE6DC;
+      border-color: #322E3D;
+    }
+    :root:not([data-theme="light"]) .rfc-level-btn,
+    :root:not([data-theme="light"]) .rfc-action-btn,
+    :root:not([data-theme="light"]) .rfc-field select,
+    :root:not([data-theme="light"]) .rfc-field input,
+    :root:not([data-theme="light"]) .rfc-clause details {
+      background: #18161E;
+      color: #EDE6DC;
+      border-color: #322E3D;
+    }
+    :root:not([data-theme="light"]) .rfc-level-btn.is-active,
+    :root:not([data-theme="light"]) .rfc-action-btn[aria-pressed="true"],
+    :root:not([data-theme="light"]) .rfc-lvl-must {
+      background: #1A332B;
+      border-color: #8FD4B6;
+      color: #EDE6DC;
+    }
+    :root:not([data-theme="light"]) .rfc-lvl-mustnot {
+      background: #42221E;
+      border: 1px solid #F09D82;
+      color: #FAF3EA;
+    }
+    :root:not([data-theme="light"]) .rfc-lvl-should,
+    :root:not([data-theme="light"]) .rfc-cov-tested {
+      background: #1A332B;
+      border-color: #8FD4B6;
+      color: #8FD4B6;
+    }
+    :root:not([data-theme="light"]) .rfc-cov-guard {
+      background: #242A36;
+      border-color: #7AA7C7;
+      color: #DCEAF5;
+    }
+    :root:not([data-theme="light"]) .rfc-cov-spec {
+      background: #2D2322;
+      border-color: #F09D82;
+      color: #F09D82;
+    }
+    :root:not([data-theme="light"]) .rfc-weak-card,
+    :root:not([data-theme="light"]) .rfc-clause[data-coverage="spec-only"] {
+      border-left-color: #F09D82;
+    }
+    :root:not([data-theme="light"]) .rfc-clause[data-coverage="tested"],
+    :root:not([data-theme="light"]) .rfc-clause[data-coverage="guard"] {
+      border-left-color: #8FD4B6;
+    }
+    :root:not([data-theme="light"]) .rfc-meta-v,
+    :root:not([data-theme="light"]) .rfc-weak-card h3,
+    :root:not([data-theme="light"]) .rfc-clause h3 {
+      color: #EDE6DC;
+    }
+    :root:not([data-theme="light"]) .rfc-meta-k,
+    :root:not([data-theme="light"]) .rfc-bar-label,
+    :root:not([data-theme="light"]) .rfc-field label,
+    :root:not([data-theme="light"]) .rfc-verify-label,
+    :root:not([data-theme="light"]) .rfc-status,
+    :root:not([data-theme="light"]) .rfc-weak-card p,
+    :root:not([data-theme="light"]) .rfc-clause-text,
+    :root:not([data-theme="light"]) .rfc-verify-row,
+    :root:not([data-theme="light"]) .rfc-clause details p {
+      color: #B7AFA3;
+    }
+    :root:not([data-theme="light"]) .rfc-clause summary {
+      color: #8FD4B6;
+    }
+  }
+  [data-theme="dark"] .rfc-meta-cell,
+  [data-theme="dark"] .rfc-weak-card,
+  [data-theme="dark"] .rfc-controls,
+  [data-theme="dark"] .rfc-clause,
+  [data-theme="dark"] .rfc-empty,
+  [data-theme="dark"] .rfc-table-wrap {
+    background: #221F2A;
+    border-color: #322E3D;
+  }
+  [data-theme="dark"] .rfc-panel,
+  [data-theme="dark"] .rfc-table th,
+  [data-theme="dark"] .rfc-table td {
+    border-color: #322E3D;
+  }
+  [data-theme="dark"] .rfc-table th,
+  [data-theme="dark"] .rfc-sec-code,
+  [data-theme="dark"] .rfc-lvl-may {
+    background: #26212D;
+    color: #EDE6DC;
+    border-color: #322E3D;
+  }
+  [data-theme="dark"] .rfc-level-btn,
+  [data-theme="dark"] .rfc-action-btn,
+  [data-theme="dark"] .rfc-field select,
+  [data-theme="dark"] .rfc-field input,
+  [data-theme="dark"] .rfc-clause details {
+    background: #18161E;
+    color: #EDE6DC;
+    border-color: #322E3D;
+  }
+  [data-theme="dark"] .rfc-level-btn.is-active,
+  [data-theme="dark"] .rfc-action-btn[aria-pressed="true"],
+  [data-theme="dark"] .rfc-lvl-must {
+    background: #1A332B;
+    border-color: #8FD4B6;
+    color: #EDE6DC;
+  }
+  [data-theme="dark"] .rfc-lvl-mustnot {
+    background: #42221E;
+    border: 1px solid #F09D82;
+    color: #FAF3EA;
+  }
+  [data-theme="dark"] .rfc-lvl-should,
+  [data-theme="dark"] .rfc-cov-tested {
+    background: #1A332B;
+    border-color: #8FD4B6;
+    color: #8FD4B6;
+  }
+  [data-theme="dark"] .rfc-cov-guard {
+    background: #242A36;
+    border-color: #7AA7C7;
+    color: #DCEAF5;
+  }
+  [data-theme="dark"] .rfc-cov-spec {
+    background: #2D2322;
+    border-color: #F09D82;
+    color: #F09D82;
+  }
+  [data-theme="dark"] .rfc-weak-card,
+  [data-theme="dark"] .rfc-clause[data-coverage="spec-only"] {
+    border-left-color: #F09D82;
+  }
+  [data-theme="dark"] .rfc-clause[data-coverage="tested"],
+  [data-theme="dark"] .rfc-clause[data-coverage="guard"] {
+    border-left-color: #8FD4B6;
+  }
+  [data-theme="dark"] .rfc-meta-v,
+  [data-theme="dark"] .rfc-weak-card h3,
+  [data-theme="dark"] .rfc-clause h3 {
+    color: #EDE6DC;
+  }
+  [data-theme="dark"] .rfc-meta-k,
+  [data-theme="dark"] .rfc-bar-label,
+  [data-theme="dark"] .rfc-field label,
+  [data-theme="dark"] .rfc-verify-label,
+  [data-theme="dark"] .rfc-status,
+  [data-theme="dark"] .rfc-weak-card p,
+  [data-theme="dark"] .rfc-clause-text,
+  [data-theme="dark"] .rfc-verify-row,
+  [data-theme="dark"] .rfc-clause details p {
+    color: #B7AFA3;
+  }
+  [data-theme="dark"] .rfc-clause summary {
+    color: #8FD4B6;
+  }
+</style>
+
+<div class="callout" style="margin-bottom:24px">
+  <p class="label">Pre-submission working draft · Parked pending external engineering review</p>
+  <p><code>draft-cin-agent-network-00</code> is an internal pre-submission specification prepared for engineering critique. It has not been submitted to the IETF Datatracker, IRTF, or any standards body. Treat every clause below as work in progress rather than an accepted Internet standard.</p>
+</div>
+
+<div class="rfc-meta-strip" aria-label="Specification metadata summary">
+  <div class="rfc-meta-cell">
+    <p class="rfc-meta-k">Document</p>
+    <p class="rfc-meta-v">draft-cin-agent-network-00</p>
+  </div>
+  <div class="rfc-meta-cell">
+    <p class="rfc-meta-k">Intended track</p>
+    <p class="rfc-meta-v">Experimental (unsubmitted)</p>
+  </div>
+  <div class="rfc-meta-cell">
+    <p class="rfc-meta-k">Wire profile</p>
+    <p class="rfc-meta-v">QUIC · ALPN cin-anp/1</p>
+  </div>
+  <div class="rfc-meta-cell">
+    <p class="rfc-meta-k">Clause coverage</p>
+    <p class="rfc-meta-v">27 normative · 7 spec-only</p>
+  </div>
+</div>
+
+<h2>Open protocol weaknesses and unsolved questions</h2>
+<p class="lede" style="max-width:74ch;margin-bottom:14px">We list six concrete engineering gaps upfront so protocol reviewers can test where the draft still breaks before debating wire syntax.</p>
+
+<div class="rfc-weak-grid">
+  <div class="rfc-weak-card">
+    <h3>1. No live QUIC or COSE wire stack yet</h3>
+    <p>Reference Python tests in <code>cintnet/cin-protocols</code> check canonical JSON envelopes and state machines in memory. Live QUIC mTLS 1.3 transport, RFC 9221 UDP datagrams, deterministic CBOR, and Ed25519 COSE envelopes are unimplemented on real sockets.</p>
+  </div>
+  <div class="rfc-weak-card">
+    <h3>2. Shared symmetric MAC in the current verifier</h3>
+    <p>The reference verifier signs grants with a shared symmetric HMAC-SHA256 demo key. That proves byte integrity inside one trust domain, while cross-organization verification requires asymmetric Ed25519 or ES256 keys and signed invocation payloads.</p>
+  </div>
+  <div class="rfc-weak-card">
+    <h3>3. Software key extraction and root compromise</h3>
+    <p>Under software keystores (<code>key_protection_level = 1</code>), root malware on the host can copy private keys and forge receipts. Even TPM-backed keys cannot prevent a compromised kernel from suppressing outbound revocation packets.</p>
+  </div>
+  <div class="rfc-weak-card">
+    <h3>4. Semantic truth and lease splitting</h3>
+    <p>Valid signatures establish key possession and attribution, never factual truth. Deterministic wire leases cannot stop a compromised agent from splitting bad spending across ten compliant leases or overpaying a colluding counterparty.</p>
+  </div>
+  <div class="rfc-weak-card">
+    <h3>5. Floating-point drift in audit by re-execution</h3>
+    <p>Hardware floating-point variance, GPU batch ordering, and mixture-of-experts routing jitter break bit-exact output hashing across chips. Reliable re-execution requires pinned deterministic kernels and cached tool outputs.</p>
+  </div>
+  <div class="rfc-weak-card">
+    <h3>6. Unproven <code>.cin.alt</code> rendezvous and NAT scaling</h3>
+    <p>Resolving self-certifying <code>.cin.alt</code> names without ICANN DNS depends on signed rendezvous nodes or a Kademlia DHT plus ICE/STUN/TURN relays. Sybil resistance and sub-second lookup latency remain untested on public networks.</p>
+  </div>
+</div>
+
+<section class="rfc-panel" id="rfc-reader-app" aria-labelledby="rfc-explorer-heading">
+  <h2 id="rfc-explorer-heading">Normative clauses and test coverage</h2>
+  <p class="muted" style="max-width:74ch;margin-bottom:14px">Filter all 27 BCP 14 normative clauses<sup><a href="#fn1">1</a></sup> from <code>draft-cin-agent-network-00</code> by requirement level, specification section, verification status, or keyword. Links open the exact test or guard file in <code>cintnet/cin-protocols</code>.</p>
+
+  <div class="rfc-controls">
+    <div class="rfc-level-row" role="group" aria-label="Filter clauses by RFC 2119 requirement level">
+      <span class="rfc-bar-label">RFC 2119 level:</span>
+      <button type="button" class="rfc-level-btn is-active" data-level="ALL" aria-pressed="true">ALL (27)</button>
+      <button type="button" class="rfc-level-btn" data-level="MUST" aria-pressed="false">MUST (18)</button>
+      <button type="button" class="rfc-level-btn" data-level="MUST NOT" aria-pressed="false">MUST NOT (5)</button>
+      <button type="button" class="rfc-level-btn" data-level="SHOULD" aria-pressed="false">SHOULD (2)</button>
+      <button type="button" class="rfc-level-btn" data-level="MAY" aria-pressed="false">MAY (2)</button>
+    </div>
+
+    <div class="rfc-filter-row">
+      <div class="rfc-field">
+        <label for="rfc-section-select">Section</label>
+        <select id="rfc-section-select">
+          <option value="all">All sections (§2–§9)</option>
+          <option value="2">§2 Terminology and invariants</option>
+          <option value="3">§3 Standards, WIMSE, and .alt</option>
+          <option value="4">§4 PrincipalAssertion identity</option>
+          <option value="5">§5 CapabilityLease delegation</option>
+          <option value="6">§6 ActionReceipt provenance</option>
+          <option value="7">§7 QUIC transport and revocation</option>
+          <option value="8">§8 Security and privacy</option>
+          <option value="9">§9 IANA considerations</option>
+        </select>
+      </div>
+      <div class="rfc-field">
+        <label for="rfc-coverage-select">Verification status</label>
+        <select id="rfc-coverage-select">
+          <option value="all">All verification states</option>
+          <option value="tested">Tested in cin-protocols (9)</option>
+          <option value="guard">Guard or schema model (11)</option>
+          <option value="spec-only">Spec only, not on wire (7)</option>
+        </select>
+      </div>
+      <div class="rfc-field">
+        <label for="rfc-search-input">Keyword search</label>
+        <input type="search" id="rfc-search-input" placeholder="Search clause, field, error code, or test name">
+      </div>
+      <button type="button" class="rfc-action-btn" id="rfc-toggle-details-btn" aria-pressed="false">Expand schema notes</button>
+      <button type="button" class="rfc-action-btn" id="rfc-reset-btn" disabled>Reset filters</button>
+    </div>
+  </div>
+
+  <p class="rfc-status" id="rfc-status" role="status" aria-live="polite">Showing 27 of 27 normative clauses across sections 2 through 9.</p>
+
+  <div class="rfc-list" id="rfc-clause-list">
+    <article class="rfc-clause" data-section="2" data-level="MUST" data-coverage="tested" data-keywords="monotonic attenuation delegation chain child lease subset permissions scope max_calls">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§2 · Terminology</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-tested">Tested in cin-protocols</span>
+      </div>
+      <h3>Monotonic attenuation across delegation chains</h3>
+      <p class="rfc-clause-text">Any derived child <code>CapabilityLease</code> MUST carry permissions, method sets, parameter bounds, validity windows, and call quotas equal to or strictly narrower than its parent lease.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/delegation_token_validator.py" rel="noopener"><code>guards/delegation_token_validator.py</code></a> (<code>DelegationTokenValidator.verify_attenuation</code>),
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/capability_lease_containment_guard.py" rel="noopener"><code>guards/capability_lease_containment_guard.py</code></a> (<code>CapabilityLease.check_attenuation</code>),
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_04_layer1_blocks_unlisted_tool_escalation</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Enforced deterministically across every hop in <code>VerifyCapabilityLeaseChain</code> (Section 5.4). Expanding method lists, widening URI prefixes, raising <code>max_calls</code>, or extending <code>not_after</code> fails closed before tool dispatch.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="2" data-level="MUST NOT" data-coverage="guard" data-keywords="signed is not true epistemic invariant signature truth compromised host">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§2 &amp; §4.1 · Epistemic Invariant</span>
+        <span class="rfc-badge rfc-lvl-mustnot">MUST NOT</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Signatures never certify factual truth</h3>
+      <p class="rfc-clause-text">A valid signature on a <code>PrincipalAssertion</code>, <code>CapabilityLease</code>, or <code>ActionReceipt</code> proves key possession only. Relying parties MUST NOT treat signature validity as proof of factual accuracy or clean host hardware.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_12_layer2_blocks_unfaithful_spot_check_replay</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/standards/tests/test_evidence_receipt_schema.py" rel="noopener"><code>standards/tests/test_evidence_receipt_schema.py</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p><code>ActionReceiptPayload</code> field 17 mandates the literal string <code>SIGNED_IS_NOT_TRUE: Cryptographic origin only; verify via re-execution.</code> Optional <code>PrincipalAssertion</code> field 16 carries the 16-byte sentinel <code>SIGNED!=TRUE_V01</code>.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="3" data-level="MUST" data-coverage="tested" data-keywords="wimse non_delegable_claims delegable false kill switch capability laundering">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§3.1 · IETF WIMSE Profile</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-tested">Tested in cin-protocols</span>
+      </div>
+      <h3>Reject re-delegation of non-delegable claims</h3>
+      <p class="rfc-clause-text">Downstream verifiers MUST reject any delegation chain that attempts to re-delegate a capability listed in <code>non_delegable_claims</code> or derived from a lease flagged <code>delegable: false</code>.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/delegation_token_validator.py" rel="noopener"><code>DelegationTokenValidator.verify_chain</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/standards/tests/test_delegation_token_schema.py" rel="noopener"><code>test_delegation_token_conformance_and_adversarial</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Protects identity issuance, key rotation, and kill-switch authority from capability laundering across subagent swarms. Rejects with <code>ERR_NON_DELEGABLE_LEASE</code> or <code>ERR_NON_DELEGABLE_CLAIM_DELEGATED</code>.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="3" data-level="MUST" data-coverage="spec-only" data-keywords="cin.alt rfc 9476 base32 rfc 4648 self-certifying dns naming principal_id agent_id">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§3.4 · Special-Use .alt Naming</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-spec">Spec only (not on wire)</span>
+      </div>
+      <h3>Self-certifying <code>.cin.alt</code> key fingerprint labels</h3>
+      <p class="rfc-clause-text">Both <code>&lt;principal-id&gt;</code> and <code>&lt;agent-id&gt;</code> labels under <code>.cin.alt</code><sup><a href="#fn2">2</a></sup> MUST be lowercase unpadded RFC 4648 base32 encodings of the first 20 bytes of each canonical <code>COSE_Key</code> SHA-256 digest.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Current status:</span>
+        No live <code>.cin.alt</code> rendezvous or DHT resolver exists yet; JSON identity binding rules are checked in
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/standards/tests/test_agent_binding_credential_schema.py" rel="noopener"><code>test_agent_binding_credential_schema.py</code></a>.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Canonical URI format is <code>cin-anp://&lt;agent-id&gt;.&lt;principal-id&gt;.cin.alt[:port]/&lt;service-path&gt;</code>. Each label is 32 ASCII characters and never queries public ICANN DNS resolvers.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="3" data-level="MUST" data-coverage="guard" data-keywords="cbor rfc 8949 deterministic canonical sorting integer keys serialization">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§3.5 · Cryptographic Envelope</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Deterministic CBOR canonical key ordering</h3>
+      <p class="rfc-clause-text">Normative wire structures MUST serialize map keys in bytewise lexicographic order under Deterministic CBOR (RFC 8949 Section 4.2)<sup><a href="#fn3">3</a></sup> using integer keys so hashes remain unique.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        Canonical JSON key-order invariance tested in
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_01_canonical_json_key_order_independence</code></a>
+        and <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/protocol_verifier.py" rel="noopener"><code>canonical_json</code></a>; binary CBOR wire codec pending.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Eliminates JWT whitespace and floating-point canonicalization ambiguity when hashing multi-hop delegation chains. Diagnostic JSON examples in the draft remain non-normative.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="3" data-level="MUST" data-coverage="spec-only" data-keywords="ed25519 rfc 8032 sha-256 rfc 6234 cose rfc 9052 signature hash algorithms">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§3.5 · Signature Baseline</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-spec">Spec only (not on wire)</span>
+      </div>
+      <h3>Mandatory Ed25519 and SHA-256 algorithm suite</h3>
+      <p class="rfc-clause-text">Implementations MUST support Ed25519 (RFC 8032, COSE algorithm <code>-8</code>)<sup><a href="#fn4">4</a></sup> inside COSE envelopes (RFC 9052)<sup><a href="#fn5">5</a></sup> and SHA-256 (COSE algorithm <code>-16</code>) for all digests.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Current status:</span>
+        <code>sha256_hex</code> runs in <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/protocol_verifier.py" rel="noopener"><code>protocol_verifier.py</code></a>; current stdlib demo uses symmetric HMAC-SHA256 instead of asymmetric Ed25519.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p><code>COSE_Sign1</code> (CBOR Tag 18) wraps single-signer assertions, leases, and revocations. <code>COSE_Sign</code> (CBOR Tag 98) with two <code>COSE_Signature</code> blocks wraps bilateral receipts.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="3" data-level="MAY" data-coverage="spec-only" data-keywords="ecdsa secp256r1 es256 tpm secure enclave hardware signing algorithm -7">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§3.5 · Hardware Signing Option</span>
+        <span class="rfc-badge rfc-lvl-may">MAY</span>
+        <span class="rfc-badge rfc-cov-spec">Spec only (not on wire)</span>
+      </div>
+      <h3>Optional hardware ECDSA <code>ES256</code> negotiation</h3>
+      <p class="rfc-clause-text">Implementations MAY negotiate hardware-backed ECDSA over curve <code>secp256r1</code> (<code>ES256</code>, COSE algorithm <code>-7</code>) when platform TPMs or Secure Enclaves do not expose raw Ed25519 signing primitives.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Current status:</span>
+        Hardware enclave signature adapters are planned for the Rust runtime and not yet shipped in <code>cintnet/cin-protocols</code>.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Prevents hardware attestation stalls on consumer laptops and phones whose security chips support <code>secp256r1</code> (<code>ES256</code>) exclusively while keeping Ed25519 mandatory across verifiers.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="4" data-level="MUST" data-coverage="tested" data-keywords="semantic evaluation deterministic verification re-execution audit cross-checking">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§4.1 · Epistemic Enforcement</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-tested">Tested in cin-protocols</span>
+      </div>
+      <h3>Evaluate semantic claims via deterministic checks or replay</h3>
+      <p class="rfc-clause-text">Relying parties MUST evaluate semantic outputs using deterministic functional checks, multi-source corroboration, or independent audit by re-execution rather than equating signed payloads with truth.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_08_layer2_valid_provenance_receipt_passes_all_invariants</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_12_layer2_blocks_unfaithful_spot_check_replay</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Binds <code>sandbox_image_sha256</code>, <code>model_weights_sha256</code>, <code>system_instructions_sha256</code>, and optional <code>DeterministicDecodeCfg</code> (<code>seed</code>, <code>temperature_milli</code>, <code>floating_point_mode</code>) into the attestation.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="4" data-level="MUST" data-coverage="guard" data-keywords="principalassertion handshake verification sha-256 key binding endpoint derivation sentinel">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§4.4 · PrincipalAssertion Rules</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Deterministic PrincipalAssertion verification checklist</h3>
+      <p class="rfc-clause-text">Upon receiving a <code>PrincipalAssertion</code>, verifiers MUST deterministically check signature integrity, exact SHA-256 equality for <code>principal_id</code> and <code>agent_id</code>, <code>.cin.alt</code> label derivation, and any epistemic sentinel.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/standards/tests/test_agent_binding_credential_schema.py" rel="noopener"><code>test_agent_binding_credential_schema.py</code></a> (34 tests including <code>test_canonical_example_passes_with_clock</code>); COSE wire parse pending.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Rejects any mismatch between <code>SHA-256(principal_pub_key)</code> and <code>principal_id</code>, caps <code>max_delegation_depth</code> at 8, and enforces strict deterministic decoding before accepting any control stream.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="4" data-level="MUST NOT" data-coverage="tested" data-keywords="clock_skew_tolerance 30 seconds temporal validity not_before not_after expiry">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§4.4 · Temporal Window</span>
+        <span class="rfc-badge rfc-lvl-mustnot">MUST NOT</span>
+        <span class="rfc-badge rfc-cov-tested">Tested in cin-protocols</span>
+      </div>
+      <h3>Clock skew tolerance capped at 30 seconds</h3>
+      <p class="rfc-clause-text">Temporal validity checks over <code>not_before</code> and <code>not_after</code> MUST NOT allow a <code>clock_skew_tolerance</code> above 30 seconds, preventing stale assertions from lingering after expiry.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_06_layer1_blocks_expired_and_standing_indefinite_leases</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/standards/tests/test_agent_binding_credential_schema.py" rel="noopener"><code>test_rejects_expired_credential_with_omitted_clock</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Enforces half-open expiry semantics (<code>issued &lt;= now &lt; expires</code>): an evaluation timestamp equal to <code>not_after</code> fails closed immediately.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="4" data-level="SHOULD" data-coverage="tested" data-keywords="86400 24 hours maximum lifetime standing grant active workload assertion">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§4.4 · Assertion Lifetime</span>
+        <span class="rfc-badge rfc-lvl-should">SHOULD NOT</span>
+        <span class="rfc-badge rfc-cov-tested">Tested in cin-protocols</span>
+      </div>
+      <h3>Active workload lifetime capped at 24 hours</h3>
+      <p class="rfc-clause-text">The active lifetime (<code>not_after - not_before</code>) of a <code>PrincipalAssertion</code> SHOULD NOT exceed 86,400 seconds so stolen workload credentials expire automatically without central polling.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/protocol_verifier.py" rel="noopener"><code>MAX_LEASE_DURATION_SEC</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_06_layer1_blocks_expired_and_standing_indefinite_leases</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/capability_lease_containment_guard.py" rel="noopener"><code>CapabilityLease</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>In the reference verifier, standing leases exceeding 86,400 seconds are rejected fail-closed even when validly signed by the principal key.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="5" data-level="MUST" data-coverage="tested" data-keywords="parent_lease_hash delegation hop_index chain verification oauth rfc 8693">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§5.1 &amp; §5.4 · Delegation Chaining</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-tested">Tested in cin-protocols</span>
+      </div>
+      <h3>Cryptographic parent lease hash chaining</h3>
+      <p class="rfc-clause-text">Every delegated child lease MUST include the SHA-256 <code>parent_lease_hash</code> of its immediate parent, increment <code>hop_index</code> by one, and match the parent grantee as its issuer.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/delegation_token_validator.py" rel="noopener"><code>DelegationTokenValidator.verify_attenuation</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/delegation_token_validator.py" rel="noopener"><code>DelegationToken.compute_digest</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/standards/tests/test_delegation_token_schema.py" rel="noopener"><code>test_delegation_token_schema.py</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Root leases carry <code>hop_index = 0</code> and <code>parent_lease_hash = nil</code>. Chain length exceeding <code>PA.max_delegation_depth</code> fails immediately with <code>ERR_DEPTH_EXCEEDED</code>.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="5" data-level="MUST" data-coverage="tested" data-keywords="allowed_methods param_constraints json pointer rfc 6901 max_calls max_payload_bytes proof of possession">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§5.4 · Live Lease Enforcement</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-tested">Tested in cin-protocols</span>
+      </div>
+      <h3>Enforce method sets, parameter predicates, and call quotas</h3>
+      <p class="rfc-clause-text">Before dispatching a call, responders MUST verify proof of possession, <code>allowed_methods</code> membership, RFC 6901 <code>param_constraints</code>, <code>max_payload_bytes</code>, and atomic <code>max_calls</code> quotas.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_02_layer1_valid_capability_lease_passes_all_invariants</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_05_layer1_blocks_unit_ceiling_overrun_on_allowed_tool</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_22_boolean_type_confusion_rejected_across_numeric_fields</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/capability_lease_containment_guard.py" rel="noopener"><code>ActionScope.matches</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Supports four deterministic constraint operators: <code>op_eq (1)</code>, <code>op_in_set (2)</code>, <code>op_numeric_range (3)</code>, and <code>op_prefix_match (4)</code>. Rejects Python boolean-as-int type confusion and returns <code>ERR_QUOTA_EXHAUSTED</code> on overrun.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="6" data-level="MUST" data-coverage="guard" data-keywords="actionreceipt bilateral co-signing cose_sign input_payload_sha256 output_payload_sha256 sandbox scitt">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§6.1 &amp; §6.2 · ActionReceipt</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Bilateral co-signing for auditable invocations</h3>
+      <p class="rfc-clause-text">Every state-modifying or auditable invocation MUST emit a bilaterally co-signed <code>ActionReceipt</code> binding the lease chain hash, canonical input digest, responder sandbox digests, and canonical output digest.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_09_layer2_blocks_input_payload_tampering</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_10_layer2_blocks_output_payload_doctoring</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_11_layer2_blocks_parent_chain_cherry_picking</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/standards/tests/test_evidence_receipt_schema.py" rel="noopener"><code>test_evidence_receipt_schema.py</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Encodes <code>COSE_Sign</code> (Tag 98) carrying requester and responder signatures plus deterministic status codes (<code>200</code>, <code>403</code>, <code>410</code>, <code>429</code>, <code>500</code>). Ready for IETF SCITT<sup><a href="#fn6">6</a></sup> log commitment; dual COSE wire signing awaits implementation.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="7" data-level="MUST" data-coverage="spec-only" data-keywords="quic rfc 9000 alpn cin-anp/1 mtls tls 1.3 rfc 9001 raw public keys rfc 7250">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§7.1 · QUIC Handshake</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-spec">Spec only (not on wire)</span>
+      </div>
+      <h3>Negotiate ALPN <code>cin-anp/1</code> with mutual TLS 1.3</h3>
+      <p class="rfc-clause-text">All CIN-ANP QUIC connections<sup><a href="#fn7">7</a></sup> MUST negotiate TLS 1.3 ALPN token <code>"cin-anp/1"</code> and mutually authenticate client and server workload keys via Raw Public Keys or self-certifying X.509.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Current status:</span>
+        Specified in <code>draft-cin-agent-network-00 §7.1</code>; no live QUIC or TLS 1.3 transport implementation exists yet in <code>cintnet/cin-protocols</code>.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>ALPN identification byte sequence is <code>0x63 0x69 0x6e 0x2d 0x61 0x6e 0x70 0x2f 0x31</code>. Control Stream 0 exchanges <code>0x01 PRINCIPAL_ASSERTION</code> frames immediately after handshake completion.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="7" data-level="MUST NOT" data-coverage="spec-only" data-keywords="0-rtt early data replay state-modifying invocation_req idempotent read-only">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§7.1 · 0-RTT Replay Guard</span>
+        <span class="rfc-badge rfc-lvl-mustnot">MUST NOT</span>
+        <span class="rfc-badge rfc-cov-spec">Spec only (not on wire)</span>
+      </div>
+      <h3>Forbid mutating calls in QUIC 0-RTT early data</h3>
+      <p class="rfc-clause-text">Implementations MUST NOT transmit <code>INVOCATION_REQ</code> frames inside QUIC 0-RTT early data unless the target method is explicitly marked idempotent and read-only inside the <code>CapabilityLease</code>.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Current status:</span>
+        Transport-level 0-RTT restriction awaits a real QUIC stack implementation; no socket test exists yet.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Prevents passive network attackers from replaying TLS 1.3 early-data packets to duplicate bookings, file writes, or cooperative clearing entries.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="7" data-level="MUST" data-coverage="guard" data-keywords="stream confinement lease_handle cross-session injection 0x0111 anp_stream_isolation_violation">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§7.2.1 · Stream Confinement</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Bind each bidirectional stream to one session and one lease</h3>
+      <p class="rfc-clause-text">Each client bidirectional stream (IDs 4, 8, 12) MUST bind to one authenticated mTLS session and one registered <code>lease_handle</code>. Unregistered or cross-session frames MUST terminate the stream.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        In-process stream confinement unit model checks cross-session and cross-lease rejection; lease isolation guard mirrored in
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/capability_lease_containment_guard.py" rel="noopener"><code>CapabilityLeaseContainmentGuard</code></a>.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Terminates offending streams immediately with error code <code>0x0111 ANP_STREAM_ISOLATION_VIOLATION</code>. Prevents prompt-injected payloads from laundering frames across concurrent leases.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="7" data-level="MUST NOT" data-coverage="guard" data-keywords="control stream 0 application stream plane separation principal_assertion 0x01 0x03 0x04 0x05">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§7.2.1 · Plane Separation</span>
+        <span class="rfc-badge rfc-lvl-mustnot">MUST NOT</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Separate Control Stream 0 from application streams</h3>
+      <p class="rfc-clause-text">Control Stream 0 MUST reject application invocation, response, and receipt frames (<code>0x03</code>, <code>0x04</code>, <code>0x05</code>). Application streams MUST NOT carry <code>0x01 PRINCIPAL_ASSERTION</code> frames.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        Unit state-machine checks cover control versus application plane separation; live QUIC frame parsing awaits transport code.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Violations fail closed with <code>ERR_STREAM_ISOLATION_VIOLATION</code>. Reserved header bits 2 through 7 in Section 7.2.2 MUST be zero on every 4-byte frame header.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="7" data-level="MUST" data-coverage="guard" data-keywords="frame sequencing call_seq_no invocation_resp invocation_req 0x0112 anp_frame_sequence_error">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§7.2.1 · Frame State Machine</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Strict request-response sequencing per stream</h3>
+      <p class="rfc-clause-text">An <code>INVOCATION_RESP</code> (<code>0x04</code>) frame MUST only appear after a matching <code>INVOCATION_REQ</code> (<code>0x03</code>) on the same stream with the exact <code>call_seq_no</code>. Out-of-order or duplicate sequences MUST reset the stream.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        Unit state-machine checks reject unsolicited responses and duplicate sequence numbers; live QUIC stream driver not yet implemented.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Resets offending streams with <code>0x0112 ANP_FRAME_SEQUENCE_ERROR</code>. Nominal lifecycle on each bidirectional stream is <code>0x03 REQ</code> then <code>0x04 RESP</code> then <code>0x05 ACTION_RECEIPT</code>.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="7" data-level="MUST" data-coverage="guard" data-keywords="quic datagram rfc 9221 revoke_lease 0x01 10 ms heartbeat 0x02 0x0110 anp_lease_revoked dead man">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§7.3 · Datagram Revocation</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Sub-second lease revocation over QUIC datagrams</h3>
+      <p class="rfc-clause-text">Responders MUST process valid signed <code>0x01 REVOKE_LEASE</code> datagrams (RFC 9221)<sup><a href="#fn8">8</a></sup> within 10 milliseconds, abort in-flight streams with <code>0x0110 ANP_LEASE_REVOKED</code>, and emit <code>0x03 REVOKE_ACK</code>.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/capability_lease_containment_guard.py" rel="noopener"><code>DynamicRevocationManager.revoke</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/delegation_token_validator.py" rel="noopener"><code>VeraEdgeRevocationManager.revoke_edge</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_14_layer3_heartbeat_boundary_50ms_vs_51ms_and_optical_isolation</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>To mask UDP loss, revokers SHOULD send 3 datagrams spaced 15 ms apart plus a Control Stream 0 copy. Optional <code>0x02 LEASE_HEARTBEAT</code> datagrams fail closed after <code>1.5 * heartbeat_interval_ms</code>. Real UDP datagram timing awaits wire implementation.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="7" data-level="MUST" data-coverage="guard" data-keywords="mcp a2a json-rpc rfc 8785 jcs canonical_method encapsulation payload binding">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§7.4 · MCP and A2A Encapsulation</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Canonicalize MCP and A2A payloads before lease checks</h3>
+      <p class="rfc-clause-text">Wrapped MCP JSON-RPC 2.0 and A2A task payloads MUST be canonicalized with RFC 8785 JCS and checked against <code>allowed_methods</code> and <code>param_constraints</code> before the application handler executes.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/standards/tests/test_scope_contract_schema.py" rel="noopener"><code>test_scope_contract_schema.py</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/standards/tests/test_verifiable_mandate_schema.py" rel="noopener"><code>test_verifiable_mandate_schema.py</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/protocol_verifier.py" rel="noopener"><code>verify_capability_lease</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Normalizes MCP tool calls to <code>mcp:tools/call:&lt;tool_name&gt;</code> and A2A tasks to <code>a2a:&lt;method&gt;:&lt;skill_id&gt;</code> inside Frame <code>0x03 INVOCATION_REQ</code> with <code>protocol_binding</code> values 1 (MCP), 2 (A2A), or 3 (Native CBOR).</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="8" data-level="MUST" data-coverage="spec-only" data-keywords="key_protection_level software_keystore hardware_tpm_enclave tee risk scoring sampling">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§8.1 · Key Protection Tiering</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-spec">Spec only (not on wire)</span>
+      </div>
+      <h3>Scale audit sampling and quotas by key protection tier</h3>
+      <p class="rfc-clause-text">Verifiers MUST treat <code>key_protection_level</code> as a risk-scoring input, demanding higher re-execution audit rates, tighter <code>max_calls</code>, and shorter expiry windows for extractable software keys.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Current status:</span>
+        Consequence-tiered rules are modeled in
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/standards/tests/test_consequence_gated_assurance_contract.py" rel="noopener"><code>test_consequence_gated_assurance_contract.py</code></a>; TPM/TEE hardware quote validation is not yet wired.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Defines three tiers: <code>software_keystore (1)</code>, <code>hardware_tpm_enclave (2)</code>, and <code>remote_attested_tee (3)</code>. Even tier 3 remains vulnerable to host kernel suppression and side channels.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="8" data-level="SHOULD" data-coverage="tested" data-keywords="prompt injection confused deputy task-scoped sub-leasing human confirmation heartbeat middleware">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§8.2 · Prompt Injection Defense</span>
+        <span class="rfc-badge rfc-lvl-should">SHOULD</span>
+        <span class="rfc-badge rfc-cov-tested">Tested in cin-protocols</span>
+      </div>
+      <h3>Mint narrow task sub-leases outside the language model</h3>
+      <p class="rfc-clause-text">Personal runtimes SHOULD mint a fresh narrow <code>CapabilityLease</code> per task enforced in deterministic middleware outside the model, requiring root signatures and heartbeats for state-mutating scopes.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_07_layer1_blocks_indirect_prompt_injection_from_invoice</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/capability_lease_containment_guard.py" rel="noopener"><code>UntrustedMonitor.inspect_proposed_action</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/capability_lease_containment_guard.py" rel="noopener"><code>IndependentEgressGateway.inspect_outbound_request</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Even if indirect prompt injection hijacks the model planner completely, deterministic middleware drops tool calls outside <code>allowed_methods</code> or <code>param_constraints</code> before network egress.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="8" data-level="MAY" data-coverage="guard" data-keywords="pairwise pseudonymous keys correlation unlinkable privacy metadata minimization">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§8.3 · Correlation Resistance</span>
+        <span class="rfc-badge rfc-lvl-may">MAY</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Derive pairwise pseudonymous keys per counterparty</h3>
+      <p class="rfc-clause-text">Where cross-service public attribution is unnecessary, a Principal MAY derive pairwise-unlinkable child keys for separate counterparties while keeping full accountability records locally.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/contextual_integrity_guard.py" rel="noopener"><code>ContextualIntegrityGuard.verify_and_transmit</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_20_layer4_blocks_raw_household_or_sponsor_pii_leakage</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Prevents passive observers or colluding responder endpoints from linking one person's routine errands across unrelated domains via a static root key.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="8" data-level="MUST" data-coverage="tested" data-keywords="hash-only transparency log scitt rekor cohort anonymity k >= 20 pii salted nonce">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§8.3 · Public Logs and Cohorts</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-tested">Tested in cin-protocols</span>
+      </div>
+      <h3>Hash-only public receipts and minimum cohort size of 20</h3>
+      <p class="rfc-clause-text"><code>ActionReceipt</code> records posted to public logs MUST carry only 256-bit SHA-256 digests with zero cleartext personal data. Telemetry aggregators MUST enforce a minimum cohort of 20 principals.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_20_layer4_blocks_raw_household_or_sponsor_pii_leakage</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/contextual_integrity_guard.py" rel="noopener"><code>TransmissionReceipt.compute_digest</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Low-entropy payloads require salted commitment nonces before hashing so brute-force dictionary probes cannot invert public log digests. Live cohort aggregation service remains unbuilt.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="8" data-level="MUST" data-coverage="guard" data-keywords="replay cache cross-session lease_id max_seen_call_seq_no total_calls not_after clock skew">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§8.4 · Cross-Session Replay</span>
+        <span class="rfc-badge rfc-lvl-must">MUST</span>
+        <span class="rfc-badge rfc-cov-guard">Guard model</span>
+      </div>
+      <h3>Persist replay and quota state through expiry plus skew</h3>
+      <p class="rfc-clause-text">Responders MUST keep a bounded table of <code>(lease_id, max_seen_call_seq_no, total_calls)</code> until <code>not_after + 30 s</code> so opening a new QUIC connection cannot reset <code>max_calls</code>.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Verified by:</span>
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/guards/capability_lease_containment_guard.py" rel="noopener"><code>CapabilityLease.is_exhausted</code></a>,
+        <a href="https://github.com/cintnet/cin-protocols/blob/main/protocol_inspector/test_protocol_verifier.py" rel="noopener"><code>test_18_layer4_blocks_duplicate_sybil_epoch_nullifier</code></a>
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Prevents quota-reset attacks via rapid QUIC reconnection. Multi-node distributed replay cache replication remains an open engineering task.</p>
+      </details>
+    </article>
+
+    <article class="rfc-clause" data-section="9" data-level="MUST NOT" data-coverage="spec-only" data-keywords="iana alpn media types pre-submission unrequested parked">
+      <div class="rfc-clause-top">
+        <span class="rfc-sec-code">§9 · IANA Considerations</span>
+        <span class="rfc-badge rfc-lvl-mustnot">MUST NOT</span>
+        <span class="rfc-badge rfc-cov-spec">Spec only (not on wire)</span>
+      </div>
+      <h3>No IANA registry claims prior to formal submission</h3>
+      <p class="rfc-clause-text">Proposed ALPN token <code>cin-anp/1</code> and COSE media types (<code>application/cin-anp-assertion+cose</code>, <code>+lease</code>, <code>+receipt</code>) are draft placeholders and MUST NOT be represented as registered IANA allocations.</p>
+      <div class="rfc-verify-row">
+        <span class="rfc-verify-label">Current status:</span>
+        Parked pending external protocol critique and formal IETF stream approval.
+      </div>
+      <details>
+        <summary>Inspect normative schema and edge cases</summary>
+        <p>Target IANA actions upon future submission cover RFC 7301 TLS ALPN IDs and SCITT payload content-type media registrations.</p>
+      </details>
+    </article>
+  </div>
+
+  <p class="rfc-empty" id="rfc-empty" hidden>No normative clauses match your active filters. Reset filters or clear the search query to inspect all 27 clauses.</p>
+</section>
+
+<h2>Standards composition summary</h2>
+<p class="muted" style="max-width:74ch;margin-bottom:12px"><code>draft-cin-agent-network-00</code> composes existing IETF specifications instead of inventing parallel transport encryption or public DNS roots.</p>
+
+<div class="rfc-table-wrap" tabindex="0">
+  <table class="rfc-table" aria-label="Base IETF standards composed by draft-cin-agent-network-00">
+    <thead>
+      <tr>
+        <th scope="col">Protocol concern</th>
+        <th scope="col">Base standards</th>
+        <th scope="col">What draft-cin-agent-network-00 adds</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Workload identity</strong></td>
+        <td>IETF WIMSE (<code>draft-ietf-wimse-arch</code>, <code>wimse-wpt</code>)</td>
+        <td>Mandatory principal binding, sandbox and model digests, and non-delegable claim flags.</td>
+      </tr>
+      <tr>
+        <td><strong>Delegation and proof</strong></td>
+        <td>OAuth 2.0 Token Exchange (RFC 8693)<sup><a href="#fn9">9</a></sup>, DPoP (RFC 9449)<sup><a href="#fn10">10</a></sup>, mTLS</td>
+        <td>Offline-verifiable attenuated capability chains with RFC 6901 parameter predicates.</td>
+      </tr>
+      <tr>
+        <td><strong>Transport and NAT</strong></td>
+        <td>QUIC (RFC 9000)<sup><a href="#fn7">7</a></sup>, Datagrams (RFC 9221)<sup><a href="#fn8">8</a></sup>, TLS 1.3, ICE</td>
+        <td>ALPN <code>cin-anp/1</code>, per-lease stream isolation, and sub-second revocation datagrams.</td>
+      </tr>
+      <tr>
+        <td><strong>Naming</strong></td>
+        <td>Special-Use <code>.alt</code> Domain (RFC 9476)<sup><a href="#fn2">2</a></sup></td>
+        <td>Self-certifying <code>&lt;agent-id&gt;.&lt;principal-id&gt;.cin.alt</code> labels resolved outside ICANN DNS.</td>
+      </tr>
+      <tr>
+        <td><strong>Envelope and logs</strong></td>
+        <td>CBOR (RFC 8949)<sup><a href="#fn3">3</a></sup>, COSE (RFC 9052)<sup><a href="#fn5">5</a></sup>, Ed25519<sup><a href="#fn4">4</a></sup>, SCITT<sup><a href="#fn6">6</a></sup></td>
+        <td>Bilaterally co-signed <code>ActionReceipt</code> digests for audit by re-execution.</td>
+      </tr>
+      <tr>
+        <td><strong>Tool payloads</strong></td>
+        <td>Model Context Protocol (MCP), Agent-to-Agent (A2A)</td>
+        <td>Deterministic JCS framing inside capability-checked bidirectional streams.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cta-row" style="margin-bottom:32px">
+  <a class="pill pill-dark" href="/labs/protocol-inspector/">Break envelopes in Protocol Inspector</a>
+  <a class="pill pill-ghost" href="/labs/log/">Read the Architecture Decision Log</a>
+  <a class="pill pill-ghost" href="https://github.com/cintnet/cin-protocols" rel="noopener">Browse cintnet/cin-protocols on GitHub</a>
+</div>
+
+<div class="prose wrap-narrow">
+  <aside class="for-researchers"><details><summary>For researchers: Object-Capability lineage, Proof-Carrying Code, and conformance tests</summary><div>
+    <p><code>draft-cin-agent-network-00</code> draws its delegation model from classical Object-Capability (OCap) security (Dennis &amp; Van Horn, 1966)<sup><a href="#fn11">11</a></sup> and Confused Deputy mitigation (Hardy, 1988).<sup><a href="#fn12">12</a></sup> Its epistemic invariant ("Signed Is Not True") pairs cryptographic origin attribution with functional verification lineage from Proof-Carrying Code (Necula, 1997).<sup><a href="#fn13">13</a></sup></p>
+    <p>Public reference checks live in <a href="https://github.com/cintnet/cin-protocols" rel="noopener"><code>cintnet/cin-protocols</code></a> under <code>protocol_inspector/test_protocol_verifier.py</code> (24 stdlib unit tests), <code>guards/capability_lease_containment_guard.py</code>, <code>guards/delegation_token_validator.py</code>, <code>guards/contextual_integrity_guard.py</code>, and 15 JSON Schema test suites under <code>standards/tests/</code>. Run <code>python -m unittest discover -s protocol_inspector -p "test_*.py" -v</code> locally with Python 3.10+ and zero external packages.</p>
+  </div></details></aside>
+
+  <section class="footnotes">
+    <ol>
+      <li id="fn1">Scott Bradner, "Key words for use in RFCs to Indicate Requirement Levels," IETF BCP 14, RFC 2119 (1997), <a href="https://www.rfc-editor.org/rfc/rfc2119">rfc-editor.org/rfc/rfc2119</a>.</li>
+      <li id="fn2">Warren Kumari and Paul Hoffman, "The .alt Special-Use Top-Level Domain," IETF RFC 9476 (2023), <a href="https://www.rfc-editor.org/rfc/rfc9476">rfc-editor.org/rfc/rfc9476</a>.</li>
+      <li id="fn3">Carsten Bormann and Paul Hoffman, "Concise Binary Object Representation (CBOR)," IETF STD 94, RFC 8949 (2020), <a href="https://www.rfc-editor.org/rfc/rfc8949">rfc-editor.org/rfc/rfc8949</a>.</li>
+      <li id="fn4">Simon Josefsson and Ilari Liusvaara, "Edwards-Curve Digital Signature Algorithm (EdDSA)," IETF RFC 8032 (2017), <a href="https://www.rfc-editor.org/rfc/rfc8032">rfc-editor.org/rfc/rfc8032</a>.</li>
+      <li id="fn5">Jim Schaad, "CBOR Object Signing and Encryption (COSE): Structures and Process," IETF STD 96, RFC 9052 (2022), <a href="https://www.rfc-editor.org/rfc/rfc9052">rfc-editor.org/rfc/rfc9052</a>.</li>
+      <li id="fn6">Henk Birkholz et al., "An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)," IETF RFC 9943 (2026), <a href="https://www.rfc-editor.org/rfc/rfc9943">rfc-editor.org/rfc/rfc9943</a>.</li>
+      <li id="fn7">Jana Iyengar and Martin Thomson, eds., "QUIC: A UDP-Based Multiplexed and Secure Transport," IETF RFC 9000 (2021), <a href="https://www.rfc-editor.org/rfc/rfc9000">rfc-editor.org/rfc/rfc9000</a>.</li>
+      <li id="fn8">Tommy Pauly, Eric Kinnear, and David Schinazi, "An Unreliable Datagram Extension to QUIC," IETF RFC 9221 (2022), <a href="https://www.rfc-editor.org/rfc/rfc9221">rfc-editor.org/rfc/rfc9221</a>.</li>
+      <li id="fn9">Michael Jones et al., "OAuth 2.0 Token Exchange," IETF RFC 8693 (2020), <a href="https://www.rfc-editor.org/rfc/rfc8693">rfc-editor.org/rfc/rfc8693</a>.</li>
+      <li id="fn10">Daniel Fett et al., "OAuth 2.0 Demonstrating Proof of Possession (DPoP)," IETF RFC 9449 (2023), <a href="https://www.rfc-editor.org/rfc/rfc9449">rfc-editor.org/rfc/rfc9449</a>.</li>
+      <li id="fn11">Jack B. Dennis and Earl C. Van Horn, "Programming Semantics for Multiprogrammed Computations," <em>Communications of the ACM</em>, vol. 9, no. 3 (1966), <a href="https://doi.org/10.1145/365230.365252">doi.org/10.1145/365230.365252</a>.</li>
+      <li id="fn12">Norm Hardy, "The Confused Deputy," <em>ACM SIGOPS Operating Systems Review</em>, vol. 22, no. 4 (1988), <a href="https://doi.org/10.1145/54289.871709">doi.org/10.1145/54289.871709</a>.</li>
+      <li id="fn13">George C. Necula, "Proof-carrying code," <em>Proceedings of POPL 1997</em> (1997), <a href="https://doi.org/10.1145/263699.263712">doi.org/10.1145/263699.263712</a>.</li>
+    </ol>
+  </section>
+</div>
+</section>

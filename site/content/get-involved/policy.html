@@ -22,9 +22,11 @@ lede: Most public AI failures start in ordinary contract terms, not exotic model
 
 <p>Surveys of U.S. cities show that routine software renewals are the main side door through which automated scoring enters public work without council review.<sup><a id="fnref5" href="#fn5">5</a></sup> We see the same gap in connected hardware sold to families. After lab tests of seven connected AI toys, over 150 child-safety groups and 52 UK lawmakers urged marketplaces to halt untested sales.<sup><a id="fnref6" href="#fn6">6</a></sup></p>
 
-<p>Blinding sensors with tape or hard kill switches won't fix that gap, since it leaves families in the dark while commercial clouds keep hoarding sensor feeds elsewhere. Rules should require pre-sale safety proofs, digital product passports, local clock-stamped storage, clear recording notices, and strict bans on secret cloud uploads. Generic pop-up banners fail here. In a 500-person study, risk notices cut blind trust yet failed to give users steady confidence on when to rely on an answer.<sup><a id="fnref7" href="#fn7">7</a></sup></p>
+<p>Intimate domestic hardware and public commercial fleets need two distinct rules. For children's connected toys in bedrooms, mandatory physical mic and camera kill switches, offline-only defaults, and bans on secret cloud uploads stop capture directly. On public commercial and civic sensor fleets, blinding sensors leaves corporate silos intact, so rules should require safety proofs, local clock-stamped storage, and open capture notices.</p>
 
-<p>Once an agency puts a tool to work, every outward act must leave a hard record outside the model. Without that wall, a hidden note inside an uploaded PDF or web form can hijack the agent and wipe its own trail. Security teams call this attack prompt injection, which means untrusted input tricks the model into running hidden orders.<sup><a id="fnref8" href="#fn8">8</a></sup> Even an outside hash chain fails if it writes logs after a tool runs, since a crash wipes the latest entries without breaking older links.<sup><a href="#fn3">3</a></sup></p>
+<p>Generic pop-up banners fail in either setting. In a 500-person study, risk notices cut blind trust yet failed to help users judge when to rely on an answer.<sup><a id="fnref7" href="#fn7">7</a></sup></p>
+
+<p>Once an agency puts a tool to work, every outward act needs a record in an isolated host policy decision point the model cannot alter. Without that outside wall, hidden text inside an uploaded PDF can trigger prompt injection (untrusted input tricking the model into hidden orders).<sup><a id="fnref8" href="#fn8">8</a></sup> A hijacked model's self-reports become unreliable, and broad log-write rights let it alter local trails. Async logs written after a tool runs also drop entries on crash without breaking older hashes.<sup><a href="#fn3">3</a></sup></p>
 
 <p>Switching to a fail-closed database write that halts tool calls on disk errors stopped crash losses on a single test box. That setup cleared 58.5 choices per second with zero lost records across 155,946 requests.<sup><a href="#fn3">3</a></sup> We should be blunt about the live-server catch, though. One local database still hits split-brain bugs when a downstream tax or benefit API changes state right before a local log write times out.</p>
 
@@ -38,7 +40,7 @@ lede: Most public AI failures start in ordinary contract terms, not exotic model
 
 <h2>Confused deputies, fail-open relays, and loyal assistants</h2>
 
-<p>Many commercial agents still log into public databases with a clerk's password. If that agent gets hijacked or sends a bad payout, it uses the clerk's full rights while the log blames the worker. Engineers call this a confused deputy failure, defined as a trusted helper tricked into misusing rights meant for someone else.</p>
+<p>Many commercial agents still log into public databases with a clerk's password. If that agent gets hijacked or sends a bad payout, it uses the clerk's full rights while the log blames the worker. Engineers call this a confused deputy failure, defined as a privileged software agent or delegated process tricked into misusing authority meant for someone else.</p>
 
 <p>Agencies should ban shared staff logins for software outright. Give each agent its own signed badge tied to a named office and human officer, rejecting empty shell firms across contractor lines.<sup><a id="fnref13" href="#fn13">13</a></sup> Pair that badge with a capability lease, defined as a narrow task pass that expires after fifteen minutes unless renewed, bound to a signed handoff token from the caseworker.<sup><a id="fnref14" href="#fn14">14</a></sup></p>
 
@@ -56,13 +58,13 @@ lede: Most public AI failures start in ordinary contract terms, not exotic model
 
 <p>Where paid pitches stay legal, require plain notice of persuasive intent. In a test of 1,500 UK adults on 60 policy topics, bare AI tags left opinion shifts flat at 13.1 versus 12.6 control points. Naming the persuasive intent cut steering in half to 6.3 points.<sup><a href="#fn17">17</a></sup></p>
 
-<p>At the line between citizens and the state, we aim for mutual net-zero transparency instead of old one-way hiding. When an agency asks for a verified fact, the resident should receive matching proof of the scoring rules and audit logs governing their case.</p>
+<p>At the boundary between citizens and public agencies, CIN advocates reciprocal transparency rather than opaque automated scoring. When an agency demands verified resident eligibility facts, the resident should receive matching proof of the scoring rules and audit logs governing their case, while keeping raw domestic and medical files on local custody.</p>
 
 <h2>Why sandbox exit slips, bias prompts, and rushed appeals fail</h2>
 
 <p>Regulators often treat a tech sandbox or a human-sign-off box as proof that a tool is safe. Both shortcuts invite regulatory capture, where firms shape the very tests meant to police them. Under EU rules for national AI sandboxes, a written exit report gives neither market clearance nor a presumption of safety, so agencies still need open test suites to check live behavior.<sup><a id="fnref20" href="#fn20">20</a></sup></p>
 
-<p>Prompt-level privacy airlocks fail just as often. Lab tests found 62 percent of restricted facts leaked indirectly unless backed by hard outside output caps and stated detection limits.<sup><a id="fnref21" href="#fn21">21</a></sup></p>
+<p>Prompt-level disclosure filters and output-egress monitors fail just as often. Lab tests found 62 percent of restricted facts leaked indirectly unless backed by hard outside output caps and stated detection limits.<sup><a id="fnref21" href="#fn21">21</a></sup></p>
 
 <p>Audit rights have to match the risk on the table. Real case data and outside compute reveal fairness gaps, whereas internal weight and log access is needed to spot hidden tampering.<sup><a id="fnref22" href="#fn22">22</a></sup> Major labs have floated voluntary two-week cooldowns or statutory 60-to-90-day wait times before a model helps train its own successor.<sup><a href="#fn22">22</a></sup></p>
 
@@ -72,11 +74,11 @@ lede: Most public AI failures start in ordinary contract terms, not exotic model
 
 <p>Handing a caseworker paper power to reverse a machine denial doesn't make an appeal real.<sup><a href="#fn4">4</a>,<a id="fnref19" href="#fn19">19</a></sup> Consider a benefits clerk under a 200-case weekly quota. Clicking yes on a model's denial takes ten seconds, while overturning it triggers a supervisor audit and personal blame if a file looks off. Under that squeeze, human review decays into automation bias and steady deskilling as staff lose the habit of grading tough files on their own.</p>
 
-<p>Real appeals need three fixes working together. Every denial must carry plain written facts and rules. Staff need protected solo-flight hours to grade sample cases without software help so their judgment stays sharp. And when a model's doubt is high or a file is contested, uncertainty-inverted cushions must pause the cutoff automatically so the agency absorbs the delay instead of punishing the resident.<sup><a href="#fn19">19</a></sup> See our guide on <a href="/blog/when-software-decides-about-you/">when software decides about you</a>.</p>
+<p>Real appeals need three fixes working together. Every denial must carry plain written facts and rules. Staff need mandatory unassisted human adjudication quotas to grade sample cases without software help so their judgment stays sharp. When predictive uncertainty is high or a file is timely contested, statutory stay-of-termination holds should pause automatic cutoffs so the agency absorbs delay rather than harming the resident.<sup><a href="#fn19">19</a></sup> Those holds must carry fixed review deadlines and anti-abuse rules so coordinated ambiguity injection cannot stall lawful enforcement forever. See our guide on <a href="/blog/when-software-decides-about-you/">when software decides about you</a>.</p>
 
 <p>We apply that same caution whenever agencies rely on cameras, microphones, or medical sensors. Cryptographic remote attestation, which means hardware proof of the code running on a device, only shows what firmware signed a file after capture. It never proves the physical scene wasn't spoofed or tuned unfairly for darker skin tones.<sup><a id="fnref24" href="#fn24">24</a>,<a id="fnref25" href="#fn25">25</a></sup> High-stakes benefit or health calls need a Byzantine quorum of distinct sensor classes checking each other instead of one lone feed.</p>
 
-<p>Public contracts should also require vendors to open street and utility sensor fleets onto shared civic feeds with visible capture notices. That way every resident, with or without personal gear, can read shared local data via their own or community agents. Officials should also keep public values apart from risk forecasts. Every living resident holds one equal voice on social goals (with zero votes for bots), while risk estimates earn weight from public accuracy scores.</p>
+<p>Public contracts should also require vendors operating street and utility sensor fleets to publish visible capture notices and auditable civic feeds rather than hoarding raw urban telemetry privately. Any shared street feed must enforce strict aggregation, delay, and re-identification audits so public transparency never enables stalking, domestic-violence tracking, or harassment of pedestrians. Officials should also keep public values apart from risk forecasts: living residents hold equal voice on social goals (with zero votes for bots), while risk estimates earn weight from public accuracy scores.</p>
 
 <h2>Joint buyer compacts, public compute, and coalition stop switches</h2>
 
@@ -88,11 +90,23 @@ lede: Most public AI failures start in ordinary contract terms, not exotic model
 
 <p>Renting closed cloud servers by the month leaves cities owning zero assets when a contract ends. Lasting bargaining power rests on polycentric public computing, meaning shared open-weight clusters and audit labs run by overlapping local and regional bodies instead of one central monopoly.<sup><a id="fnref28" href="#fn28">28</a></sup> Read our explainer on <a href="/blog/public-computing-explained/">public computing</a>.</p>
 
-<p>Lawmakers can also pair Universal Basic Services with statutory cooperative share funds, where heavily automated public contractors issue yearly voting shares into worker and resident trusts.<sup><a id="fnref29" href="#fn29">29</a></sup> One blunt catch matters here. Regional share rules prompt firms to move their legal home and dodge ownership unless lawmakers tie those shares to immobile local assets like grid hookups or pooled buying contracts.</p>
+<p>Lawmakers can also explore pairing Universal Basic Services with statutory cooperative share funds, where heavily automated public contractors issue yearly voting shares into worker and resident trusts.<sup><a id="fnref29" href="#fn29">29</a></sup> Two hard constraints apply here. Regional share mandates trigger capital flight unless tied to immobile local assets or pooled procurement. Yet municipal SaaS vendors rarely own local grid hardware, and barring non-compliant bidders before public compute exists leaves agencies with zero suppliers.</p>
 
 <p>Shared public compute also has to survive multi-agent failure modes that single-agent caps miss. A formal security study of a five-agent compute setup found that no single agent or lone emergency pass could defeat a lawful shutdown from a clean start.<sup><a id="fnref30" href="#fn30">30</a></sup> Yet 10 of 31 multi-agent groups and 7 of 16 handoff packages blocked shutdown by pooling rights and building up stored state.<sup><a href="#fn30">30</a></sup></p>
 
 <p>Public compute charters must cap joint group rights and wipe temporary grants right after emergency handoffs. They should also wire physical stop switches outside agent code so human operators can cut power without asking software first.</p>
+
+<h2>Steel-manned counterarguments and epistemic limits</h2>
+
+<p>Public officials weighing these buying rules face three serious counterarguments and unsolved operational tradeoffs:</p>
+
+<ul>
+<li><strong>Administrative capacity and service delays.</strong> Agencies adopt automated scoring and routine software renewals because budgets and staff are stretched thin. Mandating synchronous fail-closed logging, unassisted adjudication quotas, outside workflow audits, and automatic stay-of-termination holds can raise bid prices and lengthen wait times for housing or healthcare unless legislatures fund the added staffing directly.</li>
+<li><strong>Domestic privacy prohibitions over transparency notices.</strong> For children's connected toys, bedrooms, schools, and clinical settings, bright-line statutory capture bans protect families better than notices. Mandatory physical kill switches also beat digital product passports inside private rooms.</li>
+<li><strong>Procurement compliance cartels.</strong> Dense joint-buyer annexes demanding cryptographic attestation, external audits, and equity-share riders historically favor giant systems integrators that can absorb compliance costs, potentially locking out small civic and open-source software builders.</li>
+</ul>
+
+<p>Three practical limits remain open for field testing. First, agencies must calibrate bounded review timelines on stay-of-termination holds against strategic ambiguity gaming. Second, joint compacts must measure the pooled municipal spend needed to win audit clauses without vendor exit. Third, civic street-sensor aggregation needs live audits against stalking and re-identification.</p>
 
 <h2>Questions a councillor or staffer can ask in a five-minute hearing</h2>
 
