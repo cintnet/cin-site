@@ -20424,6 +20424,29 @@
   "published": "2026-12-24",
   "abstract": "In 2016, Korean wage earners aged 35-54 were less likely to hold a tertiary degree than those aged 20-29 (52.5% versus 59.6%). By 2026, the ranking had reversed (71.0% versus 63.4%). We use 20 semiannual waves of Korea's Local Area Labor Force Survey (2016H2-2026H1) to examine what this change means for interpreting youth employment shares in occupations exposed to artificial intelligence (AI). Comparing 2021-2022 with 2023 through the first half of 2026, occupations one standard deviation higher on our baseline AI exposure index saw a 1.08 percentage point larger decline in the youth share. Exact symmetric decomposition shows that changes in prime-age and youth employment contributed -1.19 and +0.11 percentage points, respectively, while the baseline youth headcount estimate was +0.42 log points (95% confidence interval, -3.46 to +4.30). Prime-age employment also made the larger estimated contribution under alternative exposure measures. Holding occupational wage-employment probabilities at their 2018-2019 levels, changes in sex and age composition alone predict a negative prime-age employment gradient (-0.33 log points). Including attained education reverses its sign (+5.66) and reproduces 71% of the observed prime-age gradient under the baseline index. With teleworkability included, this fraction ranges from 12% to 53% across measures. Korea's experience shows how changes in the educational profile of established workers can shape the interpretation of falling youth employment shares."
  },
+ "2612.41794": {
+  "title": "Buyer Agents against AI Pricing Monocultures: Prompt Optimization in Multi-Agent Markets",
+  "authors": [
+   "Xiaoli Han",
+   "Jianxin Wang",
+   "Xiaolin Xu",
+   "Donghao Zhu"
+  ],
+  "published": "2026-12-25",
+  "abstract": "Autonomous AI agents are increasingly participating in market transactions, yet research on algorithmic pricing has largely focused on seller-side agents, with comparatively limited attention to autonomous buyers. We study how autonomous buyer agents reshape market dynamics when multiple seller agents rely on a shared foundation model. Because seller agents share a model state that evolves through performance-driven learning, their pricing decisions can become correlated and reinforce high-price behavior. We introduce an autonomous procurement agent that strategically searches over prompts to sellers' language interfaces before requesting binding quotes, increasing the likelihood of lower-price quotes without altering verified transaction information. We characterize how buyer-side prompt optimization, under different levels of buyer adoption, changes the long-run learning dynamics of the shared seller model. We show that optimizing prompts on a larger number of seller interfaces monotonically weakens the tendency of the model to reinforce high prices and that sufficiently effective prompt optimization eliminates the stable high price equilibrium. We further model the foundation-model provider's defense decision as a Stackelberg game and study the impact of imperfect transfer when buyer agents optimize surrogate models. The results show that the same language interface that can facilitate coordination between seller agents can also provide autonomous buyers with a mechanism to counteract algorithmically reinforced pricing dynamics."
+ },
+ "2612.49572": {
+  "title": "Competitive Agentic Shopping May Hurt Consumers",
+  "authors": [
+   "Ziqian Ding",
+   "Runshan Fu",
+   " Zhaohui",
+   " Jiang",
+   "Kannan Srinivasan"
+  ],
+  "published": "2026-12-10",
+  "abstract": "LLM shopping agents can help consumers discover products, assess product fit, and increasingly purchase on their behalf. However, we show that they need not benefit consumers when sellers strategically choose whether to grant agents access and then set prices accordingly. We model competition between a well-known and a lesser-known seller, comparing assistance mode, where agents advise consumers, with delegation mode, where agents select and purchase products on consumers' behalf. Sellers' access decisions determine what information agents can provide and, under delegation, which products they can purchase. Sellers may withhold access to limit product comparison and soften price competition, while better fit information increases perceived product differentiation and can also weaken competition. The resulting higher prices and lost matching opportunities can outweigh the agent's informational benefits. Consumers are weakly worse off than without an agent unless both sellers grant access, and delegation can further reduce consumer surplus relative to assistance, while requiring higher agent accuracy to sustain access from both sellers. Even when both sellers grant access, consumers can be best served by the least accurate agent that keeps both sellers accessible, rather than the most accurate agent. These findings suggest that policies to protect consumers should jointly address agent accuracy and multi-seller access, while accounting for the mode of agent use."
+ },
  "doi:10.1001/jamanetworkopen.2021.15334": {
   "title": "Length and Redundancy of Outpatient Progress Notes Across a Decade at an Academic Medical Center",
   "authors": [
@@ -22722,6 +22745,16 @@
   "source": "crossref",
   "title": "An experimental evaluation of the assumption of independence in multiversion programming"
  },
+ "doi:10.1111/1467-6451.00057": {
+  "title": "Government‐Assisted Oligopoly Coordination? A\n                    <i>Concrete</i>\n                    Case",
+  "authors": [
+   "Svend Albæk",
+   "Peter Møllgaard",
+   "Per B. Overgaard"
+  ],
+  "published": "1997",
+  "source": "crossref"
+ },
  "doi:10.1111/1467-9760.00148": {
   "title": "The Law of Group Polarization",
   "authors": [
@@ -24484,6 +24517,14 @@
   "published": "2009",
   "source": "crossref"
  },
+ "doi:10.1257/mic.20170110": {
+  "title": "Who Benefits from Information Disclosure? The Case of Retail Gasoline",
+  "authors": [
+   "Fernando Luco"
+  ],
+  "published": "2019",
+  "source": "crossref"
+ },
  "doi:10.1257/mic.20200200": {
   "title": "Too Much Data: Prices and Inefficiencies in Data Markets",
   "authors": [
@@ -24493,6 +24534,15 @@
    "Asu Ozdaglar"
   ],
   "published": "2022",
+  "source": "crossref"
+ },
+ "doi:10.1257/mic.20200337": {
+  "title": "Price Transparency, Media, and Informative Advertising",
+  "authors": [
+   "Itai Ater",
+   "Oren Rigbi"
+  ],
+  "published": "2023",
   "source": "crossref"
  },
  "doi:10.1257/mic.20210158": {
